@@ -203,7 +203,7 @@ export const DisasterCard: React.FC<{ n: number; title: string; at?: number; unt
     <AbsoluteFill style={{ background: "rgba(0,0,0,0.68)", justifyContent: "center", alignItems: "center", flexDirection: "column" }}>
       <div style={{ transform: `scale(${s})`, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ fontFamily: MONTSERRAT, fontWeight: 800, fontSize: 52, color: "#f2c94c", textShadow: sh, letterSpacing: 6 }}>DISASTER Nº {n}</div>
-        <div style={{ fontFamily: MONTSERRAT, fontWeight: 800, fontSize: 124, color: "#fff", textShadow: sh, textTransform: "uppercase", marginTop: 6 }}>{title}</div>
+        <div style={{ fontFamily: MONTSERRAT, fontWeight: 800, fontSize: Math.min(124, Math.round(1700 / (title.length * 0.74))), color: "#fff", textShadow: sh, textTransform: "uppercase", marginTop: 6, whiteSpace: "nowrap" }}>{title}</div>
       </div>
     </AbsoluteFill>
   );

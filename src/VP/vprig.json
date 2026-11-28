@@ -3265,7 +3265,7 @@
 "x": 0,
 "y": 0,
 "w": 439,
-"h": 735
+"h": 571
 },
 "limbs": [
 {
@@ -3297,9 +3297,9 @@
 "len": 138.5
 },
 {
-"kind": "arm",
+"kind": "leg",
 "side": "L",
-"file": "tg2/rig/vp_wh_tad_lincoln/0/armL1.png",
+"file": "tg2/rig/vp_wh_tad_lincoln/0/legL.png",
 "x": 146,
 "y": 570,
 "w": 44,
@@ -3311,9 +3311,9 @@
 "len": 110.5
 },
 {
-"kind": "arm",
+"kind": "leg",
 "side": "R",
-"file": "tg2/rig/vp_wh_tad_lincoln/0/armR1.png",
+"file": "tg2/rig/vp_wh_tad_lincoln/0/legR.png",
 "x": 258,
 "y": 571,
 "w": 37,
@@ -3325,7 +3325,7 @@
 "len": 108.5
 }
 ],
-"ground": 734,
+"ground": 679,
 "hem": 563
 },
 "vp_wh_theodore_roosevelt/0": {
