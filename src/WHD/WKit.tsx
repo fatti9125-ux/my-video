@@ -53,11 +53,12 @@ export const Plate: React.FC<{ n: BgName; grade?: "night" | "dusk" | "warm" | "s
       <g transform={flip ? "translate(1920 0) scale(-1 1)" : undefined}>
         <SImg href={staticFile(`whd/bg/${BGS[n]}.jpg`)} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
       </g>
-      {grade === "night" && <rect width={1920} height={1080} fill="#1a2a52" opacity={0.42} style={{ mixBlendMode: "multiply" }} />}
-      {grade === "dusk" && <rect width={1920} height={1080} fill="#c2703a" opacity={0.28} style={{ mixBlendMode: "multiply" }} />}
-      {grade === "warm" && <rect width={1920} height={1080} fill="#f0a040" opacity={0.18} style={{ mixBlendMode: "multiply" }} />}
-      {grade === "smoke" && <rect width={1920} height={1080} fill="#5a5048" opacity={0.35} style={{ mixBlendMode: "multiply" }} />}
-      {grade === "sepia" && <rect width={1920} height={1080} fill="#8a6a3a" opacity={0.35} style={{ mixBlendMode: "color" }} />}
+      {/* plain tinted overlays (CSS blend modes do not apply reliably inside the SVG in the renderer) */}
+      {grade === "night" && <><rect width={1920} height={1080} fill="#0c1636" opacity={0.5} /><rect width={1920} height={1080} fill="#3b5aa8" opacity={0.12} /></>}
+      {grade === "dusk" && <rect width={1920} height={1080} fill="#7a3410" opacity={0.28} />}
+      {grade === "warm" && <rect width={1920} height={1080} fill="#d88a2a" opacity={0.16} />}
+      {grade === "smoke" && <rect width={1920} height={1080} fill="#2e2620" opacity={0.38} />}
+      {grade === "sepia" && <><rect width={1920} height={1080} fill="#d8c29a" opacity={0.45} /><rect width={1920} height={1080} fill="#5a3e1e" opacity={0.18} /></>}
     </g>
   );
 };
