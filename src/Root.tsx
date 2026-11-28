@@ -23,6 +23,10 @@ import { VP4_DURATION, VicePresidents4 } from "./VP/VP4";
 import { VP5_DURATION, VicePresidents5 } from "./VP/VP5";
 import { VP_FULL_DURATION, VicePresidentsFull } from "./VP/Full";
 import { PILOT_DURATION, VPPilot } from "./VP/Pilot";
+import { WHKitTest } from "./WHD/KitTest";
+import { WH1_DURATION, WhiteHouse1 } from "./WHD/WH1";
+import { WH2_DURATION, WhiteHouse2 } from "./WHD/WH2";
+import { WH_FIRST_DURATION, WhiteHouseFirst } from "./WHD/First";
 import { VP2_DURATION, VicePresidents2 } from "./VP/VP2";
 
 export const RemotionRoot: React.FC = () => (
@@ -40,6 +44,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ThanksgivingFull" component={Thanksgiving3} durationInFrames={TG3_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="ThanksgivingCh4to6" component={ThanksgivingCh4to6} durationInFrames={CH4_6_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPPilot" component={VPPilot} durationInFrames={PILOT_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="WHKitTest" component={WHKitTest} durationInFrames={60} fps={30} width={1920} height={1080} />
+    <Composition id="WhiteHouse1" component={WhiteHouse1} durationInFrames={WH1_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="WhiteHouse2" component={WhiteHouse2} durationInFrames={WH2_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="WhiteHouseFirst" component={WhiteHouseFirst} durationInFrames={WH_FIRST_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VicePresidents1" component={VicePresidents1} durationInFrames={VP1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VicePresidents1-BG" component={VP1_BG} durationInFrames={VP1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VicePresidents1-FX" component={VP1_FX} durationInFrames={VP1_DURATION} fps={30} width={1920} height={1080} />

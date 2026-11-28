@@ -59,6 +59,20 @@ export const HEAD: Record<string, (number | string)[]> = {
   joe_biden: [12, 13, 14, 15, 16, 17],
   barack_obama: [11, 12, 13, 14, 15, 16],
   donald_trump: [12, 13, 14, 15, 16, 17],
+  // White House Disasters pack (src/WHD). Sheet heads are neutral, speaking, pleased, angry, shocked, worried.
+  wh_andrew_jackson: [9, 10, 12, 13, 14, 11],
+  wh_dolley_madison: [11, 12, 14, 15, 16, 13],
+  wh_redcoat: [10, 11, 13, 14, 15, 12],
+  wh_gleig: [15, 16, 18, 19, 20, 17],
+  wh_thomas_meacham: [12, 13, 15, 16, 17, 14],
+  wh_martin_van_buren: [10, 11, 13, 14, 15, 12],
+  wh_abraham_lincoln: [9, 10, 12, 14, 14, 11],      // shocked face 13 has a blot in the beard: use worried
+  wh_tad_lincoln: [11, 12, 14, 15, 17, 13],
+  wh_theodore_roosevelt: [9, 9, 12, 13, 14, 11],    // talk face 10 came out blank (glasses + moustache): never open
+  wh_archie: [11, 12, 14, 15, 16, 13],
+  wh_quentin: [9, 10, 12, 13, 14, 11],
+  wh_kermit: [9, 10, 12, 13, 14, 11],
+  // wh_paul_jennings: NO Act (face swap leaves ghosts on his darker skin) - use his sheet poses only
 };
 export type Expr = 0 | 1 | 2 | 3 | 4 | 5;
 

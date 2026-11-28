@@ -107,6 +107,11 @@ nxt = None
 for i in range(len(times) - 1, -1, -1):
     if times[i] is None: times[i] = nxt
     else: nxt = times[i]
+# trailing OOV words (e.g. British "traumatised") have no next timed word: continue from the previous one
+prev = 0.0
+for i in range(len(times)):
+    if times[i] is None: times[i] = prev + 0.35
+    prev = times[i]
 newlines = []
 for li, (old, text) in enumerate(D["lines"]):
     if not any(l == li for l, _, _ in W): newlines.append([old, text]); continue

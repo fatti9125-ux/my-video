@@ -1,0 +1,58 @@
+  0     0.00s  August 24th, 1814.
+  1     2.72s  The President's table is set for forty guests.
+  2     5.61s  Hot food.
+  3     6.88s  Fine wine.
+  4     8.39s  Then the guests arrive.
+  5     9.64s  They're British.
+  6    10.33s  They eat the dinner.
+  7    11.44s  And then they set the house on fire.
+  8    13.99s  Hi, I'm Quill.
+  9    15.15s  This is the White House.
+ 10    16.37s  Over two centuries, it has been burned, mobbed, cheesed, goated, set on fire again, nearly collapsed, and landed on.
+ 11    24.08s  By a helicopter.
+ 12    25.06s  And then, by a plane.
+ 13    27.49s  Today, every disaster, in order.
+ 14    30.83s  I'll be keeping score on the White House Damage Meter.
+ 15    33.43s  Zero is "minor scuff".
+ 16    34.77s  Ten is "please send a new house".
+ 17    37.63s  Disaster number 1: The Barbecue
+ 18    40.10s  The War of 1812 is going badly.
+ 19    43.62s  British troops march on Washington.
+ 20    45.61s  Dolley Madison is told to leave.
+ 21    47.32s  She refuses to go without one thing: Gilbert Stuart's full-length portrait of George Washington.
+ 22    53.04s  It's attached to the wall.
+ 23    55.31s  There's no time.
+ 24    56.40s  So she orders the frame broken and the canvas cut out.
+ 25    59.89s  Paul Jennings, a fifteen-year-old enslaved servant, is told to help.
+ 26    63.66s  Two family friends carry it to a farmhouse for safekeeping.
+ 27    66.56s  That night, British soldiers walk in, eat the dinner meant for forty officials, and burn the building.
+ 28    72.02s  The next day, a storm hits.
+ 29    73.73s  Possibly a tornado.
+ 30    75.61s  It rips the roofs off government buildings and puts out the fires.
+ 31    79.47s  One British officer says it lifted two cannons and knocked him off his horse.
+ 32    83.86s  The National Weather Service says the debris killed more British soldiers than American guns did.
+ 33    89.08s  The British leave that night.
+ 34    90.59s  The house is rebuilt.
+ 35    91.92s  James Monroe moves in in 1817.
+ 36    94.71s  Damage Meter: ten.
+ 37    96.11s  We have to start somewhere.
+ 38    98.01s  Disaster number 2: The Open House
+ 39   100.38s  March 4th, 1829.
+ 40   102.10s  Andrew Jackson is inaugurated, and the public is invited to the White House.
+ 41   106.37s  The public accepts.
+ 42   108.08s  Earlier that day, the crowd at the Capitol was so big Jackson had to sneak in through a basement door.
+ 43   113.40s  Now, thousands of people squeeze into the house.
+ 44   115.95s  Some climb in through the windows.
+ 45   117.88s  Justice Joseph Story writes: "The reign of King Mob seemed triumphant."
+ 46   121.80s  How do you clear a mob?
+ 47   123.46s  Staff carry the punch out onto the lawn.
+ 48   125.65s  The mob follows the punch.
+ 49   127.15s  Jackson himself escapes, through a window or a side door.
+ 50   130.01s  Sources disagree.
+ 51   131.28s  He spends the night at a hotel.
+ 52   132.96s  Now, a myth check.
+ 53   134.33s  The "house totally trashed" story is probably exaggerated.
+ 54   138.24s  Most witnesses reported broken glass and china, muddy boots on satin chairs, and not much else.
+ 55   144.56s  One supporter called the damage "trivial."
+ 56   146.93s  Damage Meter: three.
+ 57   148.42s  Plus a lot of mopping.

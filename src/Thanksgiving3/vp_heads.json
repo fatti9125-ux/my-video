@@ -1438,5 +1438,473 @@
 13,
 416,
 426
+],
+"vp/wh_andrew_jackson/0|9": [
+0,
+3,
+336,
+367
+],
+"vp/wh_andrew_jackson/0|10": [
+3,
+0,
+330,
+374
+],
+"vp/wh_andrew_jackson/0|12": [
+0,
+5,
+334,
+364
+],
+"vp/wh_andrew_jackson/0|13": [
+4,
+1,
+333,
+372
+],
+"vp/wh_andrew_jackson/0|14": [
+2,
+4,
+335,
+360
+],
+"vp/wh_andrew_jackson/0|11": [
+6,
+0,
+330,
+356
+],
+"vp/wh_dolley_madison/0|11": [
+2,
+38,
+401,
+446
+],
+"vp/wh_dolley_madison/0|12": [
+22,
+45,
+382,
+421
+],
+"vp/wh_dolley_madison/0|14": [
+37,
+40,
+366,
+407
+],
+"vp/wh_dolley_madison/0|15": [
+25,
+41,
+378,
+427
+],
+"vp/wh_dolley_madison/0|16": [
+25,
+38,
+378,
+437
+],
+"vp/wh_dolley_madison/0|13": [
+30,
+41,
+374,
+419
+],
+"vp/wh_paul_jennings/0|9": [
+12,
+0,
+350,
+413
+],
+"vp/wh_paul_jennings/0|10": [
+11,
+4,
+351,
+413
+],
+"vp/wh_paul_jennings/0|12": [
+14,
+0,
+354,
+417
+],
+"vp/wh_paul_jennings/0|13": [
+10,
+2,
+347,
+416
+],
+"vp/wh_paul_jennings/0|14": [
+17,
+0,
+347,
+411
+],
+"vp/wh_paul_jennings/0|11": [
+19,
+2,
+351,
+399
+],
+"vp/wh_redcoat/0|10": [
+9,
+18,
+314,
+452
+],
+"vp/wh_redcoat/0|11": [
+12,
+24,
+315,
+445
+],
+"vp/wh_redcoat/0|13": [
+10,
+30,
+316,
+438
+],
+"vp/wh_redcoat/0|14": [
+0,
+50,
+325,
+419
+],
+"vp/wh_redcoat/0|15": [
+8,
+30,
+319,
+439
+],
+"vp/wh_redcoat/0|12": [
+9,
+26,
+318,
+441
+],
+"vp/wh_gleig/0|15": [
+8,
+209,
+322,
+326
+],
+"vp/wh_gleig/0|16": [
+11,
+206,
+327,
+328
+],
+"vp/wh_gleig/0|18": [
+13,
+212,
+324,
+322
+],
+"vp/wh_gleig/0|19": [
+13,
+211,
+317,
+323
+],
+"vp/wh_gleig/0|20": [
+9,
+214,
+328,
+320
+],
+"vp/wh_gleig/0|17": [
+12,
+205,
+325,
+329
+],
+"vp/wh_thomas_meacham/0|12": [
+14,
+1,
+525,
+419
+],
+"vp/wh_thomas_meacham/0|13": [
+9,
+6,
+533,
+415
+],
+"vp/wh_thomas_meacham/0|15": [
+12,
+7,
+522,
+413
+],
+"vp/wh_thomas_meacham/0|16": [
+15,
+8,
+513,
+413
+],
+"vp/wh_thomas_meacham/0|17": [
+0,
+10,
+531,
+408
+],
+"vp/wh_thomas_meacham/0|14": [
+13,
+7,
+519,
+413
+],
+"vp/wh_martin_van_buren/0|10": [
+2,
+0,
+509,
+381
+],
+"vp/wh_martin_van_buren/0|11": [
+0,
+0,
+518,
+385
+],
+"vp/wh_martin_van_buren/0|13": [
+0,
+2,
+510,
+377
+],
+"vp/wh_martin_van_buren/0|14": [
+0,
+0,
+517,
+386
+],
+"vp/wh_martin_van_buren/0|15": [
+0,
+3,
+518,
+376
+],
+"vp/wh_martin_van_buren/0|12": [
+0,
+2,
+513,
+378
+],
+"vp/wh_abraham_lincoln/0|9": [
+2,
+6,
+351,
+415
+],
+"vp/wh_abraham_lincoln/0|10": [
+8,
+8,
+345,
+411
+],
+"vp/wh_abraham_lincoln/0|12": [
+2,
+14,
+352,
+400
+],
+"vp/wh_abraham_lincoln/0|13": [
+3,
+21,
+351,
+377
+],
+"vp/wh_abraham_lincoln/0|14": [
+1,
+20,
+352,
+384
+],
+"vp/wh_abraham_lincoln/0|11": [
+3,
+15,
+350,
+400
+],
+"vp/wh_tad_lincoln/0|11": [
+0,
+6,
+433,
+370
+],
+"vp/wh_tad_lincoln/0|12": [
+1,
+7,
+421,
+373
+],
+"vp/wh_tad_lincoln/0|14": [
+1,
+5,
+423,
+368
+],
+"vp/wh_tad_lincoln/0|15": [
+12,
+9,
+419,
+372
+],
+"vp/wh_tad_lincoln/0|17": [
+0,
+9,
+433,
+388
+],
+"vp/wh_tad_lincoln/0|13": [
+0,
+5,
+430,
+373
+],
+"vp/wh_theodore_roosevelt/0|9": [
+6,
+0,
+452,
+441
+],
+"vp/wh_theodore_roosevelt/0|10": [
+2,
+0,
+430,
+448
+],
+"vp/wh_theodore_roosevelt/0|12": [
+1,
+0,
+445,
+441
+],
+"vp/wh_theodore_roosevelt/0|13": [
+0,
+0,
+413,
+426
+],
+"vp/wh_theodore_roosevelt/0|14": [
+1,
+0,
+461,
+439
+],
+"vp/wh_theodore_roosevelt/0|11": [
+2,
+0,
+449,
+452
+],
+"vp/wh_archie/0|11": [
+5,
+0,
+403,
+417
+],
+"vp/wh_archie/0|12": [
+6,
+0,
+402,
+418
+],
+"vp/wh_archie/0|14": [
+3,
+0,
+404,
+417
+],
+"vp/wh_archie/0|15": [
+3,
+0,
+404,
+419
+],
+"vp/wh_archie/0|16": [
+4,
+3,
+403,
+412
+],
+"vp/wh_archie/0|13": [
+4,
+0,
+403,
+417
+],
+"vp/wh_quentin/0|9": [
+5,
+5,
+583,
+489
+],
+"vp/wh_quentin/0|10": [
+9,
+5,
+591,
+489
+],
+"vp/wh_quentin/0|12": [
+2,
+0,
+598,
+481
+],
+"vp/wh_quentin/0|13": [
+9,
+1,
+589,
+492
+],
+"vp/wh_quentin/0|14": [
+2,
+12,
+598,
+482
+],
+"vp/wh_quentin/0|11": [
+2,
+9,
+598,
+484
+],
+"vp/wh_kermit/0|9": [
+6,
+3,
+307,
+365
+],
+"vp/wh_kermit/0|10": [
+11,
+4,
+299,
+363
+],
+"vp/wh_kermit/0|12": [
+5,
+1,
+315,
+355
+],
+"vp/wh_kermit/0|13": [
+5,
+5,
+308,
+360
+],
+"vp/wh_kermit/0|14": [
+8,
+5,
+310,
+349
+],
+"vp/wh_kermit/0|11": [
+8,
+2,
+311,
+358
 ]
 }
