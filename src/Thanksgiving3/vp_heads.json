@@ -1906,5 +1906,329 @@
 2,
 311,
 358
+],
+"vp/wh_herbert_hoover/0|9": [
+30,
+4,
+366,
+383
+],
+"vp/wh_herbert_hoover/0|10": [
+31,
+7,
+361,
+380
+],
+"vp/wh_herbert_hoover/0|12": [
+30,
+7,
+369,
+377
+],
+"vp/wh_herbert_hoover/0|13": [
+34,
+3,
+357,
+388
+],
+"vp/wh_herbert_hoover/0|14": [
+32,
+3,
+364,
+383
+],
+"vp/wh_herbert_hoover/0|11": [
+22,
+4,
+366,
+383
+],
+"vp/wh_lou_hoover/0|11": [
+0,
+3,
+414,
+400
+],
+"vp/wh_lou_hoover/0|12": [
+0,
+7,
+411,
+392
+],
+"vp/wh_lou_hoover/0|14": [
+0,
+8,
+413,
+381
+],
+"vp/wh_lou_hoover/0|15": [
+0,
+5,
+415,
+383
+],
+"vp/wh_lou_hoover/0|16": [
+4,
+3,
+414,
+391
+],
+"vp/wh_lou_hoover/0|13": [
+0,
+5,
+410,
+394
+],
+"vp/wh_firefighter/0|10": [
+0,
+9,
+463,
+422
+],
+"vp/wh_firefighter/0|11": [
+0,
+9,
+464,
+423
+],
+"vp/wh_firefighter/0|13": [
+0,
+8,
+463,
+418
+],
+"vp/wh_firefighter/0|14": [
+0,
+10,
+463,
+423
+],
+"vp/wh_firefighter/0|15": [
+0,
+16,
+462,
+406
+],
+"vp/wh_firefighter/0|12": [
+0,
+10,
+464,
+420
+],
+"vp/wh_harry_truman/0|11": [
+0,
+1,
+399,
+443
+],
+"vp/wh_harry_truman/0|12": [
+4,
+0,
+394,
+440
+],
+"vp/wh_harry_truman/0|14": [
+0,
+2,
+396,
+433
+],
+"vp/wh_harry_truman/0|15": [
+2,
+4,
+396,
+426
+],
+"vp/wh_harry_truman/0|16": [
+1,
+2,
+395,
+432
+],
+"vp/wh_harry_truman/0|13": [
+1,
+2,
+397,
+444
+],
+"vp/wh_margaret_truman/0|12": [
+7,
+5,
+441,
+406
+],
+"vp/wh_margaret_truman/0|13": [
+4,
+4,
+436,
+406
+],
+"vp/wh_margaret_truman/0|15": [
+4,
+8,
+444,
+392
+],
+"vp/wh_margaret_truman/0|16": [
+9,
+6,
+438,
+396
+],
+"vp/wh_margaret_truman/0|17": [
+9,
+7,
+440,
+390
+],
+"vp/wh_margaret_truman/0|14": [
+5,
+6,
+444,
+405
+],
+"vp/wh_commissioner/0|10": [
+0,
+3,
+456,
+396
+],
+"vp/wh_commissioner/0|11": [
+0,
+1,
+436,
+386
+],
+"vp/wh_commissioner/0|13": [
+0,
+6,
+448,
+390
+],
+"vp/wh_commissioner/0|14": [
+0,
+4,
+453,
+400
+],
+"vp/wh_commissioner/0|15": [
+7,
+11,
+450,
+380
+],
+"vp/wh_commissioner/0|12": [
+0,
+7,
+452,
+390
+],
+"vp/wh_robert_preston/0|10": [
+1,
+9,
+379,
+380
+],
+"vp/wh_robert_preston/0|11": [
+0,
+5,
+379,
+388
+],
+"vp/wh_robert_preston/0|13": [
+2,
+11,
+378,
+374
+],
+"vp/wh_robert_preston/0|14": [
+2,
+15,
+378,
+377
+],
+"vp/wh_robert_preston/0|15": [
+2,
+11,
+381,
+377
+],
+"vp/wh_robert_preston/0|12": [
+0,
+11,
+381,
+381
+],
+"vp/wh_agent/0|9": [
+18,
+1,
+345,
+400
+],
+"vp/wh_agent/0|10": [
+14,
+7,
+329,
+396
+],
+"vp/wh_agent/0|12": [
+20,
+3,
+328,
+391
+],
+"vp/wh_agent/0|13": [
+22,
+0,
+340,
+399
+],
+"vp/wh_agent/0|14": [
+15,
+9,
+324,
+383
+],
+"vp/wh_agent/0|11": [
+16,
+7,
+332,
+389
+],
+"vp/wh_jimmy_carter/0|11": [
+13,
+2,
+387,
+424
+],
+"vp/wh_jimmy_carter/0|12": [
+0,
+5,
+384,
+424
+],
+"vp/wh_jimmy_carter/0|14": [
+7,
+5,
+397,
+423
+],
+"vp/wh_jimmy_carter/0|15": [
+6,
+7,
+396,
+424
+],
+"vp/wh_jimmy_carter/0|16": [
+16,
+3,
+392,
+416
+],
+"vp/wh_jimmy_carter/0|13": [
+12,
+1,
+385,
+421
 ]
 }

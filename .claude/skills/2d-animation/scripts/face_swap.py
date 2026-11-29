@@ -40,7 +40,14 @@ def rgba(p): return np.array(Image.open(p).convert("RGBA"))
 
 def skin_of(img, m):
     px = img[m & (img[..., :3].astype(int).sum(2) > 450)]
-    return np.median(px[:, :3], axis=0) if len(px) else np.array([250, 214, 186.0])
+    if len(px) > 0.25 * max(1, int(m.sum())): return np.median(px[:, :3], axis=0)
+    # darker skin (sum < 450: Paul Jennings, Robert Preston, the agent): the light-pixel median found only the
+    # paper fringe / default and every skin pixel counted as "non-skin" ink -> ghosts. Use the most common
+    # non-ink colour of the face instead.
+    px = img[m & (img[..., :3].astype(int).sum(2) > 180)][:, :3].astype(int)
+    if not len(px): return np.array([250, 214, 186.0])
+    q = px // 12; keys, inv, cnt = np.unique(q, axis=0, return_inverse=True, return_counts=True)
+    return np.median(px[inv.ravel() == int(np.argmax(cnt))], axis=0)
 
 
 def features(E, k):
@@ -122,6 +129,10 @@ for spec in sys.argv[5:]:
     if n:
         sz = nd.sum(near, lab, range(1, n + 1)); big = int(np.argmax(sz)) + 1
         face = lab == big
+        # glasses whose arms run to the ears split the face skin in two (Harry Truman): the lower face is a second
+        # big component, and its old mouth was erased from the pale fringe (a white ghost capsule). Keep both.
+        for i in range(1, n + 1):
+            if i != big and sz[i - 1] > 0.25 * sz[big - 1]: face |= lab == i
         cms = nd.center_of_mass(near, lab, range(1, n + 1))
         lens = np.zeros_like(near)
         for i in range(1, n + 1):          # glasses: skin inside the lenses belongs to the face too
@@ -179,8 +190,22 @@ for spec in sys.argv[5:]:
         g = GR[y0_:y1_, x0_:x1_].astype(np.float32)
         wgt = np.minimum(g, cv2.GaussianBlur(g, (0, 0), 3) * 1.6).clip(0, 1)
         Base[y0_:y1_, x0_:x1_, :3] = np.clip(cur * (1 - wgt[..., None]) + est * wgt[..., None], 0, 255).astype(np.uint8)
+    # NO PALE PATCHES where an old feature was erased near the outline (Lou Hoover's brow by the hairline, Truman's
+    # mouth by the chin): the fill there came from the outline's pale fringe and the feature's own pale halo stayed,
+    # a white blotch / white ghost ring. Away from the outline ink (> 3 px: the drawn fringe itself is never touched)
+    # nothing near an old feature may stay lighter than the skin.
+    if oldf.any():
+        ink_ol = np.isin(nl, list(nt)) | ~inner
+        dol = nd.distance_transform_edt(~ink_ol)
+        near_old = nd.binary_dilation(oldf, iterations=max(8, int(nh * 0.025))) & (face | old) & inner & (dol > 3)
+        pale = near_old & (Base[..., :3].astype(int).sum(2) > float(skin0.sum()) + 24)
+        if pale.any():
+            pale = nd.binary_dilation(pale, iterations=1) & near_old
+            P = Base[..., :3].copy(); P[pale] = skin0.astype(np.uint8)
+            Pb = cv2.GaussianBlur(P, (0, 0), 1.2)
+            Base[pale, :3] = Pb[pale]
     # leftover small dark dots of the neutral features (line ends just outside the erase) -> skin
-    dk = safe & (Base[..., :3].astype(int).sum(2) < 400)
+    dk = safe & (Base[..., :3].astype(int).sum(2) < min(400, float(skin0.sum()) - 120))
     dl2, dn2 = nd.label(dk, structure=np.ones((3, 3)))
     if dn2:
         dsz = nd.sum(dk, dl2, range(1, dn2 + 1))
@@ -194,10 +219,22 @@ for spec in sys.argv[5:]:
     al, an = nd.label(allblack, structure=np.ones((3, 3)))
     edge_ids = set(np.unique(al[ringB])) - {0}
     mouth = np.zeros_like(face)                                  # neutral mouth drawn inside a beard
+    upper = np.zeros_like(face); U = np.zeros_like(face)
     for i in range(1, an + 1):
         comp = al == i
         if i in edge_ids or comp.sum() > 0.05 * inner.sum(): continue
-        if (comp & zone & ~face).sum() > 0.9 * comp.sum(): mouth |= comp
+        if (comp & zone & ~face).sum() > 0.9 * comp.sum():
+            # a black mark in the UPPER face that the skin does not enclose is an old brow/eye touching the
+            # hairline (Lou Hoover), not a mouth in a beard: erase it to skin (copying the nearest non-skin pixel
+            # painted a white blotch from the outline's pale fringe)
+            if nd.center_of_mass(comp)[0] < ny + nh * 0.5: upper |= comp
+            else: mouth |= comp
+    if upper.any():
+        dedge = nd.distance_transform_edt(~np.isin(al, list(edge_ids)))
+        U = nd.binary_dilation(upper, iterations=max(8, int(nh * 0.02))) & inner & (dedge > 2.5)
+        unk = U | (np.abs(Base[..., :3].astype(int) - skin0.astype(int)).sum(2) >= 25)
+        P = cv2.inpaint(np.ascontiguousarray(Base[..., :3]), unk.astype(np.uint8) * 255, 7, cv2.INPAINT_TELEA)
+        Base[U, :3] = cv2.GaussianBlur(P, (0, 0), 1.5)[U]
     if mouth.any():
         mouth = nd.binary_dilation(nd.binary_fill_holes(mouth), iterations=3) & inner & ~face
         ok = inner & ~mouth & ~face & (B[..., :3].astype(int).sum(2) >= 130)
@@ -240,7 +277,7 @@ for spec in sys.argv[5:]:
             # fringe and paper-white specks became white lines around faces), except inside closed dark shapes
             # (teeth / eye whites inside a mouth or eye outline). Edges are blended by darkness, tiny bits dropped.
             el = Efull[..., :3].astype(np.float32).sum(2); bl_ = Base[..., :3].astype(np.float32).sum(2)
-            core = mask & (el < 300)
+            core = mask & (el < min(300.0, float(skin_of(E, Esil).sum()) - 120))
             cl, cn = nd.label(core, structure=np.ones((3, 3)))
             if cn:
                 csz = nd.sum(core, cl, range(1, cn + 1))
@@ -273,7 +310,7 @@ for spec in sys.argv[5:]:
             Image.fromarray(Bo).save(f"{PUB}/tg2/vp/{c}/{name}.png", optimize=True)
             # WHITE-SPECK check: near the outline (outside SAFE) a pixel may only get darker, except where a neutral
             # feature line was erased. Any lightened pixel there is a white speck/line around the face.
-            lt = (Bo[..., :3].astype(int).sum(2) - B[..., :3].astype(int).sum(2) > 45) & ~safe & ~old & ~mouth
+            lt = (Bo[..., :3].astype(int).sum(2) - B[..., :3].astype(int).sum(2) > 45) & ~safe & ~old & ~mouth & ~U
             lt &= Bo[..., :3].astype(int).sum(2) > 450                    # ... and became LIGHT (a visible speck)
             if lt.sum() > 3: bad += 1; print(f"{c} {h}{blink}: WHITE SPECKS near outline: {int(lt.sum())} px")
             diff = np.abs(Bo.astype(int) - B.astype(int)).max(2); diff[inner] = 0
