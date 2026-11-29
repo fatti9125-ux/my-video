@@ -401,7 +401,7 @@ export const SHOTS: Shot[] = [
           <Portrait x={960} y={1010} h={900} breakAt={t(wd(24, "broken"))} />
         </Svg></Cam>],
         [t(wd(24, "cut")), <Cam dur={dur} from={1.04} to={1.1} ox="50%" oy="40%"><Svg bg={<Plate {...INSERT} grade="warm" />}>
-          <Portrait x={960} y={1010} h={900} breakAt={-30} rollAt={t(wd(24, "out"))} />
+          <Portrait x={960} y={1010} h={900} breakAt={-30} />
         </Svg></Cam>],
       ]} />
     );
@@ -592,9 +592,9 @@ export const SHOTS: Shot[] = [
     const pb = t(wd(40, "public"));
     return (<>
       <Steps s={[
-        [0, <Cam dur={dur} from={1.0} to={1.06} ox="50%" oy="45%"><Svg bg={<Plate n="capitol1829" zoom={3} ox={1205} oy={690} />}>
+        [0, <Cam dur={dur} from={1.0} to={1.06} ox="50%" oy="45%"><Svg bg={<Plate n="capitol1829" zoom={4.2} ox={1205} oy={660} />}>
           {/* on the portico landing (top step tread, plate y 640) at the depth scale of the steps */}
-          <Swap t={t(wd(40, "inaugurated"))} a={<Act c={AJ} x={1205} y={540} h={160} e={5} gesture={10} />} b={<V c={AJ} p={5} x={1225} y={540} h={156} stress />} />
+          <Swap t={t(wd(40, "inaugurated"))} a={<Act c={AJ} x={1205} y={576} h={220} e={5} gesture={10} />} b={<V c={AJ} p={5} x={1232} y={576} h={214} stress />} />
           <Mob rows={[
             { y: 1090, h: 500, xs: [80, 330, 600, 1500, 1760], ps: [0, 3, 1, 2, 0] },
             { y: 1230, h: 640, xs: [-60, 250, 1560, 1900], ps: [2, 1, 3, 0], flip: true },
@@ -723,7 +723,7 @@ export const SHOTS: Shot[] = [
         [t(wd(49, "or")), <Cam dur={dur} from={1.0} to={1.03}><Svg bg={<rect width={1920} height={1080} fill="#1d1712" />}>
           <Half x0={0} x1={955} id="wh1-l49b"><Plate n="north" zoom={2.4} ox={960} oy={420} /><V c={AJ} p={6} x={480} y={980} h={560} /></Half>
           <Half x0={965} x1={1920} id="wh1-l49c"><SideRoom />
-            <Walker c="vp_wh_andrew_jackson" pose={1} x={1250} y={800} h={370} walk={1.5} walkFrom={sd} at={sd} /></Half>
+            <Walker c="vp_wh_andrew_jackson" pose={1} x={1250} y={800} h={400} walk={1.5} walkFrom={sd} at={sd} /></Half>
         </Svg></Cam>],
       ]} />
     );
@@ -734,7 +734,7 @@ export const SHOTS: Shot[] = [
       <Svg bg={<rect width={1920} height={1080} fill="#1d1712" />}>
         <Half x0={0} x1={955} id="wh1-l50a"><Plate n="north" zoom={2.4} ox={960} oy={420} /><V c={AJ} p={6} x={480} y={980} h={560} /></Half>
         <Half x0={965} x1={1920} id="wh1-l50b"><SideRoom />
-          <Walker c="vp_wh_andrew_jackson" pose={1} x={1250 + wspd("vp_wh_andrew_jackson", 1, 370) * 1.5 * Math.max(0, ln(50) * 30 - wd(49, "side") * 30)} y={800} h={370} /></Half>
+          <Walker c="vp_wh_andrew_jackson" pose={1} x={1250 + wspd("vp_wh_andrew_jackson", 1, 400) * 1.5 * Math.max(0, ln(50) * 30 - wd(49, "side") * 30)} y={800} h={400} /></Half>
         <BigQ x={960} y={300} at={t(wd(50, "disagree"))} size={300} />
       </Svg>
     </Cam>
