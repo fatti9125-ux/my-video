@@ -2,7 +2,7 @@ import React from "react";
 import { Episode, epDuration, makeAlign, Shot, Steps, Svg, Swap } from "../Thanksgiving3/Episode";
 import { Cam, Cap, Card, Puff, QMarks, Quill, Speed, Stamp } from "../Thanksgiving3/Kit";
 import { Fling, Zzz } from "../VP/Pilot";
-import { Act, Bubble, DownArrow, Sweat, USMap, V } from "../VP/VKit";
+import { Act, Bubble, DownArrow, INK, Sweat, USMap, V } from "../VP/VKit";
 import { DisasterCard, Flames, Meter, P, Plate, PlateFG, Smoke, Stink, Storm } from "./WKit";
 import {
   BasementDoor, BigQ, Clock, Diner, Farmhouse, Fly, Half, Mob, MopBucket, PCut, Planks, PopG, Portrait, Quote, Screws, Shake, Sign, Sil,
@@ -64,19 +64,38 @@ const DINERS = [
   { x: 555, y: 778, h: 340, flip: false, seed: 0 },
   { x: 1365, y: 778, h: 340, flip: true, seed: 5 },
 ];
+/** A dinner plate on the tablecloth (ink outline, inner ring), centre x,y, width w. */
+const DinnerPlate: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => (
+  <g>
+    <ellipse cx={x + w * 0.02} cy={y + w * 0.05} rx={w / 2} ry={w * 0.15} fill="#000" opacity={0.12} />
+    <ellipse cx={x} cy={y} rx={w / 2} ry={w * 0.15} fill="#f4ecdc" stroke={INK} strokeWidth={Math.max(3, w * 0.022)} />
+    <ellipse cx={x} cy={y} rx={w * 0.33} ry={w * 0.095} fill="none" stroke="#cbbf9f" strokeWidth={Math.max(2, w * 0.016)} />
+  </g>
+);
 const Feast: React.FC<{ grade: "warm" | "night"; chewFrom: number; toast: number; eaten: number; id: string }> = ({ grade, chewFrom, toast, eaten, id }) => {
   const pl = { n: "dining" as const, grade, zoom: FZ, ox: FOX, oy: FOY };
   return (
     <Svg bg={<Plate {...pl} />}>
-      {DINERS.map((d, i) => {
-        const [X, Y] = fz(d.x, d.y);
-        return (
-          <React.Fragment key={i}>
-            <Diner x={X} y={Y} h={d.h * FZ} flip={d.flip} chewFrom={chewFrom + i * 3} toast={i === 3 ? toast : i === 0 ? toast + R : 1e9} seed={d.seed} />
-            <PlateFG {...pl} id={`${id}-${i}`} clip={tableBelow(d.y - 50 * d.h / 609)} />
-          </React.Fragment>
-        );
-      })}
+      {[[0, 1], [2, 3]].map((pair) => (
+        <React.Fragment key={pair[0]}>
+          {/* each depth pair: the two diners, the table redrawn over their laps, then their own plates on the cloth */}
+          {pair.map((i) => {
+            const d = DINERS[i];
+            const [X, Y] = fz(d.x, d.y);
+            return (
+              <React.Fragment key={i}>
+                <Diner x={X} y={Y} h={d.h * FZ} flip={d.flip} chewFrom={chewFrom + i * 3} toast={i === 1 ? toast : i === 0 ? toast + R : 1e9} seed={d.seed} />
+                <PlateFG {...pl} id={`${id}-${i}`} clip={tableBelow(d.y - 50 * d.h / 609)} />
+              </React.Fragment>
+            );
+          })}
+          {pair.map((i) => {
+            const d = DINERS[i];
+            const X = fz(d.x, d.y)[0], k = d.h * FZ / 609;
+            return <DinnerPlate key={`p${i}`} x={X + (d.flip ? -35 : 35) * k} y={fz(0, d.y - 50 * d.h / 609)[1] + 10 * k} w={220 * k} />;
+          })}
+        </React.Fragment>
+      ))}
       <Swap t={eaten} a={<P k="wh_props_1814" p={5} x={960} y={fz(960, 690)[1]} h={150} />} b={<P k="wh_props_1814" p={14} x={960} y={fz(960, 690)[1]} h={70} />} />
     </Svg>
   );
@@ -624,7 +643,7 @@ export const SHOTS: Shot[] = [
     const cr = t(wd(42, "crowd")), jk = t(wd(42, "jackson")), sn = t(wd(42, "sneak")), bd = t(wd(42, "basement")), dr = t(wd(42, "door"));
     // close framing of the left stair block (plate zoom 3.2 about 760,700): the basement door sits in the block's
     // front face, Jackson walks along the paved path at its foot (plate y 767), at the depth scale of the facade
-    const sp = wspd("vp_wh_andrew_jackson", 1, 166) * 1.4;
+    const sp = wspd("vp_wh_andrew_jackson", 1, 166) * 3.5;
     return (<>
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.06} ox="45%" oy="60%"><Svg bg={<Plate n="capitol1829" />}>
@@ -632,7 +651,7 @@ export const SHOTS: Shot[] = [
         </Svg></Cam>],
         [jk, <Cam dur={dur} from={1.0} to={1.04} ox="50%" oy="75%"><Svg bg={<Plate n="capitol1829" zoom={3.2} ox={760} oy={700} />}>
           <BasementDoor x={766} y={892} openAt={sn} closeAt={dr + 3} s={0.77} />
-          <Walker c="vp_wh_andrew_jackson" pose={1} x={766 - sp * (bd - jk)} y={915} h={166} walk={1.4} walkFrom={jk} walkUntil={bd} until={dr + 1} />
+          <Walker c="vp_wh_andrew_jackson" pose={1} x={766 - sp * (bd - jk)} y={915} h={166} walk={3.5} walkFrom={jk} walkUntil={bd} until={dr + 1} />
         </Svg></Cam>],
       ]} />
       <Cap text="Earlier that day" pos="top" until={cr} />
@@ -809,7 +828,7 @@ export const SHOTS: Shot[] = [
     <Cam dur={dur} from={1.0} to={1.05} ox="45%" oy="60%">
       <Svg bg={<Plate n="studio" zoom={1.2} ox={700} oy={800} />}>
         <Meter x={760} y={880} w={1100} score={3} at={t(wd(56, "three")) - 10} />
-        <Quill pose="nervous_side_glance" x={1620} y={1050} h={430} talk />
+        <Quill pose="nervous_side_glance" x={1480} y={1060} h={470} talk />
       </Svg>
     </Cam>
   ) },
