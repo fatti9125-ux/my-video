@@ -413,7 +413,7 @@ export const SHOTS: Shot[] = [
       <Cam dur={dur} from={1.0} to={1.06} ox="45%" oy="45%">
         <Svg bg={<Plate {...WIDE} />}>
           <Win to={hp}><WallPortraitWide /></Win>
-          <Swap t={hp} a={<V c="wh_paul_jennings" p={0} x={1450} y={1060} h={640} />} b={<V c="wh_paul_jennings" p={5} x={1250} y={1060} h={620} />} />
+          <Swap t={hp} a={<V c="wh_paul_jennings" p={0} x={1450} y={1060} h={640} />} b={<V c="wh_paul_jennings" p={5} x={1250} y={1060} h={620} stress />} />
         </Svg>
       </Cam>
       <Cap text="Paul Jennings, age 15" />
