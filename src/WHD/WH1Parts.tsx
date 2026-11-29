@@ -1,8 +1,10 @@
 import React from "react";
 import { Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { MONTSERRAT } from "../fonts";
-import { SImg } from "../Thanksgiving3/Kit";
+import { SImg, useExportMode } from "../Thanksgiving3/Kit";
 import { INK, V } from "../VP/VKit";
+import VPRIG from "../VP/vprig.json";
+import VPMETA from "../Thanksgiving3/vp_sprites.json";
 import { BgName, Plate } from "./WKit";
 
 /**
@@ -185,10 +187,10 @@ export const Quote: React.FC<{ x: number; y: number; w: number; lines: string[];
   );
 };
 
-/** Low basement door under the Capitol steps (opens at `openAt`), bottom-centre x,y. */
-export const BasementDoor: React.FC<{ x: number; y: number; openAt: number; s?: number }> = ({ x, y, openAt, s = 1 }) => {
+/** Low basement door under the Capitol steps (opens at `openAt`, shuts at `closeAt`), bottom-centre x,y. */
+export const BasementDoor: React.FC<{ x: number; y: number; openAt: number; closeAt?: number; s?: number }> = ({ x, y, openAt, closeAt = 1e9, s = 1 }) => {
   const f = useCurrentFrame();
-  const o = interpolate(f - openAt, [0, 5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const o = interpolate(f - openAt, [0, 5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) * interpolate(f - closeAt, [0, 4], [1, 0], clamp);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth={7}>
       <path d="M -95 0 L -95 -170 Q 0 -230 95 -170 L 95 0 Z" fill="#cfc7b6" />
@@ -362,4 +364,105 @@ export const PCut: React.FC<{ k: string; p: number; x: number; y: number; h: num
       <g clipPath={`url(#${id})`}><SImg href={staticFile(`tg2/vp/${k}/${p}.png`)} x={0} y={0} width={W} height={H} /></g>
     </g>
   );
+};
+
+// ---------------------------------------------------------------------------------------------
+// WALKS (user round 2, rule 3): rigged side / action poses from src/VP/vprig.json with legs that swing about
+// the hip, the body dropping L(1-cos) so the planted foot stays put, and travel = stride per step (no sliding).
+// Same maths as Kit.Rig, but the two legs always alternate (some rigs label both legs "R"), the leg cycle
+// speeds up with |walk| (a run keeps its feet planted too), walking can start/stop (walkFrom/walkUntil), and
+// `children` (a carried prop drawn in frame px at the walker's start position) travels and bobs with the body.
+// ---------------------------------------------------------------------------------------------
+type Limb = { kind: "arm" | "leg"; side: "L" | "R"; file: string; x: number; y: number; w: number; h: number; pivot: [number, number]; len: number };
+type RigMeta = { body: { file: string; x: number; y: number; w: number; h: number }; limbs: Limb[] };
+const RG = VPRIG as unknown as Record<string, RigMeta>;
+const MT = VPMETA as unknown as Record<string, number[]>;
+const AMP = 17;
+
+/** Travel speed in frame px per frame for a walker of on-screen height h (walk = 1). */
+export const wspd = (c: string, pose: string | number, h: number) => {
+  const r = RG[`${c}/${pose}`];
+  const m = MT[`vp/${c.slice(3)}/${pose}`];
+  const legs = r.limbs.filter((l) => l.kind === "leg");
+  const L = Math.max(...legs.map((l) => l.len));
+  return (2 * L * Math.sin((AMP * Math.PI) / 180) * (h / (m[3] - m[1]))) / 16;
+};
+
+export const Walker: React.FC<{ c: string; pose: string | number; x: number; y: number; h: number; flip?: boolean; at?: number; until?: number;
+  walk?: number; walkFrom?: number; walkUntil?: number; armSwing?: number; children?: React.ReactNode }> =
+  ({ c, pose, x, y, h, flip, at = 0, until, walk = 0, walkFrom, walkUntil = 1e9, armSwing = 1, children }) => {
+    const f = useCurrentFrame();
+    if (useExportMode() !== "normal") return null;
+    if (f < at || (until !== undefined && f >= until)) return null;
+    const r = RG[`${c}/${pose}`];
+    const m = MT[`vp/${c.slice(3)}/${pose}`];
+    if (!r || !m) throw new Error(`no rig ${c}/${pose}`);
+    const [x0, y0, x1, y1] = m;
+    const k = h / (y1 - y0);
+    const cx = (x0 + x1) / 2;
+    const w0 = walkFrom ?? at;
+    const tW = walk === 0 ? 0 : Math.max(0, Math.min(f, walkUntil) - w0);
+    const walking = walk !== 0 && f >= w0 && f < walkUntil;
+    const legs = r.limbs.filter((l) => l.kind === "leg");
+    const arms = r.limbs.filter((l) => l.kind === "arm");
+    const L = legs.length ? Math.max(...legs.map((l) => l.len)) : 0;
+    const sp = Math.abs(walk);
+    const th = walking ? AMP * Math.sin((2 * Math.PI * sp * tW) / 32) : 0;
+    const drop = L * (1 - Math.cos((th * Math.PI) / 180));
+    const stride = 2 * L * Math.sin((AMP * Math.PI) / 180);
+    const dx = Math.sign(walk) * sp * (stride * k / 16) * tW;
+    const seed = Math.abs(Math.round(x * 7 + y * 3)) % 97;
+    const breathe = Math.sin((f + seed) / 11) * 0.012;
+    const sameSide = legs.length === 2 && legs[0].side === legs[1].side;
+    const legSign = (l: Limb, i: number) => (sameSide ? (i === 0 ? 1 : -1) : l.side === "L" ? 1 : -1);
+    const armRot = (l: Limb, i: number) => {
+      const out = arms.length === 2 && arms[0].side === arms[1].side ? (i === 0 ? 1 : -1) : l.side === "L" ? 1 : -1;
+      if (walking) return -out * th * 0.6 * armSwing;
+      return Math.sin((f + seed) / 23 + i * 2) * 2.5;
+    };
+    const lean = walking ? 2 * Math.sign(walk) * (flip ? 1 : 1) : 0;
+    return (
+      <g>
+        <g transform={`translate(${x + dx} ${y})`}>
+          <g transform={`rotate(${lean}) scale(${flip ? -1 : 1} ${1 + breathe})`}>
+            <g transform={`scale(${k}) translate(${-cx} ${-y1 + drop})`}>
+              {legs.map((l, i) => <g key={l.file} transform={`rotate(${legSign(l, i) * th} ${l.pivot[0]} ${l.pivot[1]})`}><SImg href={staticFile(l.file)} x={l.x} y={l.y} width={l.w} height={l.h} /></g>)}
+              {arms.map((l, i) => <g key={l.file} transform={`rotate(${armRot(l, i)} ${l.pivot[0]} ${l.pivot[1]})`}><SImg href={staticFile(l.file)} x={l.x} y={l.y} width={l.w} height={l.h} /></g>)}
+              <SImg href={staticFile(r.body.file)} x={r.body.x} y={r.body.y} width={r.body.w} height={r.body.h} />
+            </g>
+          </g>
+        </g>
+        {children && <g transform={`translate(${dx} ${drop * k})`}>{children}</g>}
+      </g>
+    );
+  };
+
+/** A crowd walking/running across the frame: rows of rigged silhouettes (wh_sil_period walk poses). */
+export const WalkMob: React.FC<{ rows: { y: number; h: number; xs: number[]; ps: number[]; walk: number; flipPs?: number[] }[]; walkFrom?: number; walkUntil?: number }> = ({ rows, walkFrom = 0, walkUntil }) => (
+  <g>
+    {rows.map((r, j) => r.xs.map((x, i) => {
+      const p = r.ps[i % r.ps.length];
+      const flip = (r.flipPs ?? []).includes(p) ? r.walk > 0 : r.walk < 0;
+      return <Walker key={`${j}-${i}`} c="vp_wh_sil_period" pose={p} x={x} y={r.y + ((i * 37) % 3) * 6} h={r.h * (1 + ((i * 53) % 5 - 2) * 0.02)} flip={flip}
+        walk={r.walk * (p === 7 ? 1.6 : 1)} walkFrom={walkFrom - ((i * 7 + j * 3) % 9)} walkUntil={walkUntil} />;
+    }))}
+  </g>
+);
+
+/**
+ * A redcoat SEATED at the dining room's own table (user round 2, rule 2): derived sheet drawings with the
+ * bundled chair, table and plate erased (wh_redcoat/5_seated, its chewing frame 5_seated_chew, and
+ * 6_seated = pose 6 raising a glass, cut at the coat hem). Hips bottom-centre at x,y (frame px), h = drawing
+ * height. Chews on 4-frame swaps from `chewFrom`; swaps to the raised glass at `toast`. The shot draws the
+ * plate's own table edge over the lap with PlateFG.
+ */
+export const Diner: React.FC<{ x: number; y: number; h: number; flip?: boolean; chewFrom?: number; toast?: number; seed?: number }> = ({ x, y, h, flip, chewFrom = 1e9, toast = 1e9, seed = 0 }) => {
+  const f = useCurrentFrame();
+  const k = h / 609;
+  if (f >= toast) {
+    const lift = interpolate(f - toast, [0, 4], [14, 0], clamp);
+    return <V c="wh_redcoat" p="6_seated" x={x + (flip ? 9 : -9) * k} y={y + lift} h={h * 612 / 609} flip={flip} />;
+  }
+  const chew = f >= chewFrom && (f + seed) % 8 >= 4;
+  return <V c="wh_redcoat" p={chew ? "5_seated_chew" : "5_seated"} x={x} y={y + (chew ? 2 : 0)} h={h} flip={flip} />;
 };

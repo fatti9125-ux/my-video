@@ -1,10 +1,11 @@
 import React from "react";
 import { Episode, epDuration, makeAlign, Shot, Steps, Svg, Swap } from "../Thanksgiving3/Episode";
-import { Cam, Cap, Quill, Stamp } from "../Thanksgiving3/Kit";
+import { Cam, Cap, Quill, Rig, Stamp } from "../Thanksgiving3/Kit";
 import { Act, Bubble, V, Vein } from "../VP/VKit";
-import { DisasterCard, Meter, P, Plate, Stink } from "./WKit";
+import { DisasterCard, Meter, P, Plate, PlateFG, Stink } from "./WKit";
 import {
-  ArrowSign, Calendar, Dust, Fall, FlowerBed, Haze, Hop, Img, Letter, MissingPoster, Munch, Newspaper, Shards, TadAct, TitleCard, Travel, Tremble, Tumble, Whitewash, Wire,
+  ButtonGlow, ClipV, Desk, WreckingBall, Writing, zp,
+  ArrowSign, Calendar, Dust, Fall, FlowerBed, Haze, Hop, Letter, MissingPoster, Munch, Newspaper, Shards, TadAct, TitleCard, Tremble, Tumble, Whitewash, Wire,
 } from "./WH2Parts";
 import DATA from "./ep/wh2.json";
 
@@ -27,9 +28,29 @@ const Studio: React.FC<{ dur: number; zoom?: number; ox?: number; oy?: number; f
 
 // recurring framings (callbacks return at the exact earlier framing)
 const LINCOLN_DESK = <Plate n="elevatorHall" zoom={1.7} ox={1560} oy={600} grade="warm" />;
-const GOAT_BED = <Plate n="sickroom" flip zoom={1.45} ox={1920} oy={760} grade="night" />;
+/** Lincoln writing at his own desk: the desk stands on the floor below frame (no painted desk in this framing), his
+ * torso ends at the desk's far edge, forearms and paper lie on the green baize top; the drawing rocks as he writes. */
+const LincolnAtDesk: React.FC<{ until?: number }> = ({ until }) => (<>
+  <Desk far={880} near={1000} x0={300} x1={1620} />
+  <P k="wh_props_1860" p={5} x={1420} y={965} h={92} />
+  <P k="wh_props_1860" p={7} x={560} y={975} h={70} />
+  <Writing x={960} y={985} until={until}><V c="wh_abraham_lincoln" p={6} x={960} y={985} h={640} /></Writing>
+</>);
+// Tad's bed = the room's own painted bed (sickroom plate): Nanny stands ON its blanket top.
+const BED_Z = 1.7, BED_OX = 1440, BED_OY = 700;
+const BED = zp(BED_Z, BED_OX, BED_OY);
+const GOAT_BED = <Plate n="sickroom" zoom={BED_Z} ox={BED_OX} oy={BED_OY} />;
 const FLOWER_LAWN = <Plate n="southLawn" zoom={1.6} ox={1700} oy={1000} />;
 const ELEVATOR = <Plate n="elevatorHall" zoom={1.45} ox={0} oy={560} />;
+const EL = zp(1.45, 0, 560);
+/** The painted cage's own bars, redrawn in front of whoever is inside the car (U shape around the open doorway). */
+const CAGE_FG = <PlateFG n="elevatorHall" zoom={1.45} ox={0} oy={560} id="cage" clip={EL.poly([[112, 360], [259, 360], [259, 789], [419, 787], [419, 360], [506, 360], [506, 808], [112, 808]])} />;
+/** Algonquin INSIDE the painted elevator car (hooves on the car floor, behind the bars). */
+const PonyInLift: React.FC<{ shake?: number }> = ({ shake = 0 }) => <V c="wh_algonquin" p={4} x={EL.x(292)} y={EL.y(779)} h={EL.s(320)} shake={shake} />;
+// Archie in the room's own bed: sitting up against its pillow, the plate's sheet/blanket redrawn over his lap.
+const AR_Z = 1.8, AR_OX = 1700, AR_OY = 600;
+const AR = zp(AR_Z, AR_OX, AR_OY);
+const BED_FG = [[1300, 642], [1380, 617], [1440, 609], [1500, 603], [1560, 605], [1610, 613], [1650, 628], [1690, 646], [1706, 660], [1706, 870], [1300, 870]] as [number, number][];
 const FLOWERS = [120, 330, 540, 760, 980, 1200];
 
 export const SHOTS: Shot[] = [
@@ -47,7 +68,7 @@ export const SHOTS: Shot[] = [
     return (<>
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.05} oy="70%"><Svg bg={<Plate n="north" />}>
-          <Travel at={0} frames={gv} dx={420}><V c="wh_thomas_meacham" p={9} x={520} y={1010} h={480} /></Travel>
+          <Rig c="vp_wh_thomas_meacham" pose="9" x={430} y={1010} h={480} walk={1} />
         </Svg></Cam>],
         [gv, <Cam dur={dur} from={1.0} to={1.05} oy="65%"><Svg bg={<Plate n="north" zoom={1.35} ox={960} oy={760} />}>
           <V c="wh_thomas_meacham" p={7} x={700} y={1010} h={600} />
@@ -91,10 +112,10 @@ export const SHOTS: Shot[] = [
         [0, <Cam dur={dur} from={1.0} to={1.06} oy="45%"><Svg bg={<Plate n="north" />} /></Cam>],
         [jk, <Cam dur={dur} from={1.0} to={1.04} oy="60%"><Svg bg={<Plate n="north" zoom={1.7} ox={960} oy={640} />}>
           <Swap t={t(wd(5, "invites"))} a={<Act c="wh_andrew_jackson" x={960} y={930} h={560} e={0} />} b={<V c="wh_andrew_jackson" p={5} x={990} y={930} h={560} />} />
-          <V c="wh_sil_period" p={1} x={300} y={1200} h={560} at={pub} enter={{ from: "bottom", frames: 6 }} />
-          <V c="wh_sil_period" p={2} x={620} y={1230} h={520} at={pub + 3} enter={{ from: "bottom", frames: 6 }} />
-          <V c="wh_sil_period" p={0} x={1340} y={1220} h={560} at={pub + 5} enter={{ from: "bottom", frames: 6 }} />
-          <V c="wh_sil_period" p={3} x={1660} y={1200} h={540} at={pub + 2} enter={{ from: "bottom", frames: 6 }} />
+          <Hop amp={22} period={9} at={pub + 8 + 0}><V c="wh_sil_period" p={1} x={300} y={1200} h={560} at={pub} enter={{ from: "bottom", frames: 6 }} /></Hop>
+          <Hop amp={22} period={12} at={pub + 8 + 3}><V c="wh_sil_period" p={2} x={620} y={1230} h={520} at={pub + 3} enter={{ from: "bottom", frames: 6 }} /></Hop>
+          <Hop amp={22} period={14} at={pub + 8 + 5}><V c="wh_sil_period" p={0} x={1340} y={1220} h={560} at={pub + 5} enter={{ from: "bottom", frames: 6 }} /></Hop>
+          <Hop amp={22} period={11} at={pub + 8 + 2}><V c="wh_sil_period" p={3} x={1660} y={1200} h={540} at={pub + 2} enter={{ from: "bottom", frames: 6 }} /></Hop>
         </Svg></Cam>],
       ]} />
       <Cap text="Washington's Birthday, Feb. 22, 1837" size={64} at={t(wd(5, "george"))} until={jk} />
@@ -107,7 +128,10 @@ export const SHOTS: Shot[] = [
       <Cam dur={dur} from={1.0} to={1.05} oy="70%"><Svg bg={<Plate n="eastRoom" />}>
         <P k="wh_props_1814" p={13} x={960} y={930} h={300} />
         {[[180, 0], [430, 3], [1490, 1], [1740, 2]].map(([x, p], i) => <V key={`a${i}`} c="wh_sil_period" p={p} x={x} y={900} h={330} />)}
-        {[[90, 2], [360, 0], [1560, 11], [1840, 1], [640, 9], [1290, 3]].map(([x, p], i) => <V key={`b${i}`} c="wh_sil_period" p={p} x={x} y={1010} h={420} at={th + (i % 3) * 2} enter={{ from: "bottom", frames: 5 }} />)}
+        {/* middle row: people stream in through both sides of the room, walking (rigged legs), facing where they go */}
+        {([[30, "9", false, 1, 0], [-110, "7", false, 1, 6], [1890, "10", false, -1, 2], [2030, "1", false, -1, 8], [-250, "1", true, 1, 12], [2170, "9", true, -1, 14]] as [number, string, boolean, number, number][]).map(([x, p, fl, w, d], i) => (
+          <Rig key={`b${i}`} c="vp_wh_sil_period" pose={p} x={x} y={1010 - (i % 2) * 30} h={430} flip={fl} walk={w} at={th + d} />
+        ))}
         {[[230, 1], [560, 2], [1360, 0], [1700, 3]].map(([x, p], i) => <V key={`c${i}`} c="wh_sil_period" p={p} x={x} y={1200} h={520} at={pp + i * 2} enter={{ from: "bottom", frames: 5 }} />)}
       </Svg></Cam>
       <Cap text="About 10,000 people" pos="top" at={t(wd(6, "ten"))} />
@@ -139,7 +163,7 @@ export const SHOTS: Shot[] = [
       <Stink x={420} y={620} s={1.1} at={t(wd(8, "does"))} />
       <Stink x={1520} y={600} s={1.1} at={t(wd(8, "not"))} />
       <Haze max={0.3} />
-      <Quill pose="nervous_side_glance" x={260} y={1100} h={420} at={t(wd(8, "leave"))} enter={{ from: "left", frames: 7, dist: 500 }} />
+      <Quill pose="nervous_side_glance" x={260} y={1100} h={420} at={t(wd(8, "leave"))} enter={{ from: "bottom", frames: 7 }} />
     </Svg></Cam>
   ) },
   // 9 A newspaper says the odour was "so strong as to overpower a number of dandies and lackadaisical ladies."
@@ -172,10 +196,13 @@ export const SHOTS: Shot[] = [
         [has, <Cam dur={dur} from={1.0} to={1.04} oy="70%"><Svg bg={<Plate n="eastRoom" />}>
           <Haze max={0.16} />
           <Swap t={t(wd(10, "air"))} a={<Act c="wh_martin_van_buren" x={420} y={1010} h={520} e={2} />} b={<V c="wh_martin_van_buren" p={7} x={460} y={1010} h={520} />} />
-          <Travel at={t(wd(10, "air"))} frames={40} dx={1300}><V c="wh_sil_period" p={4} x={1150} y={1020} h={400} /></Travel>
+          <Rig c="vp_wh_sil_period" pose="4" x={1200} y={1020} h={430} walk={1} at={t(wd(10, "air")) - 30} />
         </Svg></Cam>],
-        [tk, <Cam dur={dur} from={1.02} to={1.06} oy="55%"><Svg bg={<Plate n="eastRoom" zoom={1.5} ox={1460} oy={700} />}>
-          <V c="wh_martin_van_buren" p={8} x={1180} y={1040} h={680} />
+        // close shot: Van Buren yanks one of the room's own gold curtains (his sheet curtain recoloured gold, laid over the
+        // painted panel; its top runs out of frame, its hem reaches the floor beside his feet)
+        [tk, <Cam dur={dur} from={1.0} to={1.04} oy="70%"><Svg bg={<Plate n="eastRoom" zoom={2.6} ox={1254} oy={692} />}>
+          <ClipV k="wh_martin_van_buren" p={8} w={879} hpx={780} clip="0,0,879,0,879,780,0,780" ax={640} x={1300} y={836} h={900} rock={0.8}
+            recolor={{ clip: "448,0,879,0,879,780,478,780,478,380,448,380", hue: 56, sat: 1.25, bright: 1.8 }} />
         </Svg></Cam>],
         [an, <Cam dur={dur} from={1.0} to={1.04} oy="70%"><Svg bg={<Plate n="eastRoom" />}>
           <Whitewash at={t(wd(10, "whitewash"))} frames={22} y0={40} y1={700} />
@@ -239,8 +266,8 @@ export const SHOTS: Shot[] = [
         </Svg></Cam>],
         [hs, <Cam dur={dur} from={1.0} to={1.05} oy="75%"><Svg bg={<Plate n="southLawn" zoom={1.6} ox={700} oy={900} />}>
           <TadAct c="wh_tad_lincoln" x={960} y={1020} h={540} e={5} bounce={6} />
-          <V c="wh_nanny" p={4} x={470} y={1030} h={420} at={t(wd(16, "two"))} enter={{ from: "left", frames: 7, dist: 700 }} />
-          <V c="wh_nanko" p={1} x={1460} y={1030} h={420} flip at={t(wd(16, "two")) + 4} enter={{ from: "right", frames: 7, dist: 700 }} />
+          <Rig c="vp_wh_nanny" pose="5" x={170} y={1030} h={400} walk={1} />
+          <Rig c="vp_wh_nanko" pose="2" x={1760} y={1030} h={380} flip walk={-1} />
         </Svg></Cam>],
       ]} />
       <Cap text="Abraham Lincoln" pos="top" until={tad} />
@@ -274,21 +301,25 @@ export const SHOTS: Shot[] = [
   // 20 He harnesses a goat to a chair and drives it through the East Room, scattering a group of visitors from Boston.
   { a: ln(20), el: (t, dur) => {
     const ch = t(wd(20, "chair")), dr = t(wd(20, "drives"));
-    const v = 16.4, x0 = -400, front = 435;
-    const hit = (X: number) => dr + Math.round((X - front - x0) / v);
-    const vis: [number, number, number][] = [[900, 0, 0], [1060, 2, 1], [1220, 9, 0], [1380, 11, 1]];
+    // Nanko (rigged, legs trotting) hauls the chair to the right; Tad runs behind it on the reins. Both rigs travel at
+    // the same speed (stride-matched heights) so the reins stay taut and no foot slides.
+    const GX = 760, GH = 360, TH = 429, v = 2.8;
+    const front = GX + (1169 / 603) * GH / 2;
+    const hit = (X: number) => dr + Math.max(0, Math.round((X - 40 - front) / v));
+    const vis: [number, number, number][] = [[1200, 0, 0], [1300, 2, 1], [1390, 9, 0], [1460, 11, 1]];
     return (<>
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.05} oy="65%"><Svg bg={<Plate n="eastRoom" zoom={1.25} ox={960} oy={800} />}>
           <TadAct c="wh_tad_lincoln" x={460} y={1020} h={540} e={5} gesture={10} stress />
           <Swap t={ch} a={<><V c="wh_nanko" p={1} x={980} y={1020} h={400} flip /><V c="wh_props_1860" p={0} x={1450} y={1020} h={420} /></>}
-            b={<V c="wh_nanko" p={8} x={1200} y={1020} h={400} />} />
+            b={<V c="wh_nanko" p={8} x={1200} y={1020} h={400} flip />} />
         </Svg></Cam>],
-        [dr, <Cam dur={dur} from={1.0} to={1.03} oy="70%"><Svg bg={<Plate n="eastRoom" />}>
+        [dr, <Cam dur={dur} from={1.0} to={1.04} ox="60%" oy="70%"><Svg bg={<Plate n="eastRoom" />}>
           {vis.map(([X, p, fl], i) => (
             <Tumble key={i} at={hit(X)} dx={700 + i * 60} cx={X} cy={780}><V c="wh_sil_period" p={p} x={X} y={1010} h={400} flip={!!fl} /></Tumble>
           ))}
-          <Travel at={dr} frames={dur - dr} dx={v * (dur - dr)} bump={3}><Img k="wh_tad_lincoln" p={6} w={1407} hpx={886} crop={50} x={x0} y={1040} h={520} /></Travel>
+          <Rig c="vp_wh_nanko" pose="8" x={GX} y={1030} h={GH} flip walk={1} at={dr} />
+          <Rig c="vp_wh_tad_lincoln" pose="8" x={GX - (1169 / 603) * GH / 2 - 80} y={1040} h={TH} walk={1} at={dr} />
         </Svg></Cam>],
       ]} />
       <Cap text="The East Room" pos="top" at={t(wd(20, "east"))} until={t(wd(20, "visitors"))} />
@@ -299,7 +330,7 @@ export const SHOTS: Shot[] = [
   { a: ln(21), el: (t, dur) => (
     <Cam dur={dur} from={1.0} to={1.05} oy="60%"><Svg bg={<Plate n="eastRoom" zoom={1.4} ox={600} oy={780} />}>
       <V c="wh_tad_lincoln" p={9} x={640} y={1030} h={660} />
-      <Travel at={t(wd(21, "get"))} frames={24} dx={900}><V c="wh_sil_period" p={7} x={1500} y={1030} h={520} flip /></Travel>
+      <Rig c="vp_wh_sil_period" pose="7" x={1420} y={1030} h={520} walk={1} at={t(wd(21, "get")) - 20} />
       <Bubble x={1120} y={170} w={1000} text="GET OUT OF THE WAY THERE!" at={t(wd(21, "get"))} tail={[740, 600]} shout size={52} />
     </Svg></Cam>
   ) },
@@ -309,18 +340,17 @@ export const SHOTS: Shot[] = [
     return (<>
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.05} oy="60%"><Svg bg={LINCOLN_DESK}>
-          <V c="wh_abraham_lincoln" p={6} x={960} y={1040} h={640} />
+          <LincolnAtDesk />
         </Svg></Cam>],
         [tg, <Cam dur={dur} from={1.0} to={1.06} oy="50%"><Svg bg={<Wire lines={[[t(wd(22, "reporting")), "NANNY WAS FOUND"], [t(wd(22, "found")), "ON TAD'S BED"]]} />} /></Cam>],
         [bed, <Cam dur={dur} from={1.0} to={1.06} oy="60%"><Svg bg={GOAT_BED}>
-          <P k="wh_props_1860" p={11} x={900} y={1060} h={470} />
-          <V c="wh_nanny" p={10} x={860} y={860} h={460} />
-          <Munch x={1110} y={600} s={0.9} at={t(wd(22, "chewing"))} />
+          <V c="wh_nanny" p={10} x={BED.x(1420)} y={BED.y(648)} h={BED.s(300)} />
+          <Munch x={BED.x(1420) + BED.s(150)} y={BED.y(648) - BED.s(205)} s={0.9} at={t(wd(22, "chewing"))} />
         </Svg></Cam>],
       ]} />
       <Cap text="1863" pos="top" at={t(wd(22, "1863"))} until={tg} />
     </>);
-  } },
+  }, sfx: [[2, "scribble", 0.06]] },
   // 23 The gardener complains she's eating the flowers.
   { a: ln(23), el: (t, dur) => {
     const cp = t(wd(23, "complains"));
@@ -350,7 +380,7 @@ export const SHOTS: Shot[] = [
     return (
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.05} oy="60%"><Svg bg={LINCOLN_DESK}>
-          <V c="wh_abraham_lincoln" p={6} x={960} y={1040} h={640} />
+          <LincolnAtDesk until={t(wd(25, "sadly"))} />
         </Svg></Cam>],
         [sd, <Cam dur={dur} from={1.0} to={1.04} oy="40%"><Svg bg={<Plate n="elevatorHall" zoom={2.0} ox={1560} oy={500} grade="warm" />}>
           <Act c="wh_abraham_lincoln" x={960} y={1260} h={1100} e={4} tears={4} />
@@ -358,7 +388,7 @@ export const SHOTS: Shot[] = [
         [pr, <Cam dur={dur} from={1.0} to={1.06} oy="50%"><Svg bg={<Letter at={pr} cps={17} lines={["poor “Nanny Goat,”", "is lost..."]} sign="A. Lincoln" signAt={t(wd(25, "lost")) + 6} />} /></Cam>],
       ]} />
     );
-  } },
+  }, sfx: [[2, "scribble", 0.06]] },
   // 26 In 1864, another telegram: "Tell Tad the goats and father are very well — especially the goats."
   { a: ln(26), el: (t, dur) => {
     const es = t(wd(26, "especially")), th = t(wd(26, "the", 1));
@@ -411,13 +441,14 @@ export const SHOTS: Shot[] = [
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.04} oy="80%"><Svg bg={<Plate n="conservatories" zoom={1.35} ox={960} oy={1000} />}>
           <V c="wh_theodore_roosevelt" p={8} x={620} y={1030} h={660} />
-          <Act c="wh_quentin" x={1120} y={1030} h={420} e={5} at={six} enter={{ from: "right", frames: 6, dist: 900 }} bounce={10} />
-          <Act c="wh_kermit" x={1420} y={1030} h={480} e={5} at={six + 3} enter={{ from: "right", frames: 6, dist: 900 }} />
-          <Act c="wh_archie" x={1700} y={1030} h={440} e={5} at={six + 6} enter={{ from: "right", frames: 6, dist: 900 }} bounce={8} />
+          {/* the children are already beside him; on "six" they light up and jump (no sliding entrances) */}
+          <Swap t={six + R} a={<Act c="wh_quentin" x={1120} y={1030} h={420} e={0} />} b={<Act c="wh_quentin" x={1120} y={1030} h={420} e={5} bounce={22} />} />
+          <Swap t={six + R + 3} a={<Act c="wh_kermit" x={1420} y={1030} h={480} e={0} />} b={<Act c="wh_kermit" x={1420} y={1030} h={480} e={5} bounce={14} />} />
+          <Swap t={six + R + 6} a={<Act c="wh_archie" x={1700} y={1030} h={440} e={0} />} b={<Act c="wh_archie" x={1700} y={1030} h={440} e={5} bounce={18} />} />
         </Svg></Cam>],
         [an, <Cam dur={dur} from={1.0} to={1.05} oy="60%"><Svg bg={<Plate n="elevatorHall" />}>
           <Act c="wh_kermit" x={420} y={930} h={380} e={5} />
-          <Travel at={0} frames={dur} dx={-700}><V c="wh_quentin" p={7} x={1050} y={940} h={330} flip /></Travel>
+          <Rig c="vp_wh_quentin" pose="7" x={1000} y={940} h={330} flip walk={-1} at={t(wd(31, "and"))} />
           <Act c="wh_theodore_roosevelt" x={1300} y={1020} h={600} e={[[0, 0], [t(wd(31, "inside")) + R, 4]]} sweat={t(wd(31, "inside")) + R} />
         </Svg></Cam>],
       ]} />
@@ -441,7 +472,8 @@ export const SHOTS: Shot[] = [
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.08} ox="25%" oy="60%"><Svg bg={<Plate n="conservatories" zoom={1.25} ox={300} oy={700} />} /></Cam>],
         [wh, <Cam dur={dur} from={1.0} to={1.03} oy="70%" punch={{ at: tn, frames: 4, to: 1.06, oy: "60%" }}><Svg bg={<Plate n="conservatories" zoom={1.2} ox={1700} oy={760} />}>
-          <V c="wh_theodore_roosevelt" p={5} x={620} y={1040} h={600} />
+          <ClipV k="wh_theodore_roosevelt" p={5} w={1161} hpx={792} clip="0,0,662,0,662,428,410,428,410,792,0,792" ax={258} x={620} y={1040} h={600} />
+          <WreckingBall px={1650} py={-220} len={820} hit={tn} from={-62} to={6} />
           <Dust x={1500} y={640} at={tn} s={1.4} n={10} />
           <Shards x={1500} y={600} at={tn} n={12} />
           <Dust x={850} y={820} at={tn + 2} s={0.6} n={7} />
@@ -493,8 +525,9 @@ export const SHOTS: Shot[] = [
     const hi = t(wd(40, "his")), dc = t(wd(40, "decide"));
     return (<>
       <Steps s={[
-        [0, <Cam dur={dur} from={1.0} to={1.06} oy="70%"><Svg bg={<Plate n="sickroom" zoom={1.6} ox={0} oy={760} />}>
-          <V c="wh_archie" p={8} x={900} y={1010} h={540} />
+        [0, <Cam dur={dur} from={1.0} to={1.06} ox="70%" oy="50%"><Svg bg={<Plate n="sickroom" zoom={AR_Z} ox={AR_OX} oy={AR_OY} />}>
+          <Act c="wh_archie" x={AR.x(1572)} y={AR.y(680)} h={AR.s(262)} e={[[0, 4], [t(wd(40, "measles")) + R, 3], [t(wd(40, "measles")) + R + 14, 4]]} sweat={t(wd(40, "measles")) + R} />
+          <PlateFG n="sickroom" zoom={AR_Z} ox={AR_OX} oy={AR_OY} id="archiebed" clip={AR.poly(BED_FG)} />
         </Svg></Cam>],
         [hi, <Cam dur={dur} from={1.0} to={1.05} oy="60%"><Svg bg={<Plate n="elevatorHall" zoom={1.3} ox={1100} oy={760} />}>
           <Swap t={dc} a={<Act c="wh_quentin" x={700} y={1020} h={540} e={0} />} b={<V c="wh_quentin" p={8} x={700} y={1020} h={560} />} />
@@ -525,10 +558,10 @@ export const SHOTS: Shot[] = [
     return (
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.04} oy="70%"><Svg bg={<Plate n="north" zoom={1.3} ox={960} oy={900} />}>
-          <Travel at={0} frames={up} dx={-360}><V c="wh_quentin" p={5} x={1300} y={1030} h={460} /></Travel>
+          <Rig c="vp_wh_quentin" pose="5" x={1250} y={1030} h={460} walk={-1} />
         </Svg></Cam>],
         [up, <Cam dur={dur} from={1.0} to={1.04} oy="65%"><Svg bg={<Plate n="elevatorHall" />}>
-          <Travel at={up} frames={dur - up} dx={-260}><V c="wh_quentin" p={5} x={1050} y={1010} h={400} /></Travel>
+          <Rig c="vp_wh_quentin" pose="5" x={1060} y={1010} h={400} walk={-1} at={up} />
           <Act c="wh_kermit" x={1620} y={1010} h={460} e={5} walk={-1} at={up} />
         </Svg></Cam>],
       ]} />
@@ -537,8 +570,11 @@ export const SHOTS: Shot[] = [
   // 44 In the elevator.
   { a: ln(44), el: (t, dur) => (
     <Cam dur={dur} from={1.0} to={1.05} ox="30%" oy="55%"><Svg bg={ELEVATOR}>
-      <V c="wh_algonquin" p={3} x={480} y={960} h={700} />
-      <V c="wh_quentin" p={6} x={1150} y={1030} h={580} flip />
+      <PonyInLift shake={2} />
+      {CAGE_FG}
+      <Tremble x={EL.x(200)} y={EL.y(560)} at={t(wd(44, "elevator")) + R} s={1.0} />
+      <ButtonGlow x={EL.x(522)} y={EL.y(530)} at={t(wd(44, "elevator"))} r={11} />
+      <ClipV k="wh_quentin" p={6} w={818} hpx={770} clip="0,0,672,0,672,770,0,770" ax={672} x={EL.x(541)} y={898} h={520} flip />
     </Svg></Cam>
   ), sfx: [[sfxAt(44, wd(44, "elevator")), "ding", 0.08]] },
   // 45 Damage Meter: two.
@@ -553,8 +589,9 @@ export const SHOTS: Shot[] = [
     const tr = t(wd(46, "traumatised"));
     return (<>
       <Cam dur={dur} from={1.0} to={1.08} ox="30%" oy="55%"><Svg bg={ELEVATOR}>
-        <V c="wh_algonquin" p={3} x={480} y={960} h={700} shake={4} />
-        <Tremble x={290} y={560} at={tr} s={1.2} />
+        <PonyInLift shake={4} />
+        {CAGE_FG}
+        <Tremble x={EL.x(200)} y={EL.y(560)} at={tr} s={1.2} />
       </Svg></Cam>
       <Stamp lines={["ELEVATOR:", "TRAUMATISED"]} at={tr} x={1360} y={300} rot={-8} variant="dark" />
     </>);

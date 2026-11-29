@@ -3,10 +3,10 @@ import { Episode, epDuration, makeAlign, Shot, Steps, Svg, Swap } from "../Thank
 import { Cam, Cap, Card, Puff, QMarks, Quill, Speed, Stamp } from "../Thanksgiving3/Kit";
 import { Fling, Zzz } from "../VP/Pilot";
 import { Act, Bubble, DownArrow, Sweat, USMap, V } from "../VP/VKit";
-import { DisasterCard, Flames, Meter, P, Plate, Smoke, Stink, Storm } from "./WKit";
+import { DisasterCard, Flames, Meter, P, Plate, PlateFG, Smoke, Stink, Storm } from "./WKit";
 import {
-  BasementDoor, BigQ, Clock, Farmhouse, Fly, Half, Mob, MopBucket, PCut, Planks, PopG, Portrait, Quote, Screws, Shake, Sign, Sil,
-  Sparkle, Steam, SideDoor, Tag2, Thumb, Tornado, Win,
+  BasementDoor, BigQ, Clock, Diner, Farmhouse, Fly, Half, Mob, MopBucket, PCut, Planks, PopG, Portrait, Quote, Screws, Shake, Sign, Sil,
+  Sparkle, Steam, SideDoor, Tag2, Thumb, Tornado, WalkMob, Walker, Win, wspd,
 } from "./WH1Parts";
 import DATA from "./ep/wh1.json";
 
@@ -36,14 +36,51 @@ const INSERT = { n: "dining" as const, zoom: 3.6, ox: 1382, oy: 276 };
 // Dolley's tight framing for her pointing / pulling poses (portrait drawn into those sheet poses)
 const TIGHT = { n: "dining" as const, zoom: 2.2, ox: 1700, oy: 560 };
 const DOL = "wh_dolley_madison";
+/** Right half of the "window or side door" split: the East Room's right wall with a side door at floor level
+ * (door bottom on the wall base, plate y 740, sized to the room's depth scale). */
+const SideRoom: React.FC = () => (<><Plate n="eastRoom" zoom={1.3} ox={1700} oy={740} /><SideDoor x={1640} y={745} open={1} s={0.95} /></>);
+/** Dolley pointing at the Washington portrait on the wall (pose 6 with its bundled small portrait cut off:
+ * wh_dolley_madison/6_point), standing in the right aisle of the wide dining framing, facing left. */
+const DolPoint: React.FC = () => <V c={DOL} p="6_point" x={1589} y={1060} h={670} flip stress />;
 const AJ = "wh_andrew_jackson";
 
-/** The three dinner guests at the near end of the table (pose 5 seated eating, pose 6 raising a glass). */
-const Feast: React.FC = () => (<>
-  <V c={RC} p={5} x={470} y={1030} h={520} />
-  <V c={RC} p={5} x={1330} y={1030} h={520} flip />
-  <V c={RC} p={6} x={1690} y={1080} h={500} />
-</>);
+/**
+ * The guests SEATED in the room's own chairs at the room's own table (user round 2): closer framing of the
+ * dining plate (zoom FZ about 960,700). Diners face in toward the table (left row faces right, right row is
+ * flipped); far diners first, each followed by the plate's own table redrawn over his lap (PlateFG: the cloth
+ * polygon below his waist line), so only the upper bodies show above the tablecloth. No sheet furniture.
+ */
+const FZ = 1.7, FOX = 960, FOY = 700;
+const fz = (x: number, y: number): [number, number] => [FOX + (x - FOX) * FZ, FOY + (y - FOY) * FZ];
+/** Plate px: the table top + near skirt below a horizontal waist line yw (left edge (300,885)-(790,560), mirrored right). */
+const tableBelow = (yw: number) => {
+  const xl = 300 + (885 - yw) / 0.663, xr = 1920 - xl;
+  return [[xl, yw], [xr, yw], [1620, 885], [1650, 1085], [270, 1085], [300, 885]].map(([x, y]) => fz(x, y).map((v) => v.toFixed(1)).join(",")).join(" ");
+};
+// diners in plate px: hips bottom-centre (sprite anchor), drawing height; left chairs C/E, right mirrored
+const DINERS = [
+  { x: 669, y: 700, h: 272, flip: false, seed: 3 },
+  { x: 1251, y: 700, h: 272, flip: true, seed: 6 },
+  { x: 555, y: 778, h: 340, flip: false, seed: 0 },
+  { x: 1365, y: 778, h: 340, flip: true, seed: 5 },
+];
+const Feast: React.FC<{ grade: "warm" | "night"; chewFrom: number; toast: number; eaten: number; id: string }> = ({ grade, chewFrom, toast, eaten, id }) => {
+  const pl = { n: "dining" as const, grade, zoom: FZ, ox: FOX, oy: FOY };
+  return (
+    <Svg bg={<Plate {...pl} />}>
+      {DINERS.map((d, i) => {
+        const [X, Y] = fz(d.x, d.y);
+        return (
+          <React.Fragment key={i}>
+            <Diner x={X} y={Y} h={d.h * FZ} flip={d.flip} chewFrom={chewFrom + i * 3} toast={i === 3 ? toast : i === 0 ? toast + R : 1e9} seed={d.seed} />
+            <PlateFG {...pl} id={`${id}-${i}`} clip={tableBelow(d.y - 50 * d.h / 609)} />
+          </React.Fragment>
+        );
+      })}
+      <Swap t={eaten} a={<P k="wh_props_1814" p={5} x={960} y={fz(960, 690)[1]} h={150} />} b={<P k="wh_props_1814" p={14} x={960} y={fz(960, 690)[1]} h={70} />} />
+    </Svg>
+  );
+};
 
 /** A packed 1829 crowd from behind (3 depth rows). */
 const crowdRows = (y: number, s = 1) => [
@@ -86,12 +123,11 @@ export const SHOTS: Shot[] = [
   ) },
   // 4 Then the guests arrive.
   { a: ln(4), el: (t, dur) => (
-    <Cam dur={dur} from={1.0} to={1.05} oy="60%">
-      <Svg bg={<Plate n="dining" grade="warm" />}>
-        <WallPortrait />
-        <Act c={RC} x={1300} y={1060} h={470} walk={-1} />
-        <Act c={RC} x={1560} y={1060} h={470} walk={-1} />
-        <Act c={RC} x={1820} y={1060} h={470} walk={-1} />
+    <Cam dur={dur} from={1.0} to={1.05} ox="60%" oy="60%">
+      <Svg bg={<Plate n="north" grade="dusk" />}>
+        <Walker c="vp_wh_redcoat" pose={2} x={260} y={985} h={420} walk={1} walkFrom={-20} />
+        <Walker c="vp_wh_redcoat" pose={2} x={600} y={1000} h={430} walk={1} walkFrom={-12} />
+        <Walker c="vp_wh_redcoat" pose={2} x={940} y={1015} h={440} walk={1} walkFrom={-4} />
       </Svg>
     </Cam>
   ) },
@@ -101,20 +137,17 @@ export const SHOTS: Shot[] = [
     return (
       <Cam dur={dur} from={1.0} to={1.04} punch={{ at: br, frames: 5, to: 1.12, ox: "50%", oy: "35%" }}>
         <Svg bg={<Plate n="dining" grade="warm" zoom={1.5} ox={1300} oy={600} />}>
-          <Act c={RC} x={560} y={1180} h={760} e={[[0, 0], [br + R, 5]]} />
-          <Act c={RC} x={1360} y={1180} h={760} e={[[0, 0], [br + R + 3, 5]]} />
-          <Act c={RC} x={960} y={1260} h={880} e={[[0, 0], [br, 5]]} />
+          <Act c={RC} x={540} y={1400} h={1000} e={[[0, 0], [br + R, 5]]} gesture={8} />
+          <Act c={RC} x={1380} y={1400} h={1000} e={[[0, 0], [br + R + 3, 5]]} gesture={8} />
+          <Act c={RC} x={960} y={1480} h={1120} e={[[0, 0], [br, 5]]} gesture={10} />
         </Svg>
       </Cam>
     );
   } },
   // 6 They eat the dinner.
   { a: ln(6), el: (t, dur) => (
-    <Cam dur={dur} from={1.0} to={1.05} oy="70%">
-      <Svg bg={<Plate n="dining" grade="warm" zoom={1.35} ox={960} oy={1080} />}>
-        <Feast />
-        <Swap t={t(wd(6, "dinner")) + 6} a={<P k="wh_props_1814" p={5} x={900} y={1100} h={200} />} b={<P k="wh_props_1814" p={14} x={900} y={1080} h={100} />} />
-      </Svg>
+    <Cam dur={dur} from={1.0} to={1.05} oy="60%">
+      <Feast grade="warm" id="l6" chewFrom={t(wd(6, "eat"))} toast={t(wd(6, "dinner"))} eaten={t(wd(6, "dinner")) + 8} />
     </Cam>
   ) },
   // 7 And then they set the house on fire.
@@ -122,15 +155,15 @@ export const SHOTS: Shot[] = [
     const set = t(wd(7, "set"));
     return (
       <Steps s={[
-        [0, <Cam dur={dur} from={1.0} to={1.05} oy="60%"><Svg bg={<Plate n="dining" grade="night" />}>
-          <V c={RC} p={7} x={1050} y={1060} h={620} />
+        [0, <Cam dur={dur} from={1.0} to={1.05} oy="60%"><Svg bg={<Plate n="north" grade="night" />}>
+          <Walker c="vp_wh_redcoat" pose={7} x={760} y={1010} h={450} walk={1} walkFrom={-16} />
         </Svg></Cam>],
         [set, <Cam dur={dur} from={1.0} to={1.06} oy="45%" punch={{ at: t(wd(7, "fire")), frames: 5, to: 1.1, ox: "50%", oy: "40%" }}><Svg bg={<Plate n="burning" />}>
           <Flames x={620} y={415} s={0.9} at={set} seed={1} />
           <Flames x={1000} y={405} s={1.1} at={set + 3} seed={3} />
           <Flames x={1380} y={415} s={0.85} at={set + 6} seed={5} />
           <Smoke x={1000} y={330} s={1.2} at={set} />
-          <V c={RC} p={7} x={330} y={1100} h={560} flip />
+          <Walker c="vp_wh_redcoat" pose={7} x={240} y={1050} h={450} walk={1} walkFrom={set - 6} />
         </Svg></Cam>],
       ]} />
     );
@@ -269,6 +302,7 @@ export const SHOTS: Shot[] = [
     <Cam dur={dur} from={1.0} to={1.05} oy="40%">
       <Svg bg={<Plate n="burning" />}>
         <Flames x={700} y={410} s={1.0} seed={2} /><Flames x={1250} y={410} s={0.95} seed={5} />
+        <Smoke x={720} y={320} s={1.1} /><Smoke x={1260} y={330} s={0.9} color="#4a4440" />
       </Svg>
     </Cam>
     <DisasterCard n={1} title="The Barbecue" />
@@ -286,8 +320,8 @@ export const SHOTS: Shot[] = [
   { a: ln(19), el: (t, dur) => (<>
     <Cam dur={dur} from={1.0} to={1.06} ox="40%" oy="60%">
       <Svg bg={<Plate n="capitol1829" grade="dusk" />}>
-        {[1100, 1340, 1580, 1820].map((x, i) => <Act key={`b${i}`} c={RC} x={x} y={900} h={300} walk={-1} />)}
-        {[980, 1260, 1540, 1820].map((x, i) => <Act key={`f${i}`} c={RC} x={x} y={1060} h={400} walk={-1} />)}
+        {[1100, 1340, 1580, 1820].map((x, i) => <Walker key={`b${i}`} c="vp_wh_redcoat" pose={2} x={x} y={900} h={280} flip walk={-1} walkFrom={-i * 5} />)}
+        {[980, 1260, 1540, 1820].map((x, i) => <Walker key={`f${i}`} c="vp_wh_redcoat" pose={2} x={x} y={1050} h={420} flip walk={-1} walkFrom={-8 - i * 5} />)}
       </Svg>
     </Cam>
     <Cap text="Washington, August 1814" at={t(wd(19, "washington"))} />
@@ -315,8 +349,9 @@ export const SHOTS: Shot[] = [
           <WallPortraitWide />
           <Swap t={rf} a={<Act c={DOL} x={1690} y={1060} h={680} e={2} />} b={<V c={DOL} p={5} x={1690} y={1060} h={620} />} />
         </Svg></Cam>],
-        [th, <Cam dur={dur} from={1.0} to={1.05} ox="50%" oy="50%"><Svg bg={<Plate {...TIGHT} />}>
-          <V c={DOL} p={6} x={960} y={1080} h={780} />
+        [th, <Cam dur={dur} from={1.04} to={1.1} ox="70%" oy="45%"><Svg bg={<Plate {...WIDE} />}>
+          <WallPortraitWide />
+          <DolPoint />
         </Svg></Cam>],
         [gs, <Cam dur={dur} from={1.0} to={1.08} ox="50%" oy="35%"><Svg bg={<Plate {...INSERT} grade="warm" />}>
           <Portrait x={960} y={1010} h={900} />
@@ -358,14 +393,15 @@ export const SHOTS: Shot[] = [
     const fr = t(wd(24, "frame"));
     return (
       <Steps s={[
-        [0, <Cam dur={dur} from={1.05} to={1.1} ox="50%" oy="50%"><Svg bg={<Plate {...TIGHT} />}>
-          <V c={DOL} p={6} x={960} y={1080} h={780} />
+        [0, <Cam dur={dur} from={1.08} to={1.12} ox="70%" oy="45%"><Svg bg={<Plate {...WIDE} />}>
+          <WallPortraitWide />
+          <DolPoint />
         </Svg></Cam>],
         [fr, <Cam dur={dur} from={1.0} to={1.06} ox="50%" oy="40%"><Svg bg={<Plate {...INSERT} grade="warm" />}>
           <Portrait x={960} y={1010} h={900} breakAt={t(wd(24, "broken"))} />
         </Svg></Cam>],
-        [t(wd(24, "cut")), <Cam dur={dur} from={1.0} to={1.04} ox="60%" oy="50%"><Svg bg={<Plate {...WIDE} />}>
-          <V c={DOL} p={8} x={1350} y={1060} h={660} />
+        [t(wd(24, "cut")), <Cam dur={dur} from={1.04} to={1.1} ox="50%" oy="40%"><Svg bg={<Plate {...INSERT} grade="warm" />}>
+          <Portrait x={960} y={1010} h={900} breakAt={-30} rollAt={t(wd(24, "out"))} />
         </Svg></Cam>],
       ]} />
     );
@@ -388,12 +424,12 @@ export const SHOTS: Shot[] = [
     const fh = t(wd(26, "farmhouse"));
     return (
       <Steps s={[
-        [0, <Cam dur={dur} from={1.1} to={1.14} panX={-60}><Svg bg={<Plate n="capitol1829" grade="dusk" zoom={3.9} ox={0} oy={780} />}>
-          <Sil p={4} x={700} y={1030} h={420} />
+        [0, <Cam dur={dur} from={1.06} to={1.1}><Svg bg={<Plate n="capitol1829" grade="dusk" zoom={3.9} ox={0} oy={780} />}>
+          <Walker c="vp_wh_sil_period" pose={4} x={560} y={1030} h={420} walk={1} walkFrom={-12} armSwing={0} />
         </Svg></Cam>],
         [fh, <Cam dur={dur} from={1.0} to={1.05} ox="60%"><Svg bg={<Plate n="capitol1829" grade="dusk" zoom={3.9} ox={0} oy={780} />}>
           <Farmhouse x={1380} y={760} s={0.8} />
-          <Sil p={4} x={900} y={920} h={320} />
+          <Walker c="vp_wh_sil_period" pose={4} x={760} y={920} h={300} walk={1} walkFrom={fh - 20} armSwing={0} />
         </Svg></Cam>],
       ]} />
     );
@@ -403,21 +439,20 @@ export const SHOTS: Shot[] = [
     const eat = t(wd(27, "eat")), burn = t(wd(27, "burn"));
     return (<>
       <Steps s={[
-        [0, <Cam dur={dur} from={1.0} to={1.05} oy="60%"><Svg bg={<Plate n="dining" grade="night" />}>
-          <Act c={RC} x={1500} y={1060} h={470} walk={-1} at={t(wd(27, "walk")) - 6} />
-          <Act c={RC} x={1740} y={1060} h={470} walk={-1} at={t(wd(27, "walk")) - 2} />
-          <Act c={RC} x={1980} y={1060} h={470} walk={-1} at={t(wd(27, "walk")) + 2} />
+        [0, <Cam dur={dur} from={1.0} to={1.05} ox="60%" oy="60%"><Svg bg={<Plate n="north" grade="night" />}>
+          <Walker c="vp_wh_redcoat" pose={2} x={300} y={990} h={420} walk={1} walkFrom={-30} />
+          <Walker c="vp_wh_redcoat" pose={2} x={620} y={1005} h={430} walk={1} walkFrom={-24} />
+          <Walker c="vp_wh_redcoat" pose={7} x={930} y={1020} h={440} walk={1} walkFrom={-18} />
         </Svg></Cam>],
-        [eat, <Cam dur={dur} from={1.0} to={1.05} oy="70%"><Svg bg={<Plate n="dining" grade="night" zoom={1.35} ox={960} oy={1080} />}>
-          <Feast />
-          <Swap t={t(wd(27, "officials"))} a={<P k="wh_props_1814" p={5} x={900} y={1100} h={200} />} b={<P k="wh_props_1814" p={14} x={900} y={1080} h={100} />} />
-        </Svg></Cam>],
+        [eat, <Cam dur={dur} from={1.0} to={1.05} oy="60%">
+          <Feast grade="night" id="l27" chewFrom={eat} toast={t(wd(27, "forty"))} eaten={t(wd(27, "officials"))} />
+        </Cam>],
         [burn, <Cam dur={dur} from={1.0} to={1.06} oy="45%"><Svg bg={<Plate n="burning" />}>
           <Flames x={620} y={415} s={0.9} at={burn} seed={1} />
           <Flames x={1000} y={405} s={1.1} at={burn + 3} seed={3} />
           <Flames x={1380} y={415} s={0.85} at={burn + 6} seed={5} />
           <Smoke x={1000} y={330} s={1.2} at={burn} />
-          <V c={RC} p={7} x={1620} y={1100} h={560} />
+          <Walker c="vp_wh_redcoat" pose={7} x={1700} y={1050} h={450} flip walk={-1} walkFrom={burn - 10} />
         </Svg></Cam>],
       ]} />
       <Cap text="Dinner for 40" at={t(wd(27, "forty"))} until={burn} />
@@ -428,7 +463,7 @@ export const SHOTS: Shot[] = [
     const st = t(wd(28, "storm"));
     return (<>
       <Cam dur={dur} from={1.0} to={1.06} oy="50%">
-        <Svg bg={<Plate n="storm" />}><Storm at={st} /></Svg>
+        <Svg bg={<Plate n="storm" />}><Storm at={st} groundY={840} /></Svg>
       </Cam>
       <Cap text="August 25, 1814" until={st + 30} />
     </>);
@@ -438,7 +473,7 @@ export const SHOTS: Shot[] = [
     <Cam dur={dur} from={1.06} to={1.12} oy="60%">
       <Svg bg={<Plate n="storm" />}>
         <Tornado x={1000} y={860} h={620} at={t(wd(29, "tornado")) - 4} />
-        <Storm />
+        <Storm groundY={840} />
         <BigQ x={1450} y={330} at={2} size={240} />
       </Svg>
     </Cam>
@@ -451,12 +486,12 @@ export const SHOTS: Shot[] = [
         [0, <Cam dur={dur} from={1.0} to={1.06} oy="45%"><Svg bg={<Plate n="storm" />}>
           <Planks x={330} y={300} at={t(wd(30, "rips"))} n={5} dir={1} />
           <Planks x={1620} y={380} at={t(wd(30, "roofs"))} n={5} dir={-1} />
-          <Storm />
+          <Storm groundY={840} />
         </Svg></Cam>],
         [pu, <Cam dur={dur} from={1.0} to={1.05} oy="45%"><Svg bg={<Plate n="ruins" grade="night" />}>
           <Swap t={out + 6} a={<><Flames x={700} y={410} s={1.0} seed={2} /><Flames x={1250} y={410} s={0.95} seed={5} /></>}
             b={<><Smoke x={760} y={500} s={1.0} color="#9aa0a8" /><Smoke x={1250} y={500} s={1.0} color="#9aa0a8" /></>} />
-          <Storm />
+          <Storm groundY={790} />
         </Svg></Cam>],
       ]} />
     );
@@ -472,7 +507,7 @@ export const SHOTS: Shot[] = [
           <Swap t={kn} a={<V c="wh_gleig" p={8} x={1380} y={1040} h={480} />}
             b={<><V c="wh_gleig" p={9} x={1440} y={1060} h={330} /><Puff x={1440} y={1060} at={kn + 1} /></>} />
           <Speed x={1300} y={760} at={kn} frames={4} dir={-1} />
-          <Storm />
+          <Storm groundY={880} />
         </Svg>
       </Cam>
     );
@@ -486,7 +521,7 @@ export const SHOTS: Shot[] = [
           <Planks x={900} y={500} at={db} n={6} dir={1} s={1.1} />
           <Swap t={db + R} a={<Act c={RC} x={1350} y={1020} h={420} e={3} />} b={<Shake at={0} amp={5}><V c={RC} p={8} x={1350} y={1000} h={420} /></Shake>} />
           <Swap t={db + R + 3} a={<Act c={RC} x={1680} y={980} h={360} e={3} />} b={<Fling at={t(wd(32, "guns"))} dx={900}><V c={RC} p={8} x={1680} y={960} h={360} /></Fling>} />
-          <Storm />
+          <Storm groundY={840} />
         </Svg>
       </Cam>
       <Cap text="National Weather Service" pos="top" until={db} />
@@ -498,9 +533,9 @@ export const SHOTS: Shot[] = [
     <Cam dur={dur} from={1.0} to={1.05} oy="60%">
       <Svg bg={<Plate n="ruins" grade="night" />}>
         <Smoke x={800} y={430} s={0.8} color="#6a6560" />
-        <Act c={RC} x={700} y={1060} h={420} walk={-1} />
-        <Act c={RC} x={950} y={1060} h={420} walk={-1} />
-        <Act c={RC} x={1200} y={1060} h={420} walk={-1} />
+        <Walker c="vp_wh_redcoat" pose={2} x={760} y={1040} h={430} flip walk={-1} walkFrom={-6} />
+        <Walker c="vp_wh_redcoat" pose={2} x={1080} y={1050} h={440} flip walk={-1} walkFrom={-14} />
+        <Walker c="vp_wh_redcoat" pose={7} x={1400} y={1060} h={450} flip walk={-1} walkFrom={-22} />
       </Svg>
     </Cam>
   ) },
@@ -513,8 +548,8 @@ export const SHOTS: Shot[] = [
   { a: ln(35), el: (t, dur) => (<>
     <Cam dur={dur} from={1.0} to={1.06} oy="55%">
       <Svg bg={<Plate n="north" />}>
-        <Sil p={9} x={1020} y={820} h={240} />
-        <Sil p={10} x={860} y={830} h={240} />
+        <Walker c="vp_wh_sil_period" pose={9} x={700} y={830} h={240} walk={1} walkFrom={-4} />
+        <Walker c="vp_wh_sil_period" pose={10} x={500} y={845} h={250} flip walk={1} walkFrom={-12} />
       </Svg>
     </Cam>
     <Cap text="James Monroe" until={t(wd(35, "1817"))} />
@@ -540,7 +575,7 @@ export const SHOTS: Shot[] = [
   ) },
   // 38 Disaster number 2: The Open House
   { a: ln(38), el: (_t, dur) => (<>
-    <Cam dur={dur} from={1.0} to={1.05}><Svg bg={<Plate n="eastRoom" />} /></Cam>
+    <Cam dur={dur} from={1.0} to={1.06}><Svg bg={<Plate n="eastRoom" />}><Mob rows={crowdRows(1180)} jostle={12} /></Svg></Cam>
     <DisasterCard n={2} title="The Open House" />
   </>) },
   // 39 March 4th, 1829.
@@ -557,9 +592,13 @@ export const SHOTS: Shot[] = [
     const pb = t(wd(40, "public"));
     return (<>
       <Steps s={[
-        [0, <Cam dur={dur} from={1.0} to={1.06} ox="70%" oy="60%"><Svg bg={<Plate n="capitol1829" zoom={1.4} ox={1220} oy={760} />}>
-          <V c={AJ} p={5} x={1350} y={900} h={430} />
-          <Mob rows={crowdRows(1220, 0.75)} jostle={6} />
+        [0, <Cam dur={dur} from={1.0} to={1.06} ox="50%" oy="45%"><Svg bg={<Plate n="capitol1829" zoom={3} ox={1205} oy={690} />}>
+          {/* on the portico landing (top step tread, plate y 640) at the depth scale of the steps */}
+          <Swap t={t(wd(40, "inaugurated"))} a={<Act c={AJ} x={1205} y={540} h={160} e={5} gesture={10} />} b={<V c={AJ} p={5} x={1225} y={540} h={156} stress />} />
+          <Mob rows={[
+            { y: 1090, h: 500, xs: [80, 330, 600, 1500, 1760], ps: [0, 3, 1, 2, 0] },
+            { y: 1230, h: 640, xs: [-60, 250, 1560, 1900], ps: [2, 1, 3, 0], flip: true },
+          ]} jostle={10} />
         </Svg></Cam>],
         [pb, <Cam dur={dur} from={1.0} to={1.06} oy="50%"><Svg bg={<Plate n="north" />}>
           <Sign x={1500} y={640} w={440} lines={["OPEN HOUSE", "ALL WELCOME"]} at={pb + 2} post={230} size={52} />
@@ -573,23 +612,29 @@ export const SHOTS: Shot[] = [
     <Cam dur={dur} from={1.06} to={1.12} oy="50%">
       <Svg bg={<Plate n="north" />}>
         <Sign x={1500} y={640} w={440} lines={["OPEN HOUSE", "ALL WELCOME"]} post={230} size={52} />
-        <Mob rows={crowdRows(1300, 0.9)} rush={{ at: t(wd(41, "accepts")), frames: 26, dx: 0, dy: -230 }} jostle={12} />
+        <WalkMob walkFrom={-10} rows={[
+          { y: 950, h: 330, xs: [-300, -60, 180, 420, 660, 900], ps: [7, 1, 9, 10, 7, 9], walk: 1.3, flipPs: [1, 10] },
+          { y: 1075, h: 460, xs: [-520, -200, 120, 440, 760], ps: [9, 7, 10, 1, 7], walk: 1.3, flipPs: [1, 10] },
+        ]} />
       </Svg>
     </Cam>
   ) },
   // 42 Earlier that day, the crowd at the Capitol was so big Jackson had to sneak in through a basement door.
   { a: ln(42), el: (t, dur) => {
-    const cr = t(wd(42, "crowd")), sn = t(wd(42, "sneak")), bd = t(wd(42, "basement"));
+    const cr = t(wd(42, "crowd")), jk = t(wd(42, "jackson")), sn = t(wd(42, "sneak")), bd = t(wd(42, "basement")), dr = t(wd(42, "door"));
+    // close framing of the left stair block (plate zoom 3.2 about 760,700): the basement door sits in the block's
+    // front face, Jackson walks along the paved path at its foot (plate y 767), at the depth scale of the facade
+    const sp = wspd("vp_wh_andrew_jackson", 1, 166) * 1.4;
     return (<>
-      <Cam dur={dur} from={1.0} to={1.06} ox="30%" oy="70%">
-        <Svg bg={<Plate n="capitol1829" />}>
-          <BasementDoor x={600} y={738} openAt={sn} s={0.62} />
-          <Fly at={bd} frames={8} dx={-200} dy={0} cx={800} cy={740} ease="in">
-            <V c={AJ} p={2} x={800} y={745} h={220} flip until={bd + 8} />
-          </Fly>
+      <Steps s={[
+        [0, <Cam dur={dur} from={1.0} to={1.06} ox="45%" oy="60%"><Svg bg={<Plate n="capitol1829" />}>
           <Win from={cr}><Mob rows={crowdRows(1240, 0.8)} jostle={10} /></Win>
-        </Svg>
-      </Cam>
+        </Svg></Cam>],
+        [jk, <Cam dur={dur} from={1.0} to={1.04} ox="50%" oy="75%"><Svg bg={<Plate n="capitol1829" zoom={3.2} ox={760} oy={700} />}>
+          <BasementDoor x={766} y={892} openAt={sn} closeAt={dr + 3} s={0.77} />
+          <Walker c="vp_wh_andrew_jackson" pose={1} x={766 - sp * (bd - jk)} y={915} h={166} walk={1.4} walkFrom={jk} walkUntil={bd} until={dr + 1} />
+        </Svg></Cam>],
+      ]} />
       <Cap text="Earlier that day" pos="top" until={cr} />
     </>);
   } },
@@ -645,8 +690,9 @@ export const SHOTS: Shot[] = [
   { a: ln(47), el: (t, dur) => (
     <Cam dur={dur} from={1.1} to={1.14} panX={-80} oy="60%">
       <Svg bg={<Plate n="southLawn" />}>
-        <Sil p={4} x={760} y={1040} h={420} />
-        <P k="wh_props_1814" p={16} x={770} y={960} h={210} />
+        <Walker c="vp_wh_sil_period" pose={4} x={520} y={1040} h={420} walk={1} walkFrom={-8} armSwing={0}>
+          <P k="wh_props_1814" p={16} x={530} y={960} h={210} />
+        </Walker>
       </Svg>
     </Cam>
   ) },
@@ -655,10 +701,10 @@ export const SHOTS: Shot[] = [
     <Cam dur={dur} from={1.0} to={1.05} ox="70%" oy="60%">
       <Svg bg={<Plate n="southLawn" />}>
         <P k="wh_props_1814" p={16} x={1500} y={1000} h={220} />
-        <Mob rows={[
-          { y: 980, h: 330, xs: [-500, -300, -100, 100], ps: [7, 0, 7, 3] },
-          { y: 1090, h: 420, xs: [-560, -330, -100, 130], ps: [7, 1, 7, 2] },
-        ]} rush={{ at: t(wd(48, "follows")), frames: 22, dx: 1050 }} jostle={16} />
+        <WalkMob walkFrom={t(wd(48, "follows")) - 30} rows={[
+          { y: 980, h: 330, xs: [-260, -20, 220, 460], ps: [7, 9, 7, 10], walk: 2.2, flipPs: [1, 10] },
+          { y: 1090, h: 430, xs: [-420, -140, 140, 420], ps: [7, 1, 7, 9], walk: 2.2, flipPs: [1, 10] },
+        ]} />
       </Svg>
     </Cam>
   ) },
@@ -676,8 +722,8 @@ export const SHOTS: Shot[] = [
         </Svg></Cam>],
         [t(wd(49, "or")), <Cam dur={dur} from={1.0} to={1.03}><Svg bg={<rect width={1920} height={1080} fill="#1d1712" />}>
           <Half x0={0} x1={955} id="wh1-l49b"><Plate n="north" zoom={2.4} ox={960} oy={420} /><V c={AJ} p={6} x={480} y={980} h={560} /></Half>
-          <Half x0={965} x1={1920} id="wh1-l49c"><Plate n="north" zoom={2.4} ox={1500} oy={420} /><SideDoor x={1340} y={1000} open={1} s={1.15} />
-            <Win from={sd}><V c={AJ} p={2} x={1640} y={1000} h={520} flip /></Win></Half>
+          <Half x0={965} x1={1920} id="wh1-l49c"><SideRoom />
+            <Walker c="vp_wh_andrew_jackson" pose={1} x={1250} y={800} h={370} walk={1.5} walkFrom={sd} at={sd} /></Half>
         </Svg></Cam>],
       ]} />
     );
@@ -687,7 +733,8 @@ export const SHOTS: Shot[] = [
     <Cam dur={dur} from={1.03} to={1.06}>
       <Svg bg={<rect width={1920} height={1080} fill="#1d1712" />}>
         <Half x0={0} x1={955} id="wh1-l50a"><Plate n="north" zoom={2.4} ox={960} oy={420} /><V c={AJ} p={6} x={480} y={980} h={560} /></Half>
-        <Half x0={965} x1={1920} id="wh1-l50b"><Plate n="north" zoom={2.4} ox={1500} oy={420} /><SideDoor x={1340} y={1000} open={1} s={1.15} /><V c={AJ} p={2} x={1640} y={1000} h={520} flip /></Half>
+        <Half x0={965} x1={1920} id="wh1-l50b"><SideRoom />
+          <Walker c="vp_wh_andrew_jackson" pose={1} x={1250 + wspd("vp_wh_andrew_jackson", 1, 370) * 1.5 * Math.max(0, ln(50) * 30 - wd(49, "side") * 30)} y={800} h={370} /></Half>
         <BigQ x={960} y={300} at={t(wd(50, "disagree"))} size={300} />
       </Svg>
     </Cam>

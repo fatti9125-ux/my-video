@@ -73,6 +73,15 @@ export const HEAD: Record<string, (number | string)[]> = {
   wh_quentin: [9, 10, 12, 13, 14, 11],
   wh_kermit: [9, 10, 12, 13, 14, 11],
   // wh_paul_jennings: NO Act (face swap leaves ghosts on his darker skin) - use his sheet poses only
+  wh_herbert_hoover: [9, 10, 12, 13, 14, 11],
+  wh_lou_hoover: [11, 12, 14, 15, 16, 13],
+  wh_firefighter: [10, 11, 13, 14, 15, 12],
+  wh_harry_truman: [11, 12, "14b", 15, 16, 13],   // angry 14b = head 14 with the lens rims/nose painted out (brows drawn on the rims were lost)
+  wh_margaret_truman: [12, 13, 15, 16, 17, 14],
+  wh_robert_preston: [10, 11, 13, 14, 15, 12],
+  wh_jimmy_carter: [11, 12, 14, 15, 16, 13],     // head 14 had the sheet caption "ANGRY / SKEPTICAL" under it: cropped off
+  // wh_commissioner: NO Act (glasses + moustache: features land off-centre, pupils/brows lost) - use his sheet poses only
+  // wh_agent: NO Act (expression heads are drawn three-quarter, the body faces front: mouths land on the cheek) - sheet poses only
 };
 export type Expr = 0 | 1 | 2 | 3 | 4 | 5;
 

@@ -334,3 +334,99 @@ export const TitleCard: React.FC<{ n: number; title: string; at?: number; until?
     </AbsoluteFill>
   );
 };
+
+// ------------------------------------------------------------------------------------------------
+// Round-2 fixes: plate-space helpers, clipped sheet drawings, desk, wrecking ball, button glow.
+// ------------------------------------------------------------------------------------------------
+
+/** Map plate coords (1920x1080 space of the unzoomed plate) to frame px for a `Plate zoom ox oy` framing. */
+export const zp = (zoom: number, ox: number, oy: number) => ({
+  x: (px: number) => ox + (px - ox) * zoom,
+  y: (py: number) => oy + (py - oy) * zoom,
+  s: (v: number) => v * zoom,
+  poly: (pts: [number, number][]) => pts.map(([a, b]) => `${ox + (a - ox) * zoom},${oy + (b - oy) * zoom}`).join(" "),
+});
+
+/**
+ * A WHOLE sheet drawing shown through a clip polygon in the drawing's own pixel space (to leave out a bundled prop:
+ * TR's toy greenhouse, Quentin's oversized button plate). Breathing idle (feet registered), optional rock.
+ * `ax` = drawing x that sits on screen x; the drawing's bottom (`hpx`) sits on y; `h` = on-screen height of hpx.
+ * `recolor` = second clip polygon drawn through a hue-rotate filter (Van Buren's red curtain -> the room's gold).
+ */
+export const ClipV: React.FC<{ k: string; p: number; w: number; hpx: number; clip: string; ax: number; x: number; y: number; h: number; flip?: boolean;
+  rock?: number; recolor?: { clip: string; hue: number; sat?: number; bright?: number }; at?: number; until?: number; shake?: number }> = ({ k, p, w, hpx, clip, ax, x, y, h, flip, rock = 0, recolor, at = 0, until, shake = 0 }) => {
+  const f = useCurrentFrame();
+  if (f < at || (until !== undefined && f >= until)) return null;
+  const s = h / hpx;
+  const seed = Math.abs(Math.round(x * 7 + y * 3)) % 97;
+  const sy = 1 + Math.sin((f + seed) / 11) * 0.012;
+  const rot = rock ? Math.sin(f * 0.9) * rock : 0;
+  const dx = shake ? Math.sin(f * 2.3) * shake : 0;
+  const id = `wh2-clipv-${k}-${p}-${Math.round(x)}`;
+  const img = <SImg href={staticFile(`tg2/vp/${k}/${p}.png`)} x={0} y={0} width={w} height={hpx} />;
+  return (
+    <g transform={`translate(${x + dx} ${y}) rotate(${rot}) scale(${flip ? -s : s} ${s * sy}) translate(${-ax} ${-hpx})`}>
+      <defs>
+        <clipPath id={id}><polygon points={clip} /></clipPath>
+        {recolor && <clipPath id={`${id}-rc`}><polygon points={recolor.clip} /></clipPath>}
+        {recolor && <filter id={`${id}-f`}><feColorMatrix type="hueRotate" values={String(recolor.hue)} /><feColorMatrix type="saturate" values={String(recolor.sat ?? 1)} />
+          <feComponentTransfer><feFuncR type="linear" slope={recolor.bright ?? 1} /><feFuncG type="linear" slope={recolor.bright ?? 1} /><feFuncB type="linear" slope={recolor.bright ?? 1} /></feComponentTransfer></filter>}
+      </defs>
+      <g clipPath={`url(#${id})`}>{img}</g>
+      {recolor && <g clipPath={`url(#${id}-rc)`} filter={`url(#${id}-f)`}>{img}</g>}
+    </g>
+  );
+};
+
+/** Writing motion for a drawing at a desk: tiny rhythmic rock of the whole drawing about the paper (x,y). */
+export const Writing: React.FC<{ x: number; y: number; at?: number; until?: number; children: React.ReactNode }> = ({ x, y, at = 0, until = 99999, children }) => {
+  const f = useCurrentFrame();
+  const on = f >= at && f < until;
+  const r = on ? Math.sin(f * 0.8) * 0.7 + (Math.floor(f / 3) % 2 ? 0.25 : -0.25) : 0;
+  const dx = on ? Math.sin(f * 0.8 + 1) * 3 : 0;
+  return <g transform={`translate(${dx} 0) rotate(${r} ${x} ${y})`}>{children}</g>;
+};
+
+/** Lincoln's writing desk (walnut, ink outline, green baize top): top surface + front panel, in frame px. */
+export const Desk: React.FC<{ far: number; near: number; x0: number; x1: number; inset?: number }> = ({ far, near, x0, x1, inset = 70 }) => (
+  <g stroke={INK} strokeWidth={7} strokeLinejoin="round">
+    <path d={`M ${x0 + inset} ${far} L ${x1 - inset} ${far} L ${x1} ${near} L ${x0} ${near} Z`} fill="#6e3f22" />
+    <path d={`M ${x0 + inset + 40} ${far + 12} L ${x1 - inset - 40} ${far + 12} L ${x1 - 34} ${near - 14} L ${x0 + 34} ${near - 14} Z`} fill="#3f6a45" strokeWidth={4} />
+    <rect x={x0} y={near} width={x1 - x0} height={1100 - near} fill="#5a3219" />
+    <rect x={x0 + 60} y={near + 26} width={(x1 - x0) / 2 - 90} height={70} rx={6} fill="#4a2814" strokeWidth={5} />
+    <rect x={(x0 + x1) / 2 + 30} y={near + 26} width={(x1 - x0) / 2 - 90} height={70} rx={6} fill="#4a2814" strokeWidth={5} />
+    <circle cx={(x0 + x1) / 4 + x0 / 2} cy={near + 61} r={9} fill="#c9a24a" strokeWidth={4} />
+    <circle cx={((x0 + x1) / 2 + x1) / 2} cy={near + 61} r={9} fill="#c9a24a" strokeWidth={4} />
+  </g>
+);
+
+/** Wrecking ball on a chain swinging in from the top-right into (hx,hy) at `hit`, then swinging back. */
+export const WreckingBall: React.FC<{ px: number; py: number; len: number; hit: number; from?: number; to?: number; r?: number }> = ({ px, py, len, hit, from = 55, to = 8, r = 70 }) => {
+  const f = useCurrentFrame();
+  const a = f < hit
+    ? interpolate(f, [hit - 14, hit], [from, to], { ...CL, easing: Easing.in(Easing.quad) })
+    : to + Math.sin((f - hit) / 9) * 10 * Math.exp(-(f - hit) / 40) + interpolate(f - hit, [0, 30], [0, (from - to) * 0.3], CL);
+  const rad = (a * Math.PI) / 180;
+  const bx = px - Math.sin(rad) * len, by = py + Math.cos(rad) * len;
+  return (
+    <g>
+      <line x1={px} y1={py} x2={bx} y2={by} stroke={INK} strokeWidth={14} />
+      <line x1={px} y1={py} x2={bx} y2={by} stroke="#6b6b6b" strokeWidth={6} strokeDasharray="14 8" />
+      <circle cx={bx} cy={by} r={r} fill="#3a3a3a" stroke={INK} strokeWidth={8} />
+      <circle cx={bx - r * 0.3} cy={by - r * 0.3} r={r * 0.22} fill="#6a6a6a" />
+    </g>
+  );
+};
+
+/** A lit button: a warm glow ring that pops on at `at` (the elevator call button). */
+export const ButtonGlow: React.FC<{ x: number; y: number; at: number; r?: number }> = ({ x, y, at, r = 16 }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const k = interpolate(f - at, [0, 4], [0.4, 1], CL);
+  return (
+    <g>
+      <circle cx={x} cy={y} r={r * 2.4 * k} fill="#ffe27a" opacity={0.35} />
+      <circle cx={x} cy={y} r={r} fill="#fff4b0" stroke={INK} strokeWidth={4} />
+    </g>
+  );
+};

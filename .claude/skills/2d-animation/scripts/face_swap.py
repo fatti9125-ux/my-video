@@ -295,7 +295,9 @@ for spec in sys.argv[5:]:
                 cms_ = nd.center_of_mass(core, ol, range(1, on_ + 1))
                 central = lambda cy, cx: nx + nw * 0.3 < cx < nx + nw * 0.7 and ny + nh * 0.25 < cy < ny + nh * 0.98
                 # keep: touches SAFE, or sits in the central face (mouth inside a beard, pupil inside a lens)
-                core = np.isin(ol, [i + 1 for i in range(on_) if ins[i] > 0 or central(*cms_[i])])
+                # ... or sits inside a glasses lens (Truman's left pupil is off-centre and the lens is too small for SAFE)
+                inl = nd.sum(lens, ol, range(1, on_ + 1)) if lens.any() else np.zeros(on_)
+                core = np.isin(ol, [i + 1 for i in range(on_) if ins[i] > 0 or central(*cms_[i]) or inl[i] > 0])
             hard = (core & (safe | (el < bl_ + 30))) | ((holes | col) & safe)   # near the outline: only darkens
             hard &= ~kept
             soft = nd.binary_dilation(hard, iterations=2) & mask & ~hard & (el < bl_) & ~kept

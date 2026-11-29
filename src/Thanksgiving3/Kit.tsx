@@ -365,8 +365,9 @@ export { OSWALD };
 // ---------------------------------------------------------------------------------------------
 // Rigged stick-figure characters (autorig_sticks.py): body layer + free limbs pinned at joints.
 // ---------------------------------------------------------------------------------------------
-type Limb = { kind: "arm" | "leg"; side: "L" | "R"; file: string; x: number; y: number; w: number; h: number; pivot: [number, number]; len: number };
-type RigMeta = { body: { file: string; x: number; y: number; w: number; h: number }; limbs: Limb[]; ground: number };
+type Limb = { kind: "arm" | "leg"; side: "L" | "R"; file: string; x: number; y: number; w: number; h: number; pivot: [number, number]; len: number; foot?: [number, number] };
+// amp: walk swing (deg) for this pose (default 17); foot: the limb's ink point farthest from its pivot
+type RigMeta = { body: { file: string; x: number; y: number; w: number; h: number }; limbs: Limb[]; ground: number; amp?: number };
 const R = { ...(RIG as unknown as Record<string, RigMeta>), ...(VPRIG as unknown as Record<string, RigMeta>) };
 
 export type RigProps = {
@@ -418,11 +419,22 @@ export const Rig: React.FC<RigProps> = ({ c, pose, x, y, h, flip, at = 0, until,
   const legs = r.limbs.filter((l) => l.kind === "leg");
   const arms = r.limbs.filter((l) => l.kind === "arm");
   const L = legs.length ? Math.max(...legs.map((l) => l.len)) : 0;
-  const AMP = 17;
+  const AMP = r.amp ?? 17;
   const ph = walking ? (2 * Math.PI * lf) / 32 : 0;
   const th = walking ? AMP * Math.sin(ph) : 0;
-  const drop = walking ? L * (1 - Math.cos((th * Math.PI) / 180)) : 0;          // sprite px
-  const stride = 2 * L * Math.sin((AMP * Math.PI) / 180);                         // per 16 f
+  // feet: with per-limb foot points (splayed / bent legs, quadrupeds) the body drops so the LOWEST foot stays on
+  // the ground line in every frame, and travel = the planted foot's horizontal sweep (no sliding). Without them:
+  // the straight vertical-leg formula (identical for vertical legs).
+  const footed = legs.length > 0 && legs.every((l) => l.foot);
+  const footAt = (l: Limb, deg: number) => {
+    const a = (deg * Math.PI) / 180, dx = l.foot![0] - l.pivot[0], dy = l.foot![1] - l.pivot[1];
+    return [l.pivot[0] + dx * Math.cos(a) - dy * Math.sin(a), l.pivot[1] + dx * Math.sin(a) + dy * Math.cos(a)];
+  };
+  const lowY = (deg: number) => Math.max(...legs.map((l) => footAt(l, l.side === "L" ? deg : -deg)[1]));
+  const drop = !walking ? 0 : footed ? lowY(0) - lowY(th) : L * (1 - Math.cos((th * Math.PI) / 180));   // sprite px
+  const stride = footed
+    ? Math.max(...legs.map((l) => Math.abs(footAt(l, AMP)[0] - footAt(l, -AMP)[0])))
+    : 2 * L * Math.sin((AMP * Math.PI) / 180);                                    // per 16 f
   const travel = walk === 0 ? 0 : Math.sign(walk) * Math.abs(walk) * (stride * k / 16) * tW;
   // talking gesture
   const rise = stress ? stressPulse(f, offset, stressArr) : 0;
