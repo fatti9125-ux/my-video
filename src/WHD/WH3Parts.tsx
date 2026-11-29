@@ -5,7 +5,7 @@ import { SImg } from "../Thanksgiving3/Kit";
 import { INK } from "../VP/VKit";
 import VPRIG from "../VP/vprig.json";
 import VPMETA from "../Thanksgiving3/vp_sprites.json";
-import { BgName, Plate } from "./WKit";
+import { BgName, Flames, Plate } from "./WKit";
 
 /**
  * Part 3 helpers ("Every White House Disaster Explained": the Christmas Eve Fire 1929, the Piano Leg 1948-52,
@@ -43,7 +43,9 @@ export const Cut: React.FC<{ k: string; p: number | string; W: number; H: number
     const s = h / (y1 - y0);
     const sy = idle ? 1 + Math.sin((f + x) / 11) * 0.012 : 1;
     const id = `wh3cut-${k}-${p}-${Math.round(x)}-${Math.round(y)}-${Math.round(h)}`;
-    const d = `M ${x0} ${y0} H ${x1} V ${y1} H ${x0} Z ` + cuts.map(([a, b, c, e]) => `M ${a} ${b} H ${c} V ${e} H ${a} Z`).join(" ");
+    // cuts are intersected with the box (evenodd: a cut reaching outside the box would otherwise ADD that area back)
+    const d = `M ${x0} ${y0} H ${x1} V ${y1} H ${x0} Z ` + cuts.map(([a, b, c, e]) => [Math.max(a, x0), Math.max(b, y0), Math.min(c, x1), Math.min(e, y1)])
+      .filter(([a, b, c, e]) => c > a && e > b).map(([a, b, c, e]) => `M ${a} ${b} H ${c} V ${e} H ${a} Z`).join(" ");
     return (
       <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -s : s} ${s * sy}) translate(${-(x0 + x1) / 2} ${-y1})`} opacity={opacity}>
         <defs><clipPath id={id}><path clipRule="evenodd" d={d} /></clipPath></defs>
@@ -64,7 +66,7 @@ export const Suitcase: React.FC<{ x: number; y: number; h: number; flip?: boolea
   <Cut k="wh_props_1929" p={13} W={794} H={522} box={[26, 34, 794, 522]} {...p} />
 );
 export const Tub: React.FC<{ x: number; y: number; h: number; flip?: boolean; rot?: number }> = (p) => (
-  <Cut k="wh_props_1929" p={11} W={1233} H={821} box={[0, 34, 1233, 821]} cuts={[[975, 0, 1233, 126]]} {...p} />
+  <Cut k="wh_props_1929" p={11} W={1233} H={821} box={[0, 34, 1233, 821]} cuts={[[960, 0, 1233, 160]]} {...p} />
 );
 /** Lou Hoover's EXIT doorway (her sheet part 8) without the pointing hand / marks beside it; threshold at x,y. */
 export const ExitDoor: React.FC<{ x: number; y: number; h: number }> = (p) => (
@@ -403,7 +405,6 @@ export const Flutter: React.FC<{ p: number; x0: number; y0: number; x1: number; 
 /** Attic cutaway insert (full frame): rafters under the roof slope, joists, old knob-and-tube wiring. */
 export const Attic: React.FC<{ sparkAt?: number; fireAt?: number }> = ({ sparkAt = 1e9, fireAt = 1e9 }) => {
   const f = useCurrentFrame();
-  const fl = Math.floor(f / 2) % 3;
   return (
     <g strokeLinejoin="round">
       <rect width={1920} height={1080} fill="#2a1c14" />
@@ -423,7 +424,7 @@ export const Attic: React.FC<{ sparkAt?: number; fireAt?: number }> = ({ sparkAt
       {[180, 520, 840, 1100, 1420, 1720].map((x, i) => <ellipse key={i} cx={x} cy={i % 2 ? 650 : 652} rx={20} ry={26} fill="#efe9dc" stroke={INK} strokeWidth={5} />)}
       {f >= sparkAt && <Sparks x={980} y={652} s={1.4} at={sparkAt} />}
       {f >= sparkAt + 10 && <Sparks x={1260} y={642} s={1.0} at={sparkAt + 10} seed={3} />}
-      {f >= fireAt && <g transform={`translate(1000 900)`}><path d={`M -120 0 Q -130 -${110 + fl * 20} -40 -${170 + fl * 15} Q -10 -${120 + fl * 10} 0 -${230 - fl * 20} Q 30 -${130} 70 -${160 + fl * 18} Q 130 -90 120 0 Z`} fill="#f0782a" stroke={INK} strokeWidth={6} transform={`scale(${interpolate(f - fireAt, [0, 10], [0.2, 1], CL)})`} /></g>}
+      {f >= fireAt && <><Flames x={990} y={900} s={1.2} at={fireAt} seed={2} /><Flames x={1120} y={900} s={0.8} at={fireAt + 4} seed={5} /></>}
       <rect width={1920} height={1080} fill="url(#wh3-attic-vig)" />
       <defs><radialGradient id="wh3-attic-vig" cx="50%" cy="55%" r="70%"><stop offset="55%" stopColor="#000" stopOpacity={0} /><stop offset="100%" stopColor="#000" stopOpacity={0.6} /></radialGradient></defs>
     </g>
@@ -546,7 +547,7 @@ export const Hatch: React.FC<{ x: number; y: number; w: number; openAt: number }
   const p = interpolate(f - openAt, [0, 8], [0, 1], { ...CL, easing: Easing.out(Easing.back(1.4)) });
   const h = w * 0.32;
   const quad = `${x - w / 2},${y} ${x + w / 2},${y} ${x + w / 2 - w * 0.08},${y - h} ${x - w / 2 + w * 0.08},${y - h}`;
-  const lidH = h + (w * 0.9 - h) * p;
+  const lidH = h + (w * 0.55 - h) * p;
   return (
     <g strokeLinejoin="round">
       <polygon points={quad} fill={p > 0 ? "#0d0a08" : "#6b4a30"} stroke={INK} strokeWidth={7} />
@@ -645,7 +646,7 @@ export const Huey: React.FC<{ x: number; y: number; h: number; flip?: boolean; s
   const id = `wh3huey-${Math.round(x)}-${Math.round(y)}-${Math.round(h)}`;
   return (
     <g transform={`translate(${x} ${y}) rotate(${flip ? -tilt : tilt}) scale(${flip ? -s : s} ${s}) translate(${-(box[0] + box[2]) / 2} ${-box[3]})`}>
-      <defs><clipPath id={id}><path clipRule="evenodd" d={`M 0 0 H 2663 V 932 H 0 Z M 2470 690 H 2691 V 966 H 2470 Z`} /></clipPath></defs>
+      <defs><clipPath id={id}><path clipRule="evenodd" d={`M 0 0 H 2663 V 932 H 0 Z M 2470 690 H 2663 V 932 H 2470 Z`} /></clipPath></defs>
       <g clipPath={`url(#${id})`}><SImg href={staticFile("tg2/vp/wh_props_1974/0.png")} x={0} y={0} width={W} height={H} /></g>
       {/* tail rotor */}
       <g transform={`translate(${tail[0]} ${tail[1]})`}>
@@ -740,7 +741,7 @@ export const FortMeade: React.FC<{ dawn?: boolean }> = ({ dawn }) => (
     <path d="M 828 430 l 50 0 l 10 18 l -70 0 Z" fill="#55584f" stroke={INK} strokeWidth={5} />
     <circle cx={853} cy={454} r={200} fill="#ffe9a8" opacity={0.12} />
     <ellipse cx={853} cy={720} rx={200} ry={30} fill="#ffe9a8" opacity={0.14} />
-    <g transform="translate(1720 700)">
+    <g transform="translate(690 700)">
       <rect x={-8} y={-120} width={16} height={120} fill="#6b4a30" stroke={INK} strokeWidth={5} />
       <rect x={-130} y={-200} width={260} height={90} rx={8} fill="#e8e2c8" stroke={INK} strokeWidth={6} />
       <text y={-166} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={30} fill={INK}>FORT MEADE</text>
@@ -887,3 +888,13 @@ export const Seeds: React.FC<{ x: number; y: number; groundY: number; at?: numbe
     </g>
   );
 };
+
+/** Lifts dark silhouettes (night scenes) to a readable slate grey so they separate from a dark lawn. */
+export const Lift: React.FC<{ id: string; children: React.ReactNode }> = ({ id, children }) => (
+  <g>
+    <defs><filter id={`wh3lift-${id}`}><feComponentTransfer>
+      <feFuncR type="linear" slope={0.7} intercept={0.2} /><feFuncG type="linear" slope={0.7} intercept={0.22} /><feFuncB type="linear" slope={0.7} intercept={0.3} />
+    </feComponentTransfer></filter></defs>
+    <g filter={`url(#wh3lift-${id})`}>{children}</g>
+  </g>
+);

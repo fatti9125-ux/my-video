@@ -7,8 +7,8 @@ import { Act, Bubble, Label, V } from "../VP/VKit";
 import { DisasterCard, Flames, Meter, P, Plate, Smoke } from "./WKit";
 import {
   Arrow, Attic, Bathroom, BigText, Blueprint, BlueRoom, Carry, Cockpit, Counter, Crack, Cut, Debris, Doc, DustBurst, Engine, ExitDoor,
-  FloorHole, Flutter, FortMeade, Glow, Gouge, HangSign, Hatch, Heat, Hop, Huey, LightsOut, Muzzle, NightPanes, Piano, PlatePatch, PopG,
-  PostSign, PriceTag, Radar, Seeds, Shake, Sink, Snow, Suitcase, Swing, TrailerPark, Travel, Tree, Tub, Win, rspd, zp,
+  FloorHole, Flutter, FortMeade, Glow, Gouge, HangSign, Hatch, Heat, Hop, Huey, LightsOut, Muzzle, NightPanes, Piano, PopG,
+  Lift, PostSign, PriceTag, Radar, Seeds, Shake, Sink, Snow, Suitcase, Swing, TrailerPark, Travel, Tree, Tub, rspd, zp,
 } from "./WH3Parts";
 import DATA from "./ep/wh3.json";
 
@@ -53,7 +53,7 @@ const Party: React.FC<{ kidsAt?: number }> = ({ kidsAt = 1e9 }) => (<>
 // West Wing fire plate framings
 const WW_PUSH = zp(1.5, 1450, 560);
 const WW_LAWN = zp(1.25, 1400, 1000);
-const WW_SAVE = zp(1.6, 1450, 1000);
+const WW_SAVE = zp(1.5, 1450, 760);
 const WW_DONE = zp(1.4, 1450, 900);
 const fireRow = (Z: ReturnType<typeof zp>, s: number, at = 0) => (<>
   <Glow x={Z.x(1430)} y={Z.y(470)} r={Z.s(330)} at={at} />
@@ -63,16 +63,8 @@ const fireRow = (Z: ReturnType<typeof zp>, s: number, at = 0) => (<>
   <Smoke x={Z.x(1430)} y={Z.y(430)} s={Z.s(0.8)} at={at} />
 </>);
 
-// Piano cutaway: patched (floor and ceiling intact) before the leg breaks through.
+// Piano cutaway: the plate is painted AFTER the break, so the before-beat is a medium shot that keeps the floor out of frame.
 const PC24 = { zoom: 1.5, ox: 1450, oy: 420 };
-const Intact: React.FC<{ zoom: number; ox: number; oy: number }> = (z) => {
-  const Z = zp(z.zoom, z.ox, z.oy);
-  return (<>
-    <PlatePatch n="pianoCutaway" {...z} dx={-1115} id={`floor-${z.zoom}`} clip={[[1440, 492], [1712, 492], [1712, 549], [1440, 549]]} />
-    <PlatePatch n="pianoCutaway" {...z} dx={-1100} id={`ceil-${z.zoom}`} clip={[[1388, 581], [1662, 581], [1662, 702], [1568, 702], [1568, 818], [1498, 818], [1498, 702], [1388, 702]]} />
-    <rect x={Z.x(1547)} y={Z.y(479)} width={Z.s(30)} height={Z.s(15)} rx={Z.s(3)} fill="#c9a24a" stroke="#1d1712" strokeWidth={Z.s(4)} />
-  </>);
-};
 const MT = sc(330, 768);   // Margaret in plate px (sitting room depth)
 
 // Truman scale on the North Lawn close framing
@@ -180,9 +172,9 @@ export const SHOTS: Shot[] = [
     return (<>
       <Cam dur={dur} from={1.0} to={1.05} ox="60%" oy="60%"><Svg bg={<Plate n="westWingFire" zoom={1.25} ox={1400} oy={1000} />}>
         {fireRow(WW_LAWN, 0.95)}
-        <Engine x={1720} y={940} s={0.5} at={an} from={700} frames={22} ladderAt={t(wd(4, "companies"))} ladderTo={34} />
-        <Engine x={1180} y={1010} s={0.62} at={en} from={1000} frames={22} />
-        <V c="wh_firefighter" p={6} x={560} y={1010} h={sc(400, 774)(743)} />
+        <Engine x={1560} y={880} s={0.9} at={an} from={700} frames={22} ladderAt={t(wd(4, "companies"))} ladderTo={30} />
+        <Engine x={1380} y={1050} s={1.2} at={en} from={1100} frames={22} />
+        <Cut k="wh_firefighter" p={6} W={1245} H={743} box={[0, 0, 1213, 743]} cuts={[[1120, 655, 1245, 743]]} x={560 - 16} y={1010} h={sc(400, 774)(743)} idle />
         <Rig c="vp_wh_firefighter" pose="8" x={90} y={1040} h={sc(400, 774)(755)} walk={1} />
         <Snow n={50} />
       </Svg></Cam>
@@ -204,8 +196,8 @@ export const SHOTS: Shot[] = [
           <NightPanes zoom={1.2} ox={0} oy={900} />
           <ExitDoor x={470} y={712} h={380} />
           <Rig c="vp_wh_sil_modern" pose="7" x={1120} y={930} h={400} flip walk={-1} at={gt} />
-          <Rig c="vp_wh_sil_modern" pose="8" x={1430} y={985} h={390} flip walk={-1} at={gt + 5} />
-          <V c="wh_lou_hoover" p={7} x={1700} y={1015} h={LH(788)} flip />
+          <Rig c="vp_wh_sil_modern" pose="8" x={1340} y={985} h={390} flip walk={-1} at={gt + 3} />
+          <V c="wh_lou_hoover" p={7} x={1770} y={1015} h={LH(788)} flip />
         </Svg></Cam>],
       ]} />
       <Card text="Lou Hoover" sub="First Lady" until={t(wd(5, "party"))} />
@@ -216,13 +208,15 @@ export const SHOTS: Shot[] = [
     const Z = WW_SAVE;
     const H7 = 440, H8 = 420;
     return (
-      <Cam dur={dur} from={1.0} to={1.04} ox="50%" oy="70%"><Svg bg={<Plate n="westWingFire" zoom={1.6} ox={1450} oy={1000} />}>
+      <Cam dur={dur} from={1.0} to={1.04} ox="50%" oy="70%"><Svg bg={<Plate n="westWingFire" zoom={1.5} ox={1450} oy={760} />}>
         {fireRow(Z, 1.1)}
-        <PopG at={t(wd(6, "most"))} x={1560} y={960}><P k="wh_props_1929" p={0} x={1560} y={960} h={120} /></PopG>
-        <PopG at={t(wd(6, "papers"))} x={1560} y={850}><P k="wh_props_1929" p={0} x={1560} y={850} h={110} /></PopG>
-        <Rig c="vp_wh_sil_modern" pose="7" x={330} y={985} h={H7} walk={1} />
+        <PopG at={t(wd(6, "most"))} x={1560} y={980}><P k="wh_props_1929" p={0} x={1560} y={980} h={120} /></PopG>
+        <PopG at={t(wd(6, "papers"))} x={1560} y={870}><P k="wh_props_1929" p={0} x={1560} y={870} h={110} /></PopG>
+        <Lift id="staff">
+          <Rig c="vp_wh_sil_modern" pose="7" x={330} y={985} h={H7} walk={1} />
+          <Rig c="vp_wh_sil_modern" pose="8" x={-40} y={1030} h={H8} walk={1} at={6} />
+        </Lift>
         <Carry c="vp_wh_sil_modern" pose="7" h={H7} walk={1} bob={6}><P k="wh_props_1929" p={0} x={330 + 92} y={985 - 150} h={100} /></Carry>
-        <Rig c="vp_wh_sil_modern" pose="8" x={-40} y={1030} h={H8} walk={1} at={6} />
         <Carry c="vp_wh_sil_modern" pose="8" h={H8} walk={1} at={6} bob={6}><P k="wh_props_1929" p={0} x={-40 + 90} y={1030 - 140} h={96} /></Carry>
         <Snow n={50} />
       </Svg></Cam>
@@ -309,9 +303,9 @@ export const SHOTS: Shot[] = [
   { a: ln(14), el: (t, dur) => (<>
     <Studio dur={dur} zoom={1.15} ox={960} oy={900} from={1.03} to={1.0}>
       <Tree x={520} y={1030} h={600} />
-      <Flames x={520} y={500} s={0.45} seed={2} />
-      <Flames x={430} y={760} s={0.35} seed={4} />
-      <Flames x={610} y={700} s={0.35} seed={1} />
+      <Flames x={520} y={520} s={0.75} seed={2} />
+      <Flames x={440} y={780} s={0.55} seed={4} />
+      <Flames x={600} y={700} s={0.55} seed={1} />
       <Smoke x={520} y={430} s={0.7} />
       <Quill pose="deadpan_wings_folded" x={1400} y={1030} h={520} talk />
     </Studio>
@@ -349,8 +343,8 @@ export const SHOTS: Shot[] = [
           <Debris x={Z.x(1280)} y={Z.y(410)} at={lt} n={10} s={2.2} floor={960} color="#e6e2da" />
           <DustBurst x={1290} y={950} at={lt + 10} s={1.1} />
         </Shake>
-        <Swap t={lt + R} a={<Act c="wh_harry_truman" x={1660} y={1010} h={560} e={[[0, 0], [fd + R, 3]]} sweat={fd + R} />}
-          b={<V c="wh_harry_truman" p={6} x={1660} y={1010} h={TR(814)} />} />
+        <Swap t={lt + R} a={<Act c="wh_harry_truman" x={1620} y={1010} h={560} e={[[0, 0], [fd + R, 3]]} sweat={fd + R} />}
+          b={<V c="wh_harry_truman" p={6} x={1600} y={1010} h={TR(814)} />} />
       </Svg></Cam>
       <Card text="Harry Truman" sub="President" until={fd} />
     </>);
@@ -383,7 +377,7 @@ export const SHOTS: Shot[] = [
   } },
   // 22 The commissioner of public buildings says the beams are staying up "from force of habit only."
   { a: ln(22), el: (t, dur) => {
-    const sy = t(wd(22, "says")), fr = t(wd(22, "from")), hb = t(wd(22, "habit")), on = t(wd(22, "only"));
+    const sy = t(wd(22, "says")), hb = t(wd(22, "habit")), on = t(wd(22, "only"));
     const CH = sc(760, 802);
     return (<>
       <Cam dur={dur} from={1.0} to={1.05} ox="40%" oy="45%"><Svg bg={<BlueRoom crackAt={-100} sag={36} />}>
@@ -393,7 +387,7 @@ export const SHOTS: Shot[] = [
           [sy, <V c="wh_commissioner" p={6} x={580} y={1060} h={CH(841)} stress />],
           [on + R, <V c="wh_commissioner" p={9} x={600} y={1060} h={CH(801)} />],
         ]} />
-        <Bubble x={1270} y={300} w={860} text="...FROM FORCE OF HABIT ONLY." at={fr} tail={[700, 470]} size={52} />
+        <Bubble x={1270} y={300} w={860} text="...FROM FORCE OF HABIT ONLY." at={t(wd(22, "beams"))} tail={[700, 470]} size={52} />
       </Svg></Cam>
       <Cap text="Commissioner of Public Buildings" pos="top" size={58} at={t(wd(22, "commissioner"))} until={sy} />
     </>);
@@ -403,7 +397,7 @@ export const SHOTS: Shot[] = [
     const z = { zoom: 1.6, ox: 500, oy: 400 }, Z = zp(z.zoom, z.ox, z.oy);
     return (<>
       <Cam dur={dur} from={1.0} to={1.04} ox="50%" oy="50%"><Svg bg={<Plate n="pianoCutaway" {...z} />}>
-        <Rig c="vp_wh_margaret_truman" pose="1" x={Z.x(240)} y={Z.y(498)} h={Z.s(MT(768))} walk={1} />
+        <Rig c="vp_wh_margaret_truman" pose="1" x={Z.x(380)} y={Z.y(498)} h={Z.s(MT(768))} walk={1} />
       </Svg></Cam>
       <Cap text="June 1948" at={t(wd(23, "june"))} />
     </>);
@@ -426,8 +420,10 @@ export const SHOTS: Shot[] = [
     };
     return (<>
       <Steps s={[
-        [0, <Cam dur={dur} from={1.0} to={1.03} ox="60%" oy="45%" punch={{ at: br, frames: 3, to: 1.05, ox: "80%", oy: "55%" }}><Svg bg={<Plate n="pianoCutaway" {...PC24} />}>
-          <Win to={br}><Intact {...PC24} /></Win>
+        [0, <Cam dur={dur} from={1.0} to={1.04} ox="30%" oy="50%"><Svg bg={<Plate n="pianoCutaway" zoom={2.3} ox={1920} oy={0} />}>
+          <Act c="wh_margaret_truman" x={195} y={497 * 2.3} h={330 * 2.3} e={5} />
+        </Svg></Cam>],
+        [br, <Cam dur={dur} from={1.05} to={1.02} ox="75%" oy="55%"><Svg bg={<Plate n="pianoCutaway" {...PC24} />}>
           <Shake at={br} until={br + 12} amp={6}>
             <Act c="wh_margaret_truman" x={Z.x(1150)} y={Z.y(497)} h={Z.s(330)} e={[[0, 5], [br + R, 3]]} sweat={br + R} />
           </Shake>
@@ -440,7 +436,7 @@ export const SHOTS: Shot[] = [
           <Debris x={Z2.x(1530)} y={Z2.y(660)} at={pk + 2} n={9} s={1.6} floor={1100} />
         </Svg></Cam>],
       ]} />
-      <Card text="Margaret Truman" sub="The President's daughter" at={t(wd(24, "margaret"))} until={br} />
+      <Cap text="Margaret Truman" pos="top" at={t(wd(24, "margaret"))} until={br} />
       <Cap text="Family Dining Room" pos="top" at={t(wd(24, "family"))} />
     </>);
   }, sfx: [[sfxAt(24, wd(24, "breaks")), "thud", 0.12], [sfxAt(24, wd(24, "pokes")), "thud", 0.1]] },
@@ -480,7 +476,7 @@ export const SHOTS: Shot[] = [
   { a: ln(28), el: (_t, dur) => (
     <Cam dur={dur} from={1.0} to={1.05} oy="65%"><Svg bg={<Plate n="gutted" />}>
       <Rig c="vp_wh_sil_modern" pose="7" x={760} y={880} h={320} walk={1} />
-      <Carry c="vp_wh_sil_modern" pose="7" h={320} walk={1} bob={5}><P k="wh_props_1929" p={15} x={780} y={880 - 250} h={80} /></Carry>
+      <Carry c="vp_wh_sil_modern" pose="7" h={320} walk={1} bob={5}><P k="wh_props_1929" p={15} x={772} y={880 - 312} h={80} /></Carry>
       <Rig c="vp_wh_sil_period" pose="10" x={240} y={1010} h={420} walk={1} />
       <Rig c="vp_wh_sil_period" pose="4" x={1560} y={1030} h={400} walk={-1} />
     </Svg></Cam>
@@ -551,7 +547,7 @@ export const SHOTS: Shot[] = [
   { a: ln(35), el: (t, dur) => (
     <Cam dur={dur} from={1.0} to={1.05} oy="55%"><Svg bg={<Plate n="north" />}>
       <BigText x={480} y={260} text="×2" at={t(wd(35, "doubles"))} size={190} fill="#f2c94c" rot={-6} />
-      <BigText x={1460} y={240} text="132 ROOMS" at={t(wd(35, "132"))} size={120} rot={4} />
+      <BigText x={1360} y={240} text="132 ROOMS" at={t(wd(35, "132"))} size={120} rot={4} />
     </Svg></Cam>
   ) },
   // 36 Damage Meter: nine.
@@ -575,7 +571,7 @@ export const SHOTS: Shot[] = [
   { a: ln(38), el: (_t, dur) => (<>
     <Cam dur={dur} from={1.0} to={1.05}><Svg bg={<Plate n="nightRadar" />}>
       <Radar x={1752} y={895} r={138} blip={[-50, -40]} blipAt={0} />
-      <Travel at={0} frames={dur} dx={2300} dy={60}><Huey x={-250} y={420} h={90} flip tilt={6} /></Travel>
+      <Travel at={0} frames={dur} dx={2300} dy={60}><Huey x={-250} y={420} h={130} flip tilt={6} /></Travel>
     </Svg></Cam>
     <DisasterCard n={8} title="The Joyride" />
   </>) },
@@ -595,8 +591,8 @@ export const SHOTS: Shot[] = [
       <Steps s={[
         [0, <Cam dur={dur} from={1.0} to={1.04} ox="40%" oy="70%"><Svg bg={<FortMeade />}>
           <Huey x={1340} y={800} h={330} spin={0} />
-          <Swap t={tk} a={<Act c="wh_robert_preston" x={280} y={1000} h={520} e={0} />}
-            b={<Rig c="vp_wh_robert_preston" pose="1" x={280} y={1000} h={520} walk={1} at={tk} />} />
+          <Swap t={tk} a={<Act c="wh_robert_preston" x={240} y={1000} h={520} e={0} />}
+            b={<Rig c="vp_wh_robert_preston" pose="1" x={240} y={1000} h={520} walk={1} at={tk} />} />
         </Svg></Cam>],
         [hc, <Cam dur={dur} from={1.0} to={1.05} ox="60%" oy="55%"><Svg bg={<FortMeade />}>
           <Travel at={hc} frames={50} dy={-430} dx={-120} ease="in"><Huey x={1340} y={800} h={330} tilt={4} /></Travel>
@@ -664,7 +660,7 @@ export const SHOTS: Shot[] = [
           <V c="wh_sil_modern" p={5} x={1440} y={1010} h={510} />
           <V c="wh_sil_modern" p={6} x={1700} y={1000} h={500} />
           <Swap t={od} a={<V c="wh_agent" p={0} x={520} y={1040} h={640} />} b={<V c="wh_agent" p={1} x={530} y={1040} h={AG(800)} stress />} />
-          <Bubble x={920} y={250} w={400} text="FIRE!" at={fi} tail={[640, 470]} shout size={64} />
+          <Bubble x={920} y={210} w={400} text="FIRE!" at={fi} tail={[660, 470]} shout size={64} />
         </Svg></Cam>],
       ]} />
       <Cap text="South Lawn" pos="top" at={t(wd(46, "south"))} until={se} />
@@ -674,15 +670,15 @@ export const SHOTS: Shot[] = [
   // 47 They fire more than 300 rounds.
   { a: ln(47), el: (t, dur) => {
     const fi = t(wd(47, "fire"));
-    const ka = 470 / 693, ks = 560 / 856;
+    const ka = 470 / 693, ks = 520 / 856;
     return (
       <Cam dur={dur} from={1.0} to={1.04} oy="60%"><Svg bg={<Plate n="southLawnNight" zoom={1.3} ox={960} oy={1000} />}>
-        <Shake at={0} amp={3}><Huey x={520} y={560} h={260} flip tilt={6} /></Shake>
-        <V c="wh_agent" p={5} x={1250} y={1030} h={470} />
-        <V c="wh_sil_modern" p={1} x={1640} y={1010} h={560} />
-        <Muzzle mx={1250 - (647 * ka) / 2} my={1030 - (693 - 254) * ka} at={fi} s={0.9} seed={1} />
-        <Muzzle mx={1640 - (585 * ks) / 2} my={1010 - (856 - 335) * ks} at={fi + 1} s={0.9} seed={4} />
-        <Counter x={1460} y={280} at={fi} end={t(wd(47, "rounds"))} to={300} final="300+" label="ROUNDS FIRED" size={120} />
+        <Shake at={0} amp={3}><Huey x={420} y={460} h={240} flip tilt={6} /></Shake>
+        <V c="wh_sil_modern" p={1} x={900} y={960} h={520} />
+        <V c="wh_agent" p={5} x={1500} y={1030} h={470} />
+        <Muzzle mx={1500 - (647 * ka) / 2} my={1030 - (693 - 254) * ka} at={fi} s={0.9} seed={1} />
+        <Muzzle mx={900 - (585 * ks) / 2} my={960 - (856 - 335) * ks} at={fi + 1} s={0.9} seed={4} />
+        <Counter x={1540} y={280} at={fi} end={t(wd(47, "rounds"))} to={300} final="300+" label="ROUNDS FIRED" size={120} />
       </Svg></Cam>
     );
   }, sfx: [[sfxAt(47, wd(47, "fire")), "gunburst", 0.05]] },
