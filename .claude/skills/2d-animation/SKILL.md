@@ -160,6 +160,14 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
    - Disk: every `bundle()` leaves ~0.8 GB in /tmp. `_stills.mjs` now deletes its bundle when done; brief agents to delete theirs. Check `df -h /` before a 4K render (it needs ~3 GB free for a 5-minute piece).
    - `force_align.py`: words missing from the dictionary at the END of a file (British "traumatised") are now timed from the previous word instead of crashing.
 
+41. **Round-2 feedback on the White House film (always apply):**
+   - **Feet on the ground.** Feet on a walkable surface of the plate (floor, lawn, street, step tread) at the right depth scale; never on a wall, ledge, plinth or in the air (Jackson stood on the Capitol's side wall). Look at the feet in every still.
+   - **Seated = at the room's own table.** A sheet pose with its own little table/chair (redcoat 5) in front of a painted table looks like stuck-on furniture. Seat characters behind the plate's own table edge / chair backs: draw them, then redraw that part of the plate in front with `WKit.PlateFG` (plate clipped to a polygon). Reference: desk/table-edge and chair-back occluders (production-spec §4).
+   - **Everyone walks properly**, silhouettes and animals included: rigged legs (`Act walk`, or `Rig c="vp_<key>" pose=<side/action pose> walk`), facing the direction of travel. Never translate a static drawing across the frame (only carried, flung or blown).
+   - **Quill's beak.** The pack's open beak (~35 px on a 512 px pose) did not read as talking. `scripts/quill_big_beak.py public/tg2/Poses/quill 1.32` enlarges it (soft-edged margin mask; originals kept as `__open_orig`). Quill talks only with a talkable pose while his line plays.
+   - **Rain.** `WKit.Rain` (inside `Storm`): 3 depth layers of falling slanted streaks + ground splash rings + wet grade, drawn after the characters. A handful of faint lines does not read as rain.
+   - **2 s beat after each chapter heading.** `scripts/vo_gap.py <ep_nogap.json> <vo.mp3> <ep.json> <vo_out.mp3> 2` inserts silence after every `^Disaster number` line and shifts lines/words/stress/env. The narrator ran headings straight into the next sentence, so the envelope's quietest dip fell INSIDE words ("barbe|cue", fricatives read quiet): it cuts at the force-aligned next-line start instead, and every cut is checked by ASR on both sides (`AT="<line>=<sec>"` overrides). Keep `*_nogap.json` and the original mp3 so gaps never stack.
+
 ## Attachment rule: nothing floats (every character, body part and prop)
 
 Every body part must stay visibly connected to its parent in **every frame**: at rest, at the extremes of every motion, and in every in-between.

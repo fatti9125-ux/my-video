@@ -1,0 +1,87 @@
+  0    0.00s  Disaster number 9: The Solar Panels
+  1    4.23s  June 20th, 1979.
+  2    6.32s  Jimmy Carter installs 32 solar panels on the White House roof to heat water.
+  3   10.92s  He says that in the year 2000 they will "still be here."
+  4   13.93s  In 1986, under Ronald Reagan, the roof is resurfaced and the panels come off.
+  5   18.89s  They don't go back on.
+  6   20.01s  Where did they go?
+  7   20.99s  Into storage.
+  8   22.27s  Then Unity College in Maine got them, and in 1992 put sixteen of them on its cafeteria roof.
+  9   29.38s  Heating water.
+ 10   30.55s  For students.
+ 11   31.86s  One panel later went to the Smithsonian.
+ 12   33.79s  So technically, they did make it to the year 2000.
+ 13   36.72s  Just not on the White House.
+ 14   38.65s  Damage Meter: zero.
+ 15   40.00s  Water: briefly lukewarm.
+ 16   42.22s  Disaster number 10: The Cessna
+ 17   46.06s  September 12th, 1994, 1:49 in the morning.
+ 18   50.32s  A man named Frank Corder takes a Cessna 150 from an airport in Maryland, flies it to Washington, and crashes it onto the South Lawn.
+ 19   58.37s  He is killed.
+ 20   59.58s  No one else is hurt.
+ 21   61.44s  President Clinton isn't in the house.
+ 22   63.51s  The family is staying across the street at Blair House.
+ 23   66.74s  The plane damages the base of the Jackson Magnolia, a tree that legend says Andrew Jackson planted.
+ 24   72.94s  Days Since Last Disaster: reset to zero.
+ 25   76.66s  Damage Meter: three.
+ 26   78.51s  Disaster number 11: The Fence
+ 27   82.63s  Six weeks later.
+ 28   84.06s  October 29th, 1994.
+ 29   86.29s  A man named Francisco Martin Duran stands on the sidewalk on Pennsylvania Avenue and fires 29 rounds at the White House with a semi-automatic rifle.
+ 30   94.94s  Bullets hit the stone wall and a window near the West Wing.
+ 31   98.02s  Then three passersby tackle him.
+ 32  100.53s  Harry Rakosky, Robert Haines and Kenneth Davis.
+ 33  103.87s  No one is hurt.
+ 34  105.15s  The President is in the residence, watching football.
+ 35  107.92s  Duran is sentenced to 40 years in prison.
+ 36  110.38s  Damage Meter: two.
+ 37  111.57s  Bystanders: ten out of ten.
+ 38  113.73s  Disaster number 12: The Mystery Bag
+ 39  117.92s  July 2nd, 2023.
+ 40  119.86s  The President and his family are at Camp David.
+ 41  122.72s  In the West Wing, near the Situation Room, there are little cubbies where visitors leave their phones.
+ 42  127.77s  During a routine sweep, Secret Service agents find a small bag in one of them.
+ 43  131.92s  It's cocaine.
+ 44  133.10s  The complex is briefly evacuated.
+ 45  135.15s  The FBI tests it.
+ 46  136.39s  Not enough fingerprints.
+ 47  137.47s  Not enough DNA.
+ 48  138.67s  The Secret Service closes the case.
+ 49  140.48s  No suspect is identified.
+ 50  142.03s  To this day, nobody knows whose it was.
+ 51  144.53s  Damage Meter: zero.
+ 52  146.32s  Mystery Meter: ten.
+ 53  147.82s  Disaster number 13: The East Wing
+ 54  152.55s  And finally, it's not a disaster exactly.
+ 55  155.13s  It's a demolition.
+ 56  155.91s  But it's the newest chapter in the building's story, so it's on the list.
+ 57  159.09s  The East Wing first appears as an entrance in 1902.
+ 58  162.27s  It gets a second floor in 1942.
+ 59  164.25s  It holds the First Lady's offices.
+ 60  166.31s  In July 2025, President Trump announces a new ballroom.
+ 61  170.52s  90,000 square feet.
+ 62  172.52s  The original plan seats 650; later, he says 999.
+ 63  176.29s  It's announced as privately funded, with cost estimates rising from 200 million dollars upward.
+ 64  181.78s  On October 20th, 2025, demolition begins.
+ 65  185.35s  Within days, the entire East Wing is gone.
+ 66  188.19s  Preservation groups object.
+ 67  189.97s  There are lawsuits.
+ 68  191.43s  And construction goes ahead.
+ 69  193.37s  The stated opening date is around September 2028.
+ 70  196.97s  Damage Meter: depends who you ask.
+ 71  199.64s  Officially, Quill does not rate that one.
+ 72  202.26s  So, that's the White House.
+ 73  203.95s  Burned, mobbed, cheesed, goated, gutted, and rebuilt.
+ 74  207.69s  More than once.
+ 75  208.87s  And every single time, it was patched up and lived in again.
+ 76  212.81s  The final Damage Meter score?
+ 77  214.73s  Forty-two.
+ 78  215.73s  Out of a possible one hundred and twenty.
+ 79  218.44s  For a house that's been on fire twice, that's honestly pretty good.
+ 80  222.20s  And remember how this all started?
+ 81  224.22s  Forty guests, one dinner, and the wrong people eating it.
+ 82  227.21s  Well, good news.
+ 83  228.06s  The new ballroom seats 999.
+ 84  230.27s  So if the British ever come back... at least this time, there'll be room for everyone at dinner.
+ 85  235.24s  I'm Quill.
+ 86  235.81s  See you in the next one.

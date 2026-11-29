@@ -1,0 +1,54 @@
+  0    0.00s  Disaster number 6: The Christmas Eve Fire
+  1    4.73s  Christmas Eve, 1929.
+  2    6.75s  Herbert Hoover is hosting a party for his Cabinet and their children.
+  3   10.15s  Then the West Wing catches fire.
+  4   12.10s  It's a four-alarm fire with dozens of engines and ladder companies.
+  5   15.86s  First Lady Lou Hoover keeps the party going and gets the guests out calmly.
+  6   19.96s  Staff save most of the President's important papers.
+  7   22.58s  Some end up on the lawn.
+  8   24.50s  The cause was first blamed on an overheated chimney flue.
+  9   27.59s  Later, defective wiring in the attic.
+ 10   29.99s  The executive offices are destroyed.
+ 11   32.22s  In 1934, Franklin Roosevelt expands the West Wing and moves the Oval Office to where it is today.
+ 12   37.30s  So, in a way, the fire gave us the modern Oval Office.
+ 13   40.96s  Damage Meter: six.
+ 14   42.73s  Merry Christmas.
+ 15   44.32s  Disaster number 7: The Piano Leg
+ 16   48.37s  Now, the big one.
+ 17   50.38s  1948.
+ 18   51.42s  Harry Truman's White House is falling down.
+ 19   54.06s  Literally.
+ 20   54.49s  First, a chandelier in the Blue Room starts swaying.
+ 21   57.55s  Inspectors check the ceiling.
+ 22   59.05s  The commissioner of public buildings says the beams are staying up "from force of habit only."
+ 23   63.61s  Then, June 1948.
+ 24   66.06s  A leg of Margaret Truman's piano breaks through the floor of her sitting room and pokes through the ceiling of the Family Dining Room below.
+ 25   72.73s  Later, the President's bathtub starts sinking into the floor.
+ 26   76.36s  Engineers' verdict: the second floor is unsafe.
+ 27   79.27s  In November 1948, the Trumans move across the street to Blair House.
+ 28   83.51s  Then workers remove everything inside the outer stone walls.
+ 29   86.84s  Everything.
+ 30   87.83s  For a while, the White House is a shell with a steel skeleton.
+ 31   91.82s  Oh, and while the house is empty, somebody quietly adds a secret bomb shelter.
+ 32   96.67s  Cost: 881,000 dollars, from a separate presidential fund.
+ 33  100.99s  The Trumans move back on March 27th, 1952.
+ 34  104.39s  Cost: 5.7 million dollars.
+ 35  106.88s  The number of rooms nearly doubles, to 132.
+ 36  109.35s  Damage Meter: nine.
+ 37  110.82s  Piano: fine, actually.
+ 38  112.47s  Disaster number 8: The Joyride
+ 39  116.45s  February 17th, 1974.
+ 40  118.69s  Just after midnight.
+ 41  120.29s  Army Private First Class Robert Preston takes a Bell UH-1 Huey helicopter from Fort Meade, Maryland.
+ 42  126.58s  Without asking.
+ 43  127.76s  At 12:56, an air traffic controller spots it on radar.
+ 44  131.79s  Preston touches down at a trailer park in Maryland.
+ 45  134.66s  Then he heads for Washington.
+ 46  136.79s  As he approaches the South Lawn, the Secret Service watch commander orders his agents to fire.
+ 47  141.83s  They fire more than 300 rounds.
+ 48  144.00s  The helicopter lands.
+ 49  145.48s  Preston is hit five times, but his wounds are superficial.
+ 50  149.11s  President Nixon and his family are out of town.
+ 51  151.74s  Preston pleads guilty and leaves the Army with a general discharge.
+ 52  155.57s  Damage Meter: two.
+ 53  157.14s  Lawn: needs reseeding.

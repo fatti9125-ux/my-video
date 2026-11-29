@@ -1,47 +1,47 @@
-  0     0.00s  Disaster number 3: The Cheese
-  1     2.01s  A New York dairy farmer named Thomas Meacham gives Jackson a wheel of cheese.
-  2     6.58s  It weighs 1,400 pounds.
-  3     8.38s  It sits in the White House for over a year.
-  4    10.66s  Ripening.
-  5    11.43s  On George Washington's birthday in 1837, Jackson invites the public to eat it.
-  6    16.15s  About ten thousand people show up.
-  7    18.40s  They finish it in two hours.
-  8    20.54s  The smell does not leave in two hours.
-  9    22.88s  A newspaper says the odour was "so strong as to overpower a number of dandies and lackadaisical ladies."
- 10    28.35s  The next President, Martin Van Buren, has his staff air out the carpets, take down the curtains, and whitewash the walls.
- 11    34.97s  Then he bans food at receptions.
- 12    37.30s  Damage Meter: four.
- 13    38.76s  Smell Meter: off the chart.
- 14    40.96s  Disaster number 4: The Goats
- 15    43.36s  The 1860s.
- 16    45.58s  Abraham Lincoln's son Tad has two goats, Nanny and Nanko.
- 17    49.64s  They live on the grounds.
- 18    50.99s  Mostly.
- 19    51.46s  Tad is not a calm child.
- 20    53.68s  He harnesses a goat to a chair and drives it through the East Room, scattering a group of visitors from Boston.
- 21    59.42s  Shouting, "Get out of the way there!"
- 22    61.76s  In 1863, Lincoln sends a telegram reporting that Nanny was found on Tad's bed, "chewing her little cud."
- 23    68.14s  The gardener complains she's eating the flowers.
- 24    70.55s  Then Nanny goes missing.
- 25    72.62s  Lincoln writes, sadly, "poor 'Nanny Goat,' is lost."
- 26    75.84s  In 1864, another telegram: "Tell Tad the goats and father are very well — especially the goats."
- 27    82.48s  Damage Meter: one.
- 28    84.80s  Flowerbeds: zero survivors.
- 29    86.22s  Disaster number 5: The Roosevelt Renovation
- 30    88.61s  The year is 1902.
- 31    90.92s  Theodore Roosevelt has six children and the office is inside the family's house.
- 32    95.29s  Something has to go.
- 33    97.01s  That something is the glass conservatories, the greenhouses, which are torn down.
- 34   101.38s  In their place, a new office building.
- 35   103.45s  It's described as "temporary."
- 36   105.28s  Today, it's called the West Wing.
- 37   107.31s  It is still there.
- 38   108.21s  It is still, technically, the temporary one.
- 39   111.35s  Meanwhile, the children.
- 40   113.10s  When Archie Roosevelt is stuck in bed with measles, his brothers Quentin and Kermit decide to cheer him up.
- 41   119.68s  With Algonquin.
- 42   121.25s  Their pony.
- 43   122.17s  They take Algonquin upstairs.
- 44   124.11s  In the elevator.
- 45   125.88s  Damage Meter: two.
- 46   127.56s  Elevator: traumatised.
+  0    0.00s  Disaster number 3: The Cheese
+  1    4.01s  A New York dairy farmer named Thomas Meacham gives Jackson a wheel of cheese.
+  2    8.58s  It weighs 1,400 pounds.
+  3   10.38s  It sits in the White House for over a year.
+  4   12.66s  Ripening.
+  5   13.43s  On George Washington's birthday in 1837, Jackson invites the public to eat it.
+  6   18.15s  About ten thousand people show up.
+  7   20.40s  They finish it in two hours.
+  8   22.54s  The smell does not leave in two hours.
+  9   24.88s  A newspaper says the odour was "so strong as to overpower a number of dandies and lackadaisical ladies."
+ 10   30.35s  The next President, Martin Van Buren, has his staff air out the carpets, take down the curtains, and whitewash the walls.
+ 11   36.97s  Then he bans food at receptions.
+ 12   39.30s  Damage Meter: four.
+ 13   40.76s  Smell Meter: off the chart.
+ 14   42.96s  Disaster number 4: The Goats
+ 15   47.36s  The 1860s.
+ 16   49.58s  Abraham Lincoln's son Tad has two goats, Nanny and Nanko.
+ 17   53.64s  They live on the grounds.
+ 18   54.99s  Mostly.
+ 19   55.46s  Tad is not a calm child.
+ 20   57.68s  He harnesses a goat to a chair and drives it through the East Room, scattering a group of visitors from Boston.
+ 21   63.42s  Shouting, "Get out of the way there!"
+ 22   65.76s  In 1863, Lincoln sends a telegram reporting that Nanny was found on Tad's bed, "chewing her little cud."
+ 23   72.14s  The gardener complains she's eating the flowers.
+ 24   74.55s  Then Nanny goes missing.
+ 25   76.62s  Lincoln writes, sadly, "poor 'Nanny Goat,' is lost."
+ 26   79.84s  In 1864, another telegram: "Tell Tad the goats and father are very well — especially the goats."
+ 27   86.48s  Damage Meter: one.
+ 28   88.80s  Flowerbeds: zero survivors.
+ 29   90.22s  Disaster number 5: The Roosevelt Renovation
+ 30   94.61s  The year is 1902.
+ 31   96.92s  Theodore Roosevelt has six children and the office is inside the family's house.
+ 32  101.29s  Something has to go.
+ 33  103.01s  That something is the glass conservatories, the greenhouses, which are torn down.
+ 34  107.38s  In their place, a new office building.
+ 35  109.45s  It's described as "temporary."
+ 36  111.28s  Today, it's called the West Wing.
+ 37  113.31s  It is still there.
+ 38  114.21s  It is still, technically, the temporary one.
+ 39  117.35s  Meanwhile, the children.
+ 40  119.10s  When Archie Roosevelt is stuck in bed with measles, his brothers Quentin and Kermit decide to cheer him up.
+ 41  125.68s  With Algonquin.
+ 42  127.25s  Their pony.
+ 43  128.17s  They take Algonquin upstairs.
+ 44  130.11s  In the elevator.
+ 45  131.88s  Damage Meter: two.
+ 46  133.56s  Elevator: traumatised.

@@ -63,6 +63,20 @@ export const Plate: React.FC<{ n: BgName; grade?: "night" | "dusk" | "warm" | "s
   );
 };
 
+/**
+ * FOREGROUND MATTE from the plate itself: the same plate (same n/zoom/ox/oy/grade/flip as the shot's Plate) drawn
+ * again AFTER the characters, clipped to `clip` (SVG polygon points in frame px). Use it to seat characters in
+ * the room's OWN chairs at the room's OWN table (the table edge / chair backs in front of them), to stand them
+ * behind a hedge, railing or desk, or to put someone in a doorway. Never add a second table or chair from a
+ * sheet pose on top of a painted one.
+ */
+export const PlateFG: React.FC<React.ComponentProps<typeof Plate> & { clip: string; id: string }> = ({ clip, id, ...pl }) => (
+  <g>
+    <defs><clipPath id={`pfg-${id}`}><polygon points={clip} /></clipPath></defs>
+    <g clipPath={`url(#pfg-${id})`}><Plate {...pl} /></g>
+  </g>
+);
+
 /** A part cut from a pack sheet: `k` = sheet key (e.g. "wh_props_1814"), `p` = part number. Feet/bottom at x,y. */
 export const P: React.FC<{ k: string; p: number; x: number; y: number; h: number; flip?: boolean; at?: number; until?: number; enter?: { from: "left" | "right" | "bottom" | "top"; frames: number; dist?: number }; stress?: boolean; shake?: number; drop?: { frames: number; height: number }; children?: React.ReactNode }> = ({ k, p, ...rest }) => <V c={k} p={p} {...rest} />;
 
@@ -172,17 +186,52 @@ export const Stink: React.FC<{ x: number; y: number; s?: number; at?: number; n?
 };
 
 /** Wind / rain streaks across the frame (the 1814 storm). */
-export const Storm: React.FC<{ at?: number; dir?: number; rain?: boolean; strength?: number }> = ({ at = 0, dir = 1, rain = true, strength = 1 }) => {
+const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+/**
+ * Proper rain (animated on 1s): three depth layers of slanted streaks (far: many, thin, short, faint, slow;
+ * near: few, thick, long, fast), each drop falling continuously with wind slant `dir`, plus splash rings popping
+ * on the ground band (`groundY`..1080) and a cool wet grade. Draw it OVER the characters so they stand in it.
+ */
+export const Rain: React.FC<{ at?: number; dir?: number; heavy?: number; groundY?: number; splash?: boolean }> = ({ at = 0, dir = 1, heavy = 1, groundY = 820, splash = true }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const lf = f - at;
+  const layers = [
+    { n: 150, len: 34, w: 1.6, sp: 46, op: 0.34, col: "#b9c6d8" },
+    { n: 90, len: 58, w: 2.4, sp: 70, op: 0.48, col: "#d6dfeb" },
+    { n: 34, len: 96, w: 3.6, sp: 104, op: 0.6, col: "#eef3fa" },
+  ];
+  const slant = 0.32 * dir;
+  return (
+    <g>
+      <rect width={1920} height={1080} fill="#1c2a44" opacity={0.16} />
+      {layers.map((L, li) => Array.from({ length: Math.round(L.n * heavy) }, (_, i) => {
+        const span = 1080 + 260;
+        const y = ((rnd(i, li) * span + lf * L.sp) % span) - 130;
+        const x = rnd(i, li + 7) * 2300 - 190 - (y + 130) * slant;
+        return <line key={`r${li}-${i}`} x1={x} y1={y} x2={x - L.len * slant} y2={y + L.len} stroke={L.col} strokeWidth={L.w} strokeLinecap="round" opacity={L.op} />;
+      }))}
+      {splash && Array.from({ length: Math.round(26 * heavy) }, (_, i) => {
+        const per = 9 + Math.floor(rnd(i, 3) * 6);
+        const ph = (lf + Math.floor(rnd(i, 4) * per)) % per;
+        const cyc = Math.floor((lf + Math.floor(rnd(i, 4) * per)) / per);
+        const x = rnd(i * 13 + cyc, 5) * 1920;
+        const y = groundY + rnd(i * 7 + cyc, 6) * (1080 - groundY);
+        const k = ph / per, r = 6 + k * 22 * (0.6 + (y - groundY) / 600);
+        return <ellipse key={`s${i}`} cx={x} cy={y} rx={r} ry={r * 0.3} fill="none" stroke="#e6edf6" strokeWidth={2} opacity={0.55 * (1 - k)} />;
+      })}
+    </g>
+  );
+};
+
+export const Storm: React.FC<{ at?: number; dir?: number; rain?: boolean; strength?: number; groundY?: number }> = ({ at = 0, dir = 1, rain = true, strength = 1, groundY }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const lf = f - at;
   return (
     <g>
-      {rain && Array.from({ length: 70 }, (_, i) => {
-        const x0 = ((i * 137) % 2100) - 90 + ((lf * 38 * dir) % 160);
-        const y0 = ((i * 91 + lf * 55) % 1200) - 60;
-        return <line key={i} x1={x0} y1={y0} x2={x0 + 26 * dir} y2={y0 + 60} stroke="#cfd8e6" strokeWidth={3} opacity={0.55} />;
-      })}
+      {rain && <Rain at={at} dir={dir} heavy={strength} groundY={groundY} />}
       {Array.from({ length: 6 }, (_, i) => {
         const yy = 180 + i * 140;
         const xx = (((lf * 60 * strength + i * 410) % 2600) - 340) * dir + (dir < 0 ? 1920 : 0);

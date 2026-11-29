@@ -27,6 +27,9 @@ import { WHKitTest } from "./WHD/KitTest";
 import { WH1_DURATION, WhiteHouse1 } from "./WHD/WH1";
 import { WH2_DURATION, WhiteHouse2 } from "./WHD/WH2";
 import { WH_FIRST_DURATION, WhiteHouseFirst } from "./WHD/First";
+import { WH3_DURATION, WhiteHouse3 } from "./WHD/WH3";
+import { WH4_DURATION, WhiteHouse4 } from "./WHD/WH4";
+import { WH_FULL_DURATION, WhiteHouseFull } from "./WHD/Full";
 import { VP2_DURATION, VicePresidents2 } from "./VP/VP2";
 
 export const RemotionRoot: React.FC = () => (
@@ -48,6 +51,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WhiteHouse1" component={WhiteHouse1} durationInFrames={WH1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouse2" component={WhiteHouse2} durationInFrames={WH2_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouseFirst" component={WhiteHouseFirst} durationInFrames={WH_FIRST_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="WhiteHouse3" component={WhiteHouse3} durationInFrames={WH3_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="WhiteHouse4" component={WhiteHouse4} durationInFrames={WH4_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="WhiteHouseFull" component={WhiteHouseFull} durationInFrames={WH_FULL_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VicePresidents1" component={VicePresidents1} durationInFrames={VP1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VicePresidents1-BG" component={VP1_BG} durationInFrames={VP1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VicePresidents1-FX" component={VP1_FX} durationInFrames={VP1_DURATION} fps={30} width={1920} height={1080} />
