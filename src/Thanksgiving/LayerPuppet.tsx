@@ -50,7 +50,7 @@ export const mouthAt = (f: number, env: number[], offset: number) => {
   for (let j = 0; j < len; j++) sum += env[Math.floor(((start + j) / 30 + offset) * 100)] ?? 0;
   const loud = sum / len >= 3;
   const open = loud && k % 2 === 0;
-  return { open, accent: open && f === start, loud };
+  return { open, accent: open && f === start, loud, level: sum / len };
 };
 
 export type PuppetProps = {

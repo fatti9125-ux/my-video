@@ -8,6 +8,8 @@ import VO from "./vo.json";
 import ARCHIVES from "./archives.json";
 import VPMETA from "./vp_sprites.json";
 import VPRIG from "../VP/vprig.json";
+import QBEAK from "./quill_beak.json";
+import HDM from "./hd_manifest.json";
 
 /**
  * Toolkit for the pose-swap character pack (public/tg2), built to references/style-bible.md.
@@ -48,7 +50,17 @@ const AutoSfx: React.FC<{ at: number; name: string; vol: number }> = ({ at, name
  * pose/expression/blink PNG arrived (characters flickering or missing). Remount per href (key={href}).
  */
 const LOADED = new Set<string>();
-export const SImg: React.FC<React.SVGProps<SVGImageElement> & { href: string; also?: string[] }> = ({ href, also = [], ...rest }) => {
+/** 2x crisp copies of character art (scripts/hd_chars.sh): same drawing box, sharper pixels for 4K. */
+const HD = new Set<string>(HDM as string[]);
+const hdUrl = (u: string) => {
+  const i = u.indexOf("/tg2/");
+  if (i < 0) return u;
+  const rel = u.slice(i + 5);
+  return HD.has(rel) ? `${u.slice(0, i)}/tg2/hd/${rel}` : u;
+};
+export const SImg: React.FC<React.SVGProps<SVGImageElement> & { href: string; also?: string[] }> = ({ href: href0, also: also0 = [], ...rest }) => {
+  const href = hdUrl(href0);
+  const also = also0.map(hdUrl);
   useState(() => {
     const need = [href, ...also].filter((u) => !LOADED.has(u));
     if (!need.length || typeof window === "undefined") return null;
@@ -153,18 +165,53 @@ export const Spr: React.FC<SprProps> = ({ s, x, y, h, flip, at = 0, until, enter
   );
 };
 
-/** Quill: closed beak by default (Flappy rule); `talk` = lip-sync to the VO in 3-5-frame holds. */
-export const Quill: React.FC<Omit<SprProps, "s"> & { pose: string; talk?: boolean; blinkHold?: boolean }> = ({ pose, talk, blinkHold, ...p }) => {
+type BeakGeo = { cx: number; ty: number; hw: number; L: number; tilt: number; sw: number; fill: string; ink: string; cream: string; ywide: number };
+/**
+ * Quill's beak as a vector drawing over the HD beakless pose (<pose>__nobeak, built by scripts/quill_hd.py), in the
+ * pose's own 512-unit space: crisp at any size, no pasted edges. open 0 = closed beak (the pose's own shape),
+ * 0..1 = jaw drops, mouth (dark red + tongue) and lower jaw show under the upper mandible.
+ */
+export const QuillBeak: React.FC<{ g: BeakGeo; open: number; id: string }> = ({ g, open, id }) => {
+  const W = g.hw + g.sw * 0.5, Lp = g.L + g.sw * 0.35, sw = g.sw;
+  const arch = -W * 0.32;
+  const closed = `M ${-W * 0.94} 0 Q 0 ${arch} ${W * 0.94} 0 C ${W * 1.06} ${Lp * 0.32} ${W * 0.62} ${Lp * 0.7} ${W * 0.04} ${Lp} C ${-W * 0.5} ${Lp * 0.74} ${-W * 1.06} ${Lp * 0.36} ${-W * 0.94} 0 Z`;
+  const tf = `translate(${g.cx} ${g.ty}) rotate(${-g.tilt})`;
+  if (open <= 0.01) return <g transform={tf}><path d={closed} fill={g.fill} stroke={g.ink} strokeWidth={sw} strokeLinejoin="round" /></g>;
+  const jb = Lp * (0.98 + 0.42 * open);              // bottom of the lower jaw
+  const mt = Lp * 0.3;                                // mouth corners
+  const mouth = `M ${-W * 0.9} ${mt} C ${-W * 1.02} ${Lp * 0.78} ${-W * 0.62} ${jb} 0 ${jb} C ${W * 0.62} ${jb} ${W * 1.02} ${Lp * 0.78} ${W * 0.9} ${mt} Z`;
+  const um = Lp * (0.66 - 0.06 * open);               // upper-mandible tip (shorter as the beak opens)
+  const upper = `M ${-W * 0.94} 0 Q 0 ${arch} ${W * 0.94} 0 C ${W * 1.04} ${um * 0.42} ${W * 0.72} ${um * 0.78} ${W * 0.05} ${um} C ${-W * 0.62} ${um * 0.8} ${-W * 1.04} ${um * 0.44} ${-W * 0.94} 0 Z`;
+  const jh = (jb - mt) * 0.36;                        // lower-jaw band height
+  return (
+    <g transform={tf}>
+      <defs><clipPath id={`qb-${id}`}><path d={mouth} /></clipPath></defs>
+      <path d={mouth} fill="#7e2630" />
+      <g clipPath={`url(#qb-${id})`}>
+        <ellipse cx={W * 0.05} cy={jb - jh * 0.95} rx={W * 0.58} ry={jh * 0.75} fill="#d8707a" />
+        <path d={`M ${-W * 1.2} ${jb - jh} Q 0 ${jb - jh * 0.35} ${W * 1.2} ${jb - jh} L ${W * 1.2} ${jb + 5} L ${-W * 1.2} ${jb + 5} Z`} fill={g.fill} stroke={g.ink} strokeWidth={sw * 0.8} />
+      </g>
+      <path d={mouth} fill="none" stroke={g.ink} strokeWidth={sw} strokeLinejoin="round" />
+      <path d={upper} fill={g.fill} stroke={g.ink} strokeWidth={sw} strokeLinejoin="round" />
+    </g>
+  );
+};
+
+/** Quill: closed beak by default (Flappy rule); `talk` = lip-sync to the VO in 3-5-frame holds (vector beak). */
+export const Quill: React.FC<Omit<SprProps, "s"> & { pose: string; talk?: boolean; blinkHold?: boolean }> = ({ pose, talk, blinkHold, children, ...p }) => {
   const f = useCurrentFrame();
   const { offset, env } = useShot();
-  const talkable = ["speaking_facing_right", "deadpan_wings_folded", "nervous_side_glance", "scoreboard_facing_left", "pardon_plea"].includes(pose);
-  let key = `Poses/quill/${pose}`;
-  if (talkable) {
-    const m = mouthAt(f, env ?? ENV, offset);
-    key = `Poses/quill/${pose}__${talk && m.open ? "open" : "closed"}`;
-    if (blinkHold && !(talk && m.loud) && f % 70 >= 64) key = "Poses/quill/blink";
-  }
-  return <Spr s={key} stress={talk} {...p} />;
+  const g = (QBEAK as unknown as Record<string, BeakGeo>)[pose];
+  if (!g) return <Spr s={`Poses/quill/${pose}`} stress={talk} {...p}>{children}</Spr>;
+  const m = mouthAt(f, env ?? ENV, offset);
+  if (blinkHold && !(talk && m.loud) && f % 70 >= 64) return <Spr s="Poses/quill/blink" stress={talk} {...p}>{children}</Spr>;
+  const open = talk && m.open ? Math.min(1, Math.max(0.55, 0.55 + (m.level - 3) / 8)) : 0;
+  return (
+    <Spr s={`Poses/quill/${pose}__nobeak`} stress={talk} {...p}>
+      <QuillBeak g={g} open={open} id={`${pose}-${Math.round(p.x)}-${Math.round(p.y)}`} />
+      {children}
+    </Spr>
+  );
 };
 
 /** Shot camera: ambient push (from→to over dur) + optional emphasis punch-in (4-12 f, eased). */

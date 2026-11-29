@@ -25,6 +25,7 @@ import { VP_FULL_DURATION, VicePresidentsFull } from "./VP/Full";
 import { PILOT_DURATION, VPPilot } from "./VP/Pilot";
 import { WHKitTest } from "./WHD/KitTest";
 import { WALK_PAGES, WalkTest as WHWalkTest } from "./WHD/WalkTest";
+import { QuillBeakTest } from "./WHD/QuillBeakTest";
 import { WH1_DURATION, WhiteHouse1 } from "./WHD/WH1";
 import { WH2_DURATION, WhiteHouse2 } from "./WHD/WH2";
 import { WH_FIRST_DURATION, WhiteHouseFirst } from "./WHD/First";
@@ -50,6 +51,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="VPPilot" component={VPPilot} durationInFrames={PILOT_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WHKitTest" component={WHKitTest} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="WHWalkTest" component={WHWalkTest} durationInFrames={32 * WALK_PAGES} fps={30} width={1920} height={1080} />
+    <Composition id="QuillBeakTest" component={QuillBeakTest} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouse1" component={WhiteHouse1} durationInFrames={WH1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouse2" component={WhiteHouse2} durationInFrames={WH2_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouseFirst" component={WhiteHouseFirst} durationInFrames={WH_FIRST_DURATION} fps={30} width={1920} height={1080} />
