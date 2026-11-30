@@ -383,7 +383,7 @@ export const SHOTS: Shot[] = [
     const sy = t(wd(22, "says")), hb = t(wd(22, "habit")), on = t(wd(22, "only"));
     const CH = sc(760, 802);
     return (<>
-      <CamK dur={dur} keys={[{ at: 0, z: 1.0 }, { at: t(wd(22, "commissioner")), z: 1.6, x: 450, y: 470, f: 10 }, { at: t(wd(22, "beams")), z: 1.25, x: 1000, y: 420, f: 10, ease: "inOut" }, { at: hb, z: 1.5, x: 1150, y: 330, f: 4 }, { at: on + R, z: 1.7, x: 450, y: 450, f: 5 }]}
+      <CamK dur={dur} keys={[{ at: 0, z: 1.0 }, { at: t(wd(22, "commissioner")), z: 1.6, x: 450, y: 470, f: 10 }, { at: t(wd(22, "beams")), z: 1.25, x: 1000, y: 420, f: 10, ease: "inOut" }, { at: hb, z: 1.35, x: 1000, y: 360, f: 4 }, { at: on + R, z: 1.7, x: 450, y: 450, f: 5 }]}
         shake={[[hb, 10, 8]]}><Svg bg={<BlueRoom crackAt={-100} sag={36} />}>
         <Debris x={1150} y={240} at={hb} n={8} s={1.3} floor={900} />
         <Steps s={[
@@ -391,7 +391,7 @@ export const SHOTS: Shot[] = [
           [sy, <V c="wh_commissioner" p={6} x={580} y={1060} h={CH(841)} stress />],
           [on + R, <V c="wh_commissioner" p={9} x={600} y={1060} h={CH(801)} />],
         ]} />
-        <Bubble x={1270} y={300} w={860} text="...FROM FORCE OF HABIT ONLY." at={t(wd(22, "beams"))} tail={[700, 470]} size={52} />
+        <Steps s={[[0, <Bubble x={1270} y={300} w={860} text="...FROM FORCE OF HABIT ONLY." at={t(wd(22, "beams"))} tail={[700, 470]} size={52} />], [on + R, <></>]]} />
       </Svg></CamK>
       <Cap text="Commissioner of Public Buildings" pos="top" size={58} at={t(wd(22, "commissioner"))} until={sy} />
     </>);
@@ -521,7 +521,7 @@ export const SHOTS: Shot[] = [
   }, sfx: [[sfxAt(31, wd(31, "adds")), "clang", 0.15]] },
   // 32 Cost: 881,000 dollars, from a separate presidential fund.
   { a: ln(32), el: (t, dur) => (
-    <CamK dur={dur} keys={[{ at: 0, z: 1.0 }, { at: t(wd(32, "881000")), z: 1.45, x: 560, y: 340, f: 6 }, { at: t(wd(32, "separate")), z: 1.45, x: 1290, y: 330, f: 10, ease: "inOut" }, { at: t(wd(32, "fund")), z: 1.0, f: 16, ease: "inOut" }]}><Svg bg={<Plate n="gutted" {...GUT_FLOOR} />}>
+    <CamK dur={dur} keys={[{ at: 0, z: 1.0 }, { at: t(wd(32, "881000")), z: 1.3, x: 600, y: 470, f: 6 }, { at: t(wd(32, "separate")), z: 1.3, x: 1290, y: 470, f: 10, ease: "inOut" }, { at: t(wd(32, "fund")), z: 1.0, f: 16, ease: "inOut" }]}><Svg bg={<Plate n="gutted" {...GUT_FLOOR} />}>
       <Hatch x={1180} y={990} w={330} openAt={-100} />
       <PostSign x={1520} y={1000} lines={["SECRET", "BOMB SHELTER"]} at={-100} w={470} size={50} post={230} />
       <Rig c="vp_wh_sil_modern" pose="7" x={820} y={1010} h={SNEAK_H} />

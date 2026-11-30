@@ -492,12 +492,12 @@ export const SHOTS: Shot[] = [
         [eat, <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(t(wd(27, "dinner")), 1.7, FEAST_R[0], FEAST_R[1], 6), K(ft + R, 1.7, FEAST_L[0], FEAST_L[1], 4), K(of, 1.6, 960, 640, 6)]}>
           <Feast grade="night" id="l27" chewFrom={eat} toast={ft} eaten={of} />
         </CamK>],
-        [burn, <CamK dur={dur} keys={[K(0, 1.0, 960, 480), K(burn + 2, 1.4, 1000, 420, 5)]} shake={[[burn + 2, 10, 10]]}><Svg bg={<Plate n="burning" />}>
+        [burn, <CamK dur={dur} keys={[K(0, 1.0, 960, 480), K(burn + 2, 1.3, 960, 560, 5)]} shake={[[burn + 2, 10, 10]]}><Svg bg={<Plate n="burning" />}>
           <Flames x={620} y={415} s={0.9} at={burn} seed={1} />
           <Flames x={1000} y={405} s={1.1} at={burn + 3} seed={3} />
           <Flames x={1380} y={415} s={0.85} at={burn + 6} seed={5} />
           <Smoke x={1000} y={330} s={1.2} at={burn} />
-          <Walker c="vp_wh_redcoat" pose={7} x={1700} y={1050} h={450} flip walk={-1} walkFrom={burn - 10} />
+          <Walker c="vp_wh_redcoat" pose={7} x={1560} y={1050} h={450} flip walk={-1} walkFrom={burn - 10} />
         </Svg></CamK>],
       ]} />
       <Cap text="Dinner for 40" at={t(wd(27, "forty"))} until={burn} />

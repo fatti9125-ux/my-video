@@ -188,6 +188,13 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
      rate-limits hard: one file per call, 20 s apart) + procedural ones (`scripts/synth_sfx.py`: cracks, impacts, crash,
      boom, tornado, gust, sizzle, crumble, engine, siren, clang, piano crash, applause, stampede, fire/night/rain/crowd
      beds, and fallbacks for every recorded name so a render never 404s). Levels: beds 0.08-0.22, big hits 0.4-0.6.
+   - **Check every close-up against everything in the shot, not just the face it targets.** A punch-in on an impact
+     can crop a DIFFERENT character's face at the frame edge (torch soldier at the burning house, the commissioner during
+     the debris punch) or leave a silhouette's head as a blob on the bottom edge. Rule: at every key, each visible
+     character's face is fully in or fully out; a speech bubble the close-up would cut is hidden (`Steps` swap to `<></>`)
+     before the reaction close-up. Catch it with a 1 fps contact sheet of the finished film, not only per-key stills.
+   - **Whole-film audio runs out of disk with hundreds of sfx** (Remotion writes a full-length temp wav per asset):
+     `out/whfull/render.mjs` renders audio in 3000-frame slices (sample-exact at 30 fps/48 kHz) and concats them.
 
 ## Attachment rule: nothing floats (every character, body part and prop)
 
