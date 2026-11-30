@@ -268,7 +268,7 @@ export const SHOTS: Shot[] = [
   // 15 Water: briefly lukewarm.
   { a: ln(15), el: (t, dur) => (
     // the thermometer on "briefly", then Quill's deadpan face after "lukewarm"
-    <StudioK dur={dur} zoom={1.5} ox={1630} oy={900} keys={[k(0, 1.0), k(t(wd(15, "briefly")) - 2, 1.8, 1500, 420, 8), k(t(wd(15, "lukewarm")) + 9, 1.6, 640, 670, 5)]}>
+    <StudioK dur={dur} zoom={1.5} ox={1630} oy={900} keys={[k(0, 1.0), k(t(wd(15, "briefly")) - 2, 1.8, 1500, 330, 8), k(t(wd(15, "lukewarm")) + 9, 1.6, 640, 670, 5)]}>
       <Quill pose="deadpan_wings_folded" x={640} y={1050} h={620} talk />
       <WaterTherm x={1630} y={528} s={0.95} warmAt={t(wd(15, "briefly"))} coolAt={t(wd(15, "lukewarm")) + 18} />
       <Tag2 x={1630} y={130} text="LUKEWARM" at={t(wd(15, "lukewarm"))} size={70} rot={-5} />

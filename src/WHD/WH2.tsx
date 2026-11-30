@@ -392,7 +392,7 @@ export const SHOTS: Shot[] = [
     // the bed: wide, then close on Nanny's chewing face ("chewing")
     return (<>
       <Steps s={[
-        [0, <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(22, "lincoln")), 1.4, 980, 600, 14, "inOut")]}><Svg bg={LINCOLN_DESK}>
+        [0, <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(22, "lincoln")), 1.35, 980, 560, 14, "inOut")]}><Svg bg={LINCOLN_DESK}>
           <LincolnAtDesk />
         </Svg></CamK>],
         [tg, <CamK dur={dur} keys={[k(0, 1.0), k(rp - 2, 1.4, 820, 440, 10, "inOut"), k(fd, 1.4, 820, 560, 10, "inOut")]}>
@@ -438,7 +438,7 @@ export const SHOTS: Shot[] = [
     // onto the words as they write on ("poor") -> settle back for the signature ("lost")
     return (
       <Steps s={[
-        [0, <CamK dur={dur} keys={[k(0, 1.4, 980, 600)]}><Svg bg={LINCOLN_DESK}>
+        [0, <CamK dur={dur} keys={[k(0, 1.35, 980, 560)]}><Svg bg={LINCOLN_DESK}>
           <LincolnAtDesk until={t(wd(25, "sadly"))} />
         </Svg></CamK>],
         [sd, <CamK dur={dur} keys={[k(0, 1.0), k(sd + 1, 1.35, 960, 400, 12, "inOut")]}><Svg bg={<Plate n="elevatorHall" zoom={2.0} ox={1560} oy={500} grade="warm" />}>
@@ -563,7 +563,7 @@ export const SHOTS: Shot[] = [
   // 34 In their place, a new office building.
   // camera (reveal): open on TR's proud grin -> pull back to reveal the new office building ("new") -> drift onto it ("building")
   { a: ln(34), el: (t, dur) => (
-    <CamK dur={dur} keys={[k(0, 1.7, 1540, 620), k(t(wd(34, "new")), 1.0, 960, 540, 22, "inOut"), k(t(wd(34, "building")), 1.15, 720, 480, 18, "inOut")]}>
+    <CamK dur={dur} keys={[k(0, 1.7, 1540, 620), k(t(wd(34, "new")), 1.0, 960, 540, 22, "inOut"), k(t(wd(34, "building")), 1.1, 900, 500, 18, "inOut")]}>
       <Svg bg={<Plate n="westWing1902" />}>
         <V c="wh_theodore_roosevelt" p={8} x={1600} y={1040} h={560} />
       </Svg>
@@ -572,7 +572,7 @@ export const SHOTS: Shot[] = [
   // 35 It's described as "temporary."
   // camera: push on TR's face ("described") -> whip to the TEMPORARY sign ("temporary")
   { a: ln(35), el: (t, dur) => (
-    <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(35, "described")), 1.35, 760, 520, 10), k(t(wd(35, "temporary")) - 1, 1.65, 1060, 760, 4)]} shake={[[t(wd(35, "temporary")) + 3, 6, 6]]}>
+    <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(35, "described")), 1.35, 760, 520, 10), k(t(wd(35, "temporary")) - 1, 1.45, 1000, 680, 4)]} shake={[[t(wd(35, "temporary")) + 3, 6, 6]]}>
       <Svg bg={<Plate n="westWing1902" zoom={1.4} ox={700} oy={900} />}>
         <V c="wh_theodore_roosevelt" p={6} x={960} y={1040} h={660} />
       </Svg>
@@ -624,7 +624,7 @@ export const SHOTS: Shot[] = [
           <PlateFG n="sickroom" zoom={AR_Z} ox={AR_OX} oy={AR_OY} id="archiebed" clip={AR.poly(BED_FG)} />
         </Svg></CamK>],
         [hi, <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(40, "quentin")) - 2, 1.6, 680, 680, 6), k(t(wd(40, "kermit")) - 1, 1.6, 1245, 600, 4), k(dc, 1.3, 960, 640, 8),
-          k(t(wd(40, "cheer")), 1.7, 1245, 600, 6)]}><Svg bg={<Plate n="elevatorHall" zoom={1.3} ox={1100} oy={760} />}>
+          k(t(wd(40, "cheer")), 1.8, 1380, 600, 6)]}><Svg bg={<Plate n="elevatorHall" zoom={1.3} ox={1100} oy={760} />}>
           <Swap t={dc} a={<Act c="wh_quentin" x={700} y={1020} h={540} e={0} />} b={<V c="wh_quentin" p={8} x={700} y={1020} h={560} />} />
           <Swap t={dc + R} a={<Act c="wh_kermit" x={1250} y={1020} h={620} e={0} />} b={<Swap t={t(wd(40, "cheer"))} a={<V c="wh_kermit" p={8} x={1250} y={1020} h={620} />} b={<Act c="wh_kermit" x={1250} y={1020} h={620} e={5} />} />} />
         </Svg></CamK>],
@@ -688,7 +688,7 @@ export const SHOTS: Shot[] = [
     const tr = t(wd(46, "traumatised"));
     // camera: push on the shaking pony's face ("traumatised") -> slow creep closer while the stamp sits top-right
     return (<>
-      <CamK dur={dur} keys={[k(0, 1.0), k(tr - 2, 1.55, 620, 600, 6), k(tr + 24, 1.75, 640, 610, 50, "inOut")]} shake={[[tr, 8, 6]]}><Svg bg={ELEVATOR}>
+      <CamK dur={dur} keys={[k(0, 1.0), k(tr - 2, 1.55, 720, 600, 6), k(tr + 24, 1.75, 740, 610, 50, "inOut")]} shake={[[tr, 8, 6]]}><Svg bg={ELEVATOR}>
         <PonyInLift shake={4} />
         {CAGE_FG}
         <Tremble x={EL.x(200)} y={EL.y(560)} at={tr} s={1.2} />
