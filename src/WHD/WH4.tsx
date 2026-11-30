@@ -917,7 +917,7 @@ export const SHOTS: Shot[] = [
   // 84 So if the British ever come back... at least this time, there'll be room for everyone at dinner.
   { a: ln(84), el: (t, dur) => {
     const at = t(wd(84, "at")), rm = t(wd(84, "room"));
-    const diners = dinerRow([600, 650, 700, 778]);
+    const diners = dinerRow([653, 682, 716, 762]);
     const [qx, qy] = fz(diners[7].x, diners[7].y);
     return (
       <Steps s={[

@@ -3,11 +3,12 @@ import { Episode, epDuration, makeAlign, Shot, Steps, Svg, Swap } from "../Thank
 import { Cam, Cap, Card, Puff, QMarks, Quill, Speed, Stamp } from "../Thanksgiving3/Kit";
 import { Fling, Zzz } from "../VP/Pilot";
 import { Act, Bubble, DownArrow, INK, Sweat, USMap, V } from "../VP/VKit";
-import { DisasterCard, Flames, Meter, P, Plate, PlateFG, Smoke, Stink, Storm } from "./WKit";
+import { CamK, DisasterCard, Flames, Meter, P, Plate, PlateFG, Smoke, Stink, Storm } from "./WKit";
 import {
   BasementDoor, BigQ, Clock, Diner, Farmhouse, Fly, Half, Mob, MopBucket, PCut, Planks, PopG, Portrait, Quote, Screws, Shake, Sign, Sil,
   Sparkle, Steam, SideDoor, Tag2, Thumb, Tornado, WalkMob, Walker, Win, wspd,
 } from "./WH1Parts";
+import { dinerRow } from "./WH4Parts";
 import DATA from "./ep/wh1.json";
 
 /**
@@ -57,13 +58,8 @@ const tableBelow = (yw: number) => {
   const xl = 300 + (885 - yw) / 0.663, xr = 1920 - xl;
   return [[xl, yw], [xr, yw], [1620, 885], [1650, 1085], [270, 1085], [300, 885]].map(([x, y]) => fz(x, y).map((v) => v.toFixed(1)).join(",")).join(" ");
 };
-// diners in plate px: hips bottom-centre (sprite anchor), drawing height; left chairs C/E, right mirrored
-const DINERS = [
-  { x: 669, y: 700, h: 272, flip: false, seed: 3 },
-  { x: 1251, y: 700, h: 272, flip: true, seed: 6 },
-  { x: 555, y: 778, h: 340, flip: false, seed: 0 },
-  { x: 1365, y: 778, h: 340, flip: true, seed: 5 },
-];
+// diners in the room's own chairs (shared with the ending: WH4Parts.dinerRow), far to near
+const DINERS = dinerRow([682, 716, 762]);
 /** A dinner plate on the tablecloth (ink outline, inner ring), centre x,y, width w. */
 const DinnerPlate: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => (
   <g>
@@ -76,7 +72,7 @@ const Feast: React.FC<{ grade: "warm" | "night"; chewFrom: number; toast: number
   const pl = { n: "dining" as const, grade, zoom: FZ, ox: FOX, oy: FOY };
   return (
     <Svg bg={<Plate {...pl} />}>
-      {[[0, 1], [2, 3]].map((pair) => (
+      {[[0, 1], [2, 3], [4, 5]].map((pair) => (
         <React.Fragment key={pair[0]}>
           {/* each depth pair: the two diners, the table redrawn over their laps, then their own plates on the cloth */}
           {pair.map((i) => {
@@ -84,7 +80,7 @@ const Feast: React.FC<{ grade: "warm" | "night"; chewFrom: number; toast: number
             const [X, Y] = fz(d.x, d.y);
             return (
               <React.Fragment key={i}>
-                <Diner x={X} y={Y} h={d.h * FZ} flip={d.flip} chewFrom={chewFrom + i * 3} toast={i === 1 ? toast : i === 0 ? toast + R : 1e9} seed={d.seed} />
+                <Diner x={X} y={Y} h={d.h * FZ} flip={d.flip} chewFrom={chewFrom + i * 3} toast={i === 3 ? toast : i === 2 ? toast + R : 1e9} seed={d.seed} />
                 <PlateFG {...pl} id={`${id}-${i}`} clip={tableBelow(d.y - 50 * d.h / 609)} />
               </React.Fragment>
             );
@@ -518,17 +514,20 @@ export const SHOTS: Shot[] = [
   // 31 One British officer says it lifted two cannons and knocked him off his horse.
   { a: ln(31), el: (t, dur) => {
     const lf = t(wd(31, "lifted")), kn = t(wd(31, "knocked"));
+    // camera: wide on the cannons lifting -> push onto the officer's scared face + horse -> slam close-up on the fall
     return (
-      <Cam dur={dur} from={1.0} to={1.05} oy="55%">
+      <CamK dur={dur} keys={[{ at: 0, z: 1.0 }, { at: t(wd(31, "officer")), z: 1.55, x: 1390, y: 740, f: 10 }, { at: lf, z: 1.2, x: 700, y: 640, f: 10 }, { at: kn - 10, z: 1.75, x: 1390, y: 760, f: 8 },
+        { at: kn, z: 2.05, x: 1430, y: 880, f: 4 }, { at: kn + 26, z: 1.6, x: 1400, y: 820, f: 16, ease: "inOut" }]} shake={[[kn, 12, 16]]}>
         <Svg bg={<Plate n="storm" zoom={1.3} ox={960} oy={1000} />}>
           <Fly at={lf} frames={30} dx={160} dy={-520} rot={-50} cx={420} cy={900} ease="in"><V c="wh_gleig" p={5} x={420} y={980} h={170} /></Fly>
           <Fly at={lf + 8} frames={30} dx={220} dy={-480} rot={40} cx={720} cy={940} ease="in"><V c="wh_gleig" p={5} x={720} y={1010} h={150} /></Fly>
           <Swap t={kn} a={<V c="wh_gleig" p={8} x={1380} y={1040} h={480} />}
-            b={<><V c="wh_gleig" p={9} x={1440} y={1060} h={330} /><Puff x={1440} y={1060} at={kn + 1} /></>} />
+            b={<><Fly at={kn + 3} frames={20} dx={760} dy={-20} rot={0} cx={1380} cy={900} ease="in"><V c="wh_gleig" p="horse" x={1380} y={1040} h={292} /></Fly>
+              <V c="wh_gleig" p={9} x={1440} y={1060} h={330} /><Puff x={1440} y={1060} at={kn + 1} /></>} />
           <Speed x={1300} y={760} at={kn} frames={4} dir={-1} />
           <Storm groundY={880} />
         </Svg>
-      </Cam>
+      </CamK>
     );
   } },
   // 32 The National Weather Service says the debris killed more British soldiers than American guns did.

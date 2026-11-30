@@ -240,12 +240,20 @@ export const tableBelow = (yw: number) => {
   const xl = 300 + (885 - yw) / 0.663, xr = 1920 - xl;
   return [[xl, yw], [xr, yw], [1620, 885], [1650, 1085], [270, 1085], [300, 885]].map(([x, y]) => fz(x, y).map((v) => v.toFixed(1)).join(",")).join(" ");
 };
-/** Diners along the table's sides, far to near (plate px hips + drawing height); left row faces right. */
+/**
+ * Diners SEATED IN THE PLATE'S OWN CHAIRS (round 4: the old row put the hips ~90 px inside the table edge, so the
+ * redcoats read as standing on the tablecloth). `ys` = seat (hip) heights in plate px, far to near; measured
+ * chairs: 627 (7th from the front), 653, 682, 716, 762 (3rd). Hips sit on the chair cushion just left of the
+ * table's left edge (x = 300 + (885 - y) / 0.663), drawing height = 1.7 x that chair's back height, so the shako
+ * clears the chair back like a seated man; the right row mirrors (flipped, facing in). The tablecloth is redrawn
+ * over each lap (Feast: tableBelow), the cushion shows under the waist.
+ */
 export const dinerRow = (ys: number[]) => ys.flatMap((y, i) => {
-  const x = 669 - (y - 700) * 1.46, h = 272 + (y - 700) * 0.87;
-  return [{ x, y, h, flip: false, seed: i * 3 }, { x: 1920 - x, y, h, flip: true, seed: i * 3 + 5 }];
+  const hipX = 300 + (885 - y) / 0.663 - 14, h = 1.7 * (140 + (y - 762) * 0.51);
+  const off = 0.054 * h; // sprite anchor (drawing bottom-centre) sits right of the body centre (drumstick arm)
+  return [{ x: hipX + off, y, h, flip: false, seed: i * 3 }, { x: 1920 - hipX - off, y, h, flip: true, seed: i * 3 + 5 }];
 });
-export const FEAST4 = dinerRow([700, 778]);
+export const FEAST4 = dinerRow([682, 716, 762]);
 
 /**
  * The redcoats' dinner (Part 1, line 6 framing): seated at the room's own table, the plate's tablecloth redrawn over
