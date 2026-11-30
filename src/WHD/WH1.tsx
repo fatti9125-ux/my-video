@@ -254,7 +254,7 @@ export const SHOTS: Shot[] = [
     </>);
   }, sfx: [
     [Math.round((L10.burned - ln(10)) * 30) + 2, "boom", 0.3], [Math.round((L10.mobbed - ln(10)) * 30) + 2, "stampede", 0.22],
-    [Math.round((L10.cheesed - ln(10)) * 30) + 1, "thud", 0.3], [Math.round((L10.set - ln(10)) * 30) + 2, "whoosh", 0.2],
+    [Math.round((L10.cheesed - ln(10)) * 30) + 1, "thud", 0.3], [Math.round((L10.goated - ln(10)) * 30) + 2, "goats", 0.25], [Math.round((L10.set - ln(10)) * 30) + 2, "whoosh", 0.2],
     [Math.round((L10.nearly - ln(10)) * 30) + 2, "wood_crack", 0.3], [Math.round((L10.nearly - ln(10)) * 30) + 4, "piano_crash", 0.22],
   ] },
   // 11 By a helicopter.
