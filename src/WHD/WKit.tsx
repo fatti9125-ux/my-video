@@ -263,3 +263,48 @@ export const DisasterCard: React.FC<{ n: number; title: string; at?: number; unt
 export const Chain: React.FC<{ parts: { C: React.FC; dur: number }[] }> = ({ parts }) => (
   <Series>{parts.map(({ C, dur }, i) => <Series.Sequence key={i} durationInFrames={dur}><C /></Series.Sequence>)}</Series>
 );
+
+/**
+ * KEYFRAMED CAMERA (round 4: "zoom in on the face / the action, like a close-up, in every scene").
+ * `keys`: camera states in frame px of the shot's own 1920x1080 picture: at frame `at` the camera moves to zoom `z`
+ * centred on (x, y) over `f` frames (default 8, ease-out = the reference's 4-12 f emphasis push; use 14-24 for a
+ * slower reveal, 1 for a hard re-frame cut). keys[0] is the opening framing (at 0). The view is clamped so the
+ * picture always fills the frame. `drift`: slow ambient push across the shot (every shot moves). `shake`: impact
+ * shakes [at, frames, px]. Keep captions / stamps / cards OUTSIDE CamK so text never scales with the picture.
+ * Close-ups: z 1.6-2.2 on a face (centre ~0.12 h below the top of the head), 1.3-1.6 for a two-shot / face+prop.
+ */
+export type CK = { at: number; z: number; x?: number; y?: number; f?: number; ease?: "out" | "inOut" };
+export const CamK: React.FC<{ dur: number; keys: CK[]; drift?: number; shake?: [number, number, number][]; children: React.ReactNode }> =
+  ({ dur, keys, drift = 0.035, shake = [], children }) => {
+    const fr = useCurrentFrame();
+    const xm = useExportMode();
+    if (xm !== "normal") return <AbsoluteFill>{children}</AbsoluteFill>;
+    const ks = [...keys].sort((a, b) => a.at - b.at).map((k) => ({ x: 960, y: 540, f: 8, ...k }));
+    let cur = { z: ks[0].z, x: ks[0].x, y: ks[0].y };
+    for (let i = 1; i < ks.length; i++) {
+      const k = ks[i];
+      if (fr < k.at) break;
+      const e = k.ease === "inOut" ? Easing.inOut(Easing.cubic) : Easing.out(Easing.cubic);
+      const p = k.f <= 1 ? 1 : interpolate(fr, [k.at, k.at + k.f], [0, 1], { extrapolateRight: "clamp", easing: e });
+      cur = { z: cur.z + (k.z - cur.z) * p, x: cur.x + (k.x - cur.x) * p, y: cur.y + (k.y - cur.y) * p };
+    }
+    const z = Math.max(1, cur.z * (1 + drift * Math.min(1, fr / Math.max(1, dur))));
+    let tx = 960 - cur.x * z, ty = 540 - cur.y * z;
+    tx = Math.min(0, Math.max(1920 - 1920 * z, tx));
+    ty = Math.min(0, Math.max(1080 - 1080 * z, ty));
+    for (const [at, n, amp] of shake) {
+      if (fr >= at && fr < at + n) {
+        const d = 1 - (fr - at) / n;
+        tx += Math.sin(fr * 2.7 + at) * amp * d; ty += Math.cos(fr * 3.3 + at) * amp * d * 0.7;
+      }
+    }
+    // shake may expose an edge: overscan by the shake amplitude
+    const os = shake.length ? 1 + (2 * Math.max(...shake.map((s) => s[2]))) / 1080 : 1;
+    return (
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <AbsoluteFill style={{ transform: `translate(${tx}px, ${ty}px) scale(${z})`, transformOrigin: "0 0" }}>
+          <AbsoluteFill style={{ transform: os > 1 ? `scale(${os})` : undefined, transformOrigin: "50% 50%" }}>{children}</AbsoluteFill>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  };

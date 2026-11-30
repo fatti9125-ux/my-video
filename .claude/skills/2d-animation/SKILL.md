@@ -171,6 +171,24 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
 
 42. **Loose marks never land on a neighbour's face.** Sheet poses often carry free-floating "excitement" ticks, sweat or motion lines beside the head (redcoat 5/6 have three). In a crowd/table row the near character's ticks fall on the far character's face and read as extra eyebrows (shipped in the 8-diner ending of the White House film, caught by `final_face_audit.py`). Any pose used in an overlapping row: strip every connected ink component except the body (`scipy.ndimage.label` on alpha>20, keep the largest, originals saved as `<pose>__withlines.png`). Derived "closed-mouth" frames (e.g. `5_seated_chew`) must not show a lighter repaint patch round the mouth: refill it by normalized-convolution of the surrounding skin (exclude hair: b>140) and check a 4x crop before rendering.
 
+43. **Round-4 feedback (White House film): seats, close-ups, sound. Always apply.**
+   - **Seated in the plate's OWN chairs, never on the table.** A torso-only seated sprite whose waist cut sits inside the
+     tablecloth reads as "standing on the table". Measure the plate's chairs (gridded 3x crop) and put the hips on the
+     chair cushion just outside the table edge, height = ~1.7 x that chair's back height, lap behind the redrawn cloth
+     (`WH4Parts.dinerRow(ys)`: seat ys 627/653/682/716/762 on the dining plate). Look at every seated character's waist.
+   - **Camera = close-ups on every expression and action (`WKit.CamK`).** Keyframed camera: `keys` [{at, z, x, y, f}]
+     centred on a frame point, ease-out pushes of 4-10 f landing on the motivating WORD, `shake` on impacts, clamped to
+     the picture; text (Cap/Card/Stamp) stays outside. In every story shot: push in on the face (z 1.6-2.1) when the
+     expression swaps, punch in + shake on the impact, pull back to reveal; Quill punch-ins on punchlines. 2-4 moves per
+     shot, held between. Worked example: WH1 line 31 (face+horse close-up, slam on the fall, riderless horse bolts:
+     `wh_gleig/horse` = pose 8 with the rider removed).
+   - **Sound world in every scene.** Shot `sfx` one-shots now ring out past the cut; shot `amb` beds (`amb_<name>.wav`)
+     merge across consecutive shots into one loop. Library in `public/tg2/sfx`: recorded beds/one-shots from Commons
+     (`scripts/sfx_fetch.py search|fetch`, then `scripts/prep_sfx.py`; credits in `sfx/raw/CREDITS.txt`; Commons
+     rate-limits hard: one file per call, 20 s apart) + procedural ones (`scripts/synth_sfx.py`: cracks, impacts, crash,
+     boom, tornado, gust, sizzle, crumble, engine, siren, clang, piano crash, applause, stampede, fire/night/rain/crowd
+     beds, and fallbacks for every recorded name so a render never 404s). Levels: beds 0.08-0.22, big hits 0.4-0.6.
+
 ## Attachment rule: nothing floats (every character, body part and prop)
 
 Every body part must stay visibly connected to its parent in **every frame**: at rest, at the extremes of every motion, and in every in-between.

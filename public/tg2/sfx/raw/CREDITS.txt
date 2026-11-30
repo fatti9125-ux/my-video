@@ -1,0 +1,2 @@
+storm_bed.wav: File:Rain and thunder (1).ogg | Public domain | ezwa | https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg
+wind_bed.wav: File:Howling wind.ogg | CC0 | <a href="//commons.wikimedia.org/wiki/User:Tvabutzku1234" title="User:Tvabutzku1234">Tvabutzku1234</a> | https://commons.wikimedia.org/wiki/File:Howling_wind.ogg
