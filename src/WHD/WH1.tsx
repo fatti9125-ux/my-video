@@ -566,7 +566,7 @@ export const SHOTS: Shot[] = [
       </CamK>
     );
   }, amb: STORM, sfx: [[sx(31, "officer"), "gallop", 0.22], [sx(31, "lifted"), "gust", 0.3], [sx(31, "lifted", 2), "rumble", 0.3], [sx(31, "lifted", 10), "clang", 0.2],
-    [sx(31, "knocked"), "debris", 0.5], [sx(31, "knocked", 2), "thud", 0.4], [sx(31, "knocked", 4), "gallop", 0.35]] },
+    [sx(31, "knocked"), "debris", 0.5], [sx(31, "knocked", 2), "thud", 0.4], [sx(31, "knocked", 2), "neigh", 0.35], [sx(31, "knocked", 4), "gallop", 0.35]] },
   // 32 The National Weather Service says the debris killed more British soldiers than American guns did.
   // camera: push onto the two scared soldiers -> slam close-up as the debris hits the first -> back to the pair ->
   // pull back for the score stamp -> punch on the second one flung off on "guns"

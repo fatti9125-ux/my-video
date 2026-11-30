@@ -268,7 +268,7 @@ export const SHOTS: Shot[] = [
   // 15 Water: briefly lukewarm.
   { a: ln(15), el: (t, dur) => (
     // the thermometer on "briefly", then Quill's deadpan face after "lukewarm"
-    <StudioK dur={dur} zoom={1.5} ox={1630} oy={900} keys={[k(0, 1.0), k(t(wd(15, "briefly")) - 2, 1.4, 1500, 450, 8), k(t(wd(15, "lukewarm")) + 9, 1.6, 640, 670, 5)]}>
+    <StudioK dur={dur} zoom={1.5} ox={1630} oy={900} keys={[k(0, 1.0), k(t(wd(15, "briefly")) - 2, 1.6, 1500, 420, 8), k(t(wd(15, "lukewarm")) + 9, 1.6, 640, 670, 5)]}>
       <Quill pose="deadpan_wings_folded" x={640} y={1050} h={620} talk />
       <WaterTherm x={1630} y={528} s={0.95} warmAt={t(wd(15, "briefly"))} coolAt={t(wd(15, "lukewarm")) + 18} />
       <Tag2 x={1630} y={130} text="LUKEWARM" at={t(wd(15, "lukewarm"))} size={70} rot={-5} />
@@ -960,7 +960,7 @@ export const SHOTS: Shot[] = [
   }, sfx: [[4, "sub_thump", 0.25], [T(77, wd(78, "one")), "ding", 0.1]] },
   // 79 For a house that's been on fire twice, that's honestly pretty good.
   { a: ln(79), el: (t, dur) => (
-    <StudioK dur={dur} keys={[k(0, 1.0), k(t(wd(79, "fire")) - 2, 1.4, 1570, 380, 8), k(t(wd(79, "honestly")), 1.6, 580, 690, 5)]}>
+    <StudioK dur={dur} keys={[k(0, 1.0), k(t(wd(79, "fire")) - 2, 1.55, 1570, 380, 8), k(t(wd(79, "honestly")), 1.6, 580, 690, 5)]}>
       <Thumb n="burning" x={1440} y={260} w={300} at={t(wd(79, "fire"))} rot={-4} />
       <Thumb n="westWingFire" x={1700} y={300} w={300} at={t(wd(79, "twice"))} rot={5} />
       <Crop c="score42" x={1630} y={652} h={330} />
@@ -970,7 +970,7 @@ export const SHOTS: Shot[] = [
   ), sfx: [[S(79, "fire"), "paper", 0.12], [S(79, "twice"), "paper", 0.12], [S(79, "pretty"), "ding", 0.1]] },
   // 80 And remember how this all started?
   { a: ln(80), el: (t, dur) => (
-    <StudioK dur={dur} flip keys={[k(0, 1.0), k(t(wd(80, "remember")), 1.5, 1300, 680, 8), k(t(wd(80, "started")) - 2, 1.4, 560, 400, 8)]}>
+    <StudioK dur={dur} flip keys={[k(0, 1.0), k(t(wd(80, "remember")), 1.5, 1300, 680, 8), k(t(wd(80, "started")) - 2, 1.6, 560, 380, 8)]}>
       <Thumb n="dining" grade="warm" x={420} y={300} w={420} at={t(wd(80, "started"))} rot={-3} />
       <Quill pose="deadpan_wings_folded" x={1300} y={1010} h={540} talk />
     </StudioK>
