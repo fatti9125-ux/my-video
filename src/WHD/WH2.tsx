@@ -112,7 +112,7 @@ export const SHOTS: Shot[] = [
   // 4 Ripening.
   // camera: the wheel turns ripe -> punch in with a shudder
   { a: ln(4), el: (_t, dur) => (
-    <CamK dur={dur} keys={[k(0, 1.0), k(3, 1.3, 960, 560, 4)]} shake={[[3, 8, 8]]}><Svg bg={<Plate n="eastRoom" zoom={1.8} ox={960} oy={980} />}>
+    <CamK dur={dur} keys={[k(0, 1.0), k(3, 1.3, 960, 640, 4)]} shake={[[3, 8, 8]]}><Svg bg={<Plate n="eastRoom" zoom={1.8} ox={960} oy={980} />}>
       <Swap t={3} a={<P k="wh_props_1814" p={13} x={960} y={1000} h={480} />} b={<P k="wh_props_1814" p={11} x={960} y={1000} h={760} />} />
       <Stink x={960} y={480} s={1.6} at={3} n={4} />
       <Haze at={3} max={0.22} />
@@ -222,7 +222,7 @@ export const SHOTS: Shot[] = [
           <V c="wh_martin_van_buren" p={5} x={960} y={1030} h={660} />
           <Stink x={1300} y={700} s={1.1} />
         </Svg></CamK>],
-        [has, <CamK dur={dur} keys={[k(0, 1.0), k(air - 3, 1.75, 400, 640, 5), k(t(wd(10, "carpets")), 1.3, 1080, 760, 10, "inOut")]}><Svg bg={<Plate n="eastRoom" />}>
+        [has, <CamK dur={dur} keys={[k(0, 1.0), k(air - 3, 1.75, 400, 640, 5), k(t(wd(10, "carpets")), 1.25, 780, 700, 10, "inOut")]}><Svg bg={<Plate n="eastRoom" />}>
           <Haze max={0.16} />
           <Swap t={t(wd(10, "air"))} a={<Act c="wh_martin_van_buren" x={420} y={1010} h={520} e={2} />} b={<V c="wh_martin_van_buren" p={7} x={460} y={1010} h={520} />} />
           <Rig c="vp_wh_sil_period" pose="4" x={1200} y={1020} h={430} walk={1} at={t(wd(10, "air")) - 30} />
@@ -233,7 +233,7 @@ export const SHOTS: Shot[] = [
           <ClipV k="wh_martin_van_buren" p={8} w={879} hpx={780} clip="0,0,879,0,879,780,0,780" ax={640} x={1300} y={836} h={900} rock={0.8}
             recolor={{ clip: "448,0,879,0,879,780,478,780,478,380,448,380", hue: 56, sat: 1.25, bright: 1.8 }} />
         </Svg></CamK>],
-        [an, <CamK dur={dur} keys={[k(0, 1.0), k(ww, 1.2, 700, 420, 20, "inOut"), k(wl + R - 3, 1.8, 1520, 620, 6)]}><Svg bg={<Plate n="eastRoom" />}>
+        [an, <CamK dur={dur} keys={[k(0, 1.0), k(ww, 1.12, 1000, 450, 20, "inOut"), k(wl + R - 3, 1.8, 1520, 620, 6)]}><Svg bg={<Plate n="eastRoom" />}>
           <Whitewash at={t(wd(10, "whitewash"))} frames={22} y0={40} y1={700} />
           <Act c="wh_martin_van_buren" x={1520} y={1010} h={520} e={[[0, 0], [t(wd(10, "walls")) + R, 5]]} />
         </Svg></CamK>],
@@ -248,7 +248,7 @@ export const SHOTS: Shot[] = [
     // camera: push on Van Buren's cross face ("he") -> whip to the NO FOOD sign as he points ("food") -> pull back to the
     // two-shot ("receptions")
     return (
-      <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(11, "he")), 1.5, 800, 580, 8), k(fd - 1, 1.7, 1160, 650, 4), k(t(wd(11, "receptions")) + 6, 1.25, 960, 600, 14, "inOut")]} shake={[[fd + 2, 8, 8]]}>
+      <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(11, "he")), 1.5, 800, 580, 8), k(fd - 1, 1.7, 1120, 650, 4), k(t(wd(11, "receptions")) + 6, 1.25, 960, 600, 14, "inOut")]} shake={[[fd + 2, 8, 8]]}>
         <Svg bg={<Plate n="eastRoom" zoom={1.3} ox={960} oy={760} />}>
           <Whitewash at={-100} frames={1} y0={0} y1={660} />
           <Swap t={bn} a={<Act c="wh_martin_van_buren" x={840} y={1020} h={620} e={2} vein={0} />} b={<V c="wh_martin_van_buren" p={6} x={960} y={1020} h={620} />} />
@@ -267,7 +267,7 @@ export const SHOTS: Shot[] = [
   // 13 Smell Meter: off the chart.
   { a: ln(13), el: (t, dur) => (
     // camera: push to the meter as the needle slams past the end ("off", shake) -> cut to Quill's queasy face ("chart")
-    <Studio dur={dur} zoom={1.3} ox={700} oy={600} keys={[k(0, 1.04), k(t(wd(13, "off")) - 8, 1.35, 900, 480, 6), k(t(wd(13, "chart")) + 4, 1.6, 1580, 680, 4)]}
+    <Studio dur={dur} zoom={1.3} ox={700} oy={600} keys={[k(0, 1.04), k(t(wd(13, "off")) - 8, 1.3, 860, 520, 6), k(t(wd(13, "chart")) + 4, 1.6, 1580, 680, 4)]}
       shake={[[t(wd(13, "off")) + 6, 12, 12]]}>
       <Meter x={800} y={700} w={1000} score={10} over title="SMELL METER" at={Math.max(0, t(wd(13, "off")) - 8)} />
       <Stink x={800} y={330} s={1.3} n={4} />
@@ -284,7 +284,7 @@ export const SHOTS: Shot[] = [
       <V c="wh_nanko" p={2} x={1180} y={920} h={210} flip />
     </Svg></CamK>
     <DisasterCard n={4} title="The Goats" />
-  </>) },
+  </>), sfx: [[sw(14, "goats", 4), "goats", 0.2]] },
   // 15 The 1860s.
   // camera: lateral glide across the lawn past the goats (date caption shot)
   { a: ln(15), el: (_t, dur) => (<>
@@ -301,7 +301,7 @@ export const SHOTS: Shot[] = [
     // goats trotting in ("two goats") -> push on Nanny ("Nanny") -> cut to Nanko ("Nanko")
     return (<>
       <Steps s={[
-        [0, <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(16, "son")) + R - 3, 1.7, 710, 470, 6), k(tad, 1.8, 1260, 700, 3)]}><Svg bg={<Plate n="southLawn" zoom={1.4} ox={960} oy={900} />}>
+        [0, <CamK dur={dur} keys={[k(0, 1.0), k(4, 1.6, 710, 480, 14, "inOut"), k(tad + 2, 1.8, 1320, 700, 3)]}><Svg bg={<Plate n="southLawn" zoom={1.4} ox={960} oy={900} />}>
           <Act c="wh_abraham_lincoln" x={700} y={1020} h={700} e={[[0, 0], [t(wd(16, "son")) + R, 5]]} stress />
           <TadAct c="wh_tad_lincoln" x={1250} y={1020} h={470} e={[[0, 0], [tad, 5]]} />
         </Svg></CamK>],
@@ -317,16 +317,16 @@ export const SHOTS: Shot[] = [
       <Cap text="Nanny" pos="top" at={t(wd(16, "nanny"))} until={nanko} />
       <Cap text="Nanny & Nanko" pos="top" at={nanko} />
     </>);
-  }, sfx: [[sw(16, "tad", 2), "boing", 0.08], [sw(16, "two"), "gallop", 0.1]] },
+  }, sfx: [[sw(16, "tad", 2), "boing", 0.08], [sw(16, "two"), "goats", 0.18]] },
   // 17 They live on the grounds.
   // camera: push on the grazing pair ("live") -> close on Nanny chewing ("grounds")
   { a: ln(17), el: (t, dur) => (
-    <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(17, "live")), 1.25, 980, 780, 12, "inOut"), k(t(wd(17, "grounds")), 1.75, 680, 790, 6)]}><Svg bg={<Plate n="southLawn" />}>
+    <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(17, "live")), 1.25, 980, 780, 12, "inOut"), k(t(wd(17, "grounds")), 2.1, 660, 800, 6)]}><Svg bg={<Plate n="southLawn" />}>
       <V c="wh_nanny" p={5} x={620} y={930} h={250} />
       <V c="wh_nanko" p={2} x={1340} y={950} h={250} flip />
       <Munch x={760} y={830} s={0.6} />
     </Svg></CamK>
-  ) },
+  ), sfx: [[sw(17, "grounds"), "goats", 0.14]] },
   // 18 Mostly.
   // camera: deadpan snap-in on Nanko chewing indoors
   { a: ln(18), el: (_t, dur) => (
@@ -334,7 +334,7 @@ export const SHOTS: Shot[] = [
       <V c="wh_nanko" p={0} x={960} y={1010} h={560} />
       <Munch x={1030} y={720} s={0.8} />
     </Svg></CamK>
-  ) },
+  ), sfx: [[2, "goats", 0.12]] },
   // 19 Tad is not a calm child.
   // camera: push on Tad as he goes off like a firework ("not") -> cut to Quill's deadpan face ("child")
   { a: ln(19), el: (t, dur) => (
@@ -374,12 +374,12 @@ export const SHOTS: Shot[] = [
       <Cap text="The East Room" pos="top" at={t(wd(20, "east"))} until={t(wd(20, "visitors"))} />
       <Cap text="Visitors from Boston" pos="top" at={t(wd(20, "visitors"))} />
     </>);
-  }, amb: [["crowd", 0.09]], sfx: [[sw(20, "chair"), "rattle", 0.16], [sw(20, "drives"), "gallop", 0.2], [sw(20, "drives", 50), "gallop", 0.16],
+  }, amb: [["crowd", 0.09]], sfx: [[sw(20, "chair"), "rattle", 0.16], [sw(20, "chair", 3), "goats", 0.16], [sw(20, "drives"), "gallop", 0.2], [sw(20, "drives", 50), "gallop", 0.16],
     [74, "thud", 0.18], [110, "thud", 0.18], [142, "thud", 0.16], [167, "thud", 0.14], [sfxAt(20, wd(20, "scattering")), "boing", 0.1], [sw(20, "visitors"), "stampede", 0.16]] },
   // 21 Shouting, "Get out of the way there!"
   // camera: open close on Tad mid-shout -> snap back to reveal the bubble + the fleeing visitor ("get") -> slight push ("there")
   { a: ln(21), el: (t, dur) => (
-    <CamK dur={dur} keys={[k(0, 1.5, 560, 600), k(t(wd(21, "get")) - 2, 1.0, 960, 540, 5), k(t(wd(21, "there")) + 4, 1.2, 820, 480, 12, "inOut")]}><Svg bg={<Plate n="eastRoom" zoom={1.4} ox={600} oy={780} />}>
+    <CamK dur={dur} keys={[k(0, 1.5, 560, 600), k(t(wd(21, "get")) - 2, 1.0, 960, 540, 5), k(t(wd(21, "there")) + 4, 1.2, 900, 470, 12, "inOut")]}><Svg bg={<Plate n="eastRoom" zoom={1.4} ox={600} oy={780} />}>
       <V c="wh_tad_lincoln" p={9} x={640} y={1030} h={660} />
       <Rig c="vp_wh_sil_period" pose="7" x={1420} y={1030} h={520} walk={1} at={t(wd(21, "get")) - 20} />
       <Bubble x={1120} y={170} w={1000} text="GET OUT OF THE WAY THERE!" at={t(wd(21, "get"))} tail={[740, 600]} shout size={52} />
@@ -392,7 +392,7 @@ export const SHOTS: Shot[] = [
     // the bed: wide, then close on Nanny's chewing face ("chewing")
     return (<>
       <Steps s={[
-        [0, <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(22, "lincoln")), 1.45, 980, 620, 14, "inOut")]}><Svg bg={LINCOLN_DESK}>
+        [0, <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(22, "lincoln")), 1.4, 980, 600, 14, "inOut")]}><Svg bg={LINCOLN_DESK}>
           <LincolnAtDesk />
         </Svg></CamK>],
         [tg, <CamK dur={dur} keys={[k(0, 1.0), k(rp - 2, 1.4, 820, 440, 10, "inOut"), k(fd, 1.4, 820, 560, 10, "inOut")]}>
@@ -405,7 +405,7 @@ export const SHOTS: Shot[] = [
       ]} />
       <Cap text="1863" pos="top" at={t(wd(22, "1863"))} until={tg} />
     </>);
-  }, sfx: [[2, "scribble", 0.06], [sw(22, "telegram"), "telegraph", 0.18], [sw(22, "found"), "telegraph", 0.16], [sw(22, "bed", 2), "boing", 0.08]] },
+  }, sfx: [[2, "scribble", 0.06], [sw(22, "telegram"), "telegraph", 0.18], [sw(22, "found"), "telegraph", 0.16], [sw(22, "bed", 2), "boing", 0.08], [sw(22, "chewing", 4), "goats", 0.12]] },
   // 23 The gardener complains she's eating the flowers.
   { a: ln(23), el: (t, dur) => {
     const cp = t(wd(23, "complains")), ea = t(wd(23, "eating"));
@@ -418,7 +418,7 @@ export const SHOTS: Shot[] = [
         <V c="wh_nanny" p={14} x={1460} y={1040} h={500} />
       </Svg></CamK>
     );
-  }, sfx: [[sw(23, "complains", R), "boing", 0.1], [sw(23, "eating"), "pop", 0.14], [sw(23, "eating", 7), "pop", 0.14]] },
+  }, sfx: [[sw(23, "complains", R), "boing", 0.1], [sw(23, "eating"), "pop", 0.14], [sw(23, "eating", 7), "pop", 0.14], [sw(23, "flowers"), "goats", 0.12]] },
   // 24 Then Nanny goes missing.
   { a: ln(24), el: (t, dur) => {
     const ms = t(wd(24, "missing"));
@@ -438,13 +438,13 @@ export const SHOTS: Shot[] = [
     // onto the words as they write on ("poor") -> settle back for the signature ("lost")
     return (
       <Steps s={[
-        [0, <CamK dur={dur} keys={[k(0, 1.45, 980, 620)]}><Svg bg={LINCOLN_DESK}>
+        [0, <CamK dur={dur} keys={[k(0, 1.4, 980, 600)]}><Svg bg={LINCOLN_DESK}>
           <LincolnAtDesk until={t(wd(25, "sadly"))} />
         </Svg></CamK>],
         [sd, <CamK dur={dur} keys={[k(0, 1.0), k(sd + 1, 1.35, 960, 400, 12, "inOut")]}><Svg bg={<Plate n="elevatorHall" zoom={2.0} ox={1560} oy={500} grade="warm" />}>
           <Act c="wh_abraham_lincoln" x={960} y={1260} h={1100} e={4} tears={4} />
         </Svg></CamK>],
-        [pr, <CamK dur={dur} keys={[k(0, 1.0), k(pr + 2, 1.35, 860, 540, 14, "inOut"), k(lo + 6, 1.15, 980, 640, 14, "inOut")]}>
+        [pr, <CamK dur={dur} keys={[k(0, 1.0), k(pr + 2, 1.35, 860, 540, 14, "inOut"), k(lo + 6, 1.15, 980, 560, 14, "inOut")]}>
           <Svg bg={<Letter at={pr} cps={17} lines={["poor “Nanny Goat,”", "is lost..."]} sign="A. Lincoln" signAt={t(wd(25, "lost")) + 6} />} />
         </CamK>],
       ]} />
@@ -461,7 +461,7 @@ export const SHOTS: Shot[] = [
           k(t(wd(26, "very")), 1.4, 820, 600, 12, "inOut"), k(es - 1, 1.6, 860, 760, 5)]}><Svg bg={<Wire size={64} lines={[
           [t(wd(26, "tell")), "TELL TAD THE GOATS"], [t(wd(26, "and")), "AND FATHER ARE"], [t(wd(26, "very")), "VERY WELL --"], [es, "ESPECIALLY THE GOATS."],
         ]} />} /></CamK>],
-        [th, <CamK dur={dur} keys={[k(0, 1.0), k(th + 3, 1.45, 1340, 800, 6)]}><Svg bg={<Plate n="southLawn" zoom={1.4} ox={960} oy={900} />}>
+        [th, <CamK dur={dur} keys={[k(0, 1.0), k(th + 3, 1.5, 1420, 800, 6)]}><Svg bg={<Plate n="southLawn" zoom={1.4} ox={960} oy={900} />}>
           <V c="wh_abraham_lincoln" p={7} x={560} y={1030} h={680} />
           <V c="wh_nanny" p={4} x={1150} y={1030} h={440} flip />
           <V c="wh_nanko" p={1} x={1560} y={1030} h={440} flip />
@@ -470,7 +470,7 @@ export const SHOTS: Shot[] = [
       <Cap text="1864" pos="top" at={t(wd(26, "1864"))} until={es} />
     </>);
   }, sfx: [[sw(26, "telegram"), "telegraph", 0.14], [sw(26, "tell"), "telegraph", 0.16], [sw(26, "and"), "telegraph", 0.14], [sw(26, "very"), "telegraph", 0.14],
-    [sw(26, "especially"), "telegraph", 0.18]] },
+    [sw(26, "especially"), "telegraph", 0.18], [sw(26, "goats", 2, 1), "goats", 0.18]] },
   // 27 Damage Meter: one.
   { a: ln(27), el: (t, dur) => (
     // camera: push to the meter as the needle barely moves -> punch on Quill's deadpan ("one")
@@ -488,7 +488,7 @@ export const SHOTS: Shot[] = [
       <Munch x={1740} y={760} s={0.8} />
     </Svg></CamK>
     <Stamp lines={["ZERO", "SURVIVORS"]} at={t(wd(28, "survivors"))} x={560} y={300} rot={-8} variant="dark" />
-  </>) },
+  </>), sfx: [[24, "goats", 0.12]] },
 
   // ================================================================ DISASTER 5: THE ROOSEVELT RENOVATION
   // 29 Disaster number 5: The Roosevelt Renovation
@@ -510,7 +510,7 @@ export const SHOTS: Shot[] = [
     // close on TR's sweating face ("inside")
     return (<>
       <Steps s={[
-        [0, <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(31, "roosevelt")), 1.6, 600, 470, 8), k(six + R - 3, 1.45, 1400, 700, 6)]}><Svg bg={<Plate n="conservatories" zoom={1.35} ox={960} oy={1000} />}>
+        [0, <CamK dur={dur} keys={[k(0, 1.0), k(t(wd(31, "roosevelt")), 1.6, 600, 470, 8), k(six + R - 3, 1.55, 1450, 690, 6)]}><Svg bg={<Plate n="conservatories" zoom={1.35} ox={960} oy={1000} />}>
           <V c="wh_theodore_roosevelt" p={8} x={620} y={1030} h={660} />
           {/* the children are already beside him; on "six" they light up and jump (no sliding entrances) */}
           <Swap t={six + R} a={<Act c="wh_quentin" x={1120} y={1030} h={420} e={0} />} b={<Act c="wh_quentin" x={1120} y={1030} h={420} e={5} bounce={22} />} />
@@ -647,7 +647,7 @@ export const SHOTS: Shot[] = [
       </Svg></CamK>
       <Cap text="Algonquin" pos="top" at={t(wd(41, "algonquin"))} until={py} />
     </>);
-  }, sfx: [[Math.round((wd(42, "pony") - ln(41)) * 30), "gallop", 0.1]] },
+  }, sfx: [[Math.round((wd(42, "pony") - ln(41)) * 30), "neigh", 0.2]] },
   // 43 They take Algonquin upstairs.
   { a: ln(43), el: (t, dur) => {
     const up = t(wd(43, "upstairs"));
@@ -663,7 +663,7 @@ export const SHOTS: Shot[] = [
         </Svg></CamK>],
       ]} />
     );
-  }, sfx: [[sw(43, "take"), "gallop", 0.14], [sw(43, "upstairs"), "gallop", 0.14]] },
+  }, sfx: [[sw(43, "take"), "gallop", 0.14], [sw(43, "upstairs"), "gallop", 0.14], [sw(43, "upstairs", 10), "neigh", 0.14]] },
   // 44 In the elevator.
   // camera: push on Quentin pressing the call button ("elevator") -> pan to the pony's terrified face in the cage
   { a: ln(44), el: (t, dur) => (
@@ -674,7 +674,7 @@ export const SHOTS: Shot[] = [
       <ButtonGlow x={EL.x(522)} y={EL.y(530)} at={t(wd(44, "elevator"))} r={11} />
       <ClipV k="wh_quentin" p={6} w={818} hpx={770} clip="0,0,672,0,672,770,0,770" ax={672} x={EL.x(541)} y={898} h={520} flip />
     </Svg></CamK>
-  ), sfx: [[sfxAt(44, wd(44, "elevator")), "ding", 0.14], [sw(44, "elevator", 6), "clang", 0.14], [sw(44, "elevator", R + 3), "rattle", 0.14]] },
+  ), sfx: [[sfxAt(44, wd(44, "elevator")), "ding", 0.14], [sw(44, "elevator", 6), "clang", 0.14], [sw(44, "elevator", R + 3), "rattle", 0.14], [sw(44, "elevator", R + 4), "neigh", 0.2]] },
   // 45 Damage Meter: two.
   { a: ln(45), el: (t, dur) => (
     // camera: push to the meter as the needle swings -> punch on Quill for the deadpan ("two")
@@ -695,7 +695,7 @@ export const SHOTS: Shot[] = [
       </Svg></CamK>
       <Stamp lines={["ELEVATOR:", "TRAUMATISED"]} at={tr} x={1360} y={300} rot={-8} variant="dark" />
     </>);
-  }, sfx: [[sw(46, "elevator"), "rattle", 0.12], [sw(46, "traumatised"), "rattle", 0.14]] },
+  }, sfx: [[sw(46, "elevator"), "rattle", 0.12], [sw(46, "traumatised"), "rattle", 0.14], [sw(46, "traumatised", 2), "neigh", 0.16]] },
 ];
 
 export const WhiteHouse2: React.FC<{ noAudio?: boolean }> = ({ noAudio }) => <Episode data={D} shots={SHOTS} noAudio={noAudio} />;
