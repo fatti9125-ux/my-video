@@ -1,2 +1,9 @@
 storm_bed.wav: File:Rain and thunder (1).ogg | Public domain | ezwa | https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg
 wind_bed.wav: File:Howling wind.ogg | CC0 | <a href="//commons.wikimedia.org/wiki/User:Tvabutzku1234" title="User:Tvabutzku1234">Tvabutzku1234</a> | https://commons.wikimedia.org/wiki/File:Howling_wind.ogg
+rain_bed.wav: File:Listening to Raindrops (1035382 - heavy loop).mp3 | Public domain | NASA | https://commons.wikimedia.org/wiki/File:Listening_to_Raindrops_(1035382_-_heavy_loop).mp3
+thunder.wav: File:Thunder crack 2B.ogg | CC BY-SA 4.0 | <a href="//commons.wikimedia.org/wiki/User:Bubba73" title="User:Bubba73">Jud McCranie</a> | https://commons.wikimedia.org/wiki/File:Thunder_crack_2B.ogg
+neigh.wav: File:Wiehern.ogg | Public domain | <a href="//commons.wikimedia.org/w/index.php?title=User:H%C3%BC&amp;action=edit&amp;redlink=1" class="new" title="User:Hü (page does not exist)">Hü</a>. | https://commons.wikimedia.org/wiki/File:Wiehern.ogg
+gallop.wav: File:Six Horses Galloping By.ogg | CC0 | <p>Freesound Community <a rel="nofollow" class="external free" href="https://pixabay.com/users/freesound_community-46691455/">https://pixabay.com/users/freesound_community-46691455/</a>
+</p>
+Bruno Auzet <a rel="nofollow" class="external free" href="https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/">https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/</a> | https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg
+goats.wav: File:Herd of goats bleating.ogg | Public domain | stephan | https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg
