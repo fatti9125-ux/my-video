@@ -916,7 +916,7 @@ export const SHOTS: Shot[] = [
       <Cap text="Gutted" pos="top" at={gu} until={rb} />
       <Cap text="Rebuilt" pos="top" at={rb} />
     </>);
-  }, sfx: [[0, "boom", 0.25], [T(73, L73.mobbed), "cheer", 0.2], [T(73, L73.cheesed), "thud", 0.25], [T(73, L73.goated), "boing", 0.1], [T(73, L73.gutted), "crumble", 0.25], [T(73, L73.rebuilt), "ding", 0.12]] },
+  }, sfx: [[0, "boom", 0.25], [T(73, L73.mobbed), "cheer", 0.2], [T(73, L73.cheesed), "thud", 0.25], [T(73, L73.goated), "goats", 0.18], [T(73, L73.gutted), "crumble", 0.25], [T(73, L73.rebuilt), "ding", 0.12]] },
   // 74 More than once.
   { a: ln(74), el: (_t, dur) => (
     <CamK dur={dur} keys={[k(0, 1.0), k(10, 1.12, 960, 560, 20, "inOut")]}><Svg bg={<rect width={1920} height={1080} fill="#1d1712" />}>
