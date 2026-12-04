@@ -139,7 +139,7 @@ export const SHOTS_B: Shot[] = [
       </CamK>
       <Cap text="Nashville, Tennessee" at={t(wd(34, "tennessee"))} until={and} />
     </>);
-  }, amb: RACE, sfx: [[sx(34, "and", -20), "gallop", 0.14], [sx(34, "argument"), "gallop", 0.18], [sx(34, "horse"), "gallop", 0.22], [sx(34, "horse", 6), "neigh", 0.14], [sx(34, "race"), "crowd", 0.12]] },
+  }, amb: RACE, sfx: [[sx(34, "and", -20), "gallop", 0.14], [sx(34, "argument"), "gallop", 0.18], [sx(34, "horse"), "gallop", 0.22], [sx(34, "horse", 6), "neigh", 0.14], [sx(34, "race"), "cheer", 0.1]] },
 
   // 35 Of course it's a horse race.  Quill at the rail (story mode: beak closed), deadpan; a horse trots past behind him;
   // side-eye to camera on "race" with a punch-in.
@@ -392,7 +392,7 @@ export const SHOTS_B: Shot[] = [
         </CamK>],
       ]} />
     );
-  }, amb: BIRDS, sfx: [[sx(48, "fire"), "click", 0.4], [sx(48, "fire", 13), "wind", 0.08]] },
+  }, amb: BIRDS, sfx: [[sx(48, "fire"), "click", 0.4], [sx(48, "fire", 13), "gust", 0.06]] },
 
   // 49 It's stuck at half cock.  Insert: the pistol lock at half cock, jiggled on "stuck"; push onto the hammer, tag HALF COCK.
   { a: ln(49), el: (t, dur) => {
