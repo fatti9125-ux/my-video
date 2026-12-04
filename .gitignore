@@ -10,3 +10,6 @@ reference_analysis/*/crops/
 reference_analysis/_src/
 public/tg2/sfx/raw/*.wav
 public/tg2/sfx/raw/_*
+
+# temp copies made by out/*/run.sh render jobs
+/_r*.mjs
