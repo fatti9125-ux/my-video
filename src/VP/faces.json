@@ -2243,5 +2243,248 @@
 "sprite": "tg2/vp/wh_jimmy_carter/0_f13.png",
 "rig": "tg2/rig/vp_wh_jimmy_carter/0/body_f13.png"
 }
+},
+"aj_jackson_youth": {
+"_rect": [
+-3,
+1,
+354,
+375
+],
+"_fit": 0.967,
+"8": {
+"sprite": "tg2/vp/aj_jackson_youth/0_f8.png",
+"rig": "tg2/rig/vp_aj_jackson_youth/0/body_f8.png"
+},
+"9m": {
+"sprite": "tg2/vp/aj_jackson_youth/0_f9m.png",
+"rig": "tg2/rig/vp_aj_jackson_youth/0/body_f9m.png"
+},
+"11m": {
+"sprite": "tg2/vp/aj_jackson_youth/0_f11m.png",
+"rig": "tg2/rig/vp_aj_jackson_youth/0/body_f11m.png"
+},
+"12": {
+"sprite": "tg2/vp/aj_jackson_youth/0_f12.png",
+"rig": "tg2/rig/vp_aj_jackson_youth/0/body_f12.png",
+"sprite__blink": "tg2/vp/aj_jackson_youth/0_f12__blink.png",
+"rig__blink": "tg2/rig/vp_aj_jackson_youth/0/body_f12__blink.png"
+},
+"13": {
+"sprite": "tg2/vp/aj_jackson_youth/0_f13.png",
+"rig": "tg2/rig/vp_aj_jackson_youth/0/body_f13.png",
+"sprite__blink": "tg2/vp/aj_jackson_youth/0_f13__blink.png",
+"rig__blink": "tg2/rig/vp_aj_jackson_youth/0/body_f13__blink.png"
+},
+"10m": {
+"sprite": "tg2/vp/aj_jackson_youth/0_f10m.png",
+"rig": "tg2/rig/vp_aj_jackson_youth/0/body_f10m.png"
+}
+},
+"aj_jackson_duel": {
+"_rect": [
+23,
+-18,
+357,
+423
+],
+"_fit": 0.755,
+"11": {
+"sprite": "tg2/vp/aj_jackson_duel/0_f11.png",
+"rig": "tg2/rig/vp_aj_jackson_duel/0/body_f11.png"
+},
+"12m": {
+"sprite": "tg2/vp/aj_jackson_duel/0_f12m.png",
+"rig": "tg2/rig/vp_aj_jackson_duel/0/body_f12m.png"
+},
+"14m": {
+"sprite": "tg2/vp/aj_jackson_duel/0_f14m.png",
+"rig": "tg2/rig/vp_aj_jackson_duel/0/body_f14m.png"
+},
+"15": {
+"sprite": "tg2/vp/aj_jackson_duel/0_f15.png",
+"rig": "tg2/rig/vp_aj_jackson_duel/0/body_f15.png",
+"sprite__blink": "tg2/vp/aj_jackson_duel/0_f15__blink.png",
+"rig__blink": "tg2/rig/vp_aj_jackson_duel/0/body_f15__blink.png"
+},
+"16": {
+"sprite": "tg2/vp/aj_jackson_duel/0_f16.png",
+"rig": "tg2/rig/vp_aj_jackson_duel/0/body_f16.png",
+"sprite__blink": "tg2/vp/aj_jackson_duel/0_f16__blink.png",
+"rig__blink": "tg2/rig/vp_aj_jackson_duel/0/body_f16__blink.png"
+},
+"13m": {
+"sprite": "tg2/vp/aj_jackson_duel/0_f13m.png",
+"rig": "tg2/rig/vp_aj_jackson_duel/0/body_f13m.png"
+}
+},
+"aj_jackson_general": {
+"_rect": [
+-19,
+6,
+452,
+512
+],
+"_fit": 0.834,
+"11": {
+"sprite": "tg2/vp/aj_jackson_general/0_f11.png",
+"rig": "tg2/rig/vp_aj_jackson_general/0/body_f11.png"
+},
+"12m": {
+"sprite": "tg2/vp/aj_jackson_general/0_f12m.png",
+"rig": "tg2/rig/vp_aj_jackson_general/0/body_f12m.png"
+},
+"14": {
+"sprite": "tg2/vp/aj_jackson_general/0_f14.png",
+"rig": "tg2/rig/vp_aj_jackson_general/0/body_f14.png"
+},
+"15m": {
+"sprite": "tg2/vp/aj_jackson_general/0_f15m.png",
+"rig": "tg2/rig/vp_aj_jackson_general/0/body_f15m.png"
+},
+"16": {
+"sprite": "tg2/vp/aj_jackson_general/0_f16.png",
+"rig": "tg2/rig/vp_aj_jackson_general/0/body_f16.png"
+},
+"13m": {
+"sprite": "tg2/vp/aj_jackson_general/0_f13m.png",
+"rig": "tg2/rig/vp_aj_jackson_general/0/body_f13m.png"
+}
+},
+"aj_jackson_president": {
+"_rect": [
+6,
+21,
+415,
+474
+],
+"_fit": 0.95,
+"11": {
+"sprite": "tg2/vp/aj_jackson_president/0_f11.png",
+"rig": "tg2/rig/vp_aj_jackson_president/0/body_f11.png"
+},
+"12m": {
+"sprite": "tg2/vp/aj_jackson_president/0_f12m.png",
+"rig": "tg2/rig/vp_aj_jackson_president/0/body_f12m.png"
+},
+"14m": {
+"sprite": "tg2/vp/aj_jackson_president/0_f14m.png",
+"rig": "tg2/rig/vp_aj_jackson_president/0/body_f14m.png"
+},
+"15m": {
+"sprite": "tg2/vp/aj_jackson_president/0_f15m.png",
+"rig": "tg2/rig/vp_aj_jackson_president/0/body_f15m.png"
+},
+"16": {
+"sprite": "tg2/vp/aj_jackson_president/0_f16.png",
+"rig": "tg2/rig/vp_aj_jackson_president/0/body_f16.png"
+},
+"13gm": {
+"sprite": "tg2/vp/aj_jackson_president/0_f13gm.png",
+"rig": "tg2/rig/vp_aj_jackson_president/0/body_f13gm.png"
+}
+},
+"aj_dickinson": {
+"_rect": [
+38,
+-1,
+365,
+468
+],
+"_fit": 0.938,
+"9": {
+"sprite": "tg2/vp/aj_dickinson/0_f9.png",
+"rig": "tg2/rig/vp_aj_dickinson/0/body_f9.png"
+},
+"10m": {
+"sprite": "tg2/vp/aj_dickinson/0_f10m.png",
+"rig": "tg2/rig/vp_aj_dickinson/0/body_f10m.png"
+},
+"12m": {
+"sprite": "tg2/vp/aj_dickinson/0_f12m.png",
+"rig": "tg2/rig/vp_aj_dickinson/0/body_f12m.png"
+},
+"13": {
+"sprite": "tg2/vp/aj_dickinson/0_f13.png",
+"rig": "tg2/rig/vp_aj_dickinson/0/body_f13.png",
+"sprite__blink": "tg2/vp/aj_dickinson/0_f13__blink.png",
+"rig__blink": "tg2/rig/vp_aj_dickinson/0/body_f13__blink.png"
+},
+"14": {
+"sprite": "tg2/vp/aj_dickinson/0_f14.png",
+"rig": "tg2/rig/vp_aj_dickinson/0/body_f14.png",
+"sprite__blink": "tg2/vp/aj_dickinson/0_f14__blink.png",
+"rig__blink": "tg2/rig/vp_aj_dickinson/0/body_f14__blink.png"
+},
+"11m": {
+"sprite": "tg2/vp/aj_dickinson/0_f11m.png",
+"rig": "tg2/rig/vp_aj_dickinson/0/body_f11m.png"
+}
+},
+"aj_lawrence": {
+"_rect": [
+-13,
+6,
+457,
+471
+],
+"_fit": 0.854,
+"10": {
+"sprite": "tg2/vp/aj_lawrence/0_f10.png",
+"rig": "tg2/rig/vp_aj_lawrence/0/body_f10.png"
+},
+"11m": {
+"sprite": "tg2/vp/aj_lawrence/0_f11m.png",
+"rig": "tg2/rig/vp_aj_lawrence/0/body_f11m.png"
+},
+"13m": {
+"sprite": "tg2/vp/aj_lawrence/0_f13m.png",
+"rig": "tg2/rig/vp_aj_lawrence/0/body_f13m.png"
+},
+"14m": {
+"sprite": "tg2/vp/aj_lawrence/0_f14m.png",
+"rig": "tg2/rig/vp_aj_lawrence/0/body_f14m.png"
+},
+"15m": {
+"sprite": "tg2/vp/aj_lawrence/0_f15m.png",
+"rig": "tg2/rig/vp_aj_lawrence/0/body_f15m.png"
+},
+"12m": {
+"sprite": "tg2/vp/aj_lawrence/0_f12m.png",
+"rig": "tg2/rig/vp_aj_lawrence/0/body_f12m.png"
+}
+},
+"aj_british_officer": {
+"_rect": [
+-31,
+22,
+388,
+392
+],
+"_fit": 0.581,
+"7": {
+"sprite": "tg2/vp/aj_british_officer/0_f7.png",
+"rig": "tg2/rig/vp_aj_british_officer/0/body_f7.png"
+},
+"8": {
+"sprite": "tg2/vp/aj_british_officer/0_f8.png",
+"rig": "tg2/rig/vp_aj_british_officer/0/body_f8.png"
+},
+"10": {
+"sprite": "tg2/vp/aj_british_officer/0_f10.png",
+"rig": "tg2/rig/vp_aj_british_officer/0/body_f10.png"
+},
+"11": {
+"sprite": "tg2/vp/aj_british_officer/0_f11.png",
+"rig": "tg2/rig/vp_aj_british_officer/0/body_f11.png"
+},
+"12": {
+"sprite": "tg2/vp/aj_british_officer/0_f12.png",
+"rig": "tg2/rig/vp_aj_british_officer/0/body_f12.png"
+},
+"9": {
+"sprite": "tg2/vp/aj_british_officer/0_f9.png",
+"rig": "tg2/rig/vp_aj_british_officer/0/body_f9.png"
+}
 }
 }

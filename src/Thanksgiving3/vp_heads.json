@@ -2230,5 +2230,383 @@
 1,
 385,
 421
+],
+"vp/aj_jackson_youth/0|8": [
+0,
+0,
+354,
+375
+],
+"vp/aj_jackson_youth/0|9": [
+0,
+4,
+337,
+340
+],
+"vp/aj_jackson_youth/0|11": [
+0,
+1,
+355,
+367
+],
+"vp/aj_jackson_youth/0|12": [
+9,
+3,
+340,
+369
+],
+"vp/aj_jackson_youth/0|13": [
+0,
+1,
+345,
+351
+],
+"vp/aj_jackson_youth/0|10": [
+0,
+3,
+338,
+347
+],
+"vp/aj_jackson_duel/0|11": [
+44,
+0,
+384,
+454
+],
+"vp/aj_jackson_duel/0|12": [
+20,
+0,
+377,
+450
+],
+"vp/aj_jackson_duel/0|14": [
+36,
+0,
+394,
+455
+],
+"vp/aj_jackson_duel/0|15": [
+28,
+1,
+386,
+454
+],
+"vp/aj_jackson_duel/0|16": [
+23,
+0,
+381,
+450
+],
+"vp/aj_jackson_duel/0|13": [
+41,
+0,
+376,
+451
+],
+"vp/aj_jackson_general/0|11": [
+0,
+4,
+452,
+512
+],
+"vp/aj_jackson_general/0|12": [
+0,
+5,
+455,
+523
+],
+"vp/aj_jackson_general/0|14": [
+0,
+7,
+436,
+496
+],
+"vp/aj_jackson_general/0|15": [
+1,
+0,
+431,
+488
+],
+"vp/aj_jackson_general/0|16": [
+0,
+36,
+418,
+474
+],
+"vp/aj_jackson_general/0|13": [
+0,
+3,
+442,
+505
+],
+"vp/aj_jackson_president/0|11": [
+0,
+3,
+441,
+504
+],
+"vp/aj_jackson_president/0|12": [
+12,
+0,
+397,
+461
+],
+"vp/aj_jackson_president/0|14": [
+6,
+0,
+432,
+479
+],
+"vp/aj_jackson_president/0|15": [
+43,
+0,
+397,
+471
+],
+"vp/aj_jackson_president/0|16": [
+0,
+0,
+415,
+459
+],
+"vp/aj_jackson_president/0|13": [
+0,
+0,
+391,
+388
+],
+"vp/aj_dickinson/0|9": [
+37,
+0,
+380,
+488
+],
+"vp/aj_dickinson/0|10": [
+23,
+0,
+381,
+486
+],
+"vp/aj_dickinson/0|12": [
+25,
+0,
+387,
+483
+],
+"vp/aj_dickinson/0|13": [
+17,
+0,
+386,
+487
+],
+"vp/aj_dickinson/0|14": [
+21,
+0,
+386,
+486
+],
+"vp/aj_dickinson/0|11": [
+25,
+0,
+376,
+486
+],
+"vp/aj_lawrence/0|10": [
+0,
+8,
+452,
+466
+],
+"vp/aj_lawrence/0|11": [
+0,
+1,
+450,
+475
+],
+"vp/aj_lawrence/0|13": [
+0,
+6,
+429,
+444
+],
+"vp/aj_lawrence/0|14": [
+0,
+10,
+454,
+461
+],
+"vp/aj_lawrence/0|15": [
+0,
+2,
+449,
+460
+],
+"vp/aj_lawrence/0|12": [
+0,
+9,
+454,
+466
+],
+"vp/aj_british_officer/0|7": [
+0,
+0,
+413,
+417
+],
+"vp/aj_british_officer/0|8": [
+0,
+0,
+409,
+412
+],
+"vp/aj_british_officer/0|10": [
+0,
+0,
+417,
+434
+],
+"vp/aj_british_officer/0|11": [
+0,
+0,
+411,
+416
+],
+"vp/aj_british_officer/0|12": [
+10,
+10,
+417,
+419
+],
+"vp/aj_british_officer/0|9": [
+0,
+0,
+399,
+399
+],
+"vp/aj_jackson_duel/0|12m": [
+44,
+0,
+384,
+454
+],
+"vp/aj_jackson_duel/0|14m": [
+44,
+0,
+384,
+454
+],
+"vp/aj_jackson_duel/0|13m": [
+43,
+0,
+384,
+454
+],
+"vp/aj_jackson_youth/0|9m": [
+0,
+0,
+354,
+375
+],
+"vp/aj_jackson_youth/0|11m": [
+0,
+0,
+354,
+375
+],
+"vp/aj_jackson_youth/0|10m": [
+0,
+0,
+354,
+375
+],
+"vp/aj_jackson_general/0|12m": [
+0,
+4,
+452,
+512
+],
+"vp/aj_jackson_general/0|15m": [
+0,
+4,
+452,
+512
+],
+"vp/aj_jackson_general/0|13m": [
+0,
+4,
+452,
+512
+],
+"vp/aj_jackson_president/0|12m": [
+0,
+3,
+441,
+504
+],
+"vp/aj_jackson_president/0|14m": [
+0,
+3,
+441,
+504
+],
+"vp/aj_jackson_president/0|15m": [
+0,
+3,
+441,
+504
+],
+"vp/aj_jackson_president/0|13gm": [
+0,
+3,
+441,
+504
+],
+"vp/aj_dickinson/0|10m": [
+37,
+0,
+380,
+488
+],
+"vp/aj_dickinson/0|12m": [
+37,
+0,
+380,
+488
+],
+"vp/aj_dickinson/0|11m": [
+37,
+0,
+380,
+488
+],
+"vp/aj_lawrence/0|11m": [
+0,
+7,
+452,
+466
+],
+"vp/aj_lawrence/0|13m": [
+0,
+7,
+452,
+466
+],
+"vp/aj_lawrence/0|14m": [
+0,
+7,
+452,
+466
+],
+"vp/aj_lawrence/0|15m": [
+0,
+7,
+452,
+466
+],
+"vp/aj_lawrence/0|12m": [
+0,
+7,
+452,
+466
 ]
 }

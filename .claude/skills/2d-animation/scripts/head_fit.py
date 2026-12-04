@@ -15,12 +15,16 @@ for spec in sys.argv[2:]:
     for h in heads:
         Hm, hw, hh = ink(f"{D}/{key}/{h}.png")
         best = (-1,)
-        for s in np.arange(0.70, 1.30, 0.01):
-            t = cv2.resize(Hm, (int(hw * s), int(hh * s)))
-            if t.shape[0] >= top.shape[0] or t.shape[1] >= top.shape[1]: continue
-            r = cv2.matchTemplate(top, t, cv2.TM_CCOEFF_NORMED)
-            _, v, _, loc = cv2.minMaxLoc(r)
-            if v > best[0]: best = (v, s, loc)
+        # sheets whose expression heads are drawn ~2x the body's head (AJ film): no scale in 0.70-1.30 fits inside
+        # the body's top, so search 0.30-0.70 instead (only then; older sheets keep the original range)
+        for rng in (np.arange(0.70, 1.30, 0.01), np.arange(0.30, 0.70, 0.005)):
+            for s in rng:
+                t = cv2.resize(Hm, (int(hw * s), int(hh * s)))
+                if t.shape[0] >= top.shape[0] or t.shape[1] >= top.shape[1]: continue
+                r = cv2.matchTemplate(top, t, cv2.TM_CCOEFF_NORMED)
+                _, v, _, loc = cv2.minMaxLoc(r)
+                if v > best[0]: best = (v, s, loc)
+            if len(best) > 1: break
         v, s, (x, y) = best
         out[f"vp/{key}/{body}|{h}"] = [x, y, round(hw * s), round(hh * s)]
         print(key, body, h, round(v, 3), out[f"vp/{key}/{body}|{h}"])

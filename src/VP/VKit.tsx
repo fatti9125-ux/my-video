@@ -82,6 +82,16 @@ export const HEAD: Record<string, (number | string)[]> = {
   wh_jimmy_carter: [11, 12, 14, 15, 16, 13],     // head 14 had the sheet caption "ANGRY / SKEPTICAL" under it: cropped off
   // wh_commissioner: NO Act (glasses + moustache: features land off-centre, pupils/brows lost) - use his sheet poses only
   // wh_agent: NO Act (expression heads are drawn three-quarter, the body faces front: mouths land on the cheek) - sheet poses only
+  // "Andrew Jackson, but Only the Unhinged Parts" pack (aj_). Sheet heads are neutral, talking, pleased, angry, shocked, worried.
+  // "<n>m" = the sheet's NEUTRAL head with head n's mouth transplanted (make_hybrid.py): head n is drawn three-quarter,
+  // so swapping its features onto the front body lost the far eye / put the mouth on the cheek. Brows stay neutral.
+  aj_jackson_youth: [8, "9m", "11m", 12, 13, "10m"],
+  aj_jackson_duel: [11, "12m", "14m", 15, 16, "13m"],
+  aj_jackson_general: [11, "12m", 14, "15m", 16, "13m"],
+  aj_jackson_president: [11, "12m", "14m", "15m", 16, "13gm"],  // happy 13gm = the General sheet's smile (President head 13 is a near-profile, eyes closed)
+  aj_dickinson: [9, "10m", "12m", 13, 14, "11m"],
+  aj_lawrence: [10, "11m", "13m", "14m", "15m", "12m"],          // every head but neutral is three-quarter: brows stay neutral (scowl) in all six
+  // aj_british_officer: NO Act (every expression head is drawn three-quarter/near-profile, the body faces front: one eye lost) - sheet poses only
 };
 export type Expr = 0 | 1 | 2 | 3 | 4 | 5;
 
