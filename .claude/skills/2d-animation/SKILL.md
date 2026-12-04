@@ -218,6 +218,13 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
      this environment), rebuild the sentences from the history, and confirm with `force_align.py` (each line's start
      must match the recogniser). Period SFX added to `synth_sfx.py`: pistol, click, swish, slash, whack, drums,
      amb_birds.
+   - Shot `sfx` names must exist as `public/tg2/sfx/<name>.wav` and `amb` beds as `amb_<name>.wav`. A missing name is a
+     404 that stops the render: grep every name in a new episode against the folder before previewing.
+   - An X-ray / cutaway graphic must say what it shows: a striped disc read as a globe. Keep the background detail faint
+     and the subject bright, give it a pulsing ring, and put a label tag on the side AWAY from the face.
+   - Never put a `grade` inside a moving group (`Scroll`, pans): the tint covers only 1920x1080 of plate space and
+     leaves a hard seam as the plate scrolls. Draw the plate ungraded in the group and the tint rect outside it.
+   - Hits on a wide shot need r >= 110 to read. A red stamp on a dusk plate is faint, so use the dark (white-ink) variant.
 
 ## Attachment rule: nothing floats (every character, body part and prop)
 
