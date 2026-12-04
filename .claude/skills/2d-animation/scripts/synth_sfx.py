@@ -147,3 +147,49 @@ def _crowd():
     return loopify(x)
 fb("thunder", _thunder); fb("gallop", _gallop); fb("heli", _heli); fb("plane", _plane); fb("firebell", _bell)
 fb("glass", _glass); fb("amb_rain", _rain); fb("amb_crowd", _crowd)
+# --- period weapons + countryside (Andrew Jackson film); fb() so re-runs never overwrite an existing/recorded file
+def _pistol():   # flintlock: pan flash fizz (40 ms) then the main charge: sharp crack + low boom + short tail
+    d = 2.2; x = np.zeros(int(d * SR))
+    place(x, hp(noise(0.05), 2500) * env(0.05, 0.001, 0.02) * 0.35, 0)
+    place(x, bp(noise(0.3), 800, 9000) * env(0.3, 0.0005, 0.025) * 1.6, 0.06)
+    place(x, lp(noise(1.6), 400) * env(1.6, 0.002, 0.35) * 1.4, 0.06)
+    place(x, np.sin(2 * np.pi * 60 * t(0.7)) * env(0.7, 0.002, 0.15) * 1.0, 0.06)
+    place(x, lp(pink(1.8), 900) * env(1.8, 0.05, 0.6) * 0.25, 0.25)   # echo off the trees
+    return x
+def _click():    # hammer falls on a dud / re-cock: two short metal ticks
+    d = 0.4; x = np.zeros(int(d * SR))
+    for k, a in [(0, 1.0), (0.07, 0.6)]:
+        place(x, bp(noise(0.02), 2500, 9000) * env(0.02, 0.0002, 0.003) * a + np.sin(2 * np.pi * 3200 * t(0.02)) * env(0.02, 0.0002, 0.004) * a * 0.5, k)
+    return x
+def _swish():    # blade / stick through air: band-passed noise sweeping up then down
+    d = 0.45; tt = t(d); x = noise(d); y = np.zeros_like(x)
+    for i0 in range(0, len(x), 480):
+        fc = 900 + 3500 * np.sin(np.pi * min(1, i0 / len(x))); y[i0:i0 + 480] = bp(x[i0:i0 + 480], fc * 0.7, fc * 1.3, 2)
+    return y * np.sin(np.pi * tt / d) ** 2
+def mix(*xs):
+    y = np.zeros(max(len(v) for v in xs))
+    for v in xs: y[:len(v)] += v
+    return y
+def _slash():    # swish into a cutting hit
+    d = 0.9; x = np.zeros(int(d * SR)); place(x, _swish() * 0.8, 0); place(x, mix(impact(0.5, 3500, 120) * 0.9, bp(noise(0.25), 3000, 9000) * env(0.25, 0.001, 0.04)), 0.36)
+    return x
+def _whack():    # wooden cane on a body: dry knock + thump
+    d = 0.6; x = np.zeros(int(d * SR)); place(x, _swish() * 0.5, 0)
+    place(x, mix(bp(noise(0.1), 600, 4000) * env(0.1, 0.0005, 0.012) * 1.5, np.sin(2 * np.pi * 180 * t(0.2)) * env(0.2, 0.001, 0.03), impact(0.4, 900, 80) * 0.7), 0.18)
+    return x
+def _birds():    # countryside day bed: soft wind + sparse chirps (FM sweeps)
+    d = 20.0; x = lp(pink(d), 600) * 0.15
+    for k in range(int(d * 2.2)):
+        n = rng.integers(2, 6); f0 = rng.uniform(2500, 5200); at = rng.uniform(0, d - 1.5); amp = rng.uniform(0.05, 0.25)
+        for j in range(n):
+            dd = rng.uniform(0.05, 0.12); tt = t(dd); f = f0 * (1 + rng.uniform(-0.25, 0.35) * tt / dd)
+            place(x, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / dd) ** 2 * amp, at + j * rng.uniform(0.09, 0.16))
+    return loopify(x)
+def _drums():    # distant military drums (Revolution arrives): snare rolls + bass hits, 4 s
+    d = 4.0; x = np.zeros(int(d * SR))
+    for k in range(16):
+        tk = k * 0.25; place(x, impact(0.3, 700, 70) * (0.9 if k % 4 == 0 else 0.4), tk)
+        for r in range(3 if k % 2 else 1): place(x, bp(noise(0.06), 1200, 6000) * env(0.06, 0.0005, 0.02) * 0.5, tk + r * 0.04)
+    return lp(x, 3000) * 0.8
+fb("pistol", _pistol); fb("click", _click); fb("swish", _swish); fb("slash", _slash); fb("whack", _whack)
+fb("drums", _drums); fb("amb_birds", _birds)
