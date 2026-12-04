@@ -65,7 +65,7 @@ export const SHOTS_A: Shot[] = [
             [bl + 3, <FSpr c={DUEL} p={3} file="tg2/hd/vp/aj_jackson_duel/3.png" {...J3} />],
           ]} />
           <Streak x0={-40} y0={J3_HEART[1] - 40} x1={J3_HEART[0]} y1={J3_HEART[1]} at={sh - 2} />
-          <Hit x={J3_HEART[0]} y={J3_HEART[1]} at={sh} r={80} stain={13} />
+          <Hit x={J3_HEART[0]} y={J3_HEART[1]} at={sh} r={112} stain={19} />
         </Svg>
       </CamK>
     );
@@ -81,7 +81,7 @@ export const SHOTS_A: Shot[] = [
           <Swap t={am}
             a={<FSpr c={DUEL} p={3} file="tg2/hd/vp/aj_jackson_duel/3.png" {...J3} />}
             b={<V c={DUEL} p={4} {...J4} flip />} />
-          <Swap t={am} a={<Hit x={J3_HEART[0]} y={J3_HEART[1]} at={-30} stain={13} />} b={<Hit x={J4_HEART[0]} y={J4_HEART[1]} at={-30} stain={13} />} />
+          <Swap t={am} a={<Hit x={J3_HEART[0]} y={J3_HEART[1]} at={-30} stain={19} />} b={<Hit x={J4_HEART[0]} y={J4_HEART[1]} at={-30} stain={19} />} />
           <GunSmoke x={J4_MUZZLE[0] - 30} y={J4_MUZZLE[1]} at={fi} dir={-1} s={1.1} />
           <Blast x={J4_MUZZLE[0]} y={J4_MUZZLE[1]} at={fi} dir={-1} s={1.1} />
         </Svg>

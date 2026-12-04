@@ -340,29 +340,41 @@ export const Streak: React.FC<{ x0: number; y0: number; x1: number; y1: number; 
 // ---------------------------------------------------------------------------------------------
 // PROPS AND GRAPHICS
 // ---------------------------------------------------------------------------------------------
-/** X-ray window on the chest: dark disc, white ribs and spine, the grey lead ball. Centre x,y, radius r. */
-export const XRay: React.FC<{ x: number; y: number; r: number; at?: number }> = ({ x, y, r, at = 0 }) => {
+/** X-ray window on the chest: dark disc, faint ribs and spine, and the lead ball clearly shown (bright, red pulsing
+ * ring, "BULLET" tag under the disc, never toward the face). Pops in 7 f. Centre x,y, radius r. */
+export const XRay: React.FC<{ x: number; y: number; r: number; at?: number; label?: boolean }> = ({ x, y, r, at = 0, label = true }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
-  const s = interpolate(f - at, [0, 7], [0, 1], { ...CL, easing: Easing.out(Easing.back(1.8)) });
+  const lf = f - at;
+  const s = interpolate(lf, [0, 7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.8)) });
+  const ring = 40 + (lf % 24) * 0.9, ro = 1 - (lf % 24) / 24;
+  const tag = interpolate(lf, [8, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const id = `xr-${Math.round(x)}-${Math.round(y)}-${at}`;
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <clipPath id={id}><circle r={r} /></clipPath>
-      <circle r={r} fill="#0f1a26" />
-      <g clipPath={`url(#${id})`} fill="none" stroke="#dfeef2" strokeLinecap="round" opacity={0.85}>
-        <line x1={0} y1={-r} x2={0} y2={r} strokeWidth={r * 0.1} />
-        {[-0.62, -0.25, 0.12, 0.49].map((k, i) => (
-          <g key={i} strokeWidth={r * 0.07}>
-            <path d={`M ${-r * 0.06} ${r * k} Q ${-r * 0.55} ${r * (k - 0.16)} ${-r * 0.95} ${r * (k + 0.12)}`} />
-            <path d={`M ${r * 0.06} ${r * k} Q ${r * 0.55} ${r * (k - 0.16)} ${r * 0.95} ${r * (k + 0.12)}`} />
+    <g transform={`translate(${x} ${y}) scale(${s * r / 100})`}>
+      <clipPath id={id}><circle r={100} /></clipPath>
+      <circle r={104} fill="#0a1322" stroke={INK} strokeWidth={10} />
+      <g clipPath={`url(#${id})`} fill="none" stroke="#9fb6cf" strokeLinecap="round" opacity={0.5}>
+        <path d="M -4 -100 L -4 100" strokeWidth={12} />
+        {[-58, -18, 22, 62].map((yy) => (
+          <g key={yy} strokeWidth={9}>
+            <path d={`M -12 ${yy} Q -55 ${yy - 16} -92 ${yy + 16}`} />
+            <path d={`M 4 ${yy} Q 47 ${yy - 16} 84 ${yy + 16}`} />
           </g>
         ))}
       </g>
-      <circle cx={r * 0.3} cy={-r * 0.05} r={r * 0.17} fill="#9a9ea4" stroke="#fff" strokeWidth={r * 0.035} />
-      <circle cx={r * 0.25} cy={-r * 0.1} r={r * 0.05} fill="#e8ecef" />
-      <circle r={r} fill="none" stroke="#e8f2f4" strokeWidth={r * 0.07} />
-      <circle r={r * 1.05} fill="none" stroke={INK} strokeWidth={r * 0.05} />
+      <circle cx={36} cy={-8} r={ring} fill="none" stroke="#ff3b3b" strokeWidth={6} opacity={ro} />
+      <circle cx={36} cy={-8} r={30} fill="#c9ced6" stroke="#fff" strokeWidth={6} />
+      <circle cx={42} cy={-2} r={22} fill="#8f96a1" />
+      <circle cx={27} cy={-18} r={9} fill="#ffffff" />
+      <circle r={104} fill="none" stroke="#d9e8ff" strokeWidth={5} opacity={0.7} />
+      {label && tag > 0 && (
+        <g opacity={tag}>
+          <line x1={36} y1={24} x2={36} y2={118} stroke="#fff" strokeWidth={6} />
+          <rect x={-74} y={118} width={220} height={60} rx={14} fill="#fff" stroke={INK} strokeWidth={6} />
+          <text x={36} y={163} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={42} fill="#d62828" letterSpacing={3}>BULLET</text>
+        </g>
+      )}
     </g>
   );
 };

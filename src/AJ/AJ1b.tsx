@@ -479,7 +479,7 @@ export const SHOTS_B: Shot[] = [
     const v = hspeed(560, 22, 15);
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(ri, 1.15, 920, 500, 20, "inOut"), K(bu, 1.85, 913, 330, 6), K(ch, 2.0, 913, 345, 8)]}>
-        <Svg bg={<Scroll v={v}><AJPlate n="racecourse" grade="dusk" zoom={1.6} ox={0} oy={1080} /></Scroll>}>
+        <Svg bg={<><Scroll v={v}><AJPlate n="racecourse" zoom={1.6} ox={0} oy={1080} /></Scroll><rect width={1920} height={1080} fill="#7a3410" opacity={0.28} /></>}>
           <Horse x={900} y={905} h={560} flip cycle={22} amp={15} move={0} saddle rider={
             <Rider reins={[845, 775]}><XRay x={228} y={482} r={78} at={bu} /></Rider>} />
         </Svg>
@@ -535,7 +535,7 @@ export const SHOTS_B: Shot[] = [
           <Act c={JD} x={640} y={1080} h={hk(JD, 0, 0.883)} e={[[0, 0], [wi, 5]]} gesture={8} stress />
         </Svg>
       </CamK>
-      <Stamp lines={["A WIN"]} at={wi} x={1430} y={520} rot={-8} variant="red" />
+      <Stamp lines={["A WIN"]} at={wi} x={1400} y={500} rot={-8} variant="dark" />
     </>);
   }, amb: BIRDS },
 ];
