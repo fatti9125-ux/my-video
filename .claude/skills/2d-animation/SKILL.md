@@ -196,6 +196,29 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
    - **Whole-film audio runs out of disk with hundreds of sfx** (Remotion writes a full-length temp wav per asset):
      `out/whfull/render.mjs` renders audio in 3000-frame slices (sample-exact at 30 fps/48 kHz) and concats them.
 
+44. **Andrew Jackson pack (`src/AJ/`, keys `aj_*`): sheets with cream caption PLAQUES and big expression heads.**
+   - `sheet_strip_labels.py` only removes bare grey captions. Cream plaques with dark text (and plaques touching a
+     drawing) need `scripts/sheet_clean_plaques.py <orig> <stripped> <clean> <vis>` after it. Look at the vis and at a
+     light/dark montage of every part (`scripts/part_montage.py <key> <out>`): no plaque or glyph may stay on a part.
+   - `scripts/sheet_export_parts.py <clean> <parts.json> <spec.json> <key> public`: like sheet_export_one (same cut,
+     merges into vp_sprites.json) but with an explicit part order, no neighbour pulled in where boxes overlap, and
+     splits of one detected part into several items (number cards).
+   - Expression heads drawn ~2x the body's head: `head_fit.py` falls back to a 0.30-0.70 scale search.
+   - Expression heads turned three-quarter on a front body lose the far eye in face_swap: build mouth-only hybrids
+     `scripts/head_mouth_hybrid.py <key> <neutral> <X,...> <check.png>` (= `<X>m` heads: neutral eyes/brows + head
+     X's mouth) and map them in `VKit.HEAD`. A character whose NEUTRAL head is three-quarter gets no Act (sheet poses
+     only: the 1781 British officer).
+   - face_swap can paint skin blots on hair beside the forehead: `scripts/face_offface_fix.py <key>` restores any
+     changed pixels outside the face from the original. Check with `scripts/face_contact.py <key> <heads> <out>`.
+   - Extra rigs: `scripts/rig_poses.sh <key> <n,...>`. Only rig poses with two separate legs (a one-leg or
+     merged-feet profile must never walk).
+   - Story continuity in the drawings: young Jackson's sheet draws his sword scar in every pose. Shots before the
+     wound use scar-free copies (`__noscar`). Check every sheet for marks that belong to a later moment.
+   - No script came with this VO: transcribe with pocketsphinx (offline; Hugging Face model downloads are refused in
+     this environment), rebuild the sentences from the history, and confirm with `force_align.py` (each line's start
+     must match the recogniser). Period SFX added to `synth_sfx.py`: pistol, click, swish, slash, whack, drums,
+     amb_birds.
+
 ## Attachment rule: nothing floats (every character, body part and prop)
 
 Every body part must stay visibly connected to its parent in **every frame**: at rest, at the extremes of every motion, and in every in-between.
