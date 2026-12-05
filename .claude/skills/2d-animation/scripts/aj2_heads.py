@@ -1,0 +1,162 @@
+"""Full-head expression bodies for GRID packs whose expression heads are the SAME head drawing on one shared grid
+(the "video style 8K" Jackson pack). face_swap.py could not do these three-quarter faces (the far eye sits on the
+outline and was lost, leaving a hair-coloured blot), and the pack's heads match EACH OTHER exactly, so here every
+expression - neutral included - shows the pack's own head: the body's head is erased and head X is pasted.
+Because all frames use pack heads, the outline never changes between expressions (no stuck-on look).
+  1. place neutral head 8 on body pose 0: head_fit's rect, refined by ink correlation (+-14 px, +-5 % scale);
+  2. every head X goes at the same place + its grid offset (_offsets.json from sheet_grid_cut.py);
+  3. per expression, erase the body's own head: everything under head X, body pixels within 9 % of head height of
+     it ABOVE head X's jaw line in that column (neck, collar and shoulders below the jaw are kept), and old hair
+     (pack-head hair colours, plus its ink) hanging behind/below the head; then drop disconnected fragments;
+  4. paste head X; write sprite + rig body (+ blink with head 15) and faces.json entries in face_swap's format.
+Usage: python3 -I aj2_heads.py <key> [heads=8,9,11,12,13,10] [blink=15]  (repo root)"""
+import json, sys
+import numpy as np
+from PIL import Image
+import scipy.ndimage as nd
+
+key = sys.argv[1]
+HEADS = [int(v) for v in (sys.argv[2] if len(sys.argv) > 2 else "8,9,11,12,13,10").split(",")]
+BLINK = int(sys.argv[3]) if len(sys.argv) > 3 else 15
+D = f"public/tg2/vp/{key}"
+off = {int(k): v for k, v in json.load(open(f"{D}/_offsets.json")).items()}
+HJ = json.load(open("src/Thanksgiving3/vp_heads.json"))
+R = json.load(open("src/VP/vprig.json"))
+F = json.load(open("src/VP/faces.json"))
+body = np.array(Image.open(f"{D}/0.png").convert("RGBA")).astype(np.float32)
+BH, BW = body.shape[:2]
+def peel(im, k=10):
+    """the separately drawn heads carry a pale sticker rim outside the ink outline: peel light border pixels."""
+    a = np.array(im).astype(np.float32)
+    for _ in range(k):
+        al = a[..., 3] > 8
+        border = al & nd.binary_dilation(~al)
+        light = a[..., :3].min(2) > 150
+        m = border & light
+        if not m.any(): break
+        a[..., 3][m] = 0
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+heads = {n: peel(Image.open(f"{D}/{n}.png").convert("RGBA")) for n in set(HEADS + [BLINK, 8])}
+W8, H8 = heads[8].size
+
+def ink(a): return ((a[..., :3].sum(2) < 240) & (a[..., 3] > 128)).astype(np.float32)
+def placed(n, x, y, s):
+    """head n as a full-body-size RGBA canvas, placed with neutral at (x,y) scale s."""
+    im = heads[n]; w, h = round(im.width * s), round(im.height * s)
+    hx = int(round(x + (off[n][0] - off[8][0]) * s)); hy = int(round(y + (off[n][1] - off[8][1]) * s))
+    src = np.array(im.resize((w, h), Image.LANCZOS)).astype(np.float32)
+    can = np.zeros((BH, BW, 4), np.float32)
+    sx0, sy0 = max(0, -hx), max(0, -hy); dx0, dy0 = max(0, hx), max(0, hy)
+    cw, ch = min(w - sx0, BW - dx0), min(h - sy0, BH - dy0)
+    if cw > 0 and ch > 0: can[dy0:dy0 + ch, dx0:dx0 + cw] = src[sy0:sy0 + ch, sx0:sx0 + cw]
+    return can
+
+# 1. refine the neutral placement by outline correlation
+x0, y0, w0, h0 = HJ[f"vp/{key}/0|8"]
+bi = nd.gaussian_filter(ink(body), 2)
+best = None
+for ds in np.linspace(-0.05, 0.05, 11):
+    s = w0 / W8 * (1 + ds)
+    for dy in range(-14, 15, 2):
+        for dx in range(-14, 15, 2):
+            P = placed(8, x0 + dx, y0 + dy, s)
+            hi = nd.gaussian_filter(ink(P), 2)
+            sc = (hi * bi).sum() / np.sqrt((hi * hi).sum() * (bi * bi).sum() + 1e-6)
+            if best is None or sc > best[0]: best = (sc, x0 + dx, y0 + dy, s)
+sc, X, Y, S = best
+print(f"{key}: neutral head at {X},{Y} scale {S:.3f} outline corr {sc:.3f} (head_fit {x0},{y0})")
+
+# 2. union of every head used + its jaw line
+P = {n: placed(n, X, Y, S) for n in set(HEADS + [BLINK])}
+hh = H8 * S
+rows = np.arange(BH)[:, None]
+# hair palette of the pack head (not ink, not skin): body pixels of these colours behind/below the head are old hair
+h8 = np.array(heads[8]).astype(np.float32); hm = (h8[..., 3] > 200) & (h8[..., :3].sum(2) > 240)
+cy, cx = int(h8.shape[0] * 0.62), int(h8.shape[1] * 0.62)
+skin = np.median(h8[cy - 20:cy + 20, cx - 20:cx + 20, :3].reshape(-1, 3), axis=0)
+px = h8[hm][:, :3]; px = px[np.linalg.norm(px - skin, axis=1) > 45]
+pal = px[np.random.default_rng(1).choice(len(px), min(len(px), 400), replace=False)] if len(px) else np.zeros((0, 3))
+
+def erase_for(n):
+    Hn = P[n][..., 3] > 40
+    cols = np.nonzero(Hn.any(0))[0]
+    jaw = np.zeros(BW, int)
+    for c in range(BW):
+        cc = c if Hn[:, c].any() else cols[np.argmin(np.abs(cols - c))]
+        jaw[c] = np.nonzero(Hn[:, cc])[0].max()
+    out = Hn.copy()
+    out |= nd.binary_dilation(Hn, iterations=max(2, int(0.09 * hh))) & (rows < jaw[None, :] - int(0.02 * hh))
+    # face side (three-quarter right): above the chin, just right of the new face edge = old face
+    # (only old SKIN there, plus the old jaw outline touching it: coat shoulders / belts beside a long chin stay)
+    ys = np.nonzero(Hn.any(1))[0]; side = np.zeros_like(Hn)
+    for y in range(ys.min(), ys.max() + 1):
+        xs = np.nonzero(Hn[y])[0]
+        if len(xs): side[y, xs.max() + 1: min(BW, xs.max() + 1 + int(0.12 * hh))] = True
+    sk2 = side & (np.linalg.norm(body[..., :3] - skin, axis=2) < 42) & (body[..., 3] > 40)
+    out |= sk2 | (side & (body[..., :3].sum(2) < 240) & nd.binary_dilation(sk2, iterations=6))
+    near = nd.binary_dilation(Hn, iterations=int(0.35 * hh)) & (rows < jaw[None, :] + int(0.30 * hh)) & ~Hn
+    if len(pal):
+        d = np.full((BH, BW), 1e9, np.float32)
+        for c in pal[::4]: d = np.minimum(d, np.linalg.norm(body[..., :3] - c, axis=2))
+        hair = near & (d < 26) & (body[..., 3] > 40)
+        # keep only hair regions touching the head band (not coat pieces that happen to match)
+        lab, k = nd.label(hair)
+        touch = np.unique(lab[nd.binary_dilation(out, iterations=3) & hair])
+        hair = np.isin(lab, touch[touch > 0])
+        # old face skin poking out beside a narrower expression jaw (shock/worried): skin-coloured, touching the head
+        sk = near & (np.linalg.norm(body[..., :3] - skin, axis=2) < 42) & (rows < jaw[None, :] + int(0.12 * hh)) & (body[..., 3] > 40)
+        lab, k = nd.label(sk)
+        touch = np.unique(lab[nd.binary_dilation(out, iterations=3) & sk])
+        sk = np.isin(lab, touch[touch > 0])
+        inkp = (body[..., :3].sum(2) < 240) & near & nd.binary_dilation(hair | sk, iterations=6)
+        out |= hair | sk | inkp
+    return out
+
+def strip(img, er, ox=0, oy=0):
+    """erase the head area from an RGBA image whose origin is (ox,oy) in body coords; drop fragments."""
+    out = img.copy(); h, w = out.shape[:2]
+    E = er[oy:oy + h, ox:ox + w]
+    out[..., 3][E] = 0
+    # thin leftovers of the old head outline (a line + its pale fringe) next to the erased area
+    m = out[..., 3] > 20
+    disk = np.hypot(*np.mgrid[-5:6, -5:6]) <= 5
+    thin = m & ~nd.binary_opening(m, structure=disk) & nd.binary_dilation(E, iterations=30)
+    out[..., 3][thin] = 0
+    lab, n = nd.label(out[..., 3] > 20)
+    if n > 1:
+        sz = nd.sum(np.ones_like(lab), lab, range(1, n + 1)); big = sz.max()
+        keep = np.isin(lab, 1 + np.nonzero(sz >= 0.02 * big)[0])
+        out[..., 3][~keep & (lab > 0)] = 0
+    return out
+
+def comp(base, head):
+    b = Image.fromarray(base.astype(np.uint8), "RGBA"); b.alpha_composite(Image.fromarray(head.astype(np.uint8), "RGBA")); return b
+
+rb = R[f"vp_{key}/0"]["body"]; rfile = "public/" + rb["file"]
+rigbody = np.array(Image.open(rfile).convert("RGBA")).astype(np.float32)
+bx, by = rb["x"], rb["y"]
+ERS = {n: erase_for(n) for n in set(HEADS + [BLINK])}
+ent = F.get(key, {}) if isinstance(F.get(key), dict) else {}
+ent = {"_rect": [int(X), int(Y), int(W8 * S), int(H8 * S)], "_fit": round(float(sc), 3), "_mode": "head"}
+for n in HEADS:
+    for tag, hn in (("", n), ("__blink", BLINK)):
+        if tag and n in (9,):  # talking frames never blink
+            continue
+        sp = comp(strip(body, ERS[hn]), P[hn]); sp.save(f"{D}/0_h{n}{tag}.png")
+        hr = P[hn][by:by + rigbody.shape[0], bx:bx + rigbody.shape[1]]
+        rg = comp(strip(rigbody, ERS[hn], bx, by), hr); rfn = f"tg2/rig/vp_{key}/0/body_h{n}{tag}.png"; rg.save("public/" + rfn)
+        e = ent.setdefault(str(n), {})
+        e["sprite" + ("__blink" if tag else "")] = f"tg2/vp/{key}/0_h{n}{tag}.png"
+        e["rig" + ("__blink" if tag else "")] = rfn
+F[key] = ent
+json.dump(F, open("src/VP/faces.json", "w"), indent=0)
+meta = json.load(open("src/Thanksgiving3/vp_sprites.json"))
+for n in HEADS:
+    for tag in ("", "__blink"):
+        k = f"vp/{key}/0_h{n}{tag}"
+        meta[k] = [0, 0, BW, BH, BW, BH]
+json.dump(meta, open("src/Thanksgiving3/vp_sprites.json", "w"), separators=(",", ":"))
+# HM rect for Act fx placement (vein/sweat/tears use vp_heads 0|<neutral>)
+HJ[f"vp/{key}/0|{HEADS[0]}"] = [int(X), int(Y), int(W8 * S), int(H8 * S)]
+json.dump(HJ, open("src/Thanksgiving3/vp_heads.json", "w"), indent=0)
+print(f"{key}: wrote {len(HEADS)} expressions (+blink)")

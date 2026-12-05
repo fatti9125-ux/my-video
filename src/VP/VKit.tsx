@@ -92,6 +92,15 @@ export const HEAD: Record<string, (number | string)[]> = {
   aj_dickinson: [9, "10m", "12m", 13, 14, "11m"],
   aj_lawrence: [10, "11m", "13m", "14m", "15m", "12m"],          // every head but neutral is three-quarter: brows stay neutral (scowl) in all six
   // aj_british_officer: NO Act (every expression head is drawn three-quarter/near-profile, the body faces front: one eye lost) - sheet poses only
+  // "video style 8K" Jackson pack (aj2_, sheet_grid_cut.py + aj2_heads.py): FULL-HEAD expressions on the three-quarter
+  // body 0; heads 8 neutral, 9 speaking, 10 pleased, 11 angry, 12 shocked, 13 worried, 14 strained, 15 blink.
+  aj2_youth: [8, 9, 11, 12, 13, 10],
+  aj2_duel: [8, 9, 11, 12, 13, 10],
+  aj2_general: [8, 9, 11, 12, 13, 10],
+  aj2_president: [8, 9, 11, 12, 13, 10],
+  aj2_dickinson: [8, 9, 11, 12, 13, 10],
+  aj2_lawrence: [8, 9, 11, 12, 13, 10],
+  aj2_officer: [8, 9, 11, 11, 13, 8],   // shocked 12 / pleased 10 leave a stray jaw line beside the long chin: mapped away
 };
 export type Expr = 0 | 1 | 2 | 3 | 4 | 5;
 
