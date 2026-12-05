@@ -11085,5 +11085,335 @@
 ],
 "ground": 999,
 "hem": 797
+},
+"vp_aj2_elizabeth/0": {
+"body": {
+"file": "tg2/rig/vp_aj2_elizabeth/0/body.png",
+"x": 7,
+"y": 7,
+"w": 538,
+"h": 1021
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_aj2_elizabeth/0/armL.png",
+"x": 76,
+"y": 542,
+"w": 127,
+"h": 243,
+"pivot": [
+193.0,
+566.6
+],
+"len": 232.7
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_aj2_elizabeth/0/legL.png",
+"x": 218,
+"y": 968,
+"w": 70,
+"h": 95,
+"pivot": [
+270.2,
+970.6
+],
+"len": 100.3
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_aj2_elizabeth/0/legR.png",
+"x": 361,
+"y": 969,
+"w": 75,
+"h": 94,
+"pivot": [
+374.3,
+971.7
+],
+"len": 103.2
+}
+],
+"ground": 1062,
+"hem": 963
+},
+"vp_aj2_hugh/0": {
+"body": {
+"file": "tg2/rig/vp_aj2_hugh/0/body.png",
+"x": 7,
+"y": 7,
+"w": 498,
+"h": 834
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_aj2_hugh/0/armL.png",
+"x": 47,
+"y": 514,
+"w": 137,
+"h": 261,
+"pivot": [
+171.8,
+535.1
+],
+"len": 256.0
+},
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_aj2_hugh/0/armR.png",
+"x": 410,
+"y": 577,
+"w": 105,
+"h": 198,
+"pivot": [
+420.9,
+604.5
+],
+"len": 179.5
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_aj2_hugh/0/legR.png",
+"x": 348,
+"y": 787,
+"w": 85,
+"h": 200,
+"pivot": [
+359.7,
+789.7
+],
+"len": 205.6
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_aj2_hugh/0/legL.png",
+"x": 178,
+"y": 841,
+"w": 77,
+"h": 149,
+"pivot": [
+240.7,
+843.5
+],
+"len": 153.9
+}
+],
+"ground": 989,
+"hem": 802
+},
+"vp_aj2_robert/0": {
+"body": {
+"file": "tg2/rig/vp_aj2_robert/0/body.png",
+"x": 8,
+"y": 7,
+"w": 530,
+"h": 765
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_aj2_robert/0/armL.png",
+"x": 73,
+"y": 478,
+"w": 139,
+"h": 281,
+"pivot": [
+202.6,
+501.1
+],
+"len": 274.8
+},
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_aj2_robert/0/armR.png",
+"x": 394,
+"y": 568,
+"w": 103,
+"h": 191,
+"pivot": [
+404.8,
+591.8
+],
+"len": 176.4
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_aj2_robert/0/legL.png",
+"x": 167,
+"y": 771,
+"w": 99,
+"h": 197,
+"pivot": [
+239.9,
+773.6
+],
+"len": 195.5
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_aj2_robert/0/legR.png",
+"x": 337,
+"y": 772,
+"w": 86,
+"h": 194,
+"pivot": [
+350.3,
+774.5
+],
+"len": 199.6
+}
+],
+"ground": 967,
+"hem": 766
+},
+"vp_aj2_robert/2": {
+"body": {
+"file": "tg2/rig/vp_aj2_robert/2/body.png",
+"x": 8,
+"y": 9,
+"w": 522,
+"h": 752
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_aj2_robert/2/armL.png",
+"x": 108,
+"y": 469,
+"w": 123,
+"h": 291,
+"pivot": [
+222.4,
+489.0
+],
+"len": 280.6
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_aj2_robert/2/legL.png",
+"x": 238,
+"y": 761,
+"w": 77,
+"h": 195,
+"pivot": [
+263.8,
+763.6
+],
+"len": 194.9
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_aj2_robert/2/legR.png",
+"x": 317,
+"y": 761,
+"w": 94,
+"h": 189,
+"pivot": [
+329.2,
+763.5
+],
+"len": 197.6
+}
+],
+"ground": 955,
+"hem": 755
+},
+"vp_aj2_elizabeth/2": {
+"body": {
+"file": "tg2/rig/vp_aj2_elizabeth/2/body.png",
+"x": 7,
+"y": 8,
+"w": 548,
+"h": 951
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_aj2_elizabeth/2/legR.png",
+"x": 351,
+"y": 958,
+"w": 84,
+"h": 101,
+"pivot": [
+364.8,
+960.5
+],
+"len": 112.8
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_aj2_elizabeth/2/legL.png",
+"x": 264,
+"y": 959,
+"w": 81,
+"h": 101,
+"pivot": [
+290.1,
+961.6
+],
+"len": 107.7
+}
+],
+"ground": 1059,
+"hem": 952
+},
+"vp_aj2_elizabeth/5": {
+"body": {
+"file": "tg2/rig/vp_aj2_elizabeth/5/body.png",
+"x": 7,
+"y": 7,
+"w": 708,
+"h": 1048
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_aj2_elizabeth/5/legL.png",
+"x": 202,
+"y": 1050,
+"w": 75,
+"h": 94,
+"pivot": [
+262.7,
+1052.8
+],
+"len": 102.7
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_aj2_elizabeth/5/legR.png",
+"x": 370,
+"y": 1052,
+"w": 82,
+"h": 92,
+"pivot": [
+383.3,
+1054.7
+],
+"len": 104.1
+}
+],
+"ground": 1143,
+"hem": 1046
 }
 }

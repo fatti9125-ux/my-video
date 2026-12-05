@@ -8,7 +8,7 @@ White is removed by flood fill from each cell's border over near-white (so enclo
 shirts - stay), the 2 px fringe gets alpha from darkness (un-premultiplied against white). Caption rows and the
 title are outside the cell boxes. Writes <key>/_offsets.json: each part's crop origin inside its cell, so the
 expression heads (drawn on one shared grid) can be placed consistently (aj2_heads.py). Components smaller than 40 px are dropped (paper specks).
-Usage: python3 -I sheet_grid_cut.py <sheet.png> <key> <public_dir> [scale]"""
+Usage: [ROWS=...] python3 -I sheet_grid_cut.py <sheet.png> <key> <public_dir> [scale]"""
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -22,6 +22,8 @@ im = np.array(Image.open(sheet).convert("RGB")).astype(np.float32)
 H, W = im.shape[:2]
 fy = H / 5120
 ROWS = [(130, 1232), (1318, 2462), (2548, 3692), (3778, 4922)]
+if os.environ.get("ROWS"):   # other sheet layouts (family pack): ROWS="y0,y1;y0,y1;y0,y1;y0,y1" in 5120-px units, each
+    ROWS = [tuple(int(v) for v in r.split(",")) for r in os.environ["ROWS"].split(";")]   # band ending above its captions
 ORDER = [1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]   # sheet cell index -> output number
 out_dir = f"{pub}/tg2/vp/{key}"; os.makedirs(out_dir, exist_ok=True)
 offs = {}

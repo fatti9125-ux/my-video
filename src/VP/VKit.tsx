@@ -100,7 +100,9 @@ export const HEAD: Record<string, (number | string)[]> = {
   aj2_president: [8, 9, 11, 12, 13, 10],
   aj2_dickinson: [8, 9, 11, 12, 13, 10],
   aj2_lawrence: [8, 9, 11, 12, 13, 10],
-  aj2_officer: [8, 9, 11, 11, 13, 8],   // shocked 12 / pleased 10 leave a stray jaw line beside the long chin: mapped away
+  aj2_officer: [8, 9, 11, 11, 13, 8],
+  // family sheets (Elizabeth/Hugh/Robert): NO Act - their swapped heads float above the collar (neck gap); the
+  // sheet's own poses are used instead (V / Walker on poses 2, 4, 5, 7).   // shocked 12 / pleased 10 leave a stray jaw line beside the long chin: mapped away
 };
 export type Expr = 0 | 1 | 2 | 3 | 4 | 5;
 

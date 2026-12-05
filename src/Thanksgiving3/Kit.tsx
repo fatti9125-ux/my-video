@@ -10,6 +10,7 @@ import VPMETA from "./vp_sprites.json";
 import VPRIG from "../VP/vprig.json";
 import QBEAK from "./quill_beak.json";
 import HDM from "./hd_manifest.json";
+import VECM from "./vec_manifest.json";
 
 /**
  * Toolkit for the pose-swap character pack (public/tg2), built to references/style-bible.md.
@@ -52,10 +53,13 @@ const AutoSfx: React.FC<{ at: number; name: string; vol: number }> = ({ at, name
 const LOADED = new Set<string>();
 /** 2x crisp copies of character art (scripts/hd_chars.sh): same drawing box, sharper pixels for 4K. */
 const HD = new Set<string>(HDM as string[]);
+/** Vector copies (scripts/vec_chars.sh: traced ink + silhouette over a smooth fill) — crisp at any zoom, preferred. */
+const VEC = new Set<string>(VECM as string[]);
 const hdUrl = (u: string) => {
   const i = u.indexOf("/tg2/");
   if (i < 0) return u;
   const rel = u.slice(i + 5);
+  if (VEC.has(rel)) return `${u.slice(0, i)}/tg2/vec/${rel.replace(/\.png$/, ".svg")}`;
   return HD.has(rel) ? `${u.slice(0, i)}/tg2/hd/${rel}` : u;
 };
 export const SImg: React.FC<React.SVGProps<SVGImageElement> & { href: string; also?: string[] }> = ({ href: href0, also: also0 = [], ...rest }) => {

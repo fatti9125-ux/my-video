@@ -391,6 +391,27 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
 | Backgrounds | `src/Thanksgiving/Backgrounds.tsx` |
 | SFX | `python3 -I .claude/skills/2d-animation/scripts/make_sfx.py <dir> <seconds>`: whoosh, thud, pop, gunburst, squawk, boing, sad_trombone, paper, scribble, ding, music_bed |
 
+46. **4K sharpness = VECTOR character art (user feedback: "faces are so blur, people won't watch").** Pack drawings are
+    only ~1000 px per figure and ~450 px per head (and the "8K" sheets are themselves enlarged generated art), so a
+    4K close-up magnifies them 2-4x. Bitmap upscales (Lanczos, `crisp_up.py` HD copies) give soft, wobbly outlines
+    with a grey rim. Fix:
+    - `scripts/vec_chars.sh <prefix> [jobs]` runs `scripts/vec_char.py` on every PNG under `vp/<prefix>*` and
+      `rig/vp_<prefix>*` -> `public/tg2/vec/<same path>.svg` + `src/Thanksgiving3/vec_manifest.json`; `Kit.SImg`
+      prefers the vector copy (same drawing box, so nothing else changes). Re-run after ANY sprite/rig/head change
+      (only stale files are redone). ~2 s per file per core.
+    - vec_char: black ink (near-black core + its anti-aliased edge measured against the local fill, only within 3 px
+      of the core) and the alpha silhouette are traced (vtracer binary splines at 4x); colour fills stay a smooth
+      embedded bitmap with ink and the pale ringing halo replaced by the nearest clean fill. Dark garments (a region
+      far wider than a line) stay fill; only true black inside them is ink. Brown hair must never count as ink.
+    - Check at 4x on a blue background: hair colour kept, coat shading kept, no pale rim outside the outline.
+    - Low-quality preview first (720p), full 4K only after the user approves.
+47. **Family sheets (Elizabeth / Hugh / Robert, a 4x4 grid with a different row layout): `ROWS="y0,y1;..."
+    sheet_grid_cut.py` (bands measured from the sheet's row profile, each ending above its captions).** Their
+    expression heads do NOT sit on the body (aj2_char.sh left a neck gap: the head floats above the collar), so the
+    family has NO Act: use the sheet's own poses (V / Walker: walking poses 2 and 5 rigged with rig_poses.sh, 4 sit,
+    7 kneel/lying). Never a silhouette when the user has sent the character. The newborn is `Baby` over Elizabeth's
+    pose-7 linen.
+
 **Bringing existing code up to the bible** (do it when the feature is next used, and check against style-bible.md §11):
 - `StampCard`: 3 f → **5–6 f** ease-out, ink variants, darken *after* landing, optional fade-out.
 - `Caption`: spring pop → **hard on/off** with a thin black outline.

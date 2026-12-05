@@ -10,7 +10,7 @@ import { Tag2 } from "../WHD/WH4Parts";
 import { AJPlate } from "./AJKit";
 import {
   Act2, Badge, Blast, BulletBoard, ChapterCard, Easel, easelFace, FilmTitle, FSpr, Grave, GunSmoke, HeldPistol, Hit, Hulk, LampDefs, NightRiver,
-  ParentCount, Pointer, pt, RedX, Saber, SilFig, SilLying, Slash, Smear, Stars, Streak, Walker, wspd, xAt, XRay, YAct, YearRoll, YHand,
+  Baby, Glow, ParentCount, Pointer, pt, RedX, Saber, Slash, Smear, Stars, Streak, Walker, wspd, xAt, XRay, YAct, YearRoll, YHand,
 } from "./AJ1aParts";
 import DATA from "./ep/aj1.json";
 
@@ -33,6 +33,7 @@ const ROOM: [string, number][] = [["room", 0.07]];
 const PRISON: [string, number][] = [["wind", 0.07]];
 
 // ---- characters (new "video style 8K" pack, aj2_*) and sheet points measured on the NEW PNGs ([px, py] in sheet pixels)
+const MOM = "aj2_elizabeth", HUGH = "aj2_hugh", ROB = "aj2_robert";
 const DUEL = "aj2_duel", GEN = "aj2_general", PRES = "aj2_president", ACTS = "aj2_actions", LAW = "aj2_lawrence", OFF = "aj2_officer", YTH = "aj2_youth";
 
 // Lines 0-2: the duel-era Jackson on the right of the clearing, facing LEFT (flip) toward Dickinson off-screen left.
@@ -263,7 +264,8 @@ export const SHOTS_A: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 1000, 560), K(2, 1.2, 1050, 560, bn - 4, "inOut"), K(bn, 1.6, 1110, 520, 6), K(fa, 1.35, 760, 600, 8)]}>
         <Svg bg={<AJPlate n="cabin" zoom={1.7} ox={1260} oy={640} />}>
           <Grave x={640} y={790} s={0.62} at={fa} />
-          <SilFig kind="mom" x={1080} y={712} h={340} flip baby={bn} />
+          <V c={MOM} p={7} x={1110} y={712} h={313} flip />
+          <Baby x={pt(MOM, 7, 1110, 712, 313, 790, 800, true)[0]} y={pt(MOM, 7, 1110, 712, 313, 790, 800, true)[1]} r={17} at={bn} />
         </Svg>
       </CamK>
     );
@@ -275,7 +277,7 @@ export const SHOTS_A: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.35, 760, 600), K(dn, 1.5, 760, 580, 5)]}>
         <Svg bg={<AJPlate n="cabin" zoom={1.7} ox={1260} oy={640} />} dim={0.6}>
           <Grave x={640} y={790} s={0.62} />
-          <SilFig kind="mom" x={1080} y={712} h={340} flip baby={0} />
+          <V c={MOM} p={4} x={1090} y={712} h={360} flip />
         </Svg>
       </CamK>
       <Over><PopIn2 at={0} x={960} y={520}><ParentCount x={960} y={520} at={dn} /></PopIn2></Over>
@@ -297,14 +299,24 @@ export const SHOTS_A: Shot[] = [
       </CamK>
     );
   }, amb: [["birds", 0.06], ["wind", 0.06]], sfx: [[0, "drums", 0.2], [sx(17, "arrives"), "drums", 0.14]] },
-  // 18 "His oldest brother Hugh dies after a battle." (dusk, light rain, the grave with the wreath; quiet)
+  // 18 "His oldest brother Hugh dies after a battle." Hugh himself first (his sheet pose 4: sitting worn out on a
+  // stool after the battle, tag on "Hugh"), then a hard cut on "dies" to his grave with the wreath at dusk in the rain (quiet).
   { a: ln(18), el: (t, dur) => {
-    const hu = t(wd(18, "hugh")), bt = t(wd(18, "battle"));
+    const hu = t(wd(18, "hugh")), di = t(wd(18, "dies")), bt = t(wd(18, "battle"));
+    const H = { x: 960, y: 1060, h: 660 };
+    const [fx, fy] = pt(HUGH, 4, H.x, H.y, H.h, 300, 250);
     return (
-      <CamK dur={dur} keys={[K(0, 1.05, 960, 600), K(hu, 1.8, 920, 640, 8), K(bt, 1.6, 960, 700, 30, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.15, fx, fy + 140), K(hu, 1.3, fx, fy + 20, 6), K(di, 1.6, 920, 680, 1), K(di + 1, 1.8, 920, 640, 8), K(bt, 1.6, 960, 700, 30, "inOut")]}>
         <Svg bg={<AJPlate n="cabin" grade="dusk" zoom={2.0} ox={420} oy={700} />}>
-          <Grave x={920} y={960} s={1.6} name="HUGH" />
-          <V c="aj_props6" p={10} x={1200} y={975} h={260} />
+          <Swap t={di}
+            a={<>
+              <V c={HUGH} p={4} {...H} />
+              <PopIn2 at={hu} x={fx} y={fy - 300}><g transform={`translate(${fx} ${fy - 300})`}><TagT text="HUGH" /></g></PopIn2>
+            </>}
+            b={<>
+              <Grave x={920} y={960} s={1.6} name="HUGH" />
+              <V c="aj_props6" p={10} x={1200} y={975} h={260} />
+            </>} />
           <Rain heavy={0.45} groundY={900} />
         </Svg>
       </CamK>
@@ -317,7 +329,7 @@ export const SHOTS_A: Shot[] = [
     const stop = cp + 4;
     const AH = 440, vA = wspd("vp_aj2_youth", 2, AH);
     const OH = 520, vO = wspd("vp_aj2_officer", 2, OH);
-    const rbH = 400, rbW = 0.55, vR = rbW * 2 * 42 * Math.sin((17 * Math.PI) / 180) * (rbH / 100) / 16;   // Robert walks slower: he stays ahead of Andrew
+    const rbH = 425, rbW = 0.7, vR = wspd("vp_aj2_robert", 2, rbH) * rbW;   // Robert walks slower: he stays ahead of Andrew
     const oStop = 430, wO = (oStop + 150) / Math.max(1, vO * stop);
     const aX = 860 - vA * stop, rX = 1200 - vR * stop, oX = -150, y = 1000;
     const of = pt(OFF, 2, oStop, y, OH, 430, 370);
@@ -325,7 +337,7 @@ export const SHOTS_A: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.15, 420, 620), K(2, 1.15, 860, 620, stop - 4, "inOut"), K(cp, 1.3, 980, 660, 4), K(br, 1.85, of[0] + 30, of[1] + 40, 6)]} shake={[[cp + 1, 6, 10]]}>
         <Svg bg={<AJPlate n="prison" />}>
           <Fly at={cp} frames={6} dx={70} dy={0} cx={0} cy={0}>
-            <SilFig kind="boy" x={rX} y={y} h={rbH} walk={rbW} walkUntil={stop} />
+            <Walker c="vp_aj2_robert" pose={2} x={rX} y={y} h={rbH} walk={rbW} walkUntil={stop} />
             <Walker c="vp_aj2_youth" pose={2} x={aX} y={y} h={AH} walk={1} walkUntil={stop} bodyFile="tg2/rig/vp_aj2_youth/2/body__noscar.png" />
           </Fly>
           <Walker c="vp_aj2_officer" pose={2} x={oX} y={y} h={OH} walk={wO} walkUntil={stop} />
@@ -456,7 +468,7 @@ export const SHOTS_A: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.6, 380, 720), K(2, 1.9, 380, 730, dur - 4, "inOut")]}>
         <Svg bg={<AJPlate n="prison" grade="night" />}>
-          <SilLying x={175} y={700} s={1.38} />
+          <V c={ROB} p={7} x={430} y={790} h={225} />
           <V c="aj_props6" p={10} x={780} y={880} h={170} at={di} />
         </Svg>
       </CamK>
@@ -467,7 +479,7 @@ export const SHOTS_A: Shot[] = [
   // the river on "help" -> pushes onto the prison hulk on "prison ship"
   { a: ln(28), el: (t, dur) => {
     const di = t(wd(28, "dies")), hp = t(wd(28, "help")), ps = t(wd(28, "prison"));
-    const h = 330, y = 950, x0 = 120, v = 2 * 34 * Math.sin((17 * Math.PI) / 180) * (h / 100) / 16;
+    const h = 340, y = 950, x0 = 120, v = wspd("vp_aj2_elizabeth", 5, h);
     const stop = di + 10;
     const mx = x0 + v * stop;
     return (<>
@@ -475,7 +487,11 @@ export const SHOTS_A: Shot[] = [
         <Svg bg={<NightRiver />}>
           <LampDefs />
           <Hulk x={1400} y={620} s={0.85} />
-          <FadeG at={di + 14} frames={30}><SilFig kind="mom" x={x0} y={y} h={h} walk={1} walkUntil={stop} lantern={{ out: di }} /></FadeG>
+          {/* the mother carrying linen and a water bowl to the sick relatives; her warm light dies on "dies", then she fades */}
+          <FadeG at={di + 14} frames={30}>
+            <Glow x={(f) => x0 + v * Math.min(f, stop) + 40} y={y - h * 0.55} r={h * 0.9} out={di} />
+            <Walker c="vp_aj2_elizabeth" pose={5} x={x0} y={y} h={h} walk={1} walkUntil={stop} />
+          </FadeG>
         </Svg>
       </CamK>
       <Cap text="British prison ship" pos="top" at={ps} />

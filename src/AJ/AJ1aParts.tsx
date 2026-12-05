@@ -31,6 +31,11 @@ export const pt = (c: string, p: number | string, x: number, y: number, h: numbe
   const k = h / (y1 - y0), cx = (x0 + x1) / 2;
   return [x + (flip ? -1 : 1) * (px - cx) * k, y - (y1 - py) * k];
 };
+/** Screen centre of the Act face (neutral head rect on body 0) for an actor at x,y,h. */
+export const faceAt = (c: string, x: number, y: number, h: number, flip = false): [number, number] => {
+  const r = HM[`vp/${c}/0|${HEAD[c][0]}`];
+  return pt(c, 0, x, y, h, r[0] + r[2] / 2, r[1] + r[3] * 0.55, flip);
+};
 /** Sprite x that puts sheet column `px` of pose `c/p` at screen x `sx` (to keep feet planted across pose swaps). */
 export const xAt = (c: string, p: number | string, h: number, px: number, sx: number, flip = false) => {
   const [x0, y0, x1, y1] = MT[`vp/${c}/${p}`];
@@ -272,6 +277,36 @@ export const SilFig: React.FC<SilProps> = ({ kind, x, y, h, flip, at = 0, walk =
       </g>
     </g>
   );
+};
+/** Newborn Andrew peeking out of his mother's linen (Elizabeth pose 7): ink-outlined face in the sheet style, pops in
+ *  over 5 f at `at` with two tiny cry ticks; slow breathing bob. Centre x,y and radius r in screen units. */
+export const Baby: React.FC<{ x: number; y: number; r: number; at?: number }> = ({ x, y, r, at = 0 }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const k = interpolate(f - at, [0, 5], [0.2, 1], { ...CL, easing: Easing.out(Easing.back(1.8)) });
+  const bob = Math.sin(f / 14) * r * 0.03;
+  const lw = r * 0.13;
+  const cry = f - at < 24;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${k})`} strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx={0} cy={r * 0.55} rx={r * 1.35} ry={r * 0.75} fill="#f3ead6" stroke={INK} strokeWidth={lw} />
+      <circle cx={0} cy={0} r={r} fill="#f6c7a8" stroke={INK} strokeWidth={lw} />
+      <path d={`M ${-r * 0.2} ${-r * 0.98} q ${r * 0.25} ${-r * 0.35} ${r * 0.1} ${r * 0.25}`} fill="none" stroke={INK} strokeWidth={lw * 0.8} />
+      <path d={`M ${-r * 0.5} ${-r * 0.05} q ${r * 0.15} ${r * 0.14} ${r * 0.3} 0 M ${r * 0.2} ${-r * 0.05} q ${r * 0.15} ${r * 0.14} ${r * 0.3} 0`} fill="none" stroke={INK} strokeWidth={lw * 0.75} />
+      {cry ? <ellipse cx={-r * 0.05} cy={r * 0.42} rx={r * 0.16} ry={r * 0.12} fill={INK} />
+           : <path d={`M ${-r * 0.2} ${r * 0.42} q ${r * 0.15} ${r * 0.1} ${r * 0.3} 0`} fill="none" stroke={INK} strokeWidth={lw * 0.7} />}
+      <ellipse cx={-r * 0.62} cy={r * 0.25} rx={r * 0.16} ry={r * 0.1} fill="#f2a0a0" opacity={0.7} />
+      <ellipse cx={r * 0.55} cy={r * 0.25} rx={r * 0.16} ry={r * 0.1} fill="#f2a0a0" opacity={0.7} />
+      {cry && (f - at) % 8 < 5 && <path d={`M ${r * 1.25} ${-r * 0.7} l ${r * 0.35} ${-r * 0.25} M ${r * 1.35} ${-r * 0.25} l ${r * 0.42} ${-r * 0.05}`} stroke={INK} strokeWidth={lw * 0.7} />}
+    </g>
+  );
+};
+/** Warm lantern-like glow that follows a walker and dies (fades over 12 f) at `out`. Needs <LampDefs/>. */
+export const Glow: React.FC<{ x: (f: number) => number; y: number; r: number; out: number }> = ({ x, y, r, out }) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [out, out + 12], [1, 0], CL) * (0.85 + Math.sin(f / 5) * 0.05);
+  if (o <= 0) return null;
+  return <circle cx={x(f)} cy={y} r={r} fill="url(#aj-lamp)" opacity={o} />;
 };
 /** Defs for the lantern glow (put once per SVG that has a lantern). */
 export const LampDefs: React.FC = () => (
