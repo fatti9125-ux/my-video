@@ -122,9 +122,11 @@ const Bullet: React.FC<{ x0: number; x1: number; y: number; t: number; n?: numbe
   const f = useCurrentFrame();
   if (f < t - n || f >= t) return null;
   const x = x0 + ((x1 - x0) * (f - (t - n) + 1)) / n;
+  const back = x1 >= x0 ? -1 : 1;   // the streak trails BEHIND the ball (toward the gun)
+  const tail = x + back * Math.min(260, Math.abs(x - x0));
   return (
     <g>
-      <path d={`M ${x - 260} ${y - 10} L ${x} ${y} L ${x - 260} ${y + 10} Z`} fill="#fff" stroke="#1d1712" strokeWidth={3} opacity={0.9} />
+      <path d={`M ${tail} ${y - 10} L ${x} ${y} L ${tail} ${y + 10} Z`} fill="#fff" stroke="#1d1712" strokeWidth={3} opacity={0.9} />
       <circle cx={x} cy={y} r={11} fill="#8d9199" stroke="#1d1712" strokeWidth={4} />
     </g>
   );
