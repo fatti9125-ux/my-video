@@ -248,6 +248,24 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
    - Check every expression on light AND dark backgrounds at full size. A long chin over a shoulder (the 1781
      officer) can keep a stray line: map that head away in `VKit.HEAD`.
    - The pack's own owl sheet is not Quill: always `Kit.Quill`.
+   - **Neck holes (found after a whole recast was built on them).** The erase opened the collar/cravat under every
+     new jaw, so the background showed through the neck in every expression shot. Three causes, all fixed in
+     `aj2_heads.py`:
+     - a cream collar counted as "old skin" by RGB distance (skin must also be warm: r-g > half the skin's r-g);
+     - a brown coat counted as "old hair" (hair is only erased above the chin's lowest row);
+     - enclosed holes left anyway are composited over the original body (`fill_holes`).
+     Check a neck crop of EVERY character x EVERY expression on a saturated blue background (not the scene
+     background, which hides holes of a similar colour) before anyone builds shots on them.
+   - **The pack draws a pale sticker rim around every drawing.** On dark scenes it showed as a white halo, and the
+     HD upscale turned it into a crisp light line with hair-coloured flecks. Run `scripts/peel_rim.py 3 <pngs>`
+     on every cut PNG (4 for a sheet cut at 1x and upscaled) BEFORE `hd_chars.sh`.
+   - **`crisp_up.py` used to repaint dark fills as ink:** a navy coat (38,40,53) went black in every 4K frame. It
+     now drops "ink" regions much thicker than the outline. Compare an HD copy with the base PNG side by side on
+     every new pack.
+   - A hand-on-hip arm loop on a white sheet stays white (the flood fill can't reach it): find enclosed near-white
+     regions bounded by ink and the body and make them transparent (officer pose 6).
+   - The General's sheet is drawn at half size: its art is soft when magnified. Keep his close-ups at about 1.5x
+     zoom, not 1.8x.
 
 ## Attachment rule: nothing floats (every character, body part and prop)
 

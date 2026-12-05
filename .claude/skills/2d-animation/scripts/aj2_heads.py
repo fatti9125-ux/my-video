@@ -77,6 +77,10 @@ skin = np.median(h8[cy - 20:cy + 20, cx - 20:cx + 20, :3].reshape(-1, 3), axis=0
 px = h8[hm][:, :3]; px = px[np.linalg.norm(px - skin, axis=1) > 45]
 pal = px[np.random.default_rng(1).choice(len(px), min(len(px), 400), replace=False)] if len(px) else np.zeros((0, 3))
 
+# skin = close to the head's skin colour AND warm (red well above green: skin r-g ~55, shaded ~34; the youth's cream
+# collar r-g <= 21): a cream shirt collar is close in RGB distance but not warm, and was erased as "old face skin" (the youth's collar)
+SKIN = (np.linalg.norm(body[..., :3] - skin, axis=2) < 42) & ((body[..., 0] - body[..., 1]) > 0.5 * (skin[0] - skin[1]))
+
 def erase_for(n):
     Hn = P[n][..., 3] > 40
     cols = np.nonzero(Hn.any(0))[0]
@@ -92,19 +96,20 @@ def erase_for(n):
     for y in range(ys.min(), ys.max() + 1):
         xs = np.nonzero(Hn[y])[0]
         if len(xs): side[y, xs.max() + 1: min(BW, xs.max() + 1 + int(0.12 * hh))] = True
-    sk2 = side & (np.linalg.norm(body[..., :3] - skin, axis=2) < 42) & (body[..., 3] > 40)
+    sk2 = side & SKIN & (body[..., 3] > 40)
     out |= sk2 | (side & (body[..., :3].sum(2) < 240) & nd.binary_dilation(sk2, iterations=6))
     near = nd.binary_dilation(Hn, iterations=int(0.35 * hh)) & (rows < jaw[None, :] + int(0.30 * hh)) & ~Hn
     if len(pal):
         d = np.full((BH, BW), 1e9, np.float32)
         for c in pal[::4]: d = np.minimum(d, np.linalg.norm(body[..., :3] - c, axis=2))
-        hair = near & (d < 26) & (body[..., 3] > 40)
+        # only above the chin's lowest row: below it, hair-coloured pixels are the coat (the youth's brown coat = his hair colour)
+        hair = near & (d < 26) & (body[..., 3] > 40) & (rows < jaw.max() + int(0.03 * hh))
         # keep only hair regions touching the head band (not coat pieces that happen to match)
         lab, k = nd.label(hair)
         touch = np.unique(lab[nd.binary_dilation(out, iterations=3) & hair])
         hair = np.isin(lab, touch[touch > 0])
         # old face skin poking out beside a narrower expression jaw (shock/worried): skin-coloured, touching the head
-        sk = near & (np.linalg.norm(body[..., :3] - skin, axis=2) < 42) & (rows < jaw[None, :] + int(0.12 * hh)) & (body[..., 3] > 40)
+        sk = near & SKIN & (rows < jaw[None, :] + int(0.12 * hh)) & (body[..., 3] > 40)
         lab, k = nd.label(sk)
         touch = np.unique(lab[nd.binary_dilation(out, iterations=3) & sk])
         sk = np.isin(lab, touch[touch > 0])

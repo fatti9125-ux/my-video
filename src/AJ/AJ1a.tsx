@@ -132,7 +132,7 @@ export const SHOTS_A: Shot[] = [
     const G = { x: 600, y: 1010, h: 640 };
     const face = pt(GEN, 0, G.x, G.y, G.h, 340, 330);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.1, 760, 640), K(wr, 1.8, face[0] + 40, face[1] + 20, 6), K(al, 1.0, 960, 540, 6)]} shake={[[0, 6, 4]]}>
+      <CamK dur={dur} keys={[K(0, 1.1, 760, 640), K(wr, 1.45, face[0] + 40, face[1] + 60, 6), K(al, 1.0, 960, 540, 6)]} shake={[[0, 6, 4]]}>
         <Svg bg={<AJPlate n="neworleans" />}>
           <Smoke x={250} y={330} s={0.6} color="#8a8478" />
           <Smoke x={1640} y={320} s={0.5} color="#8a8478" />
@@ -152,7 +152,7 @@ export const SHOTS_A: Shot[] = [
     const G = { x: 520, y: 1000, h: 676 };
     const face = pt(GEN, 5, G.x, G.y, G.h, 350, 330);
     return (
-      <CamK dur={dur} keys={[K(0, 1.15, 640, 620), K(co, 1.2, 1100, 520, 8), K(nb, 1.15, 1150, 480, 16, "inOut"), K(inv, 1.85, face[0] + 30, face[1] + 30, 5)]}>
+      <CamK dur={dur} keys={[K(0, 1.15, 640, 620), K(co, 1.2, 1100, 520, 8), K(nb, 1.15, 1150, 480, 16, "inOut"), K(inv, 1.5, face[0] + 30, face[1] + 70, 5)]}>
         <Svg bg={<AJPlate n="florida" />}>
           <V c={GEN} p={5} {...G} stress />
           {/* the map pops in (S-curve), pinned in the empty upper right */}
