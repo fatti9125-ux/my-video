@@ -266,6 +266,8 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
      regions bounded by ink and the body and make them transparent (officer pose 6).
    - The General's sheet is drawn at half size: its art is soft when magnified. Keep his close-ups at about 1.5x
      zoom, not 1.8x.
+   - **Bundle with `symlinkPublicDir: true`** (`_stills.mjs`, every `render.mjs`). A copied `public/` is now 2 GB
+     per bundle, and a 4K render crashed with "Page crashed!" on a full disk.
 
 ## Attachment rule: nothing floats (every character, body part and prop)
 
