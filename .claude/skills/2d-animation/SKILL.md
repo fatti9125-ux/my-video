@@ -226,6 +226,29 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
      leaves a hard seam as the plate scrolls. Draw the plate ungraded in the group and the tint rect outside it.
    - Hits on a wide shot need r >= 110 to read. A red stamp on a dusk plate is faint, so use the dark (white-ink) variant.
 
+45. **Grid packs on WHITE (the Jackson "video style 8K" pack, keys `aj2_*`): 4x4 cells, captions under each cell.**
+   - `scripts/sheet_grid_cut.py <sheet> <key> public [scale]` cuts the 16 cells. White goes by flood fill from the
+     cell border (enclosed whites stay), the fringe gets alpha. Numbering: 0 = three-quarter right, the Act body;
+     1 = front; 2 = profile; 3 = walk drawing; 4 = sit; 5 = point; 6 = story action; 7 = lying; heads 8 neutral,
+     9 speak, 10 pleased, 11 angry, 12 shocked, 13 worried, 14 strained, 15 blink.
+     It writes `_offsets.json` (each crop's origin in its cell). A sheet drawn smaller (the General) is cut at 1x,
+     then `crisp_up.py` 2x, never plain Lanczos.
+   - **Full-head expressions, not face_swap, when the pack's heads are one drawing on a shared grid.** face_swap
+     lost the far eye of three-quarter faces and left a hair-coloured blot. `scripts/aj2_char.sh <key>` runs
+     head_fit, the pose-0 rig, then `aj2_heads.py`. That script places the neutral head by outline correlation and
+     every head at its grid offset. It peels the heads' pale sticker rim, then erases the body's own head per
+     expression:
+     - under the head;
+     - a band above that head's jaw line;
+     - old hair below/behind it (pack hair colours);
+     - old skin just right of the new face;
+     - thin outline leftovers.
+     It keeps the neck, collar and shoulders below the jaw. The neutral is the pack head too, so the outline never
+     jumps between expressions.
+   - Check every expression on light AND dark backgrounds at full size. A long chin over a shoulder (the 1781
+     officer) can keep a stray line: map that head away in `VKit.HEAD`.
+   - The pack's own owl sheet is not Quill: always `Kit.Quill`.
+
 ## Attachment rule: nothing floats (every character, body part and prop)
 
 Every body part must stay visibly connected to its parent in **every frame**: at rest, at the extremes of every motion, and in every in-between.
