@@ -129,8 +129,21 @@ def strip(img, er, ox=0, oy=0):
         out[..., 3][~keep & (lab > 0)] = 0
     return out
 
-def comp(base, head):
-    b = Image.fromarray(base.astype(np.uint8), "RGBA"); b.alpha_composite(Image.fromarray(head.astype(np.uint8), "RGBA")); return b
+def comp(base, head, orig=None):
+    b = Image.fromarray(base.astype(np.uint8), "RGBA"); b.alpha_composite(Image.fromarray(head.astype(np.uint8), "RGBA"))
+    return fill_holes(b, orig) if orig is not None else b
+
+def fill_holes(img, orig):
+    """the erase can open ENCLOSED holes at the collar/cravat under a narrower jaw (background showed through the
+    neck): composite every enclosed not-opaque pixel over the original body (which still has the collar)."""
+    a = np.array(img).astype(np.float32); al = a[..., 3]
+    sil = nd.binary_fill_holes(al > 8)
+    m = sil & (al < 255) & ~nd.binary_dilation(~sil, iterations=2)
+    if not m.any(): return img
+    A = al[..., None] / 255.0; Ab = orig[..., 3:4] / 255.0; ao = A + Ab * (1 - A)
+    rgb = (a[..., :3] * A + orig[..., :3] * Ab * (1 - A)) / np.maximum(ao, 1e-6)
+    a[..., :3] = np.where(m[..., None], rgb, a[..., :3]); a[..., 3] = np.where(m, ao[..., 0] * 255, al)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
 
 rb = R[f"vp_{key}/0"]["body"]; rfile = "public/" + rb["file"]
 rigbody = np.array(Image.open(rfile).convert("RGBA")).astype(np.float32)
@@ -142,9 +155,9 @@ for n in HEADS:
     for tag, hn in (("", n), ("__blink", BLINK)):
         if tag and n in (9,):  # talking frames never blink
             continue
-        sp = comp(strip(body, ERS[hn]), P[hn]); sp.save(f"{D}/0_h{n}{tag}.png")
+        sp = comp(strip(body, ERS[hn]), P[hn], body); sp.save(f"{D}/0_h{n}{tag}.png")
         hr = P[hn][by:by + rigbody.shape[0], bx:bx + rigbody.shape[1]]
-        rg = comp(strip(rigbody, ERS[hn], bx, by), hr); rfn = f"tg2/rig/vp_{key}/0/body_h{n}{tag}.png"; rg.save("public/" + rfn)
+        rg = comp(strip(rigbody, ERS[hn], bx, by), hr, rigbody); rfn = f"tg2/rig/vp_{key}/0/body_h{n}{tag}.png"; rg.save("public/" + rfn)
         e = ent.setdefault(str(n), {})
         e["sprite" + ("__blink" if tag else "")] = f"tg2/vp/{key}/0_h{n}{tag}.png"
         e["rig" + ("__blink" if tag else "")] = rfn

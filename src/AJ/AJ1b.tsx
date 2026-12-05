@@ -2,14 +2,14 @@ import React from "react";
 import { staticFile, useCurrentFrame } from "remotion";
 import { makeAlign, Over, Shot, Steps, Svg, Swap } from "../Thanksgiving3/Episode";
 import { Cap, Puff, QMarks, Quill, SImg, Speed, Stamp } from "../Thanksgiving3/Kit";
-import { Act, Splat, V } from "../VP/VKit";
+import { Splat, V } from "../VP/VKit";
 import { CamK, type CK } from "../WHD/WKit";
 import { Shake, Tag2 } from "../WHD/WH1Parts";
 import { Fall } from "../WHD/WH2Parts";
 import { AJPlate } from "./AJKit";
 import {
-  ArrowLabel, Blast, BulletBoard, ChapterCard, ClickTicks, Drip, Grade, GunSmoke, Horse, NameCardL, PistolCase, Rider, Target,
-  ThinBody, Wind, XRay, YearCounter, YearFlip, GazetteText, hspeed,
+  ActF, ArrowLabel, Blast, FileSpr, BulletBoard, ChapterCard, ClickTicks, Drip, Grade, GunSmoke, HeldPistol, Horse, NameCardL, PISTOL, PistolCase, pistolPt,
+  Rider, Target, ThinBody, Wind, XRay, YearCounter, YearFlip, GazetteText, hspeed,
 } from "./AJ1bParts";
 import DATA from "./ep/aj1.json";
 
@@ -27,41 +27,92 @@ const K = (at: number, z: number, x = 960, y = 540, f = 8, ease?: "out" | "inOut
 /** sfx frame of word w (line i) inside the shot that starts at line `base` (default: the same line). */
 const sx = (i: number, w: string, d = 0, base = i) => Math.round((wd(i, w) - ln(base)) * 30) + d;
 
-const JD = "aj_jackson_duel", DK = "aj_dickinson";
-/** Sheet drawing sizes (px) of the poses used here (bbox = the whole PNG). */
+const JD = "aj2_duel", DK = "aj2_dickinson", JG = "aj2_general", JP = "aj2_president";
+/** Sheet drawing sizes (px) of the poses used here (bbox = the whole PNG, vp_sprites.json). */
 const SZ: Record<string, [number, number]> = {
-  [`${JD}/0`]: [454, 906], [`${JD}/1`]: [422, 903], [`${JD}/3`]: [668, 981], [`${JD}/4`]: [816, 947],
-  [`${DK}/0`]: [467, 1013], [`${DK}/1`]: [428, 1012], [`${DK}/3`]: [592, 919], [`${DK}/4`]: [692, 927], [`${DK}/5`]: [976, 898], [`${DK}/6`]: [570, 890],
-  "aj_jackson_general/0": [469, 965], "aj_jackson_president/0": [442, 957],
+  [`${JD}/0`]: [508, 971], [`${JD}/1`]: [476, 951], [`${JD}/6`]: [914, 986],
+  [`${DK}/0`]: [402, 764], [`${DK}/5`]: [575, 795], [`${DK}/6`]: [646, 1012], [`${DK}/7`]: [997, 390],
+  [`${JG}/0`]: [482, 898], [`${JP}/0`]: [491, 941],
 };
-/** On-screen height of pose p of character c at a common px scale k. */
-const hk = (c: string, p: number, k: number) => SZ[`${c}/${p}`][1] * k;
+/** Sheet px per scene unit, so every drawing shares one head size (measured on the new PNGs: Jackson duel poses all
+ * draw the face ~368 px, Dickinson 0-5 ~297 px (made 5 % smaller: Jackson was the taller man), Dickinson's reading
+ * pose 6 is drawn 1.31x his other poses, lying 7 ~0.95x, the General 0.89x, the President 0.945x). One unit = the
+ * old pack's px, so the old `k` framings still hold for Jackson. */
+const SC: Record<string, number> = { [JD]: 1.072, [DK]: 0.91, [`${DK}/6`]: 1.19, [`${DK}/7`]: 0.865, [JG]: 0.954, [JP]: 1.013 };
+const sc = (c: string, p: number) => SC[`${c}/${p}`] ?? SC[c];
+/** On-screen height of pose p of character c at a common scale k. */
+const hk = (c: string, p: number, k: number) => (SZ[`${c}/${p}`][1] * k) / sc(c, p);
 /** Sprite px -> frame px for a sheet drawing placed with feet x,y and height h (flip = mirrored). */
 const at = (c: string, p: number, x: number, y: number, h: number, flip = false) => (px: number, py: number): [number, number] => {
   const [W, H] = SZ[`${c}/${p}`];
   const k = h / H;
   return [x + (flip ? -1 : 1) * (px - W / 2) * k, y - (H - py) * k];
 };
+/** Measured points (sheet px) on the new drawings. Faces = between the eyes and the mouth; hearts = his LEFT breast
+ * (front pose: viewer right of the cravat; three-quarter poses facing right: the far side, by the front edge). */
+const FACE: Record<string, [number, number]> = {
+  [`${JD}/0`]: [322, 300], [`${JD}/1`]: [245, 300], [`${JD}/6`]: [292, 290],
+  [`${DK}/0`]: [228, 235], [`${DK}/5`]: [252, 222],
+};
+const HEART: Record<string, [number, number]> = { [`${JD}/1`]: [330, 590], [`${JD}/6`]: [392, 592], [`${JD}/0`]: [372, 608], [`${JG}/0`]: [345, 572], [`${JP}/0`]: [340, 586] };
+const DK_HEART: [number, number] = [282, 455];   // Dickinson pose 0 (the ball hit him in the chest)
+const pt = (c: string, p: number, x: number, y: number, h: number, flip = false) => (q: [number, number]) => at(c, p, x, y, h, flip)(q[0], q[1]);
+
+/** The dueling pistol in a hand (sheet px of that drawing; pistol scale = Jackson's own drawn pistol in pose 6). */
+const GUN: Record<string, { hand: [number, number]; s: number; rot: number; r: number }> = {
+  [`${JD}/1`]: { hand: [55, 702], s: 0.17, rot: 100, r: 30 },      // steadfast: hanging in his right hand, muzzle down
+  [`${DK}/5`]: { hand: [522, 352], s: 0.155, rot: 2, r: 24 },      // aiming: in the pointing hand
+  [`${DK}/0`]: { hand: [366, 554], s: 0.155, rot: 84, r: 27 },     // after his shot: lowered in his right hand
+  [`${DK}/7`]: { hand: [545, 326], s: 0.147, rot: 8, r: 26 },      // lying: still in his limp hand on the grass
+};
+const Gun: React.FC<{ c: string; p: number; id: string; src?: string }> = ({ c, p, id, src }) => {
+  const g = GUN[`${c}/${p}`];
+  const [W, H] = SZ[`${c}/${p}`];
+  return <HeldPistol id={id} src={src ?? `tg2/vp/${c}/${p}.png`} W={W} H={H} hand={g.hand} s={g.s} rot={g.rot} r={g.r} />;
+};
+/** Muzzle of the held pistol (sheet px). */
+const gunMuzzle = (c: string, p: number) => { const g = GUN[`${c}/${p}`]; return pistolPt(g.hand, g.s, g.rot, PISTOL.muzzle); };
+/** Jackson's aiming pose 6: muzzle and hammer of the pistol he draws himself (sheet px). */
+const J6_MUZ: [number, number] = [906, 428], J6_HAM: [number, number] = [690, 382];
 
 const BIRDS: [string, number][] = [["birds", 0.12]];
 const RACE: [string, number][] = [["birds", 0.12], ["crowd", 0.05]];
 const STUDIO: [string, number][] = [["room", 0.07]];   // same studio bed as Part A
 
-/** Jackson's chest wound (a small dark-red hole), in the sprite's own px (pose 3: his left breast). */
-const Wound: React.FC<{ x: number; y: number; at?: number }> = ({ x, y, at: a = -1e9 }) => {
+/** Jackson's chest wound (a small dark-red hole), in the sprite's own px (at the pose's HEART point). */
+const Wound: React.FC<{ p: [number, number]; at?: number }> = ({ p, at: a = -1e9 }) => {
   const f = useCurrentFrame();
   if (f < a) return null;
-  return <g><circle cx={x} cy={y} r={15} fill="#8e0f1c" stroke="#1d1712" strokeWidth={5} /><circle cx={x + 4} cy={y + 22} r={6} fill="#a8121f" /></g>;
+  return <g><circle cx={p[0]} cy={p[1]} r={14} fill="#8e0f1c" stroke="#1d1712" strokeWidth={5} /><circle cx={p[0] + 4} cy={p[1] + 21} r={6} fill="#a8121f" /></g>;
 };
-/** The coat's lower skirt billowing in the wind (pose 3 drawn again over itself, clipped to the skirt, widened). */
+/** Dickinson three-quarter (pose 0) with a face-swapped expression (12 shocked, 13 worried; `__fill` files, see
+ * AJ1bParts.ActF) and his fired pistol lowered in his right hand. */
+const DkGun: React.FC<{ n: 12 | 13; x: number; y: number; h: number; id: string; children?: React.ReactNode }> = ({ n, x, y, h, id, children }) => {
+  const file = `tg2/vp/${DK}/0_h${n}__fill.png`;
+  return (
+    <FileSpr file={file} blinkFile={`tg2/vp/${DK}/0_h${n}__blink__fill.png`} W={402} H={764} x={x} y={y} h={h}>
+      <Gun c={DK} p={0} id={id} src={file} />
+      {children}
+    </FileSpr>
+  );
+};
+/** Jackson front pose 1 steadfast: pistol hanging in his right hand, wound on his heart from `wound`. */
+const JSteady: React.FC<{ x: number; y: number; h: number; wound?: number; id: string; children?: React.ReactNode }> = ({ x, y, h, wound, id, children }) => (
+  <V c={JD} p={1} x={x} y={y} h={h}>
+    {children}
+    <Gun c={JD} p={1} id={id} />
+    {wound !== undefined && <Wound p={HEART[`${JD}/1`]} at={wound} />}
+  </V>
+);
+/** The coat's lower skirt billowing in the wind (pose 1 drawn again over itself, clipped to the skirt, widened). */
 const CoatFlap: React.FC = () => {
   const f = useCurrentFrame();
   const b = 0.012 + 0.014 * (Math.floor(f / 3) % 2) + 0.006 * Math.sin(f / 5);
   return (
     <g>
-      <defs><clipPath id="ajb-skirt"><rect x={284} y={690} width={278} height={104} /></clipPath></defs>
-      <g clipPath="url(#ajb-skirt)"><g transform={`translate(440 0) scale(${1 + b} 1) translate(-440 0)`}>
-        <SImg href={staticFile(`tg2/vp/${JD}/3.png`)} x={0} y={0} width={668} height={981} />
+      <defs><clipPath id="ajb-skirt"><rect x={120} y={655} width={270} height={104} /></clipPath></defs>
+      <g clipPath="url(#ajb-skirt)"><g transform={`translate(252 0) scale(${1 + b} 1) translate(-252 0)`}>
+        <SImg href={staticFile(`tg2/vp/${JD}/1.png`)} x={0} y={0} width={476} height={951} />
       </g></g>
     </g>
   );
@@ -87,12 +138,19 @@ const Moon: React.FC<{ x: number; y: number }> = ({ x, y }) => (
 // duel two-shot: Dickinson left aiming right, Jackson right facing him, ~25 paces apart on the clearing grass
 const TS = { k: 0.5, dx: 420, jx: 1520, y: 905 };
 const d5 = at(DK, 5, TS.dx, TS.y, hk(DK, 5, TS.k));
-const j3 = at(JD, 3, TS.jx, TS.y, hk(JD, 3, TS.k));
-const D_MUZ = d5(975, 250);
-// Jackson medium (lines 47, 48, 50): aiming pose 4 flipped (faces left), right of frame
+const j1 = at(JD, 1, TS.jx, TS.y, hk(JD, 1, TS.k));
+const D_MUZ = d5(...gunMuzzle(DK, 5));
+// Jackson medium (lines 47, 48, 50): aiming pose 6 flipped (faces left), right of frame
 const JM = { x: 1200, y: 1060, k: 0.917 };
-const j4m = at(JD, 4, JM.x, JM.y, hk(JD, 4, JM.k), true);
-const J4M_MUZ = j4m(805, 290), J4M_HAM = j4m(560, 272), J4M_FACE = j4m(270, 250);
+const j6m = at(JD, 6, JM.x, JM.y, hk(JD, 6, JM.k), true);
+const J6M_MUZ = j6m(...J6_MUZ), J6M_HAM = j6m(...J6_HAM);
+/** Jackson aiming (pose 6) flipped to face Dickinson, wound on his heart. */
+const J6: React.FC = () => <V c={JD} p={6} x={JM.x} y={JM.y} h={hk(JD, 6, JM.k)} flip><Wound p={HEART[`${JD}/6`]} /></V>;
+// Dickinson close-up (lines 48, 50): Act, face centred
+const DKC = { x: 940, y: 1080, h: hk(DK, 0, 0.77), face: [0, 0] as [number, number] };
+DKC.face = pt(DK, 0, DKC.x, DKC.y, DKC.h)(FACE[`${DK}/0`]);
+// Jackson close-up (lines 40, 41): Act at 900,1080
+const JF40 = pt(JD, 0, 900, 1080, hk(JD, 0, 0.773))(FACE[`${JD}/0`]);
 
 export const SHOTS_B: Shot[] = [
   // 32 Number 2: The Duel.  Chapter card over the dimmed duel clearing (two tiny duellists far apart at the bottom, below the title).
@@ -100,8 +158,8 @@ export const SHOTS_B: Shot[] = [
     <CamK dur={dur} keys={[K(0, 1.0), K(2, 1.12, 960, 600, 50, "inOut")]}>
       <Svg bg={<AJPlate n="duel" />}>
         <Grade color="#7a3410" o={0.1} />
-        <V c={DK} p={5} x={430} y={1010} h={hk(DK, 5, 0.3)} />
-        <V c={JD} p={3} x={1490} y={1010} h={hk(JD, 3, 0.3)} />
+        <V c={DK} p={5} x={430} y={1010} h={hk(DK, 5, 0.3)}><Gun c={DK} p={5} id="ajb-g32d" /></V>
+        <JSteady x={1490} y={1010} h={hk(JD, 1, 0.3)} id="ajb-g32j" />
       </Svg>
     </CamK>
     <ChapterCard n={2} title="The Duel" />
@@ -127,14 +185,15 @@ export const SHOTS_B: Shot[] = [
     const rich = t(wd(34, "rich")), and = t(wd(34, "and")), arg = t(wd(34, "argument")), hr = t(wd(34, "horse"));
     const k = 0.706;
     const hv = hspeed(420, 10, 26);
+    const jf = pt(JD, 0, 560, 1040, hk(JD, 0, k))(FACE[`${JD}/0`]);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.7, 560, 600), K(and, 1.25, 960, 620, 12, "inOut"), K(arg, 1.45, 970, 600, 6), K(hr, 1.0, 960, 540, 10)]}>
+      <CamK dur={dur} keys={[K(0, 1.7, jf[0], jf[1] + 20), K(and, 1.25, 960, 620, 12, "inOut"), K(arg, 1.45, 970, 600, 6), K(hr, 1.0, 960, 540, 10)]}>
         <Svg bg={<AJPlate n="racecourse" />}>
           <Horse x={1060 - hv * hr} y={830} h={420} flip cycle={10} amp={26} dust />
           <Horse x={1420 - hv * hr} y={845} h={430} flip cycle={10} amp={26} from={3} dust />
-          <Act c={JD} x={560} y={1040} h={hk(JD, 0, k)} e={[[0, 0], [rich, 5], [arg, 2]]} talk={[arg + 2, dur]} gesture={10} vein={arg + 3} />
-          <Swap t={arg + R} a={<Act c={DK} x={1380} y={1040} h={hk(DK, 0, k)} e={0} />}
-            b={<V c={DK} p={4} x={1380} y={1040} h={hk(DK, 4, k)} flip stress />} />
+          <ActF c={JD} x={560} y={1040} h={hk(JD, 0, k)} e={[[0, 0], [rich, 5], [arg, 2]]} talk={[arg + 2, dur]} gesture={10} vein={arg + 3} />
+          <Swap t={arg + R} a={<ActF c={DK} x={1380} y={1040} h={hk(DK, 0, k)} e={0} />}
+            b={<V c={DK} p={5} x={1380} y={1040} h={hk(DK, 5, k)} flip stress />} />
         </Svg>
       </CamK>
       <Cap text="Nashville, Tennessee" at={t(wd(34, "tennessee"))} until={and} />
@@ -167,7 +226,7 @@ export const SHOTS_B: Shot[] = [
       <Steps s={[
         [0, <CamK dur={dur} keys={[K(0, 1.0), K(t(wd(36, "charles")), 1.12, 1250, 560, 30, "inOut")]}>
           <Svg bg={<><AJPlate n="racecourse" /><rect width={1920} height={1080} fill="#0b0f14" opacity={0.62} /></>}>
-            <V c={DK} p={3} x={1440} y={1040} h={hk(DK, 3, 0.75)} stress />
+            <V c={DK} p={6} x={1440} y={1040} h={hk(DK, 6, 0.75)} stress />
           </Svg>
         </CamK>],
         [calls, <CamK dur={dur} keys={[K(0, 1.0), K(wo, 1.45, L1[0], L1[1], 6), K(po, 1.45, L2[0], L2[1], 5), K(cw, 1.45, L3[0], L3[1], 4), K(inn, 1.0, 960, 540, 5)]} shake={[[pr, 8, 12]]}>
@@ -189,11 +248,12 @@ export const SHOTS_B: Shot[] = [
   // the dueling pistol case on the track: it snaps open on "duel".
   { a: ln(37), el: (t, dur) => {
     const ch = t(wd(37, "challenges")), hm = t(wd(37, "him")), du = t(wd(37, "duel"));
+    const jf = pt(JD, 0, 760, 1060, hk(JD, 0, 0.75))(FACE[`${JD}/0`]);
     return (
       <Steps s={[
-        [0, <CamK dur={dur} keys={[K(0, 1.5, 760, 620), K(ch, 1.85, 760, 590, 5)]} shake={[[ch, 6, 8]]}>
+        [0, <CamK dur={dur} keys={[K(0, 1.5, jf[0], jf[1] + 25), K(ch, 1.85, jf[0], jf[1] + 5, 5)]} shake={[[ch, 6, 8]]}>
           <Svg bg={<AJPlate n="racecourse" zoom={1.2} ox={760} oy={900} />}>
-            <Act c={JD} x={760} y={1060} h={hk(JD, 0, 0.75)} e={[[0, 0], [ch, 2]]} talk={[ch, dur]} gesture={16} stress vein={ch + 2} />
+            <ActF c={JD} x={760} y={1060} h={hk(JD, 0, 0.75)} e={[[0, 0], [ch, 2]]} talk={[ch, dur]} gesture={16} stress vein={ch + 2} />
           </Svg>
         </CamK>],
         [hm, <CamK dur={dur} keys={[K(0, 1.05, 960, 600), K(du, 1.3, 960, 640, 6)]}>
@@ -212,8 +272,8 @@ export const SHOTS_B: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.3, 640, 560), K(2, 1.15, 1200, 560, 80, "inOut")]}>
         <Svg bg={<AJPlate n="duel" />}>
           <Grade color="#7a3410" o={0.13} />
-          <V c={DK} p={1} x={560} y={800} h={hk(DK, 1, 0.3)} />
-          <V c={JD} p={3} x={1360} y={800} h={hk(JD, 3, 0.3)} />
+          <V c={DK} p={0} x={560} y={800} h={hk(DK, 0, 0.3)}><Gun c={DK} p={0} id="ajb-g38d" /></V>
+          <JSteady x={1360} y={800} h={hk(JD, 1, 0.3)} id="ajb-g38j" />
         </Svg>
       </CamK>
       <Cap text="May 30, 1806" until={ky} />
@@ -226,12 +286,12 @@ export const SHOTS_B: Shot[] = [
   { a: ln(39), el: (t, dur) => {
     const kn = t(wd(39, "known")), be = t(wd(39, "best")), sh = t(wd(39, "shots")), ar = t(wd(39, "around"));
     const p = { x: 640, y: 1000, h: hk(DK, 5, 0.78) };
-    const muz = at(DK, 5, p.x, p.y, p.h)(975, 250);
+    const muz = at(DK, 5, p.x, p.y, p.h)(...gunMuzzle(DK, 5));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(kn, 1.5, 700, 520, 14, "inOut"), K(be, 1.2, 1100, 560, 6), K(ar, 1.8, 1560, 600, 8)]} shake={[[be, 5, 6], [sh, 5, 6]]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(kn, 1.5, 700, 520, 14, "inOut"), K(be, 1.2, 1100, 560, 6), K(ar, 1.8, 1650, 600, 8)]} shake={[[be, 5, 6], [sh, 5, 6]]}>
         <Svg bg={<AJPlate n="duel" zoom={1.15} ox={960} oy={700} />}>
           <Target x={1560} y={880} s={0.8} holes={[[be + 2, 6, -8], [sh + 2, -10, 6]]} />
-          <V c={DK} p={5} x={p.x} y={p.y} h={p.h} />
+          <V c={DK} p={5} x={p.x} y={p.y} h={p.h}><Gun c={DK} p={5} id="ajb-g39" /></V>
           <Blast x={muz[0]} y={muz[1]} at={be} s={0.7} />
           <Blast x={muz[0]} y={muz[1]} at={sh} s={0.7} />
           <GunSmoke x={muz[0]} y={muz[1]} at={be} s={0.7} />
@@ -243,10 +303,10 @@ export const SHOTS_B: Shot[] = [
 
   // 40 So Jackson's plan is simple.  Jackson close-up, calm; small pushes on "plan" and "simple".
   { a: ln(40), el: (t, dur) => (
-    <CamK dur={dur} keys={[K(0, 1.6, 900, 610), K(t(wd(40, "plan")), 1.78, 900, 590, 8), K(t(wd(40, "simple")), 1.85, 900, 585, 10)]}>
+    <CamK dur={dur} keys={[K(0, 1.6, JF40[0] - 2, JF40[1] + 14), K(t(wd(40, "plan")), 1.78, JF40[0] - 2, JF40[1] + 2, 8), K(t(wd(40, "simple")), 1.85, JF40[0] - 1, JF40[1] - 2, 10)]}>
       <Svg bg={<AJPlate n="duel" zoom={1.25} ox={900} oy={700} />}>
         <Grade color="#7a3410" o={0.08} />
-        <Act c={JD} x={900} y={1080} h={hk(JD, 0, 0.773)} e={0} />
+        <ActF c={JD} x={900} y={1080} h={hk(JD, 0, 0.773)} e={0} />
       </Svg>
     </CamK>
   ), amb: BIRDS },
@@ -255,10 +315,10 @@ export const SHOTS_B: Shot[] = [
   { a: ln(41), el: (t, dur) => {
     const sh = t(wd(41, "shoot")), fi = t(wd(41, "first"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.85, 900, 585), K(sh, 2.25, 900, 570, 8), K(fi, 2.35, 905, 565, 6)]}>
+      <CamK dur={dur} keys={[K(0, 1.85, JF40[0] - 1, JF40[1] - 2), K(sh, 2.25, JF40[0], JF40[1] - 6, 8), K(fi, 2.35, JF40[0] + 2, JF40[1] - 8, 6)]}>
         <Svg bg={<AJPlate n="duel" zoom={1.25} ox={900} oy={700} />}>
           <Grade color="#7a3410" o={0.08} />
-          <Act c={JD} x={900} y={1080} h={hk(JD, 0, 0.773)} e={[[0, 0], [fi, 5]]} />
+          <ActF c={JD} x={900} y={1080} h={hk(JD, 0, 0.773)} e={[[0, 0], [fi, 5]]} />
         </Svg>
       </CamK>
       <Over><Quill pose="nervous_side_glance" x={250} y={1150} h={440} at={sh} enter={{ from: "bottom", frames: 5 }} /></Over>
@@ -269,18 +329,18 @@ export const SHOTS_B: Shot[] = [
   // wind; push onto the coat on "baggy"; the dashed thin body draws on inside it on "body", "ACTUAL JACKSON" arrow on "actually".
   { a: ln(42), el: (t, dur) => {
     const bg = t(wd(42, "baggy")), bo = t(wd(42, "body")), ac = t(wd(42, "actually"));
-    const p = { x: 880, y: 1040, h: hk(JD, 3, 0.897) };
-    const s = at(JD, 3, p.x, p.y, p.h);
-    const tip = s(470, 560);
+    const p = { x: 880, y: 1040, h: hk(JD, 1, 0.897) };
+    const s = at(JD, 1, p.x, p.y, p.h);
+    const tip = s(298, 600);
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(bg, 1.35, 1000, 580, 10), K(ac, 1.2, 1180, 600, 8)]}>
         <Svg bg={<AJPlate n="duel" zoom={1.2} ox={960} oy={760} />}>
           <Grade color="#7a3410" o={0.06} />
           <Wind y={700} n={4} />
-          <V c={JD} p={3} x={p.x} y={p.y} h={p.h}>
+          <JSteady x={p.x} y={p.y} h={p.h} id="ajb-g42">
             <CoatFlap />
-            <ThinBody at={bo} x={432} top={400} bot={782} w={118} />
-          </V>
+            <ThinBody at={bo} x={250} top={492} bot={742} w={104} />
+          </JSteady>
           <ArrowLabel x={1560} y={560} to={[tip[0] + 18, tip[1]]} text={["ACTUAL", "JACKSON"]} at={ac} size={70} />
         </Svg>
       </CamK>
@@ -294,8 +354,8 @@ export const SHOTS_B: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.05, 960, 600), K(fi, 1.12, 940, 590, 3)]} shake={[[fi, 8, 10]]}>
         <Svg bg={<AJPlate n="duel" />}>
           <Grade color="#7a3410" o={0.08} />
-          <V c={DK} p={5} x={TS.dx} y={TS.y} h={hk(DK, 5, TS.k)} />
-          <V c={JD} p={3} x={TS.jx} y={TS.y} h={hk(JD, 3, TS.k)} />
+          <V c={DK} p={5} x={TS.dx} y={TS.y} h={hk(DK, 5, TS.k)}><Gun c={DK} p={5} id="ajb-g43d" /></V>
+          <JSteady x={TS.jx} y={TS.y} h={hk(JD, 1, TS.k)} id="ajb-g43j" />
           <Blast x={D_MUZ[0]} y={D_MUZ[1]} at={fi} s={0.8} />
           <GunSmoke x={D_MUZ[0]} y={D_MUZ[1]} at={fi} s={0.7} />
         </Svg>
@@ -307,13 +367,16 @@ export const SHOTS_B: Shot[] = [
   // (punch + shake), close-up on face + chest on "chest"; he does not move. BULLET COUNT board (top corner) flips 0 -> 1 on "heart".
   { a: ln(44), el: (t, dur) => {
     const hi = t(wd(44, "hits")), ch = t(wd(44, "chest")), he = t(wd(44, "heart"));
-    const p = { x: 760, y: 1060, h: hk(JD, 3, 0.917) };
-    const heart = at(JD, 3, p.x, p.y, p.h)(520, 545);
+    const p = { x: 760, y: 1060, h: hk(JD, 1, 0.917) };
+    const heart = pt(JD, 1, p.x, p.y, p.h)(HEART[`${JD}/1`]);
+    const face = pt(JD, 1, p.x, p.y, p.h)(FACE[`${JD}/1`]);
+    const mid: [number, number] = [(heart[0] + face[0]) / 2, (heart[1] + face[1]) / 2];
+    const top = p.y - p.h;   // top of his hair: the face + chest close-up keeps the whole head in
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(hi, 1.35, 900, 560, 4), K(ch, 1.9, 910, 520, 6), K(he, 2.0, 912, 515, 10)]} shake={[[hi, 10, 14]]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(hi, 1.35, heart[0], 560, 4), K(ch, 1.8, mid[0], top + 300, 6), K(he, 1.85, mid[0] + 2, top + 296, 10)]} shake={[[hi, 10, 14]]}>
         <Svg bg={<AJPlate n="duel" zoom={1.2} ox={760} oy={760} />}>
           <Grade color="#7a3410" o={0.06} />
-          <V c={JD} p={3} x={p.x} y={p.y} h={p.h}><Wound x={520} y={545} at={hi} /></V>
+          <JSteady x={p.x} y={p.y} h={p.h} wound={hi} id="ajb-g44" />
           <Bullet x0={-100} x1={heart[0]} y={heart[1]} t={hi} />
           <Splat x={heart[0]} y={heart[1]} at={hi} r={80} />
         </Svg>
@@ -326,14 +389,14 @@ export const SHOTS_B: Shot[] = [
   // shock (+4 f after "stands") in a close-up; whip back to Jackson, deadpan, standing, on "there".
   { a: ln(45), el: (t, dur) => {
     const st = t(wd(45, "stands")), th = t(wd(45, "there"));
-    const d6 = at(DK, 6, TS.dx, TS.y, hk(DK, 6, TS.k));
-    const dFace = d6(250, 230), jFace = j3(480, 260);
+    const dFace = pt(DK, 0, TS.dx, TS.y, hk(DK, 0, TS.k))(FACE[`${DK}/0`]), jFace = j1(...FACE[`${JD}/1`]);
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(5, 1.1, 1250, 560, 30, "inOut"), K(st + R, 1.9, dFace[0] + 40, dFace[1] + 40, 4), K(th, 1.75, jFace[0] - 40, jFace[1] + 80, 5)]}>
         <Svg bg={<AJPlate n="duel" />}>
           <Grade color="#7a3410" o={0.08} />
-          <Swap t={st + R} a={<V c={DK} p={5} x={TS.dx} y={TS.y} h={hk(DK, 5, TS.k)} />} b={<V c={DK} p={6} x={TS.dx} y={TS.y} h={hk(DK, 6, TS.k)} />} />
-          <V c={JD} p={3} x={TS.jx} y={TS.y} h={hk(JD, 3, TS.k)}><Wound x={520} y={545} /></V>
+          <Swap t={st + R} a={<V c={DK} p={5} x={TS.dx} y={TS.y} h={hk(DK, 5, TS.k)}><Gun c={DK} p={5} id="ajb-g45a" /></V>}
+            b={<DkGun n={12} x={TS.dx} y={TS.y} h={hk(DK, 0, TS.k)} id="ajb-g45b" />} />
+          <JSteady x={TS.jx} y={TS.y} h={hk(JD, 1, TS.k)} wound={0} id="ajb-g45j" />
           <GunSmoke x={D_MUZ[0]} y={D_MUZ[1]} at={-28} s={0.7} />
         </Svg>
       </CamK>
@@ -348,10 +411,9 @@ export const SHOTS_B: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.25, 1150, 560), K(ru, 1.3, 1250, 720, 30, "inOut"), K(sh, 1.75, 1310, 880, 6)]}>
         <Svg bg={<AJPlate n="duel" zoom={2.6} ox={960} oy={1080} />}>
           <Grade color="#7a3410" o={0.06} />
-          <V c={JD} p={3} x={900} y={1000} h={2200}>
-            <Wound x={520} y={545} />
-            <Drip x={506} y0={786} x2={506} y1={953} at={ru} end={sh} w={7} />
-          </V>
+          <JSteady x={900} y={1000} h={hk(JD, 1, 2.4)} wound={0} id="ajb-g46">
+            <Drip x={301} y0={748} x2={301} y1={922} at={ru} end={sh} w={7} />
+          </JSteady>
         </Svg>
       </CamK>
     );
@@ -364,8 +426,8 @@ export const SHOTS_B: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.6, 1300, 520), K(ra, 1.3, 1080, 520, 5), K(t(wd(47, "pistol")), 1.42, 1010, 480, 10)]}>
         <Svg bg={<AJPlate n="duel" zoom={1.2} ox={1200} oy={760} />}>
           <Grade color="#7a3410" o={0.06} />
-          <Swap t={ra} a={<V c={JD} p={3} x={JM.x} y={JM.y} h={hk(JD, 3, JM.k)}><Wound x={520} y={545} /></V>}
-            b={<V c={JD} p={4} x={JM.x} y={JM.y} h={hk(JD, 4, JM.k)} flip><Wound x={210} y={520} /></V>} />
+          <Swap t={ra} a={<JSteady x={JM.x} y={JM.y} h={hk(JD, 1, JM.k)} wound={0} id="ajb-g47" />}
+            b={<J6 />} />
         </Svg>
       </CamK>
     );
@@ -379,15 +441,15 @@ export const SHOTS_B: Shot[] = [
         [0, <CamK dur={dur} keys={[K(0, 1.42, 1010, 480), K(fi, 1.6, 980, 450, 4)]} shake={[[fi, 4, 5]]}>
           <Svg bg={<AJPlate n="duel" zoom={1.2} ox={1200} oy={760} />}>
             <Grade color="#7a3410" o={0.06} />
-            <V c={JD} p={4} x={JM.x} y={JM.y} h={hk(JD, 4, JM.k)} flip><Wound x={210} y={520} /></V>
-            <ClickTicks x={J4M_HAM[0]} y={J4M_HAM[1]} at={fi} s={0.8} />
-            <QMarks x={J4M_MUZ[0] + 40} y={J4M_MUZ[1] - 110} at={fi + 2} spread={90} size={130} />
+            <J6 />
+            <ClickTicks x={J6M_HAM[0]} y={J6M_HAM[1]} at={fi} s={0.8} />
+            <QMarks x={J6M_MUZ[0] + 40} y={J6M_MUZ[1] - 110} at={fi + 2} spread={90} size={130} />
           </Svg>
         </CamK>],
-        [cut, <CamK dur={dur} keys={[K(0, 1.75, 960, 520), K(cut + R, 1.85, 960, 510, 6)]}>
+        [cut, <CamK dur={dur} keys={[K(0, 1.75, DKC.face[0], DKC.face[1] - 10), K(cut + R, 1.85, DKC.face[0], DKC.face[1] - 16, 6)]}>
           <Svg bg={<AJPlate n="duel" zoom={1.3} ox={700} oy={760} />}>
             <Grade color="#7a3410" o={0.06} />
-            <Act c={DK} x={960} y={1080} h={hk(DK, 0, 0.77)} e={[[0, 3], [cut + R, 5]]} />
+            <ActF c={DK} x={DKC.x} y={DKC.y} h={DKC.h} e={[[0, 3], [cut + R, 5]]} />
           </Svg>
         </CamK>],
       ]} />
@@ -416,17 +478,17 @@ export const SHOTS_B: Shot[] = [
     const rc = t(wd(50, "re-cocks")), ai = t(wd(50, "aims")), ag = t(wd(50, "again"));
     return (
       <Steps s={[
-        [0, <CamK dur={dur} keys={[K(0, 1.42, 1050, 480), K(rc, 1.85, J4M_HAM[0], J4M_HAM[1] + 40, 5), K(t(wd(50, "it")), 1.45, 1150, 470, 10)]} shake={[[rc, 4, 5]]}>
+        [0, <CamK dur={dur} keys={[K(0, 1.42, 1050, 480), K(rc, 1.85, J6M_HAM[0], J6M_HAM[1] + 40, 5), K(t(wd(50, "it")), 1.45, 1150, 470, 10)]} shake={[[rc, 4, 5]]}>
           <Svg bg={<AJPlate n="duel" zoom={1.2} ox={1200} oy={760} />}>
             <Grade color="#7a3410" o={0.06} />
-            <V c={JD} p={4} x={JM.x} y={JM.y} h={hk(JD, 4, JM.k)} flip><Wound x={210} y={520} /></V>
-            <ClickTicks x={J4M_HAM[0]} y={J4M_HAM[1]} at={rc} s={0.8} />
+            <J6 />
+            <ClickTicks x={J6M_HAM[0]} y={J6M_HAM[1]} at={rc} s={0.8} />
           </Svg>
         </CamK>],
-        [ai, <CamK dur={dur} keys={[K(0, 1.6, 960, 540), K(ai + 2, 1.7, 960, 530, 6), K(ag, 2.0, 965, 500, 8)]}>
+        [ai, <CamK dur={dur} keys={[K(0, 1.6, DKC.face[0], DKC.face[1] + 10), K(ai + 2, 1.7, DKC.face[0], DKC.face[1], 6), K(ag, 2.0, DKC.face[0] + 5, DKC.face[1] - 18, 8)]}>
           <Svg bg={<AJPlate n="duel" zoom={1.3} ox={700} oy={760} />}>
             <Grade color="#7a3410" o={0.06} />
-            <Act c={DK} x={960} y={1080} h={hk(DK, 0, 0.77)} e={4} sweat={ai + R} />
+            <ActF c={DK} x={DKC.x} y={DKC.y} h={DKC.h} e={4} sweat={ai + R} />
           </Svg>
         </CamK>],
       ]} />
@@ -438,21 +500,26 @@ export const SHOTS_B: Shot[] = [
   { a: ln(51), el: (t, dur) => {
     const fi = t(wd(51, "fires"));
     const k = 0.55;
-    const jx = 1450, y = 905, dx = 430;
-    const muz = at(JD, 4, jx, y, hk(JD, 4, k), true)(805, 290);
-    const chest = at(DK, 0, dx, y, hk(DK, 0, k))(233, 560);
+    const jx = 1450, y = 905, dx = 560;
+    const muz = at(JD, 6, jx, y, hk(JD, 6, k), true)(...J6_MUZ);
+    const hd = hk(DK, 0, k), chest = pt(DK, 0, dx, y, hd)(DK_HEART);
+    // lying pose 7 (head left) placed where the falling body's head lands (-84 deg about the feet), hair on the grass
+    const h7 = hk(DK, 7, k), k7 = h7 / 390, d = (764 - FACE[`${DK}/0`][1]) * (hd / 764);
+    const x7 = dx - 0.9945 * d - (220 - 498.5) * k7, y7 = y + 6 + (390 - 300) * k7;
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(fi, 1.12, 1100, 560, 2), K(fi + 3, 1.6, dx + 60, 640, 4), K(fi + 14, 1.35, dx + 120, 760, 10)]} shake={[[fi, 6, 10], [fi + 3, 8, 12]]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(fi, 1.12, 1100, 560, 2), K(fi + 3, 1.6, dx + 60, 640, 4), K(fi + 14, 1.6, dx + 40, 740, 10)]} shake={[[fi, 6, 10], [fi + 3, 8, 12]]}>
         <Svg bg={<AJPlate n="duel" />}>
           <Grade color="#7a3410" o={0.08} />
-          <V c={JD} p={4} x={jx} y={y} h={hk(JD, 4, k)} flip><Wound x={210} y={520} /></V>
-          <Swap t={fi + 3} a={<Act c={DK} x={dx} y={y} h={hk(DK, 0, k)} e={4} />}
-            b={<Fall at={fi + 7} px={dx} py={y} ang={-84} frames={6}><V c={DK} p={6} x={dx} y={y} h={hk(DK, 6, k)} /></Fall>} />
+          <V c={JD} p={6} x={jx} y={y} h={hk(JD, 6, k)} flip><Wound p={HEART[`${JD}/6`]} /></V>
+          <Swap t={fi + 3} a={<DkGun n={13} x={dx} y={y} h={hd} id="ajb-g51a" />}
+            b={<Swap t={fi + 13} a={<Fall at={fi + 7} px={dx} py={y} ang={-84} frames={6}>
+              <DkGun n={12} x={dx} y={y} h={hd} id="ajb-g51b"><Wound p={DK_HEART} /></DkGun></Fall>}
+              b={<V c={DK} p={7} x={x7} y={y7} h={h7}><Gun c={DK} p={7} id="ajb-g51c" /></V>} />} />
           <Bullet x0={muz[0]} x1={chest[0] + 20} y={chest[1]} t={fi + 3} n={2} />
           <Splat x={chest[0]} y={chest[1]} at={fi + 3} r={60} />
           <Blast x={muz[0]} y={muz[1]} at={fi} s={0.6} dir={-1} />
           <GunSmoke x={muz[0]} y={muz[1]} at={fi} dir={-1} s={0.6} />
-          <Puff x={dx - 240} y={y + 4} at={fi + 12} />
+          <Puff x={dx - 20} y={y + 45} at={fi + 12} />
         </Svg>
       </CamK>
     );
@@ -478,10 +545,10 @@ export const SHOTS_B: Shot[] = [
     const ri = t(wd(53, "rides")), bu = t(wd(53, "bullet")), ch = t(wd(53, "chest"));
     const v = hspeed(560, 22, 15);
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(ri, 1.15, 920, 500, 20, "inOut"), K(bu, 1.85, 913, 330, 6), K(ch, 2.0, 913, 345, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(ri, 1.15, 920, 500, 20, "inOut"), K(bu, 1.85, 958, 372, 6), K(ch, 2.0, 960, 374, 8)]}>
         <Svg bg={<><Scroll v={v}><AJPlate n="racecourse" zoom={1.6} ox={0} oy={1080} /></Scroll><rect width={1920} height={1080} fill="#7a3410" opacity={0.28} /></>}>
           <Horse x={900} y={905} h={560} flip cycle={22} amp={15} move={0} saddle rider={
-            <Rider reins={[845, 775]}><XRay x={228} y={482} r={78} at={bu} /></Rider>} />
+            <Rider reins={[939, 835]}><XRay x={372} y={602} r={78} at={bu} /></Rider>} />
         </Svg>
       </CamK>
     );
@@ -494,14 +561,15 @@ export const SHOTS_B: Shot[] = [
     const yf = (y: number) => Math.round(st + ((y - 1806) / 39) * (li - st));
     const g1 = yf(1815), g2 = yf(1829);
     const C: [number, number] = [960, 560], k = 0.85;
-    const pose = (c: string, chest: [number, number]) => {
-      const [W, H] = SZ[`${c}/0`];
-      return <V c={c} p={0} x={C[0] - (chest[0] - W / 2) * k} y={C[1] + (H - chest[1]) * k} h={H * k}><XRay x={chest[0]} y={chest[1]} r={62} /></V>;
+    // the three sheets swap in place with the heart (the ball) pinned to C; heads drawn at one size (SC)
+    const pose = (c: string) => {
+      const [W, H] = SZ[`${c}/0`], chest = HEART[`${c}/0`], kk = k / sc(c, 0);
+      return <V c={c} p={0} x={C[0] - (chest[0] - W / 2) * kk} y={C[1] + (H - chest[1]) * kk} h={H * kk}><XRay x={chest[0]} y={chest[1]} r={62 * sc(c, 0)} /></V>;
     };
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(st, 1.25, 960, 520, 20, "inOut"), K(li, 1.5, 960, 500, 6)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(st, 1.25, 960, 495, 20, "inOut"), K(li, 1.5, 960, 412, 6)]}>
         <Svg bg={<AJPlate n="hermitage" />}>
-          <Steps s={[[0, pose(JD, [268, 545])], [g1, pose("aj_jackson_general", [280, 575])], [g2, pose("aj_jackson_president", [258, 565])]]} />
+          <Steps s={[[0, pose(JD)], [g1, pose(JG)], [g2, pose(JP)]]} />
           <PopFlash t={[g1, g2]} x={C[0]} y={C[1] - 120} />
         </Svg>
       </CamK>
@@ -528,11 +596,12 @@ export const SHOTS_B: Shot[] = [
   // stamp (contain, right half, never over the face) on "win"; hold to the end.
   { a: ln(56), el: (t, dur) => {
     const ca = t(wd(56, "called")), wi = t(wd(56, "win"));
+    const jf = pt(JD, 0, 640, 1080, hk(JD, 0, 0.883))(FACE[`${JD}/0`]);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.35, 800, 540), K(ca, 1.9, 890, 480, 6), K(wi + 20, 1.95, 895, 478, 40, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.35, jf[0] + 106, 540), K(ca, 1.9, jf[0] + 200, jf[1] - 27, 6), K(wi + 20, 1.95, jf[0] + 205, jf[1] - 29, 40, "inOut")]}>
         <Svg bg={<AJPlate n="duel" zoom={1.2} ox={640} oy={760} />}>
           <Grade color="#7a3410" o={0.06} />
-          <Act c={JD} x={640} y={1080} h={hk(JD, 0, 0.883)} e={[[0, 0], [wi, 5]]} gesture={8} stress />
+          <ActF c={JD} x={640} y={1080} h={hk(JD, 0, 0.883)} e={[[0, 0], [wi, 5]]} gesture={8} stress />
         </Svg>
       </CamK>
       <Stamp lines={["A WIN"]} at={wi} x={1400} y={500} rot={-8} variant="dark" />

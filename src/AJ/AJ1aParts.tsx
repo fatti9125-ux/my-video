@@ -2,18 +2,27 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { MONTSERRAT } from "../fonts";
 import { Rig, RigProps, SImg, useExportMode } from "../Thanksgiving3/Kit";
-import { ExprTL, INK, V } from "../VP/VKit";
+import { ExprTL, HEAD, INK, V, Vein } from "../VP/VKit";
 import VPRIG from "../VP/vprig.json";
+import FACES from "../VP/faces.json";
+import HEADS from "../Thanksgiving3/vp_heads.json";
 import META from "../Thanksgiving3/vp_sprites.json";
 
 /**
  * Part A helpers ("Andrew Jackson, but Only the Unhinged Parts", lines 0-31: cold open + Number 1 "The Angry Orphan").
- * All frames are shot-relative. Scar-free young Jackson drawings (`__noscar`, before the sword strike) and the
- * duel-era eyes-shut frame (`3__eyesshut`) exist only as HD copies, so they are referenced by their HD path directly.
+ * All frames are shot-relative. Characters are the "video style 8K" pack (aj2_*). Derived files (made for this part):
+ * - `aj2_youth/<n>__noscar.png`, `rig/vp_aj2_youth/<p>/body*__noscar.png`: the youth without the forehead scar, for
+ *   every shot before the sword strike (scar + its pale halo refilled from the surrounding skin; HD copies via
+ *   hd_chars.sh, so SImg swaps them in like every other sheet file);
+ * - `aj2_youth/6__noboot(__noscar).png`: pose 6 (raised bandaged palm) with the officer's boot removed;
+ * - `aj2_officer/6__boot.png`: only the boot + brush + polish tin of officer pose 6 (same canvas), so the boot stays
+ *   on the floor after the officer leaves that pose.
  */
 
 const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const MT = META as unknown as Record<string, number[]>;
+const FC = FACES as unknown as Record<string, Record<string, Record<string, string>>>;
+const HM = HEADS as unknown as Record<string, [number, number, number, number]>;
 export const SIL = "#121a3c";
 
 /** Screen point of a sheet-sprite pixel (px, py) for a sprite drawn with feet at x,y and height h. */
@@ -22,13 +31,19 @@ export const pt = (c: string, p: number | string, x: number, y: number, h: numbe
   const k = h / (y1 - y0), cx = (x0 + x1) / 2;
   return [x + (flip ? -1 : 1) * (px - cx) * k, y - (y1 - py) * k];
 };
+/** Sprite x that puts sheet column `px` of pose `c/p` at screen x `sx` (to keep feet planted across pose swaps). */
+export const xAt = (c: string, p: number | string, h: number, px: number, sx: number, flip = false) => {
+  const [x0, y0, x1, y1] = MT[`vp/${c}/${p}`];
+  return sx - (flip ? -1 : 1) * (px - (x0 + x1) / 2) * (h / (y1 - y0));
+};
 
 /**
  * A sheet sprite drawn from an explicit file (same drawing box as the sheet part `c/p`): breathing idle like Kit.Spr.
- * Used for the scar-free and eyes-shut variants, which are not in the sprite index.
+ * Used for the derived variants (scar-free, boot removed), which are not in the sprite index. `children` are drawn
+ * in the sheet's own pixel space.
  */
-export const FSpr: React.FC<{ c: string; p: number | string; file: string; x: number; y: number; h: number; flip?: boolean; at?: number; until?: number; still?: boolean }> =
-  ({ c, p, file, x, y, h, flip, at = 0, until, still }) => {
+export const FSpr: React.FC<{ c: string; p: number | string; file: string; x: number; y: number; h: number; flip?: boolean; at?: number; until?: number; still?: boolean; children?: React.ReactNode }> =
+  ({ c, p, file, x, y, h, flip, at = 0, until, still, children }) => {
     const f = useCurrentFrame();
     if (useExportMode() !== "normal") return null;
     if (f < at || (until !== undefined && f >= until)) return null;
@@ -42,23 +57,69 @@ export const FSpr: React.FC<{ c: string; p: number | string; file: string; x: nu
       <g transform={`translate(${x} ${y}) rotate(${sway}) scale(${(flip ? -1 : 1) * sx} ${sy})`}>
         <g transform={`scale(${k}) translate(${-cx} ${-y1})`}>
           <SImg key={file} href={staticFile(file)} x={0} y={0} width={W} height={H} />
+          {children}
         </g>
       </g>
     );
   };
-/** Young Jackson sheet pose without the sword scar (lines 19-24, before "gashes"). */
-export const YNS: React.FC<Omit<React.ComponentProps<typeof FSpr>, "c" | "file">> = (p) => <FSpr c="aj_jackson_youth" file={`tg2/hd/vp/aj_jackson_youth/${p.p}__noscar.png`} {...p} />;
+/** Young Jackson pose 6 (raised bandaged palm, boot removed): `scar` false before "gashes". Only AFTER the cut. */
+export const YHand: React.FC<Omit<React.ComponentProps<typeof FSpr>, "c" | "p" | "file"> & { scar?: boolean }> = ({ scar, ...p }) =>
+  <FSpr c="aj2_youth" p={6} file={`tg2/vp/aj2_youth/6__noboot${scar ? "" : "__noscar"}.png`} {...p} />;
 
-/** Young Jackson front ACTOR without the scar (rig pose 0, faces baked per expression; shock blinks). e: 0 neutral, 2 angry, 3 shock. */
-const YF: Record<number, string> = { 0: "f8", 2: "f11m", 3: "f12" };
-export const YAct: React.FC<Omit<RigProps, "c" | "pose" | "overlay" | "bodyFile"> & { e?: ExprTL }> = ({ e = 0, ...rp }) => {
+/**
+ * ACTOR on the pack's three-quarter body (rig pose 0, faces right) with the pack's own expression bodies (VKit.HEAD:
+ * e 0 neutral, 1 talk, 2 angry, 3 shocked, 4 worried, 5 pleased), natural blinks like VKit.Act plus forced blinks
+ * (`blinkAt`: 3-frame blinks starting on those frames), the scar-free files (`noscar`, young Jackson before the
+ * strike), a vein like VKit.Act (`vein`), and `children` drawn in the sheet's pixel space after the body (a held prop
+ * moves with the body). It uses the `__fill` copies of the expression bodies: the pack's body_h* files have
+ * transparent holes at the collar / cravat (the old head's area below the new head), which showed the background
+ * through the neck; `__fill` composites those enclosed holes over the plain rig body (collar, cravat, shirt).
+ */
+export const Act2: React.FC<Omit<RigProps, "c" | "pose" | "overlay" | "bodyFile"> & { c: string; e?: ExprTL; blinkAt?: number[]; noBlink?: boolean; noscar?: boolean; vein?: number; children?: React.ReactNode }> =
+  ({ c, e = 0, blinkAt = [], noBlink, noscar, vein, children, ...rp }) => {
+    const f = useCurrentFrame();
+    let ex = typeof e === "number" ? e : e[0][1];
+    if (typeof e !== "number") for (const [t, x] of e) if (f >= t) ex = x;
+    const face = FC[c][String(HEAD[c][ex])];
+    const seed = Math.abs(Math.round(rp.x * 7 + rp.y * 3)) % 97;
+    const forced = blinkAt.some((b) => f >= b && f < b + 3);
+    const natural = !noBlink && (f + seed * 3) % (96 + (seed % 41)) < 3;
+    const file = (face.rig__blink && (forced || natural) ? face.rig__blink : face.rig).replace(/\.png$/, noscar ? "__fill__noscar.png" : "__fill.png");
+    const rect = HM[`vp/${c}/0|${HEAD[c][0]}`];
+    const fx = (<>{vein !== undefined && <Vein x={rect[0] + rect[2] * 0.86} y={rect[1] + rect[3] * 0.2} at={vein} s={rect[3] / 300} />}{children}</>);
+    return <Rig c={`vp_${c}`} pose="0" {...rp} bodyFile={file} overlay={fx} />;
+  };
+/** Young Jackson actor WITHOUT the scar (lines 19-24, before "gashes"). */
+export const YAct: React.FC<Omit<React.ComponentProps<typeof Act2>, "c" | "noscar">> = (p) => <Act2 c="aj2_youth" noscar {...p} />;
+
+/** The pack flintlock (aj_props1/5) held at a hand, in the holder's sheet pixels: grip at x,y, `len` long, barrel at `rot` deg. */
+export const HeldPistol: React.FC<{ x: number; y: number; len: number; rot: number }> = ({ x, y, len, rot }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot + 9}) scale(${len / 1600}) translate(-150 -430)`}>
+    <SImg href={staticFile("tg2/vp/aj_props1/5.png")} x={0} y={0} width={1738} height={613} />
+  </g>
+);
+/**
+ * Officer's saber (no sheet drawing has one): vector ink outline, steel blade, brass guard, drawn in the holder's sheet
+ * pixels with the grip at x,y (over the fist). Blade angle keys [[frame, deg], ...] (0 = forward, -90 = straight up),
+ * each change swings in 3 f (ease-out), so the blade never jumps.
+ */
+export const Saber: React.FC<{ x: number; y: number; len: number; keys: [number, number][] }> = ({ x, y, len, keys }) => {
   const f = useCurrentFrame();
-  let ex = typeof e === "number" ? e : e[0][1];
-  if (typeof e !== "number") for (const [t, x] of e) if (f >= t) ex = x;
-  const seed = Math.abs(Math.round(rp.x * 7 + rp.y * 3)) % 97;
-  const blink = ex === 3 && (f + seed * 3) % (96 + (seed % 41)) < 3;
-  const face = YF[ex] ?? "f8";
-  return <Rig c="vp_aj_jackson_youth" pose="0" {...rp} bodyFile={`tg2/hd/rig/vp_aj_jackson_youth/0/body_${face}${blink ? "__blink" : ""}__noscar.png`} />;
+  let a = keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    if (f < keys[i][0]) break;
+    a = interpolate(f - keys[i][0], [0, 3], [a, keys[i][1]], { ...CL, easing: Easing.out(Easing.quad) });
+  }
+  const L = len, w = len * 0.032;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${a})`} strokeLinejoin="round" strokeLinecap="round">
+      <path d={`M ${w * 2.2} ${-w} Q ${L * 0.55} ${-w * 2.6} ${L} ${-w * 0.4} Q ${L * 0.6} ${w * 0.9} ${w * 2.2} ${w} Z`} fill="#d5dbe2" stroke={INK} strokeWidth={len * 0.016} />
+      <path d={`M ${w * 3.5} ${-w * 0.2} Q ${L * 0.55} ${-w * 1.5} ${L * 0.92} ${-w * 0.5}`} fill="none" stroke="#ffffff" strokeWidth={len * 0.008} opacity={0.8} />
+      <rect x={-w * 4.2} y={-w * 0.75} width={w * 5.2} height={w * 1.5} rx={w * 0.5} fill="#3b2a1e" stroke={INK} strokeWidth={len * 0.012} />
+      <path d={`M ${w * 1.6} ${-w * 1.9} L ${w * 1.6} ${w * 1.6} Q ${-w * 1.5} ${w * 4.2} ${-w * 4.6} ${w * 1.2}`} fill="none" stroke={INK} strokeWidth={len * 0.03} />
+      <path d={`M ${w * 1.6} ${-w * 1.9} L ${w * 1.6} ${w * 1.6} Q ${-w * 1.5} ${w * 4.2} ${-w * 4.6} ${w * 1.2}`} fill="none" stroke="#d4a838" strokeWidth={len * 0.016} />
+    </g>
+  );
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -432,13 +493,14 @@ export const Easel: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s 
       <rect x={L} y={top + 46 * s} width={fw} height={fh} fill="#3f5a4c" />
       <rect x={L} y={top + 46 * s} width={fw} height={fh} fill="url(#aj-vig)" />
       <defs><radialGradient id="aj-vig" cx="0.5" cy="0.4" r="0.7"><stop offset="0.4" stopColor="#6f8f78" stopOpacity={0.9} /><stop offset="1" stopColor="#2a3d33" stopOpacity={0.2} /></radialGradient></defs>
-      <g clipPath={`url(#${id})`}><V c="aj_jackson_president" p={0} x={x} y={top + 46 * s + 680 * s} h={700 * s} /></g>
+      <g clipPath={`url(#${id})`}><V c="aj2_president" p={0} x={x - 25 * s} y={top + 604 * s} h={560 * s} /></g>
       <rect x={L} y={top + 46 * s} width={fw} height={fh} fill="none" stroke={INK} strokeWidth={6 * s} />
     </g>
   );
 };
 /** Frame px of the easel portrait's face centre (for camera keys). */
-export const easelFace = (x: number, y: number, s = 1): [number, number] => [x, y - 760 * s + 46 * s + 680 * s - 700 * s * 0.79];
+// aj2_president/0 (491x941): face centre at sheet (340, 330) -> bust drawn h 560s, feet at top + 604s, x - 25s
+export const easelFace = (x: number, y: number, s = 1): [number, number] => [x - 25 * s + (340 - 245.5) * (560 * s / 941), y - 760 * s + 604 * s - (941 - 330) * (560 * s / 941)];
 
 /** The BULLET COUNT board (pack aj_props6/0) on a wooden stand, its number card in the window. Feet on the floor y; w = board width. */
 export const BulletBoard: React.FC<{ x: number; y: number; w: number; n: number | null; dropAt?: number }> = ({ x, y, w, n, dropAt = -100 }) => {

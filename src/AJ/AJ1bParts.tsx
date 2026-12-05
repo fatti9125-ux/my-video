@@ -1,9 +1,11 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { MONTSERRAT } from "../fonts";
-import { SImg, useExportMode } from "../Thanksgiving3/Kit";
-import { INK } from "../VP/VKit";
-import VPRIG from "../VP/vprig.json";
+import { Rig, RigProps, SImg, useExportMode, useShot } from "../Thanksgiving3/Kit";
+import { mouthAt } from "../Thanksgiving/LayerPuppet";
+import { HEAD, INK, Sweat, Vein } from "../VP/VKit";
+import FACES from "../VP/faces.json";
+import HEADS from "../Thanksgiving3/vp_heads.json";
 
 /**
  * Part B ("Number 2: The Duel", lines 32-56) components for "Andrew Jackson, but Only the Unhinged Parts".
@@ -20,6 +22,57 @@ export const pz = (zoom: number, ox: number, oy: number) => ({
   x: (px: number) => ox + (px * PK - ox) * zoom,
   y: (py: number) => oy + (py * PK - oy) * zoom,
 });
+
+// ------------------------------------------------------------------------------------------------ actors
+const FC = FACES as unknown as Record<string, Record<string, Record<string, string>>>;
+const HRECT = HEADS as unknown as Record<string, [number, number, number, number]>;
+type ExprTL = number | [number, number][];
+const exprAt = (e: ExprTL, f: number) => { if (typeof e === "number") return e; let x = e[0][1]; for (const [t, v] of e) if (f >= t) x = v; return x; };
+/**
+ * VKit.Act for the new aj2 pack, drawn from the `__fill` expression bodies: the pack's face-swapped bodies have
+ * transparent holes at the collar / cravat (the old head's area below the new head) that showed the background
+ * through the neck; `__fill` = those enclosed holes composited over the plain body (scratchpad aj8k/partA/fillholes.py,
+ * partB/fillspr.py). Same expression timeline (0 neutral, 1 talk, 2 angry, 3 shocked, 4 worried, 5 pleased), talk
+ * mouth loop on the VO, natural blinks, vein / sweat, rig idle (legs, Dickinson's arms) and breathing.
+ */
+export const ActF: React.FC<Omit<RigProps, "c" | "pose" | "overlay" | "bodyFile"> & { c: string; e?: ExprTL; talk?: [number, number]; sweat?: number; vein?: number }> =
+  ({ c, e = 0, talk, sweat, vein, ...rp }) => {
+    const f = useCurrentFrame();
+    const { offset, env } = useShot();
+    const seed = Math.abs(Math.round(rp.x * 7 + rp.y * 3)) % 97;
+    const ex = exprAt(e, f);
+    const talking = !!talk && f >= talk[0] && f < talk[1];
+    const open = talking && mouthAt(f, env ?? [], offset).open;
+    const face = FC[c][String(HEAD[c][open ? 1 : talking && ex === 1 ? 0 : ex])];
+    const blink = !open && !!face.rig__blink && (f + seed * 3) % (96 + (seed % 41)) < 3;
+    const file = (blink ? face.rig__blink : face.rig).replace(/\.png$/, "__fill.png");
+    const r = HRECT[`vp/${c}/0|${HEAD[c][0]}`];
+    const fx = (<>
+      {vein !== undefined && <Vein x={r[0] + r[2] * 0.86} y={r[1] + r[3] * 0.2} at={vein} s={r[3] / 300} />}
+      {sweat !== undefined && <Sweat x={r[0] + r[2] * 0.95} y={r[1] + r[3] * 0.3} at={sweat} s={r[3] / 380} />}
+    </>);
+    return <Rig c={`vp_${c}`} pose="0" {...rp} bodyFile={file} overlay={fx} />;
+  };
+
+/** A whole sheet drawing from an explicit file (e.g. a `__fill` expression sprite) with the house idle (breathing about
+ * the feet, slow sway) and natural blinks (`blinkFile`); feet x,y, height h; `children` in the drawing's own px. */
+export const FileSpr: React.FC<{ file: string; blinkFile?: string; W: number; H: number; x: number; y: number; h: number; flip?: boolean; children?: React.ReactNode }> =
+  ({ file, blinkFile, W, H, x, y, h, flip, children }) => {
+    const f = useCurrentFrame();
+    if (useExportMode() !== "normal") return null;
+    const seed = Math.abs(Math.round(x * 7 + y * 3)) % 97;
+    const sy = 1 + Math.sin((f + seed) / 11) * 0.012, sx = 1 - Math.sin((f + seed) / 11) * 0.004, sway = Math.sin((f + seed) / 29) * 0.9;
+    const blink = !!blinkFile && (f + seed * 3) % (96 + (seed % 41)) < 3;
+    const k = h / H;
+    return (
+      <g transform={`translate(${x} ${y}) rotate(${sway}) scale(${(flip ? -1 : 1) * sx} ${sy})`}>
+        <g transform={`scale(${k}) translate(${-W / 2} ${-H})`}>
+          <SImg key={blink ? blinkFile : file} href={staticFile(blink && blinkFile ? blinkFile : file)} x={0} y={0} width={W} height={H} />
+          {children}
+        </g>
+      </g>
+    );
+  };
 
 /** Light colour grade over the whole picture (dawn / dusk / night), plain tinted rect. */
 export const Grade: React.FC<{ color: string; o: number }> = ({ color, o }) => <rect width={1920} height={1080} fill={color} opacity={o} />;
@@ -142,44 +195,59 @@ const Saddle: React.FC = () => (
   </g>
 );
 
-const RR = VPRIG as unknown as Record<string, { body: { file: string; x: number; y: number; w: number; h: number }; limbs: { kind: string; side: string; file: string; x: number; y: number; w: number; h: number; pivot: [number, number]; len: number }[] }>;
+/** Jackson's seated drawing (aj2_duel pose 4) with the stool and the two stick legs removed (scratchpad make_rider.py):
+ * public/tg2/vp/aj2_duel/4__rider.png, same 606x967 px box as pose 4. Seat (sheet px) = where he sat on the stool. */
+const RIDER = { file: "tg2/vp/aj2_duel/4__rider.png", W: 606, H: 967, seat: [245, 742] as [number, number], hip: [372, 738] as [number, number] };
+const LEGINK = "#060606";
 /**
- * Jackson (duel-era three-quarter rig, pose 1, faces right) SEATED on the saddle: the coat hem drapes over the
- * horse's side, the near leg hangs to a stirrup, both arms reach forward to the reins (rotated about the shoulder
- * joints, so nothing detaches). Origin = his seat; `s` = his px scale relative to the horse's px.
- * `children` are drawn in his own px space (e.g. the X-ray on his chest).
+ * Jackson (duel-era sheet, seated pose 4, faces right) IN THE SADDLE: the pack's own seated drawing (head, coat, the
+ * arm reaching forward to the reins) sits deep in a leather seat drawn over his coat hem (pommel in front, cantle
+ * behind); his near leg is drawn astride in the sheet's stick-leg ink (thigh down along the horse's side, shin to the
+ * stirrup); the far leg is behind the horse. Origin = his seat; `s` = his px scale relative to the horse's px.
+ * `children` are drawn in his own sheet px (e.g. the X-ray on his chest).
  */
-export const Rider: React.FC<{ s?: number; children?: React.ReactNode; reins?: [number, number] }> = ({ s = 0.95, children, reins }) => {
-  const r = RR["vp_aj_jackson_duel/1"];
-  const armL = r.limbs.find((l) => l.kind === "arm" && l.side === "L")!;
-  const armR = r.limbs.find((l) => l.kind === "arm" && l.side === "R")!;
-  const legR = r.limbs.find((l) => l.kind === "leg" && l.side === "R")!;
-  const SEAT: [number, number] = [205, 704];
-  const LIMB = (l: typeof armL, rot: number) => (
-    <g transform={`rotate(${rot} ${l.pivot[0]} ${l.pivot[1]})`}><SImg href={staticFile(l.file)} x={l.x} y={l.y} width={l.w} height={l.h} /></g>
-  );
-  // hand ends (rider px) for the reins
-  const hand = (l: typeof armL, rot: number): [number, number] => {
-    const a = (rot * Math.PI) / 180; const dx = 0, dy = l.len;
-    return [l.pivot[0] + dx * Math.cos(a) - dy * Math.sin(a), l.pivot[1] + dx * Math.sin(a) + dy * Math.cos(a)];
-  };
-  const hR = hand(armR, -62);
-  const legRot = -18;
-  const foot = hand(legR, legRot);
+export const Rider: React.FC<{ s?: number; children?: React.ReactNode; reins?: [number, number]; bob?: number }> = ({ s = 0.9, children, reins, bob = 0 }) => {
+  const [sx0, sy0] = RIDER.seat, [hx, hy] = RIDER.hip;
+  // near leg: thigh 150 px down-forward (35 deg), shin 188 px hanging a touch back, foot forward (sheet stick-leg width)
+  const kn: [number, number] = [hx + 150 * Math.cos(0.62), hy + 150 * Math.sin(0.62)];
+  const an: [number, number] = [kn[0] - 188 * Math.sin(0.12), kn[1] + 188 * Math.cos(0.12)];
+  const hand: [number, number] = [528, 702];
   return (
-    <g transform={`scale(${s}) translate(${-SEAT[0]} ${-SEAT[1]})`}>
-      {/* stirrup leather from the saddle to the foot */}
-      <path d={`M ${SEAT[0] + 20} ${SEAT[1] + 30} L ${foot[0] - 6} ${foot[1] - 10}`} stroke="#3a2412" strokeWidth={12} />
-      {LIMB(armL, -50)}
-      {LIMB(legR, legRot)}
-      <path d={`M ${foot[0] - 40} ${foot[1] - 14} L ${foot[0] + 34} ${foot[1] - 14} L ${foot[0] + 24} ${foot[1] + 10} L ${foot[0] - 30} ${foot[1] + 10} Z`} fill="#8a8f96" stroke={INK} strokeWidth={7} />
-      <SImg href={staticFile(r.body.file)} x={r.body.x} y={r.body.y} width={r.body.w} height={r.body.h} />
-      {LIMB(armR, -62)}
-      {reins && <path d={`M ${hR[0]} ${hR[1]} Q ${(hR[0] + reins[0]) / 2} ${Math.max(hR[1], reins[1]) + 40} ${reins[0]} ${reins[1]}`} fill="none" stroke="#3a2412" strokeWidth={7} />}
+    <g transform={`scale(${s}) translate(${-sx0} ${-sy0 + bob})`}>
+      {/* stirrup leather from the saddle to the foot (behind the leg) */}
+      <path d={`M ${hx - 60} ${hy + 40} L ${an[0] - 4} ${an[1] - 6}`} stroke="#3a2412" strokeWidth={14} />
+      <SImg href={staticFile(RIDER.file)} x={0} y={0} width={RIDER.W} height={RIDER.H} />
+      {/* the seat he sits in: cantle behind, pommel in front, covering the cut coat hem */}
+      <path d={`M 112 676 Q 96 720 132 758 L 402 762 Q 436 742 446 702 Q 470 708 468 742 Q 452 790 396 796 L 138 796 Q 84 780 82 724 Q 86 690 112 676 Z`}
+        fill="#8a5530" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+      <path d="M 140 772 Q 270 782 400 774" fill="none" stroke="#5a3418" strokeWidth={7} />
+      {/* near leg astride + stirrup iron */}
+      <path d={`M ${hx} ${hy} L ${kn[0]} ${kn[1]} L ${an[0]} ${an[1]} L ${an[0] + 58} ${an[1] + 2}`} fill="none" stroke={LEGINK} strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M ${an[0] - 30} ${an[1] + 24} L ${an[0] + 50} ${an[1] + 24}`} stroke="#8a8f96" strokeWidth={12} strokeLinecap="round" />
+      {reins && <path d={`M ${hand[0]} ${hand[1]} Q ${(hand[0] + reins[0]) / 2} ${Math.max(hand[1], reins[1]) + 40} ${reins[0]} ${reins[1]}`} fill="none" stroke="#3a2412" strokeWidth={8} />}
       {children}
     </g>
   );
 };
+
+/** The pack dueling pistol (aj_props1/5, 1738x613) held in a sheet drawing's hand. Drawn in the drawing's own px
+ * (as a `V` child): grip at `hand`, scale `s`, rotation `rot` (deg, 0 = barrel to the right), then the drawing's own
+ * hand pixels (`src`, a circle of radius `r` round the hand) are drawn again over the grip so the fingers wrap it. */
+export const PISTOL = { W: 1738, H: 613, grip: [150, 360] as [number, number], muzzle: [1722, 122] as [number, number], hammer: [575, 40] as [number, number] };
+export const pistolPt = (hand: [number, number], s: number, rot: number, pt: [number, number], flip = false): [number, number] => {
+  const a = (rot * Math.PI) / 180, dx = (pt[0] - PISTOL.grip[0]) * s, dy = (pt[1] - PISTOL.grip[1]) * s;
+  const x = dx * Math.cos(a) - dy * Math.sin(a), y = dx * Math.sin(a) + dy * Math.cos(a);
+  return [hand[0] + (flip ? -x : x), hand[1] + y];
+};
+export const HeldPistol: React.FC<{ id: string; src: string; W: number; H: number; hand: [number, number]; s: number; rot: number; r: number; at?: number }> = ({ id, src, W, H, hand, s, rot, r }) => (
+  <g>
+    <g transform={`translate(${hand[0]} ${hand[1]}) rotate(${rot}) scale(${s}) translate(${-PISTOL.grip[0]} ${-PISTOL.grip[1]})`}>
+      <SImg href={staticFile("tg2/vp/aj_props1/5.png")} x={0} y={0} width={PISTOL.W} height={PISTOL.H} />
+    </g>
+    <clipPath id={id}><circle cx={hand[0]} cy={hand[1]} r={r} /></clipPath>
+    <g clipPath={`url(#${id})`}><SImg href={staticFile(src)} x={0} y={0} width={W} height={H} /></g>
+  </g>
+);
 
 /** X-ray window on the chest: dark disc, faint ribs and spine, and the lead ball clearly shown (bright, red pulsing
  * ring, "BULLET" tag under the disc, never toward the face). Pops in 7 f. Centre x,y, radius r. */

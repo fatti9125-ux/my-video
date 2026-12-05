@@ -28,6 +28,15 @@ lum = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
 
 INK = 0.22                      # core ink luminance
 core = (lum < INK) & (A > 0.5)
+# dark FILLS (navy coats, black boots/hats) are not ink: drop core regions much thicker than the outline, so their
+# colour is kept instead of being repainted with the ink colour (a navy coat went black)
+_e = nd.distance_transform_edt(core)
+_ridge = core & (_e >= nd.maximum_filter(_e, size=3)) & (_e > 0)
+if _ridge.any():
+    _hw = float(np.percentile(_e[_ridge], 60))
+    _T = max(2.0 * _hw, 3.0 * K)
+    _thick = nd.binary_dilation(_e > _T, iterations=int(np.ceil(_T)) + K) & core
+    core &= ~_thick
 R = float(__import__("os").environ.get("CRISP_R", "2.6")) * K   # pure fill = at least this far from core ink (skips the source's light AA ring)
 dist = nd.distance_transform_edt(~core)
 pure = (dist >= R) & (A > 0.9)
