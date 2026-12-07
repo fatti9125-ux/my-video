@@ -525,3 +525,14 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      Render stills for the shots whose characters are finished, the rest after the batch.
    - **Serious chapters** (Removal): no gags, no comic SFX (pop/boing/thud), no Quill peeks; Quill deadpan in a dimmed
      studio; maps, a teal timeline, silhouette families walking in rain; numbers as plain white text.
+   - **A re-cut character must leave vec_manifest/hd_manifest.** `Kit.SImg` swaps any PNG listed in
+     `vec_manifest.json` for its old `tg2/vec/*.svg` (and `hd_manifest.json` for `tg2/hd/*`), so after `aj_hq.py`
+     re-cuts a character, its new PNGs are NOT what renders: the stale SVG is fitted into the new meta box (Peggy pose 6
+     came out shrunken, with a sheet scrap beside her). After every re-cut, drop that character's entries from both
+     manifests and check for stale copies: any listed file whose PNG is newer than its vec/hd copy is a bug.
+   - **Sheet scraps**: a pose cut near another drawing can carry a detached piece of the neighbour at the canvas edge.
+     Scan every pose PNG with connected components (any piece >1500 px with a gap from the main figure, or touching the
+     edge) and crop it out (update vp_sprites meta); props with intended separate pieces (confetti, shards) are fine.
+   - **Text vs faces, checked on stills**: name cards and left labels go over empty space only (cut to a solo close-up
+     with the named person right of centre); tags sit beside the head, never on the hair; a top-centre year caption
+     needs the head top >= 150 px (lower the character, not just the camera).
