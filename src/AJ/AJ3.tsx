@@ -280,7 +280,6 @@ export const SHOTS_3: Shot[] = [
           <Swap t={br} a={<Prop k="aj_props4" p={3} x={640} y={560} w={330} />} b={<Prop k="aj_props4" p={4} x={640} y={760} w={420} />} />
           <Speed x={640} y={420} at={br - 6} frames={6} dir={1} />
           <Swap t={di} a={<Prop k="aj_props4" p={5} x={1300} y={600} w={460} rot={0} until={di} />} b={<Prop k="aj_props4" p={5} x={1300} y={760} w={480} rot={-8} />} />
-          <QMarks x={960} y={220} at={di + 6} />
         </Svg>
       </CamK>
     );
