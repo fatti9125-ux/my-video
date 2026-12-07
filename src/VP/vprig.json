@@ -11800,5 +11800,46 @@
 ],
 "ground": 952,
 "hem": 781
+},
+"vp_aj2_floride/0": {
+"body": {
+"file": "tg2/rig/vp_aj2_floride/0/body.png",
+"x": 7,
+"y": 7,
+"w": 465,
+"h": 819
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_aj2_floride/0/legL.png",
+"x": 187,
+"y": 825,
+"w": 67,
+"h": 115,
+"pivot": [
+209.3,
+827.6
+],
+"len": 116.3
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_aj2_floride/0/legR.png",
+"x": 291,
+"y": 826,
+"w": 69,
+"h": 110,
+"pivot": [
+304.8,
+828.5
+],
+"len": 115.1
+}
+],
+"ground": 939,
+"hem": 820
 }
 }
