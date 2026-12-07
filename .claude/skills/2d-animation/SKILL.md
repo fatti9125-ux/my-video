@@ -390,6 +390,8 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
 | Graphics | `src/Thanksgiving/Graphics.tsx`: proclamation, calendar, book, pie, church/state, state grid, scoreboard, letter stack, war split, bubbles |
 | Backgrounds | `src/Thanksgiving/Backgrounds.tsx` |
 | SFX | `python3 -I .claude/skills/2d-animation/scripts/make_sfx.py <dir> <seconds>`: whoosh, thud, pop, gunburst, squawk, boing, sad_trombone, paper, scribble, ding, music_bed |
+| Character QC | `scripts/qc_char.py`, `qc_pinholes.py`, `qc_edgewhite.py`, `qc_blinks.py`, `qc_blink_specks.py`, `check_vp_rig.py` (rule 50) |
+| 4K render + audit | `scripts/render_chunks.mjs` (SUB/CONC pieces, resumable), `render_stills.mjs`, `qc_fbf.py`, `final_face_audit.py` (rules 23, 50) |
 
 46. **4K sharpness = VECTOR character art (user feedback: "faces are so blur, people won't watch").** Pack drawings are
     only ~1000 px per figure and ~450 px per head (and the "8K" sheets are themselves enlarged generated art), so a
@@ -411,17 +413,17 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       face into his white hair); fill pixels where ink meets the silhouette edge are ink-dark (no red fringe on the
       officer's stick legs). `FILL=bitmap` keeps the old mode.
     - Low-quality preview first (720p), full 4K only after the user approves.
-48. **No face jump on a pose swap (user: "a jerk in the face, then it settles").** When a shot swaps one drawing of a
-    character for another (stand -> aim, Act -> gesture pose), place the new drawing so its FACE lands where the old
-    face was (measure the skin top-centre / eye point on both drawings at equal scale), never by feet alignment alone;
-    let the camera re-frame smoothly afterwards. Characters face their partner from the first frame: never start a
-    two-shot facing away and flip on the swap. Audit: render frame t-1 and t of EVERY Swap/Steps and compare faces.
 47. **Family sheets (Elizabeth / Hugh / Robert, a 4x4 grid with a different row layout): `ROWS="y0,y1;..."
     sheet_grid_cut.py` (bands measured from the sheet's row profile, each ending above its captions).** Their
     expression heads do NOT sit on the body (aj2_char.sh left a neck gap: the head floats above the collar), so the
     family has NO Act: use the sheet's own poses (V / Walker: walking poses 2 and 5 rigged with rig_poses.sh, 4 sit,
     7 kneel/lying). Never a silhouette when the user has sent the character. The newborn is `Baby` over Elizabeth's
     pose-7 linen.
+48. **No face jump on a pose swap (user: "a jerk in the face, then it settles").** When a shot swaps one drawing of a
+    character for another (stand -> aim, Act -> gesture pose), place the new drawing so its FACE lands where the old
+    face was (measure the skin top-centre / eye point on both drawings at equal scale), never by feet alignment alone;
+    let the camera re-frame smoothly afterwards. Characters face their partner from the first frame: never start a
+    two-shot facing away and flip on the swap. Audit: render frame t-1 and t of EVERY Swap/Steps and compare faces.
 49. **Character art from a sheet = `scripts/aj_hq.py` (round 3, supersedes rule 46's vector tracing for grid packs).**
     User: "white outlines around all characters, not properly cut, head not fully shown, hands not cut, chin outline
     missing, expression change not smooth - use another tool to pick characters from the sheet". Causes: the "8K"
