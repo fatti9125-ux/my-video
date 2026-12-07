@@ -655,7 +655,7 @@ export const SHOTS_4: Shot[] = [
           <Roll at={wh - 20} x0={-600} x1={1200} y={920} frames={26}><Prop k="aj_props4" p={8} x={0} y={0} w={520} /></Roll>
         </Svg>
       </CamK>
-      <Cap text="New York" at={ny} />
+      <Cap text="New York" at={ny} pos="top" />
     </>);
   }, amb: LAWN, sfx: [[sx(40, "wheel"), "rumble", 0.1]] },
 
@@ -732,8 +732,8 @@ export const SHOTS_4: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(2, 1.08, 960, 560, Math.max(10, dur - 4), "inOut")]}>
         <Svg bg={<Teal />}>
           <Prop k="aj_props3" p={1} x={960} y={560} w={600} />
-          <Ink x={960} y={400} text="THE LIFE OF" size={46} />
-          <Ink x={960} y={470} text="ANDREW JACKSON" size={54} />
+          <Ink x={960} y={400} text="THE LIFE OF" size={40} />
+          <Ink x={975} y={470} text="ANDREW JACKSON" size={34} />
           <Ink x={960} y={560} text="a biography" size={34} color="#7a5a2a" />
         </Svg>
       </CamK>
@@ -838,12 +838,12 @@ export const SHOTS_4: Shot[] = [
           <V c="wh_sil_period" p={0} x={520} y={1040} h={480} />
           <Prop k="aj_props6" p={9} x={860} y={900} w={560} />
           <Swap t={sw} a={<P c={POLL} p={0} x={1360} y={980} k={0.45} />} b={<P c={POLL} p={5} x={1360} y={980} k={0.45} />} />
-          {[0, 9, 18, 27].map((d, i) => (
-            <Pop key={i} at={sw + d} cx={1200 + (i % 2) * 360} cy={300 - (i % 3) * 60}>
-              <Prop k="aj_props6" p={7} x={1200 + (i % 2) * 360} y={300 - (i % 3) * 60} w={300 - i * 20} rot={(i % 2 ? 8 : -8)} />
+          {([[0, 1060, 260, 280, -8], [10, 1400, 200, 260, 8], [20, 1740, 300, 240, -6]] as const).map(([d, x, y, w, r], i) => (
+            <Pop key={i} at={sw + d} cx={x} cy={y}>
+              <Prop k="aj_props6" p={7} x={x} y={y} w={w} rot={r} />
             </Pop>
           ))}
-          <QMarks x={520} y={420} at={sw + 6} size={90} />
+          <QMarks x={610} y={470} at={sw + 6} size={84} />
         </Svg>
       </CamK>
     );
