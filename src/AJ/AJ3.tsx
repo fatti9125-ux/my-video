@@ -138,7 +138,7 @@ const RemovalMap: React.FC<{ t: (s: number) => number; arrowsAt?: number; territ
     {NATIONS.map((n) => <Land key={n.k} k={n.k} at={t(wd(n.word[0], n.word[1])) + (n.d ?? 0)} />)}
     <Land k="territory" at={territoryAt} color="#c9a24a" />
     {NATIONS.map((n) => <MapLabel key={n.name} lon={n.lon} lat={n.lat} text={n.name} size={15} at={t(wd(n.word[0], n.word[1])) + (n.d ?? 0)} />)}
-    <MapLabel lon={-97.3} lat={35.6} text="INDIAN TERRITORY" size={14} at={territoryAt} color="#f2c94c" />
+    <MapLabel lon={-97.3} lat={37.7} text="INDIAN TERRITORY" size={14} at={territoryAt} color="#f2c94c" />
     {[[-84.4, 34.8], [-85.7, 32.7], [-88.8, 34.4], [-89.4, 32.5], [-81.8, 28.2]].map(([lo, la], i) => (
       <MapArrow key={i} a={[lo, la]} b={[-96.5 + (i % 3) * 0.8, 34.6 + (i % 2) * 0.9]} at={arrowsAt + i * 5} frames={28} w={6} bend={i === 4 ? -0.25 : 0.12} />
     ))}
@@ -708,7 +708,7 @@ export const SHOTS_3: Shot[] = [
             <Ink x={1250} y={380} text="AN ACT" size={46} />
             <Ink x={1250} y={450} text="to provide for" size={30} />
             <Ink x={1250} y={500} text="an exchange of lands" size={30} />
-            <Ink x={1250} y={560} text="INDIAN REMOVAL ACT" size={40} color="#7a2a1a" />
+            <Ink x={1250} y={560} text="INDIAN REMOVAL ACT" size={31} color="#7a2a1a" />
             <Ink x={1250} y={640} text="May 28, 1830" size={30} />
           </Pop>
         </Svg>
@@ -861,11 +861,11 @@ function PolicyArc({ at }: { at: number }) {
   const f = useCurrentFrame();
   const p = interpolate(f - at, [0, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (p <= 0) return null;
-  const pts = Array.from({ length: 30 }, (_, i) => { const u = (i / 29) * p; return [420 + 1080 * u, 520 - Math.sin(u * Math.PI) * 200 - 20]; });
+  const pts = Array.from({ length: 30 }, (_, i) => { const u = (i / 29) * p; return [420 + 1080 * u, 395 - Math.sin(u * Math.PI) * 140]; });
   return (
     <g>
       <path d={"M " + pts.map((v) => v.join(" ")).join(" L ")} fill="none" stroke="#f2c94c" strokeWidth={10} strokeDasharray="22 14" strokeLinecap="round" />
-      {p >= 1 && <BigT x={960} y={270} text="HIS POLICY" size={64} fill="#f2c94c" />}
+      {p >= 1 && <BigT x={960} y={200} text="HIS POLICY" size={64} fill="#f2c94c" />}
     </g>
   );
 }
