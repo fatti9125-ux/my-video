@@ -539,3 +539,6 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **No black lead-in at part joins**: Episode shows nothing before the first shot's `a`, and `ln(0)` is the first
      word (~0.2 s in), so a part placed mid-film opens with ~6 black frames. Every part's first shot uses `a: 0`
      (t() stays correct). Check a rendered join with signalstats YAVG (black = 16) before encoding the rest.
+   - **Every SFX file must exist before the render.** A missing `public/tg2/sfx/<name>.wav` only fails at the audio pass
+     (404 after hours of video): before any full render, list every sfx/amb name in the shot code and check each file
+     exists (`amb: "x"` maps to `amb_x.wav`). A missing one gets a real or synthesized replacement (ffmpeg aevalsrc), committed.
