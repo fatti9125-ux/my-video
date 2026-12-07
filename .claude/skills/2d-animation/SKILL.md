@@ -404,7 +404,18 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       embedded bitmap with ink and the pale ringing halo replaced by the nearest clean fill. Dark garments (a region
       far wider than a line) stay fill; only true black inside them is ink. Brown hair must never count as ink.
     - Check at 4x on a blue background: hair colour kept, coat shading kept, no pale rim outside the outline.
+    - FILLS ARE VECTOR TOO (round 2: "face is still blur"): a bitmap fill, even at 2x, shows the generator's blotchy
+      watercolour smear and soft halos inside the face at 4K. vec_char now flattens the cleaned fill (2x mean shift,
+      bilateral) and traces it as stacked flat colour shapes (vtracer color, layer_difference 7, speckle 28, at 1x:
+      spline-smoothed, half the size). Keep skin and pale hair apart (a high layer_difference merged the President's
+      face into his white hair); fill pixels where ink meets the silhouette edge are ink-dark (no red fringe on the
+      officer's stick legs). `FILL=bitmap` keeps the old mode.
     - Low-quality preview first (720p), full 4K only after the user approves.
+48. **No face jump on a pose swap (user: "a jerk in the face, then it settles").** When a shot swaps one drawing of a
+    character for another (stand -> aim, Act -> gesture pose), place the new drawing so its FACE lands where the old
+    face was (measure the skin top-centre / eye point on both drawings at equal scale), never by feet alignment alone;
+    let the camera re-frame smoothly afterwards. Characters face their partner from the first frame: never start a
+    two-shot facing away and flip on the swap. Audit: render frame t-1 and t of EVERY Swap/Steps and compare faces.
 47. **Family sheets (Elizabeth / Hugh / Robert, a 4x4 grid with a different row layout): `ROWS="y0,y1;..."
     sheet_grid_cut.py` (bands measured from the sheet's row profile, each ending above its captions).** Their
     expression heads do NOT sit on the body (aj2_char.sh left a neck gap: the head floats above the collar), so the

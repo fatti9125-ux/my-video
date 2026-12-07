@@ -43,7 +43,9 @@ const FEETJ = 1317;
 const J0 = { x: xAt(DUEL, 0, 700, 270, FEETJ, true), y: 1000, h: 700 };
 const J0_FACE = pt(DUEL, 0, J0.x, J0.y, J0.h, 350, 350, true);
 const J0_HEART = pt(DUEL, 0, J0.x, J0.y, J0.h, 320, 610, true);
-const J6 = { x: xAt(DUEL, 6, 711, 281, FEETJ, true), y: 1000, h: 711 };
+// pose 6 (aiming) is placed so its face lands exactly on pose 0's face (the two drawings share face pixels at equal
+// scale): the swap on "aimed" must not jump the face (user: "a jerk in the face, then it settles").
+const J6 = { x: J0_FACE[0] + (350 - 457) * (711 / 986), y: J0_FACE[1] + (986 - 350) * (711 / 986), h: 711 };
 const J6_FACE = pt(DUEL, 6, J6.x, J6.y, J6.h, 350, 350, true);
 const J6_MUZZLE = pt(DUEL, 6, J6.x, J6.y, J6.h, 905, 430, true);
 const J6_HEART = pt(DUEL, 6, J6.x, J6.y, J6.h, 351, 627, true);
@@ -60,7 +62,10 @@ const O6 = { x: xAt(OFF, 6, 600, 210, OFEET), y: 1030, h: 600 };          // ord
 const O0 = { x: xAt(OFF, 0, 594, 335, OFEET), y: 1030, h: 594 };          // Act (three-quarter, faces right)
 const O5 = { x: xAt(OFF, 5, 617, 354, OFEET), y: 1030, h: 617 };          // pointing arm + the vector saber in the fist
 const YA = { x: xAt(YTH, 0, 560, 302, YFEET, true), y: 1030, h: 560 };    // Act (faces left)
-const Y6 = { x: xAt(YTH, 6, 574, 462, YFEET, true), y: 1030, h: 574 };    // raised bandaged palm (after the cut)
+// raised bandaged palm (after the cut): placed so its face lands on the Act face (skin top-centre measured on both
+// drawings: Act head 12 (327,124), pose 6 (364,113), equal scale) - the swap on "cuts" must not jump the face
+const YAF = pt(YTH, 0, YA.x, YA.y, YA.h, 327, 124, true);
+const Y6 = { x: YAF[0] + (364 - 569) * (574 / 1009), y: YAF[1] + (1009 - 113) * (574 / 1009), h: 574 };
 const BOOT = <FSpr c={OFF} p={6} file="tg2/vp/aj2_officer/6__boot.png" {...O6} still />;
 /** Officer pose 5 with the saber in his pointing fist (sheet grip 705,478); `keys` = blade angle keys. */
 const OSaber: React.FC<{ keys: [number, number][] }> = ({ keys }) => (

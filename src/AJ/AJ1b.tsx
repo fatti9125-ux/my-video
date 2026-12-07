@@ -146,6 +146,7 @@ const D_MUZ = d5(...gunMuzzle(DK, 5));
 const JM = { x: 1200, y: 1060, k: 0.917 };
 const j6m = at(JD, 6, JM.x, JM.y, hk(JD, 6, JM.k), true);
 const J6M_MUZ = j6m(...J6_MUZ), J6M_HAM = j6m(...J6_HAM);
+const J6M_FACE = j6m(...FACE[`${JD}/6`]), J1M_FACE = at(JD, 1, JM.x, JM.y, hk(JD, 1, JM.k))(...FACE[`${JD}/1`]);
 /** Jackson aiming (pose 6) flipped to face Dickinson, wound on his heart. */
 const J6: React.FC = () => <V c={JD} p={6} x={JM.x} y={JM.y} h={hk(JD, 6, JM.k)} flip><Wound p={HEART[`${JD}/6`]} /></V>;
 // Dickinson close-up (lines 48, 50): Act, face centred
@@ -188,14 +189,18 @@ export const SHOTS_B: Shot[] = [
     const k = 0.706;
     const hv = hspeed(420, 10, 26);
     const jf = pt(JD, 0, 560, 1040, hk(JD, 0, k))(FACE[`${JD}/0`]);
+    const dkf0 = pt(DK, 0, 1380, 1040, hk(DK, 0, k), true)(FACE[`${DK}/0`]);
+    const dkf5 = pt(DK, 5, 1380, 1040, hk(DK, 5, k), true)(FACE[`${DK}/5`]);
+    const dk5 = { x: 1380 + dkf0[0] - dkf5[0], y: 1040 + dkf0[1] - dkf5[1] };
     return (<>
       <CamK dur={dur} keys={[K(0, 1.7, jf[0], jf[1] + 20), K(and, 1.25, 960, 620, 12, "inOut"), K(arg, 1.45, 970, 600, 6), K(hr, 1.0, 960, 540, 10)]}>
         <Svg bg={<AJPlate n="racecourse" />}>
           <Horse x={1060 - hv * hr} y={830} h={420} flip cycle={10} amp={26} dust />
           <Horse x={1420 - hv * hr} y={845} h={430} flip cycle={10} amp={26} from={3} dust />
           <ActF c={JD} x={560} y={1040} h={hk(JD, 0, k)} e={[[0, 0], [rich, 5], [arg, 2]]} talk={[arg + 2, dur]} gesture={10} vein={arg + 3} />
-          <Swap t={arg + R} a={<ActF c={DK} x={1380} y={1040} h={hk(DK, 0, k)} e={0} />}
-            b={<V c={DK} p={5} x={1380} y={1040} h={hk(DK, 5, k)} flip stress />} />
+          {/* Dickinson faces Jackson (flipped) from the start; the pointing pose is placed so its face lands on the Act face */}
+          <Swap t={arg + R} a={<ActF c={DK} x={1380} y={1040} h={hk(DK, 0, k)} e={0} flip />}
+            b={<V c={DK} p={5} x={dk5.x} y={dk5.y} h={hk(DK, 5, k)} flip stress />} />
         </Svg>
       </CamK>
       <Cap text="Nashville, Tennessee" at={t(wd(34, "tennessee"))} until={and} />
@@ -428,7 +433,8 @@ export const SHOTS_B: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.6, 1300, 520), K(ra, 1.3, 1080, 520, 5), K(t(wd(47, "pistol")), 1.42, 1010, 480, 10)]}>
         <Svg bg={<AJPlate n="duel" zoom={1.2} ox={1200} oy={760} />}>
           <Grade color="#7a3410" o={0.06} />
-          <Swap t={ra} a={<JSteady x={JM.x} y={JM.y} h={hk(JD, 1, JM.k)} wound={0} id="ajb-g47" />}
+          {/* the front pose is placed so its face lands exactly on the aiming pose's face: no jump on "raises" */}
+          <Swap t={ra} a={<JSteady x={JM.x + J6M_FACE[0] - J1M_FACE[0]} y={JM.y + J6M_FACE[1] - J1M_FACE[1]} h={hk(JD, 1, JM.k)} wound={0} id="ajb-g47" />}
             b={<J6 />} />
         </Svg>
       </CamK>

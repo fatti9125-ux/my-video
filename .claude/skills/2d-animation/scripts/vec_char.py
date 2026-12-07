@@ -25,7 +25,8 @@ import scipy.ndimage as nd
 import vtracer
 
 UP = 4          # ink tracing resolution
-FUP = 2         # fill bitmap resolution
+FUP = 2         # fill bitmap resolution (FILL=bitmap)
+TUP = int(os.environ.get("TUP", 1))   # fill tracing resolution (flat colour shapes: spline-smoothed, so 1x is enough)
 INK_RGB = "#161414"
 
 
@@ -52,6 +53,29 @@ def trace(mask, W, H, thr, min_px):
         d = re.search(r'd="([^"]*)"', p).group(1)
         tr = re.search(r'translate\(([-\d.]+),([-\d.]+)\)', p)
         out.append((d, tr.groups() if tr else None))
+    os.remove(pin); os.remove(pout); os.rmdir(tmp)
+    return out
+
+
+def trace_fill(frgb, fa, W, H):
+    """Colour fill -> flat vector colour shapes (stacked, so neighbours overlap: no seams). The fill is first
+    flattened (mean shift: the generator's blotchy watercolour noise and soft halos merge into clean flat zones),
+    upsampled FUP x, then traced; paths are in FUP x coordinates."""
+    import cv2
+    bgr = np.ascontiguousarray(frgb[..., ::-1].astype(np.uint8))
+    for _ in range(2):
+        bgr = cv2.pyrMeanShiftFiltering(bgr, 5, int(os.environ.get("SR", 9)))
+    up = cv2.resize(bgr, (W * TUP, H * TUP), interpolation=cv2.INTER_CUBIC) if TUP != 1 else bgr
+    up = cv2.bilateralFilter(up, 7, 24, 5)
+    al = cv2.resize((fa * 255).astype(np.uint8), (W * TUP, H * TUP), interpolation=cv2.INTER_NEAREST) if TUP != 1 else (fa * 255).astype(np.uint8)
+    rgba = np.dstack([up[..., ::-1], al])
+    tmp = tempfile.mkdtemp(); pin, pout = os.path.join(tmp, "f.png"), os.path.join(tmp, "f.svg")
+    Image.fromarray(rgba, "RGBA").save(pin)
+    vtracer.convert_image_to_svg_py(pin, pout, colormode="color", hierarchical="stacked", mode="spline",
+                                    filter_speckle=int(os.environ.get("SPECKLE", 28)), color_precision=7,
+                                    layer_difference=int(os.environ.get("LAYERDIFF", 7)), corner_threshold=60,
+                                    length_threshold=4.0, max_iterations=10, splice_threshold=45, path_precision=1)
+    out = "".join(re.findall(r"<path[^>]*/>", open(pout).read()))
     os.remove(pin); os.remove(pout); os.rmdir(tmp)
     return out
 
@@ -89,7 +113,7 @@ def main(src, dst):
 
     # ---- vector ink + vector silhouette ------------------------------------------------------------------------
     ds = trace(ink, W, H, 128, 6)
-    clip = trace(A, W, H, 128, 4)
+    clip = trace(A, W, H, 165, 4)   # a little inside the 50% edge: the outer ink, not fill, makes the edge
 
     # ---- fill bitmap ------------------------------------------------------------------------------------------
     dirty = nd.binary_dilation(ink > 0.04, iterations=3)
@@ -104,21 +128,26 @@ def main(src, dst):
     if near.any():
         med = np.dstack([nd.median_filter(frgb[..., c], size=7) for c in range(3)])
         frgb = np.where(near[..., None], med, frgb)
+    # where ink touches the silhouette edge (thin stick legs, outer outline) the fill must be ink-dark, or the
+    # nearest-fill colour (red coat) shows as a coloured fringe between the traced ink and the traced silhouette
+    rim = (~nd.binary_erosion(A > 0.5, iterations=4)) & (ink > 0.25)
+    frgb = np.where(rim[..., None], np.array([22, 20, 20], np.float32), frgb)
     # the fill bitmap reaches a little past the silhouette; the traced alpha clip path cuts the crisp edge
     fa = nd.binary_dilation(A > 0.3, iterations=2).astype(np.float32)
-    fill = np.dstack([frgb, fa * 255]).astype(np.uint8)
-    fim = Image.fromarray(fill, "RGBA")
-    # premultiplied-safe upscale: colours already extend past the edge (nearest fill), so plain resize is fine
-    fim = fim.resize((W * FUP, H * FUP), Image.LANCZOS)
-    fim = fim.filter(ImageFilter.SMOOTH)
-    buf = io.BytesIO(); fim.save(buf, "PNG", optimize=True)
-    b64 = base64.b64encode(buf.getvalue()).decode()
-
     VW, VH = W * UP, H * UP
+    if os.environ.get("FILL", "vector") == "bitmap":
+        fill = np.dstack([frgb, fa * 255]).astype(np.uint8)
+        fim = Image.fromarray(fill, "RGBA").resize((W * FUP, H * FUP), Image.LANCZOS).filter(ImageFilter.SMOOTH)
+        buf = io.BytesIO(); fim.save(buf, "PNG", optimize=True)
+        b64 = base64.b64encode(buf.getvalue()).decode()
+        fill_xml = (f'<image width="{VW}" height="{VH}" preserveAspectRatio="none" clip-path="url(#s)" '
+                    f'href="data:image/png;base64,{b64}"/>')
+    else:
+        fill_xml = f'<g clip-path="url(#s)"><g transform="scale({UP / TUP})">' + trace_fill(frgb, fa, W, H) + '</g></g>'
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
            f'viewBox="0 0 {VW} {VH}" width="{W}" height="{H}" preserveAspectRatio="none">',
            '<defs><clipPath id="s" clip-rule="evenodd">' + paths_xml(clip, ' clip-rule="evenodd"') + '</clipPath></defs>',
-           f'<image width="{VW}" height="{VH}" preserveAspectRatio="none" clip-path="url(#s)" href="data:image/png;base64,{b64}"/>',
+           fill_xml,
            f'<g fill="{INK_RGB}" fill-rule="evenodd">' + paths_xml(ds) + '</g></svg>']
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
     open(dst, "w").write("".join(out))
