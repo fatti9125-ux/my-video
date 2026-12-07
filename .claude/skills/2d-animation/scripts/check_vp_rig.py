@@ -12,13 +12,17 @@ for key, r in R.items():
     for bf in [b["file"]] + ([r["bodyNoHead"]] if r.get("bodyNoHead") else []):
         A = np.array(Image.open(f"{PUB}/{bf}").convert("RGBA"))[..., 3] > 100
         ys, xs = np.nonzero(A)
+        sb = A.shape[1] / b["w"] if b.get("w") else 1.0          # PNG px per rig unit (HQ art is denser)
+        ys, xs = ys / sb, xs / sb
         for l in r["limbs"]:
             px, py = l["pivot"]; x, y = px - b["x"], py - b["y"]
-            dist = float(np.sqrt(((xs - x) ** 2 + (ys - y) ** 2).min()))   # pivot -> nearest body ink (px)
-            onbody = dist <= max(6.0, 0.012 * A.shape[0])
+            dist = float(np.sqrt(((xs - x) ** 2 + (ys - y) ** 2).min()))   # pivot -> nearest body ink (rig units)
+            onbody = dist <= max(6.0, 0.012 * A.shape[0] / sb)
             L = np.array(Image.open(f"{PUB}/{l['file']}").convert("RGBA"))[..., 3] > 100
-            lx, ly = int(round(px - l["x"])), int(round(py - l["y"]))
-            win = L[max(0, ly - 8): ly + 9, max(0, lx - 8): lx + 9]
+            sl = L.shape[1] / l["w"] if l.get("w") else 1.0
+            lx, ly = int(round((px - l["x"]) * sl)), int(round((py - l["y"]) * sl))
+            m8 = int(round(8 * sl))
+            win = L[max(0, ly - m8): ly + m8 + 1, max(0, lx - m8): lx + m8 + 1]
             touches = win.any()
             if not (onbody and touches):
                 fails += 1

@@ -422,6 +422,39 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     family has NO Act: use the sheet's own poses (V / Walker: walking poses 2 and 5 rigged with rig_poses.sh, 4 sit,
     7 kneel/lying). Never a silhouette when the user has sent the character. The newborn is `Baby` over Elizabeth's
     pose-7 linen.
+49. **Character art from a sheet = `scripts/aj_hq.py` (round 3, supersedes rule 46's vector tracing for grid packs).**
+    User: "white outlines around all characters, not properly cut, head not fully shown, hands not cut, chin outline
+    missing, expression change not smooth - use another tool to pick characters from the sheet". Causes: the "8K"
+    sheets are enlarged + 128-colour palettised (soft blocky lines), the old cut kept the sheet's pale AA rim, the
+    expression bodies pasted whole sheet heads that are SEPARATE drawings (different jaw/hair: old jaw strokes beside
+    the chin, clipped hair, a head that changed shape on every expression cut), and vector posterising. Now:
+    - `OLD=<backup of vp/<key>, rig/vp_<key>, + the 4 json> CACHE=<dir> [ROWS=..] [D=3] python3 -I aj_hq.py <sheet> <key>`
+      rebuilds a character IN PLACE (same names, same drawing boxes, same meta), ~5 min (SR cached).
+    - Poses: `scripts/sr_cartoon.py` (Real-ESRGAN anime 6B ONNX, auto-downloaded from Hugging Face into
+      `models/`, gitignored): shrink 4x, model x4, resize, model x4 -> D px per sheet px. Then the OUTLINE CUT: the
+      background is flooded from the border through non-ink pixels so it stops at the black line; the outside AA band
+      becomes ink colour with alpha from darkness (a white rim cannot survive), enclosed sheet-white holes are cleared
+      where the old cut had them, specks dropped. `dehalo` replaces the pale halo the model leaves beside inner lines.
+    - Expressions = FACE TRANSPLANT: the body keeps its own head (outline, hair, ears, jaw, collar); only the face
+      interior (eyes, brows, nose, mouth, scar) of sheet head K is registered onto the body's face region (mask IoU,
+      cv2 correlation) and pasted. Blinks: pupils (found by an opening wider than a brow stroke; only the best-matched
+      PAIR, a nose hook can pass as a third blob) are painted out and a lid ARC is DRAWN in K's stroke width (pasting
+      the blink head's lid strokes dragged its brow / nose bits along: stray ticks, double nose lines). Where the eye
+      hangs from the brow, the brow's lower edge is fitted from the columns beside the pupil and only pixels below it
+      are erased (else the brow gets a skin-coloured bite). Zoom 2x on every *__blink head the film uses. A head drawn without the scar gets the body's scar (template
+      matched), `__noscar` copies remove exactly that scar. Rig layers are re-cut from the new pose with the old masks.
+    - QC every character: `scripts/qc_sheet.py <out.png> <h> <pngs>` (magenta background, prints light-edge %, must be
+      ~0) and look at poses, every 0_hK / blink / noscar, rig layers; then `check_vp_rig.py` 0 FAIL.
+    - Remove the key from `vec_manifest.json` / `hd_manifest.json` so Kit.SImg uses the new PNG, not a stale copy.
+    - `scripts/qc_char.py <key> <outdir>` writes poses / faces (every 0_h*, head crops) / rigs (re-assembled body +
+      limbs) on magenta and flags RIM (> 2 % light edge) and CLIPPED edges. Look at every sheet AND zoom (4x nearest)
+      into any pose whose log line shows `leak > 0`: an open outline (officer's chin) is closed from the old alpha, so
+      check that the new ink edge is smooth (it is Gaussian-smoothed in the leak zone) and that there are no
+      pinholes (tiny transparent spots inside the ink show the background: `cut()` now fills enclosed holes
+      <= (2D)^2). Known harmless: a sheet head's own brow touching the face outline.
+    - Transplant limit: a K head whose forehead is taller than the body's can paint skin into a NOTCH of the body's
+      hairline (face-region closing bridges it). Check the hairline on every 0_hK the film uses; unused heads may
+      keep it (duel h12).
 
 **Bringing existing code up to the bible** (do it when the feature is next used, and check against style-bible.md §11):
 - `StampCard`: 3 f → **5–6 f** ease-out, ink variants, darken *after* landing, optional fade-out.

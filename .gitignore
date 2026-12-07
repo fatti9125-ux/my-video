@@ -13,3 +13,4 @@ public/tg2/sfx/raw/_*
 
 # temp copies made by out/*/run.sh render jobs
 /_r*.mjs
+.claude/skills/2d-animation/models/*.onnx
