@@ -520,7 +520,7 @@ export const SHOTS_A: Shot[] = [
   { a: ln(30), el: (t, dur) => {
     const sc = t(wd(30, "scar")), tp = t(wd(30, "temper")), ht = t(wd(30, "hatred")), br = t(wd(30, "british"));
     return (
-      <CamK dur={dur} keys={[K(0, 1.0), K(sc, 1.12, 700, 520, 6), K(tp, 1.12, 960, 520, 6), K(ht, 1.12, 1220, 520, 6), K(br, 1.2, 1300, 500, 4)]} drift={0.02}>
+      <CamK dur={dur} keys={[K(0, 1.0), K(sc, 1.12, 700, 520, 6), K(tp, 1.12, 960, 520, 6), K(ht, 1.12, 1220, 520, 6), K(br, 1.08, 980, 500, 4)]} drift={0.02}>
         <Svg bg={<AJPlate n="cabin" grade="dusk" />} dim={0.62}>
           <Badge x={420} y={470} r={165} at={sc} label="A SCAR">
             <V c="aj_props1" p={3} x={0} y={70} h={150} />
