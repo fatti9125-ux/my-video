@@ -109,11 +109,15 @@ export const NameCardL: React.FC<{ name: string; sub: string; at?: number; until
 /** Tear-off year calendar: pages fly off one per `every` frames from `at`, counting `from` -> `to` (lands on `to`). */
 export const YearFlip: React.FC<{ x: number; y: number; s?: number; from: number; to: number; at: number; end: number }> = ({ x, y, s = 1, from, to, at, end }) => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [at, end], [0, 1], { ...CL, easing: Easing.in(Easing.quad) });
-  const yr = Math.round(from + (to - from) * p);
-  const prev = Math.round(from + (to - from) * interpolate(f - 1, [at, end], [0, 1], { ...CL, easing: Easing.in(Easing.quad) }));
-  const flying = f >= at && f <= end + 2 && yr !== from;
-  const lf = f >= end ? Math.min(3, f - end) : 1;
+  const yAt = (ff: number) => Math.round(from + (to - from) * interpolate(ff, [at, end], [0, 1], { ...CL, easing: Easing.in(Easing.quad) }));
+  const yr = yAt(f);
+  // frames since the page last changed: the torn page flies off over 5 frames, then is gone (no ghost page lingering
+  // over a slow flip); on a fast flip the page changes every frame, so the flying page reads as a blur as before.
+  let d = 0;
+  while (d < 8 && yAt(f - d - 1) === yr) d++;
+  const prev = yAt(f - d - 1);
+  const flying = f >= at && yr !== from && d < 5 && prev !== yr;
+  const lf = 1 + d * 0.5;
   const land = f >= end ? interpolate(f - end, [0, 5], [1.12, 1], CL) : 1;
   const page = (v: number) => (
     <g>
@@ -128,7 +132,7 @@ export const YearFlip: React.FC<{ x: number; y: number; s?: number; from: number
       <rect x={-250} y={-30} width={520} height={460} rx={10} fill="#000" opacity={0.25} transform="translate(16 18)" />
       {[-150, 150].map((dx) => <g key={dx}><rect x={dx - 14} y={-62} width={28} height={52} rx={10} fill="#8a8f96" stroke={INK} strokeWidth={6} /></g>)}
       {page(yr)}
-      {flying && <g transform={`translate(${lf * 60} ${-lf * 90}) rotate(${-lf * 22})`} opacity={1 - lf / 3.2}>{page(prev === yr ? Math.max(from, yr - 1) : prev)}</g>}
+      {flying && <g transform={`translate(${lf * 60} ${-lf * 90}) rotate(${-lf * 22})`} opacity={1 - lf / 3.2}>{page(prev)}</g>}
     </g>
   );
 };

@@ -124,12 +124,20 @@ export const SHOTS_2: Shot[] = [
     const je = t(wd(2, "jesse"));
     const tf = fc(TB, TX, HY, HK, true), bf = fc(JB, BX, HY + 10, HK, true);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.75, tf[0], tf[1] + 70), K(je, 1.75, bf[0], bf[1] + 70, 7)]}>
-        <Svg bg={<AJPlate n="hotel" />}>
-          <A c={TB} x={TX} y={HY} k={HK} flip e={2} />
-          <A c={JB} x={BX} y={HY + 10} k={HK} flip e={[[0, 2], [je, 5]]} />
-        </Svg>
-      </CamK>
+      <Steps s={[
+        [0, <CamK dur={dur} keys={[K(0, 1.75, tf[0] - 170, tf[1] + 70), K(4, 1.8, tf[0] - 160, tf[1] + 60, 40, "inOut")]}>
+          <Svg bg={<AJPlate n="hotel" />}>
+            <A c={TB} x={TX} y={HY} k={HK} flip e={2} />
+            <A c={JB} x={BX} y={HY + 10} k={HK} flip e={2} />
+          </Svg>
+        </CamK>],
+        // hard cut to a solo Jesse close-up framed so he sits right of centre: the left name card never covers a face
+        [je, <CamK dur={dur} keys={[K(0, 1.75, bf[0] - 300, bf[1] + 70), K(4, 1.8, bf[0] - 290, bf[1] + 60, 30, "inOut")]}>
+          <Svg bg={<AJPlate n="hotel" />}>
+            <A c={JB} x={BX} y={HY + 10} k={HK} flip e={[[0, 2], [4, 5]]} />
+          </Svg>
+        </CamK>],
+      ]} />
       <Steps s={[[0, <NameCardL name="Thomas Hart Benton" sub="the older brother" />], [je, <NameCardL name="Jesse Benton" sub="the younger brother" />]]} />
     </>);
   }, amb: ROOM, sfx: [[0, "pop", 0.1], [sx(2, "jesse"), "pop", 0.1]] },
@@ -639,7 +647,7 @@ export const SHOTS_2: Shot[] = [
           <A c={JG} x={900} y={1080} k={0.88} e={[[0, 0], [re, 4], [inv, 5]]} />
         </Svg>
       </CamK>
-      <Over><Tag2 x={1480} y={300} text="INVADE SPAIN" at={inv} size={96} color="#ff8a7a" rot={-6} /></Over>
+      <Over><Tag2 x={1580} y={700} text="INVADE SPAIN" at={inv} size={82} color="#ff8a7a" rot={-6} /></Over>
     </>);
   }, amb: BIRDS, sfx: [[sx(38, "invade"), "sub_thump", 0.16]] },
 
@@ -653,7 +661,7 @@ export const SHOTS_2: Shot[] = [
             <FloridaFill at={sp0} />
             <MapLabel lon={-82.2} lat={28.4} text="SPANISH FLORIDA" size={17} at={sp0} />
           </MapZoom>
-          <Flag x={1330} y={640} s={0.8} kind="spain" />
+          <Flag x={1400} y={640} s={0.8} kind="spain" />
         </Svg>
       </CamK>
     );
@@ -764,7 +772,7 @@ export const SHOTS_2: Shot[] = [
             <Swap t={gi} a={<FloridaFill at={-30} />} b={<FloridaFill at={gi} color="#8cc084" />} />
             <MapLabel lon={-82.2} lat={28.4} text="FLORIDA" size={17} />
           </MapZoom>
-          <Swap t={gi} a={<Flag x={1330} y={640} s={0.8} kind="spain" />} b={<Pop at={gi} cx={1330} cy={700}><Flag x={1330} y={640} s={0.8} kind="us" /></Pop>} />
+          <Swap t={gi} a={<Flag x={1400} y={640} s={0.8} kind="spain" />} b={<Pop at={gi} cx={1400} cy={700}><Flag x={1400} y={640} s={0.8} kind="us" /></Pop>} />
         </Svg>
       </CamK>
       <Cap text="1819" pos="top" at={ye} />
@@ -877,7 +885,7 @@ export const SHOTS_2: Shot[] = [
   { a: ln(56), el: (t, dur) => {
     const he = t(wd(56, "henry")), se = t(wd(56, "secretary"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.05, 1150, 560), K(he, 1.3, 1250, 500, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.05, 1150, 560), K(he, 1.3, 1250, 500, 8), K(se, 1.2, 980, 520, 6)]}>
         <Svg bg={<AJPlate n="parlor" />}>
           <A c={JQ} x={1000} y={1040} k={0.6} e={5} />
           <P c={CLY} p={6} x={1430} y={1040} k={0.6} flip at={he} enter={{ from: "right", frames: 6 }} />
@@ -931,7 +939,11 @@ export const SHOTS_2: Shot[] = [
           <Svg bg={<AJPlate n="whExt" zoom={1.3} ox={960} oy={800} />}><A c={JP} x={960} y={1080} k={0.9} e={0} /></Svg>
         </CamK>],
         [sp1, <CamK dur={dur} keys={[K(0, 1.0, 960, 560)]}>
-          <Svg bg={<Scroll v={v}><AJPlate n="hermitage" zoom={1.0} /><g transform="translate(1920 0)"><AJPlate n="whExt" /></g></Scroll>}>
+          <Svg bg={<Scroll v={v}><AJPlate n="hermitage" zoom={1.0} />
+            {/* soft 360 px cross-blend from the Hermitage into the White House lawn (no hard plate seam while scrolling) */}
+            <defs><linearGradient id="aj2s59g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.19" stopColor="#fff" stopOpacity={1} /></linearGradient>
+              <mask id="aj2s59m" maskUnits="userSpaceOnUse" x={1560} y={0} width={1920} height={1080}><rect x={1560} y={0} width={1920} height={1080} fill="url(#aj2s59g)" /></mask></defs>
+            <g mask="url(#aj2s59m)"><g transform="translate(1560 0)"><AJPlate n="whExt" /></g></g></Scroll>}>
             <Scroll v={v}><W c={JP} x={820} y={1030} k={k} walk={1} /></Scroll>
             <YearFlip x={1560} y={250} s={0.7} from={1825} to={1828} at={ye} end={ca + 10} />
           </Svg>
