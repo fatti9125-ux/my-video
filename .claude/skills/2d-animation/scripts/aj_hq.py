@@ -503,10 +503,11 @@ if FC and 0 in POSE and 8 in POSE:
             dfe = nd.distance_transform_edt(feat)
             rdg = (dfe == nd.maximum_filter(dfe, 5)) & feat & (dfe > 0)
             sw0 = max(2.5, 2 * float(np.median(dfe[rdg])) if rdg.any() else INKW * 0.6)
+            used_ = set()
             for j, c8, sz8 in E8:
-                cand = [e for e in EK if np.hypot(*(e[1] - c8)) <= 2 * sz8]
+                cand = [e for e in EK if np.hypot(*(e[1] - c8)) <= 1.2 * sz8 and e[2] <= 1.4 * sz8 and e[0] not in used_]   # pupil-sized only (an angry brow can merge in)
                 if cand:
-                    i, cK, szK = min(cand, key=lambda e: np.hypot(*(e[1] - c8)))
+                    i, cK, szK = min(cand, key=lambda e: np.hypot(*(e[1] - c8))); used_.add(i)
                     pup = fl == i
                     # a brow the eye hangs from: its lower edge is fitted (a line) from the columns BESIDE the pupil and
                     # continued across it; only pupil pixels below that edge are erased, so the brow keeps its shape
@@ -515,7 +516,9 @@ if FC and 0 in POSE and 8 in POSE:
                     hw = int(1.6 * szK); pts_ = []
                     for xx in list(range(max(0, x0_ - hw), max(0, x0_ - 2))) + list(range(x1_ + 3, min(feat.shape[1], x1_ + hw))):
                         col = np.nonzero(feat[max(0, t0 - int(szK)):t0 + int(0.6 * szK), xx])[0]
-                        if len(col): pts_.append((xx, max(0, t0 - int(szK)) + col.max()))
+                        # a brow edge lies above the pupil's centre (a nose line beside the far eye runs below it)
+                        if len(col) and max(0, t0 - int(szK)) + col.max() < cK[0] - 0.1 * szK:
+                            pts_.append((xx, max(0, t0 - int(szK)) + col.max()))
                     FYc = np.full(feat.shape[1], -1.0)
                     if len(pts_) >= 4:
                         P_ = np.array(pts_, float)
@@ -526,17 +529,37 @@ if FC and 0 in POSE and 8 in POSE:
                     keepk = feat & (~pup | above)                # other strokes + the brow (above its fitted edge) stay
                     c[nd.binary_dilation(pup, iterations=3) & Fbe & ~nd.binary_dilation(keepk & above, iterations=2) & ~keepk, :3] = skb
                 else:
-                    # small dot eyes the opening misses: compact stroke blobs right at the eye spot
-                    cK, szK, hit = c8, sz8, []
-                    for i, sl in enumerate(nd.find_objects(kl), 1):
-                        if sl is None: continue
-                        cm = kl[sl] == i
-                        ccy, ccx = np.array(nd.center_of_mass(cm)) + [sl[0].start, sl[1].start]
-                        if np.hypot(ccy - c8[0], ccx - c8[1]) < 1.0 * sz8 and max(cm.shape) < 1.5 * sz8:
-                            c[nd.binary_dilation(kl == i, iterations=3) & Fbe & ~(feat & (kl != i)), :3] = skb
-                            hit.append((ccy, ccx, max(cm.shape)))
-                    if hit:
-                        cK = np.array([np.mean([h[0] for h in hit]), np.mean([h[1] for h in hit])]); szK = max(h[2] for h in hit)
+                    # the pupil the global opening missed (it touches the nose / a lash line, or is a small dot): the
+                    # THICKEST stroke part right at head 8's eye spot, by a local opening sized to that thickness
+                    cK, szK = c8, sz8
+                    rr = int(1.3 * sz8) + 2
+                    y0w, x0w = max(0, int(c8[0]) - rr), max(0, int(c8[1]) - rr)
+                    win = feat[y0w:int(c8[0]) + rr, x0w:int(c8[1]) + rr]
+                    if win.any():
+                        dw = nd.distance_transform_edt(win)
+                        pc = None
+                        for fr_ in (0.75, 0.6, 0.45, 0.35):       # a thick brow can out-thick the pupil: shrink till compact
+                            ro = max(1, int(fr_ * dw.max()))
+                            kk_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ro + 1, 2 * ro + 1))
+                            ow = cv2.morphologyEx(win.astype(np.uint8), cv2.MORPH_OPEN, kk_).astype(bool)
+                            wl, wn = nd.label(ow)
+                            best_ = None
+                            for jb, sl in enumerate(nd.find_objects(wl), 1):
+                                if sl is None: continue
+                                hh_, ww_ = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+                                cy_, cx_ = (sl[0].start + sl[0].stop) / 2 + y0w, (sl[1].start + sl[1].stop) / 2 + x0w
+                                dd_ = np.hypot(cy_ - c8[0], cx_ - c8[1])
+                                if max(hh_, ww_) < 1.4 * sz8 and max(hh_, ww_) / max(1, min(hh_, ww_)) < 2.2 and dd_ < 1.0 * sz8:
+                                    if best_ is None or dd_ < best_[0]: best_ = (dd_, jb)
+                            if best_ is not None:
+                                pc = np.zeros(feat.shape, bool)
+                                pc[y0w:y0w + win.shape[0], x0w:x0w + win.shape[1]] = (wl == best_[1])
+                                pc = nd.binary_dilation(pc, iterations=max(1, ro // 3)) & feat
+                                break
+                        if pc is not None and pc.any():
+                            ys_p, xs_p = np.nonzero(pc)
+                            cK = np.array([ys_p.mean(), xs_p.mean()]); szK = min(max(np.ptp(ys_p), np.ptp(xs_p)) + 1, 1.4 * sz8)
+                            c[nd.binary_dilation(pc, iterations=3) & Fbe & ~(feat & ~pc), :3] = skb
                 # the lid: 1.7 eye-widths wide, sagging 0.28 of its width, drawn 4x supersampled with round caps
                 sw = 0.8 * sw0
                 w_ = max(1.5 * szK, 3 * sw); sag = 0.26 * w_; q = 4
