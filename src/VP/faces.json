@@ -2508,9 +2508,7 @@
 },
 "11": {
 "sprite": "tg2/vp/aj2_duel/0_h11.png",
-"rig": "tg2/rig/vp_aj2_duel/0/body_h11.png",
-"sprite__blink": "tg2/vp/aj2_duel/0_h11__blink.png",
-"rig__blink": "tg2/rig/vp_aj2_duel/0/body_h11__blink.png"
+"rig": "tg2/rig/vp_aj2_duel/0/body_h11.png"
 },
 "12": {
 "sprite": "tg2/vp/aj2_duel/0_h12.png",
@@ -2552,9 +2550,7 @@
 },
 "11": {
 "sprite": "tg2/vp/aj2_youth/0_h11.png",
-"rig": "tg2/rig/vp_aj2_youth/0/body_h11.png",
-"sprite__blink": "tg2/vp/aj2_youth/0_h11__blink.png",
-"rig__blink": "tg2/rig/vp_aj2_youth/0/body_h11__blink.png"
+"rig": "tg2/rig/vp_aj2_youth/0/body_h11.png"
 },
 "12": {
 "sprite": "tg2/vp/aj2_youth/0_h12.png",
@@ -2596,9 +2592,7 @@
 },
 "11": {
 "sprite": "tg2/vp/aj2_general/0_h11.png",
-"rig": "tg2/rig/vp_aj2_general/0/body_h11.png",
-"sprite__blink": "tg2/vp/aj2_general/0_h11__blink.png",
-"rig__blink": "tg2/rig/vp_aj2_general/0/body_h11__blink.png"
+"rig": "tg2/rig/vp_aj2_general/0/body_h11.png"
 },
 "12": {
 "sprite": "tg2/vp/aj2_general/0_h12.png",
@@ -2772,9 +2766,7 @@
 },
 "11": {
 "sprite": "tg2/vp/aj2_officer/0_h11.png",
-"rig": "tg2/rig/vp_aj2_officer/0/body_h11.png",
-"sprite__blink": "tg2/vp/aj2_officer/0_h11__blink.png",
-"rig__blink": "tg2/rig/vp_aj2_officer/0/body_h11__blink.png"
+"rig": "tg2/rig/vp_aj2_officer/0/body_h11.png"
 },
 "12": {
 "sprite": "tg2/vp/aj2_officer/0_h12.png",

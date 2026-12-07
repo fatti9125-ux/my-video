@@ -345,6 +345,16 @@ def face_region(img, skin, rad, near=None):
     comp = comp | (np.isin(ml, ids) & sk)
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rad + 1, 2 * rad + 1))
     reg = cv2.morphologyEx(comp.astype(np.uint8), cv2.MORPH_CLOSE, k).astype(bool)
+    # a lighter / shaded skin pocket fenced by a feature stroke that runs into the face outline (a squinted "<" eye
+    # at the face edge) is no hole, so fill_holes misses it and the transplant left a blank skin disc there
+    ink = (img[..., :3] @ LW) < 105
+    pk = op & ~ink & ~reg & (np.abs(img[..., :3] - skin).max(2) < 75)
+    pl, pn = nd.label(pk)
+    if pn:
+        near_ = nd.binary_dilation(reg, iterations=2 * rad)
+        psz = nd.sum(pk, pl, range(1, pn + 1)); pin = nd.sum(near_, pl, range(1, pn + 1))
+        ok = 1 + np.nonzero((pin >= psz) & (psz < 0.04 * reg.sum()))[0]
+        reg = reg | np.isin(pl, ok)
     return nd.binary_fill_holes(reg) & op
 
 

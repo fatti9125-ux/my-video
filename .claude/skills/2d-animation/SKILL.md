@@ -441,7 +441,10 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       PAIR, a nose hook can pass as a third blob) are painted out and a lid ARC is DRAWN in K's stroke width (pasting
       the blink head's lid strokes dragged its brow / nose bits along: stray ticks, double nose lines). Where the eye
       hangs from the brow, the brow's lower edge is fitted from the columns beside the pupil and only pixels below it
-      are erased (else the brow gets a skin-coloured bite). Zoom 2x on every *__blink head the film uses. A head drawn without the scar gets the body's scar (template
+      are erased (else the brow gets a skin-coloured bite). Zoom 2x on every *__blink head the film uses.
+      ANGRY heads (11) whose pupils hang off a hooked brow end still get nicks: their blink entries are removed from
+      `faces.json` (aj2 youth / duel / officer / general: a glare holds without blinking). Re-running aj_hq re-adds
+      them, so remove them again after any rerun. A head drawn without the scar gets the body's scar (template
       matched), `__noscar` copies remove exactly that scar. Rig layers are re-cut from the new pose with the old masks.
     - QC every character: `scripts/qc_sheet.py <out.png> <h> <pngs>` (magenta background, prints light-edge %, must be
       ~0) and look at poses, every 0_hK / blink / noscar, rig layers; then `check_vp_rig.py` 0 FAIL.
@@ -455,6 +458,14 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - Transplant limit: a K head whose forehead is taller than the body's can paint skin into a NOTCH of the body's
       hairline (face-region closing bridges it). Check the hairline on every 0_hK the film uses; unused heads may
       keep it (duel h12).
+    - Squinted "><" eyes at the face edge (general h9, the TALK head, on screen all the time): the far "<" runs into
+      the face outline, so the lighter skin inside it was no hole and fell outside the face region -> the transplant
+      left a blank skin DISC cutting the eye. `face_region` now adds small skin-ish pockets wholly beside the face.
+      After the blink step run `scratchpad specks2.py`-style check: a tiny dark blob in a __blink head that was part of
+      a bigger pupil in the open head is an erase leftover (fill it with the ring colour).
+    - Manual touch-ups made after aj_hq (pinhole fill, white slivers in finger / armpit gaps made transparent, the
+      officer pose-2 chin stroke) are LOST if that key is re-run without QUICK=1; QUICK=1 keeps poses, rebuilds heads
+      + rigs from them. Render 4K stills of every flagged timestamp and crop the characters at 100 % before a render.
 
 **Bringing existing code up to the bible** (do it when the feature is next used, and check against style-bible.md §11):
 - `StampCard`: 3 f → **5–6 f** ease-out, ink variants, darken *after* landing, optional fade-out.
