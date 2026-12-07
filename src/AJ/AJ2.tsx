@@ -747,7 +747,7 @@ export const SHOTS_2: Shot[] = [
           <A c={CAL} x={1200} y={1040} k={0.6} flip e={[[0, 0], [fu + 4, 2]]} vein={fu + 6} />
         </Svg>
       </CamK>
-      <Cap text="Washington" />
+      <Cap text="Washington" pos="top" />
     </>);
   }, amb: ROOM, sfx: [[sx(44, "furious"), "sub_thump", 0.18]] },
 
