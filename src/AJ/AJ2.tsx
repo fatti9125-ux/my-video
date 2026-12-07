@@ -92,7 +92,7 @@ const JX = 560, TX = 1260, BX = 1560;
 
 export const SHOTS_2: Shot[] = [
   // 0 Number 3: The Hotel Brawl. Nashville, 1813.  Chapter card over the dim hotel lobby; card off on "Nashville" -> caption.
-  { a: ln(0), el: (t, dur) => {
+  { a: 0, el: (t, dur) => {
     const na = t(wd(0, "nashville"));
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0), K(2, 1.12, 960, 560, 60, "inOut"), K(na, 1.2, 960, 600, 30, "inOut")]}>

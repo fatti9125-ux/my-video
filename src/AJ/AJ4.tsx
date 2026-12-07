@@ -141,7 +141,7 @@ const JC: [number, number] = [JF[0] + 40, JF[1] + 330]; // his chest (Dickinson 
 
 export const SHOTS_4: Shot[] = [
   // 0 Number 10: The Bank War.
-  { a: ln(0), el: (t, dur) => (<>
+  { a: 0, el: (t, dur) => (<>
     <CamK dur={dur} keys={[K(0, 1.0), K(2, 1.1, 960, 560, Math.max(10, dur - 4), "inOut")]}><Svg bg={<AJPlate n="bank" />} /></CamK>
     <CardN n={10} title="The Bank War" />
   </>), amb: ROOM, sfx: [[0, "whoosh", 0.12], [2, "sub_thump", 0.22]] },

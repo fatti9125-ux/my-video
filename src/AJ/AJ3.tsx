@@ -187,7 +187,7 @@ const JF = fc(JP, 960, 1100, 0.92); // Jackson close-up face
 
 export const SHOTS_3: Shot[] = [
   // 0 Number 7: The Party.  Chapter card over the dimmed White House.
-  { a: ln(0), el: (t, dur) => (<>
+  { a: 0, el: (t, dur) => (<>
     <CamK dur={dur} keys={[K(0, 1.0), K(2, 1.1, 960, 560, Math.max(10, dur - 4), "inOut")]}>
       <Svg bg={<AJPlate n="whExt" />}><Grade color="#d88a2a" o={0.08} /></Svg>
     </CamK>
