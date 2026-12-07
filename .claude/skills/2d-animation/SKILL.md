@@ -503,3 +503,25 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
 - **New FX components:** smear, splat, speed lines, sparks, flames on 2s, smoke, puffs, "?", anger vein, X-eyes.
 - **New graphics:** map, region zoom, chart arrow, money stack, timeline.
 - **SFX kit:** sub-thump, boom plus crack, fire whoomp, crash-in, typewriter.
+
+51. **Long films in parts (AJ Parts 2-4) — staging rules learned while building them.**
+   - **Name cards sit on the LEFT** (`NameCardL`: no dimmer, text from x 110 to ~800, centred vertically). Whoever is
+     named is on the right half when the card shows, and nobody else's face is under the text: cut to a solo shot of the
+     named person (`Swap t={wd(i,"name")}` to a close CamK) when a two-shot would put the other actor under the card.
+     Keep the sub line short (≤ 26 characters at 48 px) so it ends before the frame centre.
+   - **Crowds entering with `vx` must be on screen by the shot's 70 % point**: start them ≤ 700 px off-frame at
+     13-15 px/frame, not 1200 px at 7 (they never arrived in the still).
+   - **Aligner ties**: two consecutive names can come back with the SAME start time (Choctaw/Creek, both 110.32 s);
+     print each list line's words before timing pops to them and offset the earlier one by hand (`d: -12`).
+   - **One VO, many parts** (rule 32): slice offsets are measured, not assumed: cross-correlate the first 6 s of each
+     slice against the master (ffmpeg -> numpy, 8 kHz) — 168.0 / 337.6 / 472.8 s for AJ. `AJFull.tsx` plays every
+     part `noAudio` at its offset plus the master once. Episode JSON `vo` is the bare key ("aj2"), not a path.
+   - **Disk-lean delivery for a long film**: render each 600-frame chunk at 4K crf 18 and 2-pass encode it straight
+     to the delivery bitrate (`out/ajall/render.mjs`, KBPS = 370*8388.6/duration - 200, minus a safety margin), so the
+     concat is the deliverable; loudnorm the audio straight to AAC (the full-film wav is 125 MB). Re-encode already
+     delivered chunks of an unchanged part instead of re-rendering them.
+   - **Never run a still/render batch while `aj_hq.py` is re-cutting a character the shots use**: it rewrites
+     vp_sprites / faces / vprig per character and the bundle sees a half-written state ("reading '10'", 404 body_h10).
+     Render stills for the shots whose characters are finished, the rest after the batch.
+   - **Serious chapters** (Removal): no gags, no comic SFX (pop/boing/thud), no Quill peeks; Quill deadpan in a dimmed
+     studio; maps, a teal timeline, silhouette families walking in rain; numbers as plain white text.

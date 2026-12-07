@@ -28,6 +28,10 @@ import { WALK_PAGES, WalkTest as WHWalkTest } from "./WHD/WalkTest";
 import { QuillBeakTest } from "./WHD/QuillBeakTest";
 import { WH1_DURATION, WhiteHouse1 } from "./WHD/WH1";
 import { AJ1_DURATION, AndrewJackson1 } from "./AJ/AJ1";
+import { AJ2_DURATION, AndrewJackson2 } from "./AJ/AJ2";
+import { AJ3_DURATION, AndrewJackson3 } from "./AJ/AJ3";
+import { AJ4_DURATION, AndrewJackson4 } from "./AJ/AJ4";
+import { AJ_FULL_DURATION, AndrewJacksonFull } from "./AJ/AJFull";
 import { WH2_DURATION, WhiteHouse2 } from "./WHD/WH2";
 import { WH_FIRST_DURATION, WhiteHouseFirst } from "./WHD/First";
 import { WH3_DURATION, WhiteHouse3 } from "./WHD/WH3";
@@ -54,6 +58,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WHWalkTest" component={WHWalkTest} durationInFrames={32 * WALK_PAGES} fps={30} width={1920} height={1080} />
     <Composition id="QuillBeakTest" component={QuillBeakTest} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="AndrewJackson1" component={AndrewJackson1} durationInFrames={AJ1_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="AndrewJackson2" component={AndrewJackson2} durationInFrames={AJ2_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="AndrewJackson3" component={AndrewJackson3} durationInFrames={AJ3_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="AndrewJackson4" component={AndrewJackson4} durationInFrames={AJ4_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="AndrewJacksonFull" component={AndrewJacksonFull} durationInFrames={AJ_FULL_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouse1" component={WhiteHouse1} durationInFrames={WH1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouse2" component={WhiteHouse2} durationInFrames={WH2_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouseFirst" component={WhiteHouseFirst} durationInFrames={WH_FIRST_DURATION} fps={30} width={1920} height={1080} />
