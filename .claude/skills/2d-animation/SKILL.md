@@ -536,3 +536,6 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **Text vs faces, checked on stills**: name cards and left labels go over empty space only (cut to a solo close-up
      with the named person right of centre); tags sit beside the head, never on the hair; a top-centre year caption
      needs the head top >= 150 px (lower the character, not just the camera).
+   - **No black lead-in at part joins**: Episode shows nothing before the first shot's `a`, and `ln(0)` is the first
+     word (~0.2 s in), so a part placed mid-film opens with ~6 black frames. Every part's first shot uses `a: 0`
+     (t() stays correct). Check a rendered join with signalstats YAVG (black = 16) before encoding the rest.
