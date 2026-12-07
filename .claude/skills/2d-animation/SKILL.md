@@ -461,11 +461,36 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - Squinted "><" eyes at the face edge (general h9, the TALK head, on screen all the time): the far "<" runs into
       the face outline, so the lighter skin inside it was no hole and fell outside the face region -> the transplant
       left a blank skin DISC cutting the eye. `face_region` now adds small skin-ish pockets wholly beside the face.
-      After the blink step run `scratchpad specks2.py`-style check: a tiny dark blob in a __blink head that was part of
-      a bigger pupil in the open head is an erase leftover (fill it with the ring colour).
+      After the blink step run `scripts/qc_blink_specks.py [--fix] public/tg2/vp/<key>/0_h*__blink.png
+      public/tg2/rig/vp_<key>/0/body_h*__blink.png`: a tiny dark blob in a blink head that was part of a bigger pupil
+      in the open head is an erase leftover (--fix fills it with the ring colour).
     - Manual touch-ups made after aj_hq (pinhole fill, white slivers in finger / armpit gaps made transparent, the
       officer pose-2 chin stroke) are LOST if that key is re-run without QUICK=1; QUICK=1 keeps poses, rebuilds heads
       + rigs from them. Render 4K stills of every flagged timestamp and crop the characters at 100 % before a render.
+
+50. **Character QC kit + crash-proof 4K render (AJ round 3; the user: "watch frame by frame before sending, you are
+    wasting my credits").** Run all of these on every character the film uses, BEFORE any full render:
+    - `scripts/qc_char.py <key> <dir>`: poses / faces / rigs on magenta; RIM and CLIPPED must be absent. LOOK at each.
+    - `scripts/qc_pinholes.py [--fix] <pngs>`: enclosed transparent holes in the ink (the background shows through).
+    - `scripts/qc_edgewhite.py [--fix] [R=6] <pngs>`: sheet-white pixels next to the outside. White slivers sit in
+      narrow gaps (between fingers, armpit, boot and brush) and survive the outline flood; --fix makes them
+      transparent. Report must be empty.
+    - `scripts/qc_blinks.py <out.png> <keys>`: open eye strip above its blink, for every blink head; zoom 2x. Remove
+      blink entries from `src/VP/faces.json` for any head that still shows a nick (angry 11 heads).
+    - `scripts/qc_blink_specks.py`, then `check_vp_rig.py` (0 FAIL).
+    - `COMP=<id> node scripts/render_stills.mjs <dir> <frames>` (repo root): 4K stills of every timestamp the user
+      flagged; crop each character at 100 % and look before the full render.
+    Full render = `scripts/render_chunks.mjs` (copy to the repo root, wrapped in a run.sh with 3 retries, concat,
+    audio, loudnorm; see out/ajfull/run.sh). The re-cut art is ~3x denser, and a 600-frame chunk crashed Chrome
+    ("Page crashed!", 3 retries) on one close-up even at concurrency 2, though every still of it rendered alone. Use
+    `SUB=150` (each 150-frame piece gets a fresh browser, pieces resume, joined with -c copy) and `CONC=1` for a
+    piece that still crashes. Each crash leaves a 48 MB `/tmp/remotion-webpack-bundle-*`: delete the stale ones
+    (keep the newest while a render runs) or the disk fills (it reached 124 MB free). Keep >= 500 MB free before
+    a render and >= art size + 300 MB before committing new art.
+    After the render: every-3rd-frame contact sheets of every chunk (ffmpeg select + drawtext frame number + tile 6x7)
+    and read ALL of them; `scripts/qc_fbf.py <mp4> <ep.json> <out.json>` (jumps inside shots: runs of 3-8 flagged
+    frames are camera moves; a single-frame spike inside a shot is a bug); ffprobe level 51 / yuv420p / frame count;
+    ebur128 ~ -16 LUFS; full-res crops of 2-3 character close-ups. Send only after all of that.
 
 **Bringing existing code up to the bible** (do it when the feature is next used, and check against style-bible.md §11):
 - `StampCard`: 3 f → **5–6 f** ease-out, ink variants, darken *after* landing, optional fade-out.
