@@ -638,9 +638,9 @@ export const SHOTS_3: Shot[] = [
   { a: ln(30), el: (t, dur) => {
     const lo = t(wd(30, "logical"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.25, JF[0], JF[1] + 160), K(lo, 1.45, JF[0], JF[1] + 100, 6)]}>
+      <CamK dur={dur} keys={[K(0, 1.25, JF[0], JF[1] + 40), K(lo, 1.4, JF[0], JF[1] - 10, 6)]}>
         <Svg bg={<AJPlate n="parlor" zoom={1.4} ox={960} oy={600} />}>
-          <A c={JP} x={960} y={1100} k={0.92} e={[[0, 0], [lo, 5]]} />
+          <A c={JP} x={960} y={1250} k={0.92} e={[[0, 0], [lo, 5]]} />
         </Svg>
       </CamK>
       <Cap text="1831" pos="top" />
@@ -654,7 +654,7 @@ export const SHOTS_3: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(re, 1.08, 1100, 560, 6)]}>
         <Svg bg={<AJPlate n="parlor" />}>
-          <P c={EAT} p={6} x={520} y={RY} k={RK} />
+          <P c={EAT} p={6} x={640} y={RY} k={RK} />
           {[0, 1, 2, 3, 4].map((i) => (
             <Drop key={i} at={ca + i * 5} cx={1280} cy={760 - i * 30} dist={800}>
               <Prop k="aj_props3" p={4} x={1280 + (i % 2 ? 24 : -20)} y={760 - i * 30} w={300} rot={(i % 2 ? 6 : -5) + i} />
