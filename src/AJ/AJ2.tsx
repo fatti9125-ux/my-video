@@ -152,8 +152,10 @@ export const SHOTS_2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(ho, 1.25, 1000, 620, 8)]}>
         <Svg bg={<AJPlate n="hotel" />}>
           <Swap t={ho} a={<W c={JD} x={jx0} y={HY} k={HK} walk={1} />} b={<A c={JD} x={JX} y={HY} k={HK} e={2} />} />
-          <Swap t={ho} a={<W c={TB} x={TX + v * ho} y={HY} k={HK} flip walk={-1} />} b={<A c={TB} x={TX} y={HY} k={HK} flip e={2} />} />
-          <Swap t={ho} a={<W c={JB} x={BX + v * ho} y={HY + 10} k={HK} flip walk={-1} />} b={<A c={JB} x={BX} y={HY + 10} k={HK} flip e={3} />} />
+          {/* the brothers' side pose has both legs drawn as one shape (no rig), so they walk in their rigged 3/4 pose 0,
+              each at his own stride speed (no foot sliding) */}
+          <Swap t={ho} a={<W c={TB} pose={0} x={TX + wv(TB, HK, 0) * ho} y={HY} k={HK} flip walk={-1} />} b={<A c={TB} x={TX} y={HY} k={HK} flip e={2} />} />
+          <Swap t={ho} a={<W c={JB} pose={0} x={BX + wv(JB, HK, 0) * ho} y={HY + 10} k={HK} flip walk={-1} />} b={<A c={JB} x={BX} y={HY + 10} k={HK} flip e={3} />} />
           <QMarks x={1060} y={330} at={ho + 2} />
         </Svg>
       </CamK>
