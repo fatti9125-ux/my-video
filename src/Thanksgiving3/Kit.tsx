@@ -65,23 +65,35 @@ const hdUrl = (u: string) => {
 export const SImg: React.FC<React.SVGProps<SVGImageElement> & { href: string; also?: string[] }> = ({ href: href0, also: also0 = [], ...rest }) => {
   const href = hdUrl(href0);
   const also = also0.map(hdUrl);
-  useState(() => {
+  // Hold the frame until (a) every new URL is fully decoded and (b) THIS <image> element has loaded and painted.
+  // (b) matters even for cached URLs: a freshly mounted <image> (an expression swap) could be captured blank for
+  // one frame (VPD5 f3895: Clinton's body vanished, only the rig legs showed).
+  const [st] = useState(() => {
+    if (typeof window === "undefined") return null;
     const need = [href, ...also].filter((u) => !LOADED.has(u));
-    if (!need.length || typeof window === "undefined") return null;
     const h = delayRender(`image ${href}`);
-    let left = need.length;
+    const s = { left: need.length + 1, released: false, el: () => {} };
+    const done = () => {
+      if (--s.left > 0 || s.released) return;
+      s.released = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => continueRender(h), 20)));
+    };
+    s.el = done;
     for (const u of need) {
       const im = new Image();
       // onload is not enough: a big bitmap can still be mid-decode and get captured half-painted (top rows only).
-      // Wait for a full decode, then let one paint pass through before releasing the frame.
-      const done = () => { LOADED.add(u); if (--left === 0) setTimeout(() => continueRender(h), 40); };
-      im.onload = () => { im.decode().then(done, done); };
-      im.onerror = done;
+      const ok = () => { LOADED.add(u); done(); };
+      im.onload = () => { im.decode().then(ok, ok); };
+      im.onerror = ok;
       im.src = u;
     }
-    return h;
+    // never hang a render on a load event that doesn't come
+    setTimeout(() => { if (!s.released) { s.released = true; continueRender(h); } }, 8000);
+    return s;
   });
-  return <image href={href} {...rest} />;
+  const fired = React.useRef(false);
+  const onEl = () => { if (!fired.current && st) { fired.current = true; st.el(); } };
+  return <image href={href} onLoad={onEl} onError={onEl} {...rest} />;
 };
 
 const src = (key: string) => (key.startsWith("OLD/") ? `thanksgiving/${key.slice(4)}.png` : `tg2/${key}.png`);

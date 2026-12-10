@@ -583,6 +583,7 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     cropped, missing or smaller than on the next frame is this bug. Confirm with `npx remotion still ... --frame=N`
     (correct there = a race, not a layout bug) and re-render the chunk.
     - A prop that `drop`s into a slot **below** another prop falls through it for 1-2 frames: use `pop` there.
+    - **Expression swaps race too, even for cached files** (VPD5 f3895: on Clinton's swap to `pleased` the body layer was blank for 1 frame, only the rig legs showed). `SImg` now also holds the frame until its own new `<image>` element fires `load` plus two animation frames (8 s fail-safe). Run `spikes.py` on every chunk as it lands (`watch_chunks.sh` pattern): a `spike` line is a 1-frame glitch; look at it, fix, delete that chunk, and resume.
 54. **AE export: check the package, not just that it built.** `ae_export` once "succeeded" with 5 layers because the
     walker did not know `WKit.CamK`, `AJ2Parts.P/A` or `ActF` and silently skipped everything inside the camera. Shot
     bodies (`el`) must not call hooks (`useCurrentFrame()`): put frame math in a small component (`Ramp`). After every
