@@ -39,6 +39,11 @@ const slate = (pose: string, x: number, y: number, h: number, flip = false) => {
   return { x: x + (flip ? -1 : 1) * (S.c[0] - cx) * s, y: y - (by1 - S.c[1]) * s, w: S.w * s, h: S.h * s };
 };
 
+/** SVG group whose opacity ramps from -> to over `frames` starting at `at` (hooks stay inside a component). */
+const Ramp: React.FC<{ at: number; frames: number; from: number; to: number; children: React.ReactNode }> = ({ at, frames, from, to, children }) => {
+  const o = interpolate(useCurrentFrame(), [at, at + frames], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <g opacity={o}>{children}</g>;
+};
 /** Character as a black silhouette (the unnamed lawyer before the reveal). */
 const Sil: React.FC<{ children: React.ReactNode; id: string }> = ({ children, id }) => (
   <g>
@@ -345,7 +350,6 @@ export const SHOTS_V1: Shot[] = [
     const ju = t(wd(21, "july")), fi = t(wd(21, "fiftieth")), di = t(wd(21, "died")), ni = t(wd(21, "ninety"));
     const y = FL.parlour, qx = 560, pose = "scoreboard_facing_left";
     const sl = slate(pose, qx, y, QH + 30);
-    const dim = interpolate(useCurrentFrame(), [di, di + 10], [0, 0.3], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(di, 1.12, 1100, 640, 14, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
@@ -355,7 +359,7 @@ export const SHOTS_V1: Shot[] = [
             <Pr n="cal_1826" x={sl.x} y={sl.y - sl.h * 0.15} w={sl.w * 1.08} at={ju} pop />
           </>} b={<Quill pose="pardon_plea" x={qx} y={y} h={QH + 10} />} />
           <Tag2 x={980} y={330} text="THE DECLARATION TURNS 50" at={fi} size={58} color="#ffd23f" />
-          <rect width={1920} height={1080} fill="#10131f" opacity={dim} />
+          <Ramp at={di} frames={10} from={0} to={0.3}><rect width={1920} height={1080} fill="#10131f" /></Ramp>
         </Svg>
       </CamK>
       <Cap text="Died at 90" at={ni} />
@@ -682,15 +686,12 @@ export const SHOTS_V1: Shot[] = [
   // cottage; Burr seated by the bed; on "dies" the room dims and he is gone; Quill sad; then the exact stamp lands.
   { a: ln(44), el: (t, dur) => {
     const di = t(wd(44, "dies")), st = t(wd(44, "staten")), ei = t(wd(44, "eighty"));
-    const f = useCurrentFrame();
     const y = FL.cottage;
-    const gone = interpolate(f, [di, di + 12], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-    const dim = interpolate(f, [di, di + 12], [0, 0.32], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     return (<>
       <CamK dur={dur} keys={[K(0, 1.05, 960, 560), K(di, 1.12, 900, 600, 20, "inOut")]}>
         <Svg bg={<Plate n="cottage" />}>
-          <g opacity={gone}><P c={BUR} p={4} x={760} y={y} k={SK} /></g>
-          <rect width={1920} height={1080} fill="#0f1220" opacity={dim} />
+          <Ramp at={di} frames={12} from={1} to={0}><P c={BUR} p={4} x={760} y={y} k={SK} /></Ramp>
+          <Ramp at={di} frames={12} from={0} to={0.32}><rect width={1920} height={1080} fill="#0f1220" /></Ramp>
           <Swap t={di + 4} a={<Quill pose="nervous_side_glance" x={1400} y={y} h={QH} />} b={<Quill pose="pardon_plea" x={1400} y={y} h={QH} />} />
         </Svg>
       </CamK>
