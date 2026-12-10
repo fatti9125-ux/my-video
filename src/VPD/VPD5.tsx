@@ -813,7 +813,6 @@ export const SHOTS_P2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(si, 1.14, 1080, 560, 10, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
           <A c={CLN} x={1180} y={y} k={SK} flip e={[[0, 0], [si, 4]]} sweat={si + 2} />
-          <Pr n="hanky" x={1010} y={y - 330} w={120} at={si + 2} pop />
           <Swap t={si + 4} a={<Q pose="speaking_facing_right" x={560} y={y} h={QH} />} b={<Q pose="nervous_side_glance" x={560} y={y} h={QH} />} />
         </Svg>
       </CamK>
@@ -1223,8 +1222,7 @@ export const SHOTS_P2: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(we, 1.12, 1060, 600, 12, "inOut")]}>
         <Svg bg={<Plate n="senate" grade="dim" />}>
-          <P c={CAL} p={6} x={1100} y={y} k={SK} />
-          <Pr n="hanky" x={880} y={y - 380} w={120} at={tu} pop />
+          <A c={CAL} x={1100} y={y} k={SK} flip e={[[0, 0], [tu + 4, 4]]} sweat={we} />
           <Swap t={tu + 4} a={<Q pose="speaking_facing_right" x={480} y={y} h={QH} />} b={<Q pose="nervous_side_glance" x={480} y={y} h={QH} />} />
         </Svg>
       </CamK>
@@ -1439,4 +1437,3 @@ void Over; void ClockBack; void INK;
 /** For scripts/ae_export (walks the shot list). */
 export const SHOTS = SHOTS_V5;
 // TEMP (remove before commit): shots whose characters are already cut
-export const VPDeaths5Test: React.FC = () => <Episode data={DV5} shots={[...SHOTS_P1, ...SHOTS_P2.slice(0, 28)]} />;
