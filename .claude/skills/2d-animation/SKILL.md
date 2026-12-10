@@ -583,3 +583,8 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     cropped, missing or smaller than on the next frame is this bug. Confirm with `npx remotion still ... --frame=N`
     (correct there = a race, not a layout bug) and re-render the chunk.
     - A prop that `drop`s into a slot **below** another prop falls through it for 1-2 frames: use `pop` there.
+54. **AE export: check the package, not just that it built.** `ae_export` once "succeeded" with 5 layers because the
+    walker did not know `WKit.CamK`, `AJ2Parts.P/A` or `ActF` and silently skipped everything inside the camera. Shot
+    bodies (`el`) must not call hooks (`useCurrentFrame()`): put frame math in a small component (`Ramp`). After every
+    export run `replay_check.py <pkg> <stills> out.png <frames>` on 6-9 frames and look: characters, camera and
+    plates must match the render. Images are scaled from file pixels to drawing units (HD 3x/4x files).
