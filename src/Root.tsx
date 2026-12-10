@@ -17,7 +17,7 @@ import { CH11_13_DURATION, ThanksgivingCh11to13 } from "./Thanksgiving3/Ch11to13
 import { CH14_END_DURATION, ThanksgivingCh14toEnd } from "./Thanksgiving3/Ch14toEnd";
 import { FINAL_DURATION, ThanksgivingFinal } from "./Thanksgiving3/Final";
 import { VP1_DURATION, VicePresidents1 } from "./VP/VP1";
-import { VP1_BG, VP1_FX, VP2_BG, VP2_FX, VP3_BG, VP3_FX } from "./VP/ExportPasses";
+import { VP1_BG, VP1_FX, VP2_BG, VP2_FX, VP3_BG, VP3_FX, VPD1_BG, VPD1_FX } from "./VP/ExportPasses";
 import { VP3_DURATION, VicePresidents3 } from "./VP/VP3";
 import { VP4_DURATION, VicePresidents4 } from "./VP/VP4";
 import { VP5_DURATION, VicePresidents5 } from "./VP/VP5";
@@ -64,6 +64,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AndrewJackson4" component={AndrewJackson4} durationInFrames={AJ4_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="AndrewJacksonFull" component={AndrewJacksonFull} durationInFrames={AJ_FULL_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeaths1" component={VPDeaths1} durationInFrames={VPD1_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="VPDeaths1-BG" component={VPD1_BG} durationInFrames={VPD1_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="VPDeaths1-FX" component={VPD1_FX} durationInFrames={VPD1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouse1" component={WhiteHouse1} durationInFrames={WH1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouse2" component={WhiteHouse2} durationInFrames={WH2_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="WhiteHouseFirst" component={WhiteHouseFirst} durationInFrames={WH_FIRST_DURATION} fps={30} width={1920} height={1080} />

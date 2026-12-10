@@ -718,3 +718,5 @@ export const DV1 = DATA as unknown as Parameters<typeof makeAlign>[0];
 export const VPD1_DURATION = epDuration(DV1);
 export const VPDeaths1: React.FC<{ noAudio?: boolean }> = ({ noAudio }) => <Episode data={DV1} shots={SHOTS_V1} noAudio={noAudio} />;
 void Over; void Counter;
+/** For scripts/ae_export (walks the shot list). */
+export const SHOTS = SHOTS_V1;
