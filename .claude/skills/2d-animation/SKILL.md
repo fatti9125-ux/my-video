@@ -575,3 +575,11 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       `"dark"` there, or the pack's exact stamp PNG (`PStamp`).
     - **Short parts**: the size formula overshoots for a 2-min part (25 Mbps). Use ~12 Mbps 2-pass with
       `-maxrate 20000k -bufsize 40000k` (still High@5.1 yuv420p tv range): ~185 MB.
+
+53. **Half-painted sprites on the first frame (render race).** `onload` fires before a large PNG is fully decoded, so the
+    first frame a new pose appears could be captured with only its top rows painted (Quill showed as a head cut off at the
+    neck, 1 frame, VPD1 f816). `SImg` (Kit.tsx) now waits for `im.decode()` and a short paint pass before
+    `continueRender`. In the frame-by-frame audit, look at every shot's **first frame** at full size: a character that is
+    cropped, missing or smaller than on the next frame is this bug. Confirm with `npx remotion still ... --frame=N`
+    (correct there = a race, not a layout bug) and re-render the chunk.
+    - A prop that `drop`s into a slot **below** another prop falls through it for 1-2 frames: use `pop` there.
