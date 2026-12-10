@@ -77,7 +77,11 @@ const PenSign: React.FC<{ x: number; y: number; at: number; w: number }> = ({ x,
   return (
     <g>
       <path d={path} fill="none" stroke="#1d2a5a" strokeWidth={7} strokeLinecap="round" />
-      <Pr n="inkquill" x={px + 60} y={py - 120} w={190} rot={18} sfx={false} />
+      <g transform={`translate(${px} ${py}) rotate(-38)`}>
+        <path d="M 0 0 L 10 -40 C 20 -120 60 -190 120 -230 C 110 -160 80 -80 22 -36 Z" fill="#f7f2e4" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M 6 -20 C 40 -90 80 -160 116 -222" fill="none" stroke={INK} strokeWidth={4} />
+        <path d="M 0 0 L 10 -40" stroke="#1d2a5a" strokeWidth={8} strokeLinecap="round" />
+      </g>
     </g>
   );
 };
@@ -117,7 +121,7 @@ export const SHOTS_V1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(4, 1.08, 1000, 560, 60, "inOut"), K(ne, 1.35, kf[0] - 140, kf[1] + 120, 10, "inOut")]}>
         <Svg bg={<Plate n="cuba" grade="warm" />}>
           <Pr n="ship" x={1640} y={520} w={150} bob={3} sfx={false} />
-          <Pr n="cal_1853" x={420} y={330} w={210} at={cu} pop />
+          <Pr n="cal_1853" x={1560} y={330} w={200} at={cu} pop />
           <Swap t={ne} a={<P c={KNG} p={6} x={kx} y={y} k={SK} />} b={<P c={KNG} p={5} x={kx} y={y} k={SK} stress />} />
           <Swap t={ne + 4} a={<Quill pose="speaking_facing_right" x={640} y={y} h={QH} />} b={<Quill pose="pardon_plea" x={640} y={y} h={QH} />} />
         </Svg>
@@ -134,9 +138,9 @@ export const SHOTS_V1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.05, 980, 560), K(co, 1.22, 1000, 600, 8)]}>
         <Svg bg={<Plate n="vproom" />}>
-          <Swap t={co} a={<P c={HWL} p={5} x={1060} y={y} k={SK} />} b={<P c={HWL} p={6} x={1060} y={y} k={SK} />} />
-          <Swap t={co + 4} a={<Quill pose="speaking_facing_right" x={560} y={y} h={QH} />} b={<Quill pose="startled_recoil" x={560} y={y} h={QH} />} />
-          <Speed x={560} y={y - 250} at={co + 4} />
+          <Swap t={co} a={<P c={HWL} p={5} x={1180} y={y} k={SK} />} b={<P c={HWL} p={6} x={1180} y={y} k={SK} />} />
+          <Swap t={co + 4} a={<Quill pose="speaking_facing_right" x={420} y={y} h={QH} />} b={<Quill pose="startled_recoil" x={420} y={y} h={QH} />} />
+          <Speed x={560} y={y - 250} at={co + 4} dir={-1} />
         </Svg>
       </CamK>
       <Cap text="The US Capitol" at={ca} />
@@ -255,10 +259,10 @@ export const SHOTS_V1: Shot[] = [
     const pose = "scoreboard_facing_left", qx = 820, qy = FL.title, qh = 480;
     const sl = slate(pose, qx, qy, qh);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.1, 900, 600), K(ho, 1.2, 880, 560, 10, "inOut"), K(fi, 1.08, 960, 580, 10, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.1, 960, 600), K(ho, 1.2, 960, 600, 10, "inOut"), K(fi, 1.08, 960, 590, 10, "inOut")]}>
         <Svg bg={<Plate n="title" />}>
-          <Pr n="board" x={1440} y={640} w={620} sfx={false} />
-          <Pr n="tile_0" x={1440} y={924} w={146} sfx={false} />
+          <Pr n="board" x={1400} y={680} w={560} sfx={false} />
+          <Pr n="tile_0" x={1400} y={937} w={132} sfx={false} />
           <Swap t={fi} a={<>
             <Quill pose={pose} x={qx} y={qy} h={qh} talk />
             {/* slate content: chalk "?" then a padlock */}
@@ -293,7 +297,7 @@ export const SHOTS_V1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.05, 960, 580), K(fi, 1.12, 1000, 580, 10, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <Swap t={fi + 4} a={<P c={ADM} p={0} x={ax} y={y} k={SK} flip />} b={<P c={ADM} p={7} x={ax} y={y} k={SK} flip />} />
+          <Swap t={fi + 4} a={<P c={ADM} p={0} x={ax} y={y} k={SK} flip />} b={<P c={ADM} p={1} x={ax} y={y} k={SK} />} />
           <Quill pose="speaking_facing_right" x={620} y={y} h={QH} enter={{ from: "left", frames: 8, dist: 700 }} />
           <Tag2 x={ax} y={y - hs(ADM, 0, SK) - 40} text="#1" at={fi} size={110} color="#ffd23f" />
         </Svg>
@@ -310,7 +314,7 @@ export const SHOTS_V1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(4, 1.06, 960, 560, 90, "inOut"), K(ins, 1.12, 900, 560, 10, "inOut")]}>
         <Svg bg={<Plate n="senate" />}>
           <P c={ADM} p={5} x={760} y={y} k={SK} stress />
-          <Swap t={ins + 4} a={<Quill pose="speaking_facing_right" x={1500} y={y + 20} h={QH} flip />} b={<Quill pose="deadpan_wings_folded" x={1500} y={y + 20} h={QH} />} />
+          <Swap t={ins + 4} a={<Quill pose="speaking_facing_right" x={1380} y={y + 20} h={QH} flip />} b={<Quill pose="deadpan_wings_folded" x={1380} y={y + 20} h={QH} />} />
         </Svg>
       </CamK>
       <TopLabel x={1320} y={190} text={`"The most insignificant`} at={ins} size={56} />
@@ -323,13 +327,13 @@ export const SHOTS_V1: Shot[] = [
     const up = t(wd(20, "upgrade")), pr = t(wd(20, "president"));
     const y = FL.capitol;
     return (
-      <CamK dur={dur} keys={[K(0, 1.05, 960, 580), K(pr, 1.12, 900, 580, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.05, 960, 580), K(pr, 1.12, 960, 580, 8)]}>
         <Svg bg={<Plate n="capitol" />}>
           <Swap t={up} a={<P c={ADM} p={0} x={800} y={y} k={SK} />} b={<P c={ADM} p={7} x={800} y={y} k={SK} stress />} />
-          <Tag2 x={1330} y={420} text="VP" at={up - 2} size={90} />
-          <Arrow x={1330} y={470} at={up + 2} />
-          <Tag2 x={1330} y={640} text="PRESIDENT" at={pr} size={96} color="#ffd23f" />
-          <Swap t={pr + 4} a={<Quill pose="speaking_facing_right" x={1540} y={y} h={QH} flip />} b={<Quill pose="closing_hoo" x={1540} y={y} h={QH} />} />
+          <Tag2 x={1290} y={240} text="VP" at={up - 2} size={90} />
+          <Arrow x={1290} y={330} at={up + 2} />
+          <Tag2 x={1290} y={480} text="PRESIDENT" at={pr} size={96} color="#ffd23f" />
+          <Swap t={pr + 4} a={<Quill pose="speaking_facing_right" x={1560} y={y} h={QH} flip />} b={<Quill pose="closing_hoo" x={1560} y={y} h={QH} />} />
         </Svg>
       </CamK>
     );
@@ -363,11 +367,11 @@ export const SHOTS_V1: Shot[] = [
     const je = t(wd(22, "jefferson"));
     const y = FL.parlour;
     return (
-      <CamK dur={dur} keys={[K(0, 1.25, 1180, 700), K(3, 1.32, 1180, 690, 40, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.08, 1180, 680), K(3, 1.12, 1180, 675, 40, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
           <P c={ADM} p={6} x={1250} y={y} k={SK} />
           <rect width={1920} height={1080} fill="#10131f" opacity={0.3} />
-          <Bubble x={1060} y={430} w={620} text="Jefferson still survives." at={je - 2} tail={[1120, 640]} size={54} />
+          <Bubble x={1250} y={290} w={900} text="Jefferson still survives." at={je - 2} tail={[1200, 440]} size={54} />
         </Svg>
       </CamK>
     );
@@ -394,7 +398,7 @@ export const SHOTS_V1: Shot[] = [
         <Svg bg={<Plate n="parlour" />}>
           <Ghost at={4}><A c={JEF} x={1220} y={y} k={SK} flip e={[[0, 0], [4, 4]]} /></Ghost>
           <Swap t={6} a={<Quill pose="speaking_facing_right" x={620} y={y} h={QH} />} b={<Quill pose="startled_recoil" x={620} y={y} h={QH} />} />
-          <Speed x={620} y={y - 260} at={6} />
+          <Speed x={800} y={y - 260} at={6} dir={-1} />
         </Svg>
       </CamK>
     );
@@ -437,16 +441,17 @@ export const SHOTS_V1: Shot[] = [
   { a: ln(28), el: (t, dur) => {
     const hi = t(wd(28, "historians")), su = t(wd(28, "sure"));
     const y = FL.parlour;
-    return (
+    return (<>
       <CamK dur={dur} keys={[K(0, 1.05, 960, 580), K(su, 1.12, 1000, 580, 10, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
           <Pr n="books" x={1180} y={y - 180} w={330} at={hi} drop />
           <QMarks x={1180} y={y - 430} at={su} />
           <Quill pose="nervous_side_glance" x={700} y={y} h={QH} />
-          <Bubble x={1500} y={300} w={520} text="Jefferson still survives?" at={0} tail={[1400, 520]} size={44} />
+          
         </Svg>
       </CamK>
-    );
+      <TopLabel x={960} y={150} text={`"Jefferson still survives"?`} at={0} size={66} />
+    </>);
   }, amb: ROOM, sfx: [[sx(28, "sure", 0), "boing", 0.08]] },
 
   // 29  So that one's a myth.  Quill, wings folded, deadpan; red MYTH stamp lands top-right (away from his face).
@@ -458,7 +463,7 @@ export const SHOTS_V1: Shot[] = [
           <Quill pose="deadpan_wings_folded" x={760} y={FL.parlour} h={QH + 20} />
         </Svg>
       </CamK>
-      <Stamp lines={["MYTH"]} at={my} x={1440} y={300} variant="red" rot={-10} darken={false} />
+      <Stamp lines={["MYTH"]} at={my} x={1400} y={300} variant="dark" rot={-10} darken={false} />
     </>);
   }, amb: ROOM },
 
@@ -523,19 +528,19 @@ export const SHOTS_V1: Shot[] = [
   { a: ln(34), el: (t, dur) => {
     const si = t(wd(34, "sitting")), sh = t(wd(34, "shot")), al = t(wd(34, "alexander"));
     const y = FL.road, bx = 760;
-    const muz: [number, number] = [bx + 0.34 * hs(BUR, 5, SK), y - 0.2 * hs(BUR, 5, SK)];
+    const muz: [number, number] = [bx + 0.36 * hs(BUR, 5, SK), y - 0.1 * hs(BUR, 5, SK)];
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(sh, 1.12, 960, 600, 4)]} shake={[[sh, 6, 10]]}>
         <Svg bg={<Plate n="road" grade="warm" />}>
           <P c={BUR} p={5} x={bx} y={y} k={SK} />
           <Blast x={muz[0]} y={muz[1]} at={sh} s={0.8} />
           <GunSmoke x={muz[0]} y={muz[1]} at={sh + 1} s={0.8} />
-          <Swap t={sh + 4} a={<Quill pose="speaking_facing_right" x={1500} y={y} h={QH} flip />} b={<Quill pose="startled_recoil" x={1500} y={y} h={QH} />} />
-          <Speed x={1500} y={y - 260} at={sh + 4} />
-          <Tag2 x={1340} y={260} text="ALEXANDER HAMILTON, 1804" at={al} size={60} />
+          <Swap t={sh + 4} a={<Quill pose="speaking_facing_right" x={1500} y={y} h={QH} flip />} b={<Quill pose="startled_recoil" x={1500} y={y} h={QH} flip />} />
+          <Speed x={1380} y={y - 260} at={sh + 4} />
         </Svg>
       </CamK>
       <Cap text="Sitting vice president" at={si} until={sh} />
+      <TopLabel x={960} y={150} text="Alexander Hamilton, 1804" at={al} size={66} />
     </>);
   }, amb: BIRDS, sfx: [[sx(34, "shot", 0), "pistol", 0.2]] },
 
@@ -565,7 +570,7 @@ export const SHOTS_V1: Shot[] = [
           <Quill pose="deadpan_wings_folded" x={700} y={y + 10} h={QH} />
         </Svg>
       </CamK>
-      <Stamp lines={["ACQUITTED"]} at={1} x={560} y={250} variant="red" rot={-8} darken={false} />
+      <Stamp lines={["ACQUITTED"]} at={1} x={560} y={250} variant="dark" rot={-8} darken={false} />
     </>);
   }, amb: ROOM },
 
@@ -631,11 +636,11 @@ export const SHOTS_V1: Shot[] = [
 
   // 41  Alexander Hamilton Junior.  Flash: the silhouette is Hamilton Jr, smugly handing over the papers; name card left.
   { a: ln(41), el: (t, dur) => {
-    const y = FL.parlour, hf = fc(HJR, 1300, y, SK, true);
+    const y = FL.parlour, hf = fc(HJR, 1330, y, SK);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.45, hf[0] - 300, hf[1] + 200), K(3, 1.5, hf[0] - 290, hf[1] + 190, 40, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.25, 1200, hf[1] + 160), K(3, 1.3, 1205, hf[1] + 155, 40, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <P c={HJR} p={5} x={1300} y={y} k={SK} flip />
+          <P c={HJR} p={5} x={1330} y={y} k={SK} />
         </Svg>
       </CamK>
       <Flash at={0} />
@@ -654,9 +659,9 @@ export const SHOTS_V1: Shot[] = [
           <P c={BUR} p={4} x={560} y={y} k={SK} />
           <P c={HJR} p={6} x={1400} y={y} k={SK} flip />
           <Quill pose="deadpan_wings_folded" x={980} y={y} h={QH - 30} />
+          <YearFlip x={960} y={70} s={0.42} from={1834} to={1836} at={dr} end={dur - 4} />
         </Svg>
       </CamK>
-      <YearFlip x={960} y={170} from={1834} to={1836} at={dr} end={dur - 4} />
     </>);
   }, amb: ROOM, sfx: [[sx(42, "drags", 0), "paper", 0.1]] },
 
@@ -689,13 +694,13 @@ export const SHOTS_V1: Shot[] = [
           <Swap t={di + 4} a={<Quill pose="nervous_side_glance" x={1400} y={y} h={QH} />} b={<Quill pose="pardon_plea" x={1400} y={y} h={QH} />} />
         </Svg>
       </CamK>
-      <Cap text="Staten Island, 1836, age 80" at={st} until={ei + 16} />
-      <PStamp n={1} at={ei + 16} x={960} y={200} w={1100} rot={-4} />
+      <Cap text="Staten Island, 1836, age 80" at={st} until={ei + 10} />
+      <PStamp n={1} at={ei + 10} x={960} y={200} w={1100} rot={-4} />
     </>);
   }, amb: NIGHT },
 
   // 45  The Hamiltons got the last word after all.  Hamilton Jr, pleased, with a speaking gesture; Quill side-eye deadpan.
-  { a: ln(45), el: (t, dur) => {
+  { a: wd(45, "got"), el: (t, dur) => {
     const la = t(wd(45, "last"));
     const y = FL.parlour;
     return (
