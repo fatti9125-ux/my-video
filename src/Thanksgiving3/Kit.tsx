@@ -72,7 +72,11 @@ export const SImg: React.FC<React.SVGProps<SVGImageElement> & { href: string; al
     let left = need.length;
     for (const u of need) {
       const im = new Image();
-      im.onload = im.onerror = () => { LOADED.add(u); if (--left === 0) continueRender(h); };
+      // onload is not enough: a big bitmap can still be mid-decode and get captured half-painted (top rows only).
+      // Wait for a full decode, then let one paint pass through before releasing the frame.
+      const done = () => { LOADED.add(u); if (--left === 0) setTimeout(() => continueRender(h), 40); };
+      im.onload = () => { im.decode().then(done, done); };
+      im.onerror = done;
       im.src = u;
     }
     return h;

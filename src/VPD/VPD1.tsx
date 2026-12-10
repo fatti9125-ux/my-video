@@ -229,7 +229,7 @@ export const SHOTS_V1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.05, 900, 580), K(bo, 1.0, 1000, 540, 10, "inOut"), K(ze, 1.14, 1180, 560, 8)]}>
         <Svg bg={<Plate n="title" />}>
           <Pr n="board" x={bx} y={by} w={720} at={bo} drop />
-          <Pr n="tile_0" x={bx} y={by + 330} w={170} at={ze} drop />
+          <Pr n="tile_0" x={bx} y={by + 330} w={170} at={ze} pop />
           <Quill pose="speaking_facing_right" x={640} y={FL.title} h={460} talk />
         </Svg>
       </CamK>
