@@ -542,3 +542,36 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **Every SFX file must exist before the render.** A missing `public/tg2/sfx/<name>.wav` only fails at the audio pass
      (404 after hours of video): before any full render, list every sfx/amb name in the shot code and check each file
      exists (`amb: "x"` maps to `amb_x.wav`). A missing one gets a real or synthesized replacement (ffmpeg aevalsrc), committed.
+
+52. **Mascot as a full character + new-pack staging (VP Deaths Part 1; the user: "use quill in more places as full
+    character, not just half body, with expression according to scene").**
+    - Quill stands on the set's floor in most story shots at ~70 % of a person (`QH = 430` with people at `k = 0.62`),
+      never only cropped. Each shot names his pose for the beat and swaps it 4 f after the motivating word: presenter
+      `speaking_facing_right` (flip to face whoever he presents) -> `startled_recoil` (gunshot, collapse, ghost),
+      `nervous_side_glance` (trial, divorce, "wait till you hear"), `pardon_plea` (deaths, sad news),
+      `deadpan_wings_folded` (myth, irony, "people voted for him anyway"), `closing_hoo` (good news, title),
+      `scoreboard_*` holding a prop or chalk symbol on his slate (`slate()` maps the slate's canvas box to the screen).
+    - Beak closed in story shots; `talk` only on his own to-camera lines.
+    - **Speed lines trail the recoil**: `Speed` draws from x backwards; put x on the side away from the motion
+      (`dir={-1}` when he recoils left) so the streaks never cross his face.
+    - **Never flip a pose whose prop has lettering** (decree, poster, ballot, "DIVORCE" papers): the flip mirrors the
+      text. Keep it unflipped and re-frame the camera/name card around it; flip only text-free poses.
+    - **Head transplant quality gate**: `aj2_char` prints `outline corr` per character. Below ~0.3 (Adams 0.225) the
+      transplanted faces show an outline seam through the hair; Jefferson (0.32) a dashed hairline. Look at
+      `qc_char` faces at full size; for a failing character use only his pose sprites (`P`), never `A`; keep `A` only
+      where the seam can't read (ghost filter, small).
+    - **SVG-only parts go inside `<Svg>`**: `YearFlip`, `Tick`, `Span`, `Arrow`, `Lock`, `Tag2` return `<g>`; placed
+      outside the Svg they silently render nothing. Only HTML overlays (`Cap`, `Stamp`, `PStamp`, `TopLabel`,
+      `NameCardL`, `Counter`) live outside the camera.
+    - **Labels that must stay readable go outside the camera** (`TopLabel`): a `Tag2` near the frame edge is pushed
+      off-screen by a push-in ("ALEXANDER HAMILTON, 1804" lost its year). Props in a push-in shot sit inside the
+      final zoomed window (check `(svg - centre) * zoom + 960` for each prop corner).
+    - **Bubble over a lying/seated character**: one line (wide bubble), bottom >= 80 px above the hair AFTER the
+      camera zoom, tail stopping just above the head. A bubble must belong to a speaker; a doubted quote is a
+      `TopLabel` (`"Jefferson still survives"?`), not a bubble pointing at nothing.
+    - **Stamps need >= 30 f of hold before the cut**: land the exact stamp ~10 f after the last word and move the next
+      shot's cut to a later word of its line (`a: wd(45, "got")`) if the hold is short.
+    - **Stamp variant on busy painted sets**: `variant="red"` with no box disappears on wood/cream walls; use
+      `"dark"` there, or the pack's exact stamp PNG (`PStamp`).
+    - **Short parts**: the size formula overshoots for a 2-min part (25 Mbps). Use ~12 Mbps 2-pass with
+      `-maxrate 20000k -bufsize 40000k` (still High@5.1 yuv420p tv range): ~185 MB.
