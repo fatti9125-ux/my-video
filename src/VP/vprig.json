@@ -12553,5 +12553,46 @@
 ],
 "ground": 999,
 "hem": 795
+},
+"vp_vd_rmjohnson/0": {
+"body": {
+"file": "tg2/rig/vp_vd_rmjohnson/0/body.png",
+"x": 6,
+"y": 5,
+"w": 519,
+"h": 775
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_rmjohnson/0/legL.png",
+"x": 186,
+"y": 779,
+"w": 77,
+"h": 178,
+"pivot": [
+215.4,
+781.6
+],
+"len": 177.1
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_rmjohnson/0/legR.png",
+"x": 312,
+"y": 780,
+"w": 88,
+"h": 175,
+"pivot": [
+328.2,
+782.6
+],
+"len": 180.7
+}
+],
+"ground": 956,
+"hem": 774
 }
 }
