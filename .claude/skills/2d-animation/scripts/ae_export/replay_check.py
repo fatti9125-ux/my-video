@@ -27,6 +27,9 @@ def cam_affine(cid, f):
     if cid is None:
         return np.eye(3), (0, 0)
     c = cams[cid]
+    if c.get("kind") == "keys":   # baked keyframed camera: screen = pos + scale * xy
+        i = min(max(f - c["win"][0], 0), len(c["sc"]) - 1); k = c["sc"][i] / 100; px, py = c["pos"][i]
+        return np.array([[k, 0, px], [0, k, py], [0, 0, 1.0]]), (0, 0)
     s, p = cam_scale(c, f)
     O1 = np.array([c["ox"], c["oy"]])
     A = np.array([[s, 0, O1[0]], [0, s, O1[1]], [0, 0, 1.0]])
@@ -52,6 +55,12 @@ def paste(canvas, img, M):
     canvas.alpha_composite(w)
 
 
+def img_u(rel, units_w):
+    """(image, units per file px): Remotion draws a file into a box of drawing units whatever its pixel size."""
+    im = Image.open(f"{pkg}/{rel}").convert("RGBA")
+    return im, units_w / im.size[0]
+
+
 def ease_val(f, a, b, va, vb, cubic=True):
     if f <= a: return va
     if f >= b: return vb
@@ -75,7 +84,7 @@ for f in frames:
     for c in L["cams"]:
         if c["parent"] is None and c["win"][0] <= f < c["win"][1]: segcam = c["id"]
     A, _ = cam_affine(segcam, f)
-    O = np.array(cams[segcam]["punch"] and [cams[segcam]["punch"]["ox"], cams[segcam]["punch"]["oy"]] or [cams[segcam]["ox"], cams[segcam]["oy"]]) if segcam is not None else np.zeros(2)
+    O = np.zeros(2) if segcam is not None and cams[segcam].get("kind") == "keys" else np.array(cams[segcam]["punch"] and [cams[segcam]["punch"]["ox"], cams[segcam]["punch"]["oy"]] or [cams[segcam]["ox"], cams[segcam]["oy"]]) if segcam is not None else np.zeros(2)
     paste(can, bg, A @ T(-O[0], -O[1]))
     for l in sorted(L["layers"], key=lambda q: q["z"]):
         if not (l["win"][0] <= f < l["win"][1]) or l["kind"] not in ("spr", "rig"): continue
@@ -94,7 +103,8 @@ for f in frames:
                 off[1] -= l["drop"]["height"] * (1 - ease_val(f, l["at"], l["at"] + l["drop"]["frames"], 0, 1, False))
             if l.get("walk"): off[0] += l["walk"] * (f - l["at"])
             Mx = A @ T(*(P + off)) @ S(fl * k, k) @ T(-cx, -y1)
-            paste(can, Image.open(f"{pkg}/{'footage/' + l['file']}").convert("RGBA"), Mx)
+            im, u = img_u('footage/' + l['file'], (l["meta"][4] if len(l["meta"]) > 4 else 512))
+            paste(can, im, Mx @ S(u, u))
             for i, h in enumerate(l.get("heads") or []):
                 j = f - l["openFrom"]
                 o = l["open"][j] if 0 <= j < len(l["open"]) else 0
@@ -115,8 +125,10 @@ for f in frames:
             for q in r["limbs"]:
                 ang = (th if q["side"] == "L" else -th) if q["kind"] == "leg" else ((-th * 0.6 if q["side"] == "L" else th * 0.6) if walking else 0)
                 px, py = q["pivot"]
-                paste(can, Image.open(f"{pkg}/footage/{q['file']}").convert("RGBA"), HIP @ T(px, py) @ Rz(ang) @ T(-(px - q["x"]), -(py - q["y"])) @ T(0, 0))
-            paste(can, Image.open(f"{pkg}/footage/{r['body']['file']}").convert("RGBA"), HIP @ T(r["body"]["x"], r["body"]["y"]))
+                im, u = img_u(f"footage/{q['file']}", q["w"])
+                paste(can, im, HIP @ T(px, py) @ Rz(ang) @ T(-(px - q["x"]), -(py - q["y"])) @ S(u, u))
+            im, u = img_u(f"footage/{r['body']['file']}", r["body"]["w"])
+            paste(can, im, HIP @ T(r["body"]["x"], r["body"]["y"]) @ S(u, u))
     fxp = f"{pkg}/footage/FX/fx_{f:04d}.png"
     if os.path.exists(fxp):
         fx = Image.open(fxp).convert("RGBA")

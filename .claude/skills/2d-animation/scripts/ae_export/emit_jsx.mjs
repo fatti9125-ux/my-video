@@ -16,6 +16,10 @@ const copy = (rel, from = `public/${rel}`) => {
   if (!fs.existsSync(dst)) fs.copyFileSync(from, dst);
   return `footage/${rel}`;
 };
+/** Remotion draws an image into a box of drawing units (sprite W from its meta, default 512; rig part w), whatever
+ * the PNG's pixel size (3x / 4x HD files): units per file pixel, applied as an extra layer scale. */
+const pngWH = (rel) => { const b = fs.readFileSync(path.join(pkg, rel)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+const uf = (rel, unitsW) => unitsW / pngWH(rel)[0];
 const hex = (c) => { const h = c.replace("#", ""); const n = h.length === 3 ? h.split("").map((x) => x + x).join("") : h; return [0, 2, 4].map((i) => +(parseInt(n.slice(i, i + 2), 16) / 255).toFixed(4)); };
 const J = (v) => JSON.stringify(v);
 const db = (v) => +(20 * Math.log10(Math.max(v, 1e-4))).toFixed(2);
@@ -76,6 +80,19 @@ w(`var CAM = {};`);
 for (const c of L.cams) {
   const [a, b] = c.win;
   const parentO = c.parent === null ? [0, 0] : camO[c.parent];
+  if (c.kind === "keys") {   // WKit.CamK, baked: screen = position + scale * xy (anchor 0)
+    w(`CAM[${c.id}] = nul("CAM shot ${c.shot}", ${a}, ${b}, [0, 0]);`);
+    if (c.parent !== null) w(`CAM[${c.id}].setParentWithJump(CAM[${c.parent}]);`);
+    camO[c.id] = [0, 0];
+    const t = [], pv = [], sv = [];
+    c.pos.forEach((q, i) => {
+      const same = (j) => j >= 0 && j < c.pos.length && c.pos[j][0] === q[0] && c.pos[j][1] === q[1] && c.sc[j] === c.sc[i];
+      if (i > 0 && i < c.pos.length - 1 && same(i - 1) && same(i + 1)) return;   // drop holds
+      t.push(r2((a + i) / FPS * 1000) / 1000); pv.push([r2(q[0] - parentO[0]), r2(q[1] - parentO[1])]); sv.push([c.sc[i], c.sc[i]]);
+    });
+    w(`(function(){ var c = CAM[${c.id}].transform; c.position.setValuesAtTimes(${J(t)}, ${J(pv)}); c.scale.setValuesAtTimes(${J(t)}, ${J(sv)}); })();`);
+    continue;
+  }
   w(`CAM[${c.id}] = nul("CAM shot ${c.shot}", ${a}, ${b}, ${J([r2(c.ox - parentO[0]), r2(c.oy - parentO[1])])});`);
   if (c.parent !== null) w(`CAM[${c.id}].setParentWithJump(CAM[${c.parent}]);`);
   let o = [c.ox, c.oy];
@@ -111,9 +128,10 @@ for (const l of L.layers.sort((p, q) => p.z - q.z)) {
   if (l.kind === "spr") {
     const f = copy(l.file);
     const [x0, y0, x1, y1] = l.meta, k = l.h / (y1 - y0), cx = (x0 + x1) / 2;
+    const u = uf(f, l.meta[4] ?? 512);
     const P = local(l.cam, l.x, l.y);
     body.push(`(function(){ var l = add(F(${J(f)}), ${a}, ${b}, ${J(l.name)});
-  l.transform.anchorPoint.setValue([${cx}, ${y1}]); l.transform.position.setValue(${J(P)}); l.transform.scale.setValue([${r2((l.flip ? -1 : 1) * k * 100)}, ${r2(k * 100)}]);
+  l.transform.anchorPoint.setValue([${r2(cx / u)}, ${r2(y1 / u)}]); l.transform.position.setValue(${J(P)}); l.transform.scale.setValue([${+((l.flip ? -1 : 1) * k * u * 100).toFixed(3)}, ${+(k * u * 100).toFixed(3)}]);
   ${parentTo("l", l.cam)}
   l.transform.rotation.expression = "Math.sin((timeToFrames(time) - ${l.s0}) / 37 + ${l.x}) * 0.5";
   l.transform.scale.expression = "var f = timeToFrames(time) - ${l.s0}; [value[0], value[1] * (1 + Math.sin(f / 19) * 0.005)]";`);
@@ -169,9 +187,10 @@ for (const l of L.layers.sort((p, q) => p.z - q.z)) {
   hip.transform.position.expression = "${lfE} value + [0, ${r2(Lg)} * (1 - Math.cos(th * Math.PI / 180))]";`);
     const part = (q, name, rotE) => {
       const f = copy(q.file);
+      const u = uf(f, q.w);
       body.push(`  (function(){ var p = add(F(${J(f)}), ${a}, ${b}, ${J(name + " " + l.name)}); p.setParentWithJump(hip);
-    p.transform.anchorPoint.setValue([${r2(q.pivot ? q.pivot[0] - q.x : 0)}, ${r2(q.pivot ? q.pivot[1] - q.y : 0)}]);
-    p.transform.position.setValue([${r2(q.pivot ? q.pivot[0] : q.x)}, ${r2(q.pivot ? q.pivot[1] : q.y)}]); p.transform.scale.setValue([100, 100]);
+    p.transform.anchorPoint.setValue([${r2(q.pivot ? (q.pivot[0] - q.x) / u : 0)}, ${r2(q.pivot ? (q.pivot[1] - q.y) / u : 0)}]);
+    p.transform.position.setValue([${r2(q.pivot ? q.pivot[0] : q.x)}, ${r2(q.pivot ? q.pivot[1] : q.y)}]); p.transform.scale.setValue([${+(u * 100).toFixed(3)}, ${+(u * 100).toFixed(3)}]);
     ${rotE ? `p.transform.rotation.expression = "${rotE}";` : ""} })();`);
     };
     legs.forEach((q) => part(q, `leg ${q.side}`, `${lfE} ${q.side === "L" ? "" : "-"}th`));

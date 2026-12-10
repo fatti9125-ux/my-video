@@ -5,6 +5,10 @@
  * Anything that is not a native layer (backgrounds, vote boards, FX) comes from the BG / FX render passes.
  */
 import React from "react";
+import { Easing, interpolate } from "remotion";
+import * as WK from "../../../../../src/WHD/WKit";
+import * as AJ1b from "../../../../../src/AJ/AJ1bParts";
+import FACES from "../../../../../src/VP/faces.json";
 import * as K from "../../../../../src/Thanksgiving3/Kit";
 import * as E from "../../../../../src/Thanksgiving3/Episode";
 import * as VK from "../../../../../src/VP/VKit";
@@ -19,6 +23,36 @@ const FPS = 30;
 const M = { ...(META as any), ...(VPMETA as any) } as Record<string, number[]>;
 const R = { ...(RIG as any), ...(VPRIG as any) } as Record<string, any>;
 const HM = HEADS as unknown as Record<string, number[]>;
+const FC = FACES as unknown as Record<string, Record<string, Record<string, string>>>;
+const exprAt = (e: any, f: number) => { if (typeof e === "number") return e; let x = e[0][1]; for (const [t, v] of e) if (f >= t) x = v; return x; };
+/** WKit.CamK baked per frame: AE null (anchor 0) with position = translate and scale = zoom (x overscan when shaking). */
+const camKFrames = (p: any, fr0: number, fr1: number) => {
+  const ks = [...p.keys].sort((a: any, b: any) => a.at - b.at).map((k: any) => ({ x: 960, y: 540, f: 8, ...k }));
+  const drift = p.drift ?? 0.035, shake: [number, number, number][] = p.shake ?? [];
+  const os = shake.length ? 1 + (2 * Math.max(...shake.map((q) => q[2]))) / 1080 : 1;
+  const pos: number[][] = [], sc: number[] = [];
+  for (let fr = fr0; fr < fr1; fr++) {
+    let cur = { z: ks[0].z, x: ks[0].x, y: ks[0].y };
+    for (let i = 1; i < ks.length; i++) {
+      const k = ks[i];
+      if (fr < k.at) break;
+      const e = k.ease === "inOut" ? Easing.inOut(Easing.cubic) : Easing.out(Easing.cubic);
+      const q = k.f <= 1 ? 1 : interpolate(fr, [k.at, k.at + k.f], [0, 1], { extrapolateRight: "clamp", easing: e });
+      cur = { z: cur.z + (k.z - cur.z) * q, x: cur.x + (k.x - cur.x) * q, y: cur.y + (k.y - cur.y) * q };
+    }
+    const z = Math.max(1, cur.z * (1 + drift * Math.min(1, fr / Math.max(1, p.dur))));
+    let tx = 960 - cur.x * z, ty = 540 - cur.y * z;
+    tx = Math.min(0, Math.max(1920 - 1920 * z, tx));
+    ty = Math.min(0, Math.max(1080 - 1080 * z, ty));
+    for (const [at, n, amp] of shake) if (fr >= at && fr < at + n) {
+      const d = 1 - (fr - at) / n;
+      tx += Math.sin(fr * 2.7 + at) * amp * d; ty += Math.cos(fr * 3.3 + at) * amp * d * 0.7;
+    }
+    pos.push([+(tx + z * 960 * (1 - os)).toFixed(2), +(ty + z * 540 * (1 - os)).toFixed(2)]);
+    sc.push(+(z * os * 100).toFixed(3));
+  }
+  return { pos, sc };
+};
 const pct = (v: string | undefined, d: number, full: number) => ((v === undefined ? d : parseFloat(v)) / 100) * full;
 const src = (key: string) => (key.startsWith("OLD/") ? `thanksgiving/${key.slice(4)}.png` : `tg2/${key}.png`);
 
@@ -62,6 +96,31 @@ export const walk = (SHOTS: E.Shot[], D: E.EpData) => {
           punch: p.punch ? { at: s0 + p.punch.at, frames: p.punch.frames, to: p.punch.to, ox: pct(p.punch.ox ?? p.ox, 50, 1920), oy: pct(p.punch.oy ?? p.oy, 55, 1080) } : null });
         visit(p.children, win, id); return;
       }
+      if (ty === WK.CamK) {                                                              // keyframed camera (baked per frame)
+        const id = camId++;
+        out.cams.push({ id, kind: "keys", shot: si, s0, win: [s0 + win[0], s0 + win[1]], parent: cam, ...camKFrames(p, win[0], win[1]) });
+        visit(p.children, win, id); return;
+      }
+      if (ty === AJ1b.ActF) {                                                              // whole-face rig bodies: one rig per run of the same face
+        const w = span(p.at, p.until); if (!w) return;
+        const c = p.c, r = R[`vp_${c}/0`], m = M[`vp/${c}/0`];
+        const seed = Math.abs(Math.round(p.x * 7 + p.y * 3)) % 97;
+        const runs: { file: string; a: number; b: number }[] = [];
+        for (let f = w[0]; f < w[1]; f++) {
+          const ex = exprAt(p.e ?? 0, f);
+          const talking = !!p.talk && f >= p.talk[0] && f < p.talk[1];
+          const open = talking && mouthAt(f, D.env, shot.a).open;
+          const face = FC[c][String(VK.HEAD[c][open ? 1 : talking && ex === 1 ? 0 : ex])];
+          const blink = !open && !!face.rig__blink && (f + seed * 3) % (96 + (seed % 41)) < 3;
+          const file = (blink ? face.rig__blink : face.rig).replace(/\.png$/, "__fill.png");
+          const last = runs[runs.length - 1];
+          if (last && last.file === file) last.b = f + 1; else runs.push({ file, a: f, b: f + 1 });
+        }
+        for (const ru of runs) out.layers.push({ z: z++, kind: "rig", name: `${c} ${ru.file.split("/").pop()!.replace(/__fill\.png$/, "")}`, file: ru.file, meta: m,
+          rig: { ...r, body: { ...r.body, file: ru.file } }, x: p.x, y: p.y, h: p.h, flip: !!p.flip, shot: si, s0, win: [s0 + ru.a, s0 + ru.b],
+          at: s0 + (p.at ?? 0), walk: 0, walkUntil: null, enter: p.enter ?? null, cam });
+        return;
+      }
       if (ty === VK.V || ty === K.Spr || ty === VK.Quill) {
         const w = span(p.at, p.until); if (!w) return;
         const key = ty === VK.V ? `vp/${p.c}/${p.p}` : ty === VK.Quill ? "vp/quill/0_nohead" : p.s;
@@ -84,7 +143,7 @@ export const walk = (SHOTS: E.Shot[], D: E.EpData) => {
         const w = span(p.at, p.until); if (!w) return;
         const talkable = ["speaking_facing_right", "deadpan_wings_folded", "nervous_side_glance", "scoreboard_facing_left", "pardon_plea"].includes(p.pose);
         const key = talkable ? `Poses/quill/${p.pose}__closed` : `Poses/quill/${p.pose}`;
-        const L: any = { z: z++, kind: "spr", name: `quill/${p.pose}`, file: src(key), meta: M[key], x: p.x, y: p.y, h: p.h, flip: !!p.flip, shot: si, s0,
+        const L: any = { z: z++, kind: "spr", name: `quill/${p.pose}`, file: src(key), meta: M[key] ?? M[`Poses/quill/${p.pose}`], x: p.x, y: p.y, h: p.h, flip: !!p.flip, shot: si, s0,
           win: [s0 + w[0], s0 + w[1]], at: s0 + (p.at ?? 0), enter: p.enter ?? null, drop: null, walk: 0, shake: 0, cam };
         if (talkable && p.talk) {
           L.alt = { file: src(`Poses/quill/${p.pose}__open`), open: [] as number[], from: s0 + w[0] };
@@ -145,7 +204,13 @@ export const walk = (SHOTS: E.Shot[], D: E.EpData) => {
         return;
       }
       if (ty === VK.Big || ty === K.PopIn) { if ((p.at ?? 0) >= win[0]) auto(p.at ?? 0, "pop", 0.08); return; }   // drawn in FX pass
-      // any other component (graphics, FX): rendered by the FX pass
+      // any other component: a hook-free wrapper (e.g. P, A) is expanded; otherwise its children are walked (characters
+      // inside a hook-using wrapper such as Ghost / Ramp become plain layers); its own drawing comes from the FX pass
+      if (typeof ty === "function" && !(ty.prototype && ty.prototype.isReactComponent)) {
+        const ce = console.error; console.error = () => {};
+        let res: any; try { res = ty(p); } catch { res = undefined; } finally { console.error = ce; }
+        visit(res !== undefined ? res : p.children, win, cam);
+      }
     };
     visit(tree, [0, len], null);
   });
