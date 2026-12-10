@@ -12594,5 +12594,46 @@
 ],
 "ground": 956,
 "hem": 774
+},
+"vp_vd_tyler/0": {
+"body": {
+"file": "tg2/rig/vp_vd_tyler/0/body.png",
+"x": 6,
+"y": 4,
+"w": 459,
+"h": 751
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_tyler/0/legL.png",
+"x": 161,
+"y": 750,
+"w": 67,
+"h": 169,
+"pivot": [
+190.3,
+752.5
+],
+"len": 167.5
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_tyler/0/legR.png",
+"x": 279,
+"y": 750,
+"w": 80,
+"h": 165,
+"pivot": [
+293.0,
+752.5
+],
+"len": 169.6
+}
+],
+"ground": 918,
+"hem": 745
 }
 }
