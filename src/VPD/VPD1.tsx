@@ -278,7 +278,7 @@ export const SHOTS_V1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.3, af[0] - 260, af[1] + 140), K(3, 1.36, af[0] - 250, af[1] + 130, 30, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <A c={ADM} x={1300} y={FL.parlour} k={SK} e={0} />
+          <P c={ADM} p={0} x={1300} y={FL.parlour} k={SK} />
         </Svg>
       </CamK>
       <NameCardL name="John Adams" sub="VP no. 1 (1789-1797)" />
@@ -293,7 +293,7 @@ export const SHOTS_V1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.05, 960, 580), K(fi, 1.12, 1000, 580, 10, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <A c={ADM} x={ax} y={y} k={SK} flip e={[[0, 0], [fi + 4, 5]]} />
+          <Swap t={fi + 4} a={<P c={ADM} p={0} x={ax} y={y} k={SK} flip />} b={<P c={ADM} p={7} x={ax} y={y} k={SK} flip />} />
           <Quill pose="speaking_facing_right" x={620} y={y} h={QH} enter={{ from: "left", frames: 8, dist: 700 }} />
           <Tag2 x={ax} y={y - hs(ADM, 0, SK) - 40} text="#1" at={fi} size={110} color="#ffd23f" />
         </Svg>
@@ -325,7 +325,7 @@ export const SHOTS_V1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.05, 960, 580), K(pr, 1.12, 900, 580, 8)]}>
         <Svg bg={<Plate n="capitol" />}>
-          <A c={ADM} x={800} y={y} k={SK} e={[[0, 0], [up, 5]]} />
+          <Swap t={up} a={<P c={ADM} p={0} x={800} y={y} k={SK} />} b={<P c={ADM} p={7} x={800} y={y} k={SK} stress />} />
           <Tag2 x={1330} y={420} text="VP" at={up - 2} size={90} />
           <Arrow x={1330} y={470} at={up + 2} />
           <Tag2 x={1330} y={640} text="PRESIDENT" at={pr} size={96} color="#ffd23f" />
@@ -379,7 +379,7 @@ export const SHOTS_V1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.3, jf[0] - 260, jf[1] + 140), K(3, 1.36, jf[0] - 250, jf[1] + 130, 30, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <A c={JEF} x={1300} y={FL.parlour} k={SK} e={0} />
+          <P c={JEF} p={0} x={1300} y={FL.parlour} k={SK} />
         </Svg>
       </CamK>
       <NameCardL name="Thomas Jefferson" sub="VP no. 2 (1797-1801)" />
