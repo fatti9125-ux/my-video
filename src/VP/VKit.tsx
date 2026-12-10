@@ -112,6 +112,15 @@ export const HEAD: Record<string, (number | string)[]> = {
   aj2_floride: [8, 9, 11, 12, 13, 10],
   aj2_rachel: [8, 9, 11, 12, 13, 10],
   aj2_crockett: [8, 9, 11, 12, 13, 10],
+  // VP Deaths pack (vd_, same grid layout as the Jackson pack)
+  vd_adams: [8, 9, 11, 12, 13, 10],
+  vd_jefferson: [8, 9, 11, 12, 13, 10],
+  vd_burr: [8, 9, 11, 12, 13, 10],
+  vd_hamjr: [8, 9, 11, 12, 13, 10],
+  vd_jumel: [8, 9, 11, 12, 13, 10],
+  vd_king: [8, 9, 11, 12, 13, 10],
+  vd_hwilson: [8, 9, 11, 12, 13, 10],
+  vd_sherman: [8, 9, 11, 12, 13, 10],
   // family sheets (Elizabeth/Hugh/Robert): NO Act - their swapped heads float above the collar (neck gap); the
   // sheet's own poses are used instead (V / Walker on poses 2, 4, 5, 7).   // shocked 12 / pleased 10 leave a stray jaw line beside the long chin: mapped away
 };

@@ -22,7 +22,7 @@ const ENV = (VO as { env: number[] }).env;
 const STRESS = (VO as { stress: number[] }).stress;
 const INK = "#1d1712";
 /** Built-in SFX (style bible §10: one quiet SFX on each graphic beat, landing on its frame). */
-const Sfx: React.FC<{ at: number; name: string; vol: number }> = ({ at, name, vol }) => (
+export const Sfx: React.FC<{ at: number; name: string; vol: number }> = ({ at, name, vol }) => (
   <Sequence from={Math.max(0, at)} durationInFrames={45} layout="none"><Audio src={staticFile(`tg2/sfx/${name}.wav`)} volume={vol} /></Sequence>
 );
 const FPS = 30;
