@@ -121,6 +121,13 @@ export const HEAD: Record<string, (number | string)[]> = {
   vd_king: [8, 9, 11, 12, 13, 10],
   vd_hwilson: [8, 9, 11, 12, 13, 10],
   vd_sherman: [8, 9, 11, 12, 13, 10],
+  vd_clinton: [8, 9, 11, 12, 13, 10],
+  vd_gerry: [8, 9, 11, 12, 13, 10],
+  vd_tompkins: [8, 9, 11, 12, 13, 10],
+  vd_calhoun: [8, 9, 11, 12, 13, 10],
+  vd_vanburen: [8, 9, 11, 12, 13, 10],
+  vd_rmjohnson: [8, 9, 11, 12, 13, 10],
+  vd_tyler: [8, 9, 11, 12, 13, 10],
   // family sheets (Elizabeth/Hugh/Robert): NO Act - their swapped heads float above the collar (neck gap); the
   // sheet's own poses are used instead (V / Walker on poses 2, 4, 5, 7).   // shocked 12 / pleased 10 leave a stray jaw line beside the long chin: mapped away
 };
