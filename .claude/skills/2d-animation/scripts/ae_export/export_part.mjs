@@ -27,7 +27,7 @@ if (flag !== "--no-render") {
   const { bundle } = await import("@remotion/bundler");
   const { renderMedia, renderFrames, selectComposition } = await import("@remotion/renderer");
   const B = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
-  const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+  const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), symlinkPublicDir: true });
   const bg = await selectComposition({ serveUrl, id: `${comp}-BG`, browserExecutable: B });
   fs.mkdirSync(path.join(pkg, "footage"), { recursive: true });
   await renderMedia({ serveUrl, composition: bg, codec: "h264", crf: 17, muted: true, outputLocation: path.join(pkg, "footage", "BG.mp4"), browserExecutable: B });
