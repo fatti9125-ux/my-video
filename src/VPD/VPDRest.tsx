@@ -600,9 +600,9 @@ export const SHOTS_REST: Shot[] = [
   // 75  died in New York on June 4th, 1887.  Wheeler holds the JUNE 4 calendar (pose 5), then fades.
   sh(75, ({ dur, w }) => {
     const ju = w("june"), yr = w("1887");
-    return <St dur={dur} n="parlour" g="dim" k={[K(0, 1.0, 960, 560), K(ju, 1.12, 1100, 540, 8)]}>
-      <Fade at={yr + 6}><Swap t={ju} a={<VA c={WHE} x={1160} y={y0.parlour} k={SK} flip e={4} />} b={<VP c={WHE} p={5} x={1160} y={y0.parlour} k={SK} flip />} /></Fade>
-      {qp(540, y0.parlour, [[0, "speaking_facing_right"], [yr + 6, "pardon_plea"]])}
+    return <St dur={dur} n="parlour" g="dim" k={[K(0, 1.0, 960, 560), K(ju, 1.12, 960, 540, 8)]}>
+      <Fade at={yr + 6}><Swap t={ju} a={<VA c={WHE} x={760} y={y0.parlour} k={SK} e={4} />} b={<VP c={WHE} p={5} x={760} y={y0.parlour} k={SK} />} /></Fade>
+      {qp(1420, y0.parlour, [[0, "speaking_facing_right"], [yr + 6, "pardon_plea"]], { flip: true })}
     </St>;
   }),
 
@@ -731,7 +731,6 @@ export const SHOTS_REST: Shot[] = [
   sh(92, ({ dur, w }) => {
     const bi = w("birthday");
     return <St dur={dur} n="parlour" g="warm" k={[K(0, 1.0, 960, 560), K(bi, 1.12, 1100, 560, 6)]}>
-      <Pr n="cake96" x={1560} y={640} w={300} at={0} pop />
       <GhostOf><VP c={MOR} p={5} x={1140} y={y0.parlour} k={SK} /></GhostOf>
       {qp(500, y0.parlour, [[0, "speaking_facing_right"], [bi, "startled_recoil"]])}
     </St>;
@@ -864,9 +863,9 @@ export const SHOTS_REST: Shot[] = [
   // 111  Charles Fairbanks died on June 4th, 1918.  Seated with the JUNE 4 calendar (pose 6); fades.
   sh(111, ({ dur, w }) => {
     const ju = w("june"), yr = w("1918");
-    return <St dur={dur} n="parlour" g="dim" k={[K(0, 1.0, 960, 560), K(ju, 1.1, 1100, 560, 8)]}>
-      <Fade at={yr + 6}><VP c={FAI} p={6} x={1160} y={y0.parlour} k={SK} flip /></Fade>
-      {qp(540, y0.parlour, [[0, "speaking_facing_right"], [yr + 6, "pardon_plea"]])}
+    return <St dur={dur} n="parlour" g="dim" k={[K(0, 1.0, 960, 560), K(ju, 1.1, 960, 560, 8)]}>
+      <Fade at={yr + 6}><VP c={FAI} p={6} x={760} y={y0.parlour} k={SK} /></Fade>
+      {qp(1420, y0.parlour, [[0, "speaking_facing_right"], [yr + 6, "pardon_plea"]], { flip: true })}
     </St>;
   }),
   // 112-113  Same date as Wheeler. / Thirty-one years apart.  Wheeler and Fairbanks, each with a JUNE 4 calendar
@@ -874,8 +873,8 @@ export const SHOTS_REST: Shot[] = [
   sh(112, ({ dur, w }) => {
     const wh = w("wheeler", 112), ap = w("apart", 113);
     return <St dur={dur} n="title" k={[K(0, 1.0, 960, 560), K(ap, 1.06, 960, 560, 10, "inOut")]}>
-      <GhostOf><VP c={FAI} p={5} x={1300} y={TL} k={SK} flip /></GhostOf>
-      <Swap t={wh} a={null} b={<GhostOf at={wh}><VP c={WHE} p={5} x={720} y={TL} k={SK} /></GhostOf>} />
+      <GhostOf><VP c={FAI} p={5} x={1080} y={TL} k={SK} /></GhostOf>
+      <Swap t={wh} a={null} b={<GhostOf at={wh}><VP c={WHE} p={5} x={520} y={TL} k={SK} /></GhostOf>} />
       {qp(1560, TL, [[0, "speaking_facing_right"], [wh + 4, "startled_recoil"], [ap, "deadpan_wings_folded"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(112, 112, "wheeler", 0, "pop", 0.1)]),
@@ -1026,12 +1025,12 @@ export const SHOTS_REST: Shot[] = [
   sh(134, ({ dur, w }) => {
     const re = w("refuses"), wr = w("writing"), wi = w("wife"), dc = w("doctor"), co = w("congress");
     return <St dur={dur} n="senate" k={[K(0, 1.0, 960, 560), K(wr, 1.04, 1000, 540, 10, "inOut")]}>
-      <VA c={MAR} x={560} y={y0.senate} k={SK} e={[[0, 0], [re, 2]]} gesture={8} />
+      <VA c={MAR} x={640} y={y0.senate} k={SK} e={[[0, 0], [re, 2]]} gesture={8} />
       <Pr n="envelope" x={980} y={360} w={240} at={wr} pop />
       <VA c={EWI} x={1080} y={y0.senate} k={SK} flip e={0} at={wi} />
       <Swap t={dc} a={null} b={<Sil id="doc"><P c="vd_king" p={0} x={1380} y={y0.senate} k={SK} flip /></Sil>} />
       <Swap t={co} a={null} b={<Crowd y={y0.senate - 30} x0={1580} x1={1880} n={3} h={250} rows={1} seed={9} />} />
-      {qp(200, y0.senate, [[0, "speaking_facing_right"]], { h: 340 })}
+      {qp(300, y0.senate, [[0, "speaking_facing_right"]], { h: 340 })}
     </St>;
   }, ROOM, [fx(134, 134, "wife", 0, "pop", 0.08), fx(134, 134, "doctor", 0, "pop", 0.08), fx(134, 134, "congress", 0, "pop", 0.08)]),
   // 135  He did not want anyone to think he was longing for the job.  Marshall nervous (pose 6) beside the VP... the
@@ -1270,9 +1269,9 @@ export const SHOTS_REST: Shot[] = [
   // 167  Henry Wallace got dropped from the ticket in 1944.  Holding his farm report (pose 5); shocked on "dropped".
   sh(167, ({ dur, w }) => {
     const dr = w("dropped");
-    return <St dur={dur} n="senate" k={[K(0, 1.0, 960, 560), K(dr, 1.1, 1080, 540, 6)]}>
-      <Swap t={dr} a={<VP c={WAL} p={5} x={1160} y={y0.senate} k={SK} flip />} b={<VA c={WAL} x={1160} y={y0.senate} k={SK} flip e={3} sweat={dr + 4} />} />
-      {qp(540, y0.senate, [[0, "speaking_facing_right"], [dr + 4, "nervous_side_glance"]])}
+    return <St dur={dur} n="senate" k={[K(0, 1.0, 960, 560), K(dr, 1.1, 960, 540, 6)]}>
+      <Swap t={dr} a={<VP c={WAL} p={5} x={760} y={y0.senate} k={SK} />} b={<VA c={WAL} x={760} y={y0.senate} k={SK} e={3} sweat={dr + 4} />} />
+      {qp(1420, y0.senate, [[0, "speaking_facing_right"], [dr + 4, "nervous_side_glance"]], { flip: true })}
     </St>;
   }),
   // 168  He died of ALS in 1965.  Calm seated (pose 6), fades.
