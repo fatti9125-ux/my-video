@@ -315,7 +315,7 @@ export const SHOTS_REST: Shot[] = [
       <Swap t={ho} a={<Roll at={fl} vx={7}><Pr n="steamship" x={1300} y={470} w={240} bob={3} sfx={false} /></Roll>}
         b={<Roll at={ho} vx={-5}><Pr n="steamship" x={2000} y={470} w={240} bob={3} sfx={false} flip /></Roll>} />
       <Fade at={di + 4}><VA c={BRK} x={1300} y={y0.cuba} k={SK} flip e={[[0, 4], [ho + 2, 5], [di, 4]]} /></Fade>
-      {qp(1700, y0.cuba, [[0, "speaking_facing_right"], [di + 6, "pardon_plea"]], { flip: true })}
+      {qp(1540, y0.cuba, [[0, "speaking_facing_right"], [di + 6, "pardon_plea"]], { flip: true })}
     </St>;
   }, BIRDS, [fx(30, 30, "fled", 0, "whoosh", 0.08)]),
 
@@ -327,7 +327,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="capitol" k={[K(0, 1.0, 960, 560), K(li, 1.08, 1120, 560, 12, "inOut")]}>
       <VA c={LIN} x={820} y={y0.capitol} k={SK * 1.08} e={0} />
       <VA c={HAM} x={1260} y={y0.capitol} k={SK} flip e={[[0, 0], [li, 5]]} />
-      {qp(1680, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, BIRDS),
   // 33  He collapsed during a card game at his club in Bangor, Maine.  Hamlin playing cards (pose 5), collapses on
@@ -402,7 +402,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="senate" k={[K(0, 1.06, 1000, 560), K(tu, 1.14, 960, 560, 8)]}>
       <VA c={AJO} x={1100} y={y0.senate} k={SK} e={5} talk={[0, dur]} gesture={12} />
       <VA c={HAM} x={760} y={y0.senate} k={SK} e={[[0, 4]]} gesture={14} sweat={tu + 4} />
-      {qp(1620, y0.senate, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.senate, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }),
   // 44  Johnson keeps going.  Close on Johnson, still talking, pleased; Quill deadpan.
@@ -470,7 +470,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="parlour" k={[K(0, 1.0, 960, 560), K(le, 1.08, 1060, 560, 12, "inOut")]}>
       <Crowd y={y0.parlour - 20} x0={300} x1={760} n={4} h={240} rows={2} seed={5} />
       <Swap t={le} a={<VA c={COL} x={1240} y={y0.parlour} k={SK} flip e={0} />} b={<VP c={COL} p={5} x={1240} y={y0.parlour} k={SK} flip />} />
-      {qp(1660, y0.parlour, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.parlour, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }),
   // 54-55  January 13th, 1885. / Mankato, brutal cold, walks half a mile.  Snow-cold road: Colfax shivering in his
@@ -556,8 +556,8 @@ export const SHOTS_REST: Shot[] = [
   // slumps in the armchair (pose 6) on "stroke"; the board flips 3 -> 4 on "room".
   sh(67, ({ dur, w }) => {
     const st = w("stroke"), ro = w("room");
-    return <St dur={dur} n="vproom" g="dim" k={[K(0, 1.0, 960, 560), K(st, 1.12, 900, 580, 6), K(ro, 1.0, 960, 560, 14, "inOut")]} over={<Flash at={st} />}>
-      <Board x={1520} y={600} w={540} from={3} to={4} at={ro} />
+    return <St dur={dur} n="vproom" g="dim" k={[K(0, 1.0, 960, 560), K(st, 1.12, 1000, 580, 6), K(ro, 1.0, 960, 560, 14, "inOut")]} over={<Flash at={st} />}>
+      <Board x={1440} y={600} w={500} from={3} to={4} at={ro} />
       <Swap t={st} a={<VP c={HWL} p={5} x={880} y={y0.vproom} k={SK} />} b={<VP c={HWL} p={6} x={880} y={y0.vproom} k={SK} />} />
       {qp(360, y0.vproom, [[0, "speaking_facing_right"], [st + 4, "pardon_plea"]])}
     </St>;
@@ -773,7 +773,7 @@ export const SHOTS_REST: Shot[] = [
       <VA c={MCK} x={760} y={y0.capitol} k={SK * 1.04} e={[[0, 0], [cl + 4, 5]]} />
       <Swap t={cl} a={<VA c={HOB} x={1180} y={y0.capitol} k={SK} flip e={0} />} b={<VP c={HOB} p={5} x={1180} y={y0.capitol} k={SK} flip />} />
       <Hearts x={970} y={300} at={cl} until={cl + 40} />
-      {qp(1640, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, BIRDS),
   // 99  Then his heart started giving out.  Hobart, hand on chest (pose 6); Quill nervous.
@@ -806,7 +806,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="capitol" k={[K(0, 1.0, 960, 560), K(ne, 1.08, 1060, 560, 10, "inOut")]}>
       <VA c={MCK} x={860} y={y0.capitol} k={SK * 1.04} e={[[0, 0], [ne, 4]]} />
       <QMarks x={1260} y={460} at={ne + 4} />
-      {qp(1640, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, BIRDS, [fx(102, 102, "needed", 4, "boing", 0.08)]),
   // 103  And the party picked... Theodore Roosevelt.  Roosevelt pops in beside McKinley (pleased); McKinley shocked.
@@ -815,7 +815,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="capitol" k={[K(0, 1.0, 960, 560), K(th, 1.1, 1100, 540, 6)]}>
       <VA c={MCK} x={860} y={y0.capitol} k={SK * 1.04} e={[[0, 4], [th + 4, 3]]} />
       <VA c={TR} x={1260} y={y0.capitol} k={SK * 1.02} flip e={5} at={th} />
-      {qp(1660, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, BIRDS, [fx(103, 103, "theodore", 0, "pop", 0.1)]),
 
@@ -876,7 +876,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="title" k={[K(0, 1.0, 960, 560), K(ap, 1.06, 960, 560, 10, "inOut")]}>
       <GhostOf><VP c={FAI} p={5} x={1300} y={TL} k={SK} flip /></GhostOf>
       <Swap t={wh} a={null} b={<GhostOf at={wh}><VP c={WHE} p={5} x={720} y={TL} k={SK} /></GhostOf>} />
-      {qp(1720, TL, [[0, "speaking_facing_right"], [wh + 4, "startled_recoil"], [ap, "deadpan_wings_folded"]], { flip: true, h: 380 })}
+      {qp(1560, TL, [[0, "speaking_facing_right"], [wh + 4, "startled_recoil"], [ap, "deadpan_wings_folded"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(112, 112, "wheeler", 0, "pop", 0.1)]),
 
@@ -896,7 +896,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="capitol" k={[K(0, 1.0, 960, 560), K(ta, 1.06, 1000, 560, 12, "inOut")]}>
       <VA c={TAF} x={780} y={y0.capitol} k={SK * 1.1} e={[[0, 0], [ta, 5]]} />
       <VA c={SHR} x={1180} y={y0.capitol} k={SK} flip e={[[0, 0], [ta + 4, 5]]} />
-      {qp(1640, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, BIRDS),
   // 117  And in 1912, they ran again together.  Sherman with his campaign sign (pose 5); crowd cheering.
@@ -941,7 +941,7 @@ export const SHOTS_REST: Shot[] = [
     const ba = w("ballot");
     return <St dur={dur} n="title" k={[K(0, 1.0, 960, 540), K(ba, 1.2, 1000, 600, 12, "inOut")]}>
       <Pr n="ballot_1912" x={1000} y={540} w={760} sfx={false} />
-      {qp(1620, TL, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1520, TL, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }),
   // 122  So people voted for a dead man.  Ticks land on the ballot; Sherman's ghost rises; voters behind; Quill shocked.
@@ -952,7 +952,7 @@ export const SHOTS_REST: Shot[] = [
       <Tick x={600} y={600} s={0.8} at={vo} />
       <Tick x={600} y={690} s={0.8} at={vo + 6} />
       <Swap t={de} a={null} b={<GhostOf at={de}><VA c={SHR} x={1340} y={TL} k={SK} flip e={5} /></GhostOf>} />
-      {qp(1740, TL, [[0, "speaking_facing_right"], [de + 4, "startled_recoil"]], { flip: true, h: 380 })}
+      {qp(1540, TL, [[0, "speaking_facing_right"], [de + 4, "startled_recoil"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(122, 122, "voted", 0, "scribble", 0.12)]),
   // 123  Taft lost anyway.  Taft, worried.
@@ -978,7 +978,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="senate" k={[K(0, 1.0, 960, 540), K(bu, 1.08, 1100, 540, 8)]}>
       <Pr n="butler_card" x={720} y={420} w={480} at={ei} pop />
       <VA c={BUT} x={1300} y={y0.senate} k={SK} flip e={5} at={bu} />
-      {qp(1720, y0.senate, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1540, y0.senate, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(126, 126, "butler", 0, "pop", 0.1)]),
 
@@ -1000,7 +1000,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="capitol" k={[K(0, 1.0, 960, 560), K(wo, 1.06, 1000, 560, 12, "inOut")]}>
       <VA c={WWI} x={780} y={y0.capitol} k={SK * 1.04} e={0} />
       <VA c={MAR} x={1180} y={y0.capitol} k={SK} flip e={[[0, 0], [wo + 4, 5]]} />
-      {qp(1640, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, BIRDS),
   // 131-132  His most famous line? / "What this country needs is a really good five-cent cigar."  Marshall says it with
@@ -1057,7 +1057,7 @@ export const SHOTS_REST: Shot[] = [
     const se = w("sea");
     return <St dur={dur} n="cuba" k={[K(0, 1.0, 960, 540), K(se, 1.04, 1000, 520, 30, "inOut")]}>
       <Roll at={0} vx={3}><Pr n="ship" x={1080} y={470} w={180} bob={3} sfx={false} /></Roll>
-      {qp(1620, y0.cuba, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.cuba, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, BIRDS, [[0, "whoosh", 0.08]]),
   // 138  The other was elected vice president.  Marshall plops into the VP chair... seated (pose 4) beside it, pleased.
@@ -1104,7 +1104,7 @@ export const SHOTS_REST: Shot[] = [
       <Pr n="notary_book" x={760} y={600} w={200} at={no} pop />
       <VA c={CJC} x={700} y={y0.parlour} k={SK} e={0} />
       <VA c={COO} x={1180} y={y0.parlour} k={SK} flip e={[[0, 0], [sw, 5]]} gesture={14} />
-      {qp(1640, y0.parlour, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.parlour, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, NIGHT),
   // 145  The only light was a kerosene lamp.  Dark room, the lamp glowing; push in.
@@ -1187,7 +1187,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="cuba" g="sepia" k={[K(0, 1.0, 960, 540), K(le, 1.06, 1000, 540, 16, "inOut")]}>
       <Swap t={le} a={null} b={<Roll at={le} vx={3}><Pr n="ship" x={1060} y={470} w={170} bob={3} sfx={false} /></Roll>} />
       <VP c={CUR} p={5} x={1260} y={y0.cuba} k={SK} flip />
-      {qp(1700, y0.cuba, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1540, y0.cuba, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }, BIRDS),
   // 156  He liked to call himself "one-eighth Kaw Indian and one hundred percent Republican."  Curtis says it, grinning.
@@ -1243,7 +1243,7 @@ export const SHOTS_REST: Shot[] = [
       <VP c={GAN} p={5} x={700} y={y0.parlour} k={SK} />
       <VA c={JFK} x={1300} y={y0.parlour} k={SK} flip e={5} at={ke} talk={[ke, dur]} />
       <Pr n="receiver" x={1180} y={y0.parlour - 500} w={90} at={ke} sfx={false} />
-      {qp(1740, y0.parlour, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1540, y0.parlour, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }),
   // 164  A few hours later, Kennedy was shot in Dallas.  Blast; Kennedy shocked; dark.
@@ -1303,7 +1303,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="parlour" g="dim" k={[K(0, 1.0, 960, 560), K(de, 1.1, 1100, 540, 6)]}>
       <VA c={ELE} x={760} y={y0.parlour} k={SK} e={[[0, 4]]} at={el} />
       <VA c={TRU} x={1220} y={y0.parlour} k={SK} flip e={[[0, 0], [de, 3]]} />
-      {qp(1660, y0.parlour, [[0, "speaking_facing_right"], [de + 4, "pardon_plea"]], { flip: true, h: 380 })}
+      {qp(1560, y0.parlour, [[0, "speaking_facing_right"], [de + 4, "pardon_plea"]], { flip: true, h: 380 })}
     </St>;
   }),
   // 173  Truman asks if there's anything he can do for her.  Truman, worried, gestures toward her.
@@ -1312,7 +1312,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="parlour" g="dim" k={[K(0, 1.06, 1060, 560), K(an, 1.12, 1100, 540, 10, "inOut")]}>
       <VA c={ELE} x={760} y={y0.parlour} k={SK} e={4} />
       <VA c={TRU} x={1220} y={y0.parlour} k={SK} flip e={[[0, 4]]} gesture={12} />
-      {qp(1660, y0.parlour, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1560, y0.parlour, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }),
   // 174-175  And she says, "Is there anything we can do for you? / You are the one in trouble now."  Eleanor speaks;
@@ -1322,7 +1322,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="parlour" g="dim" k={[K(0, 1.06, 960, 560), K(tr, 1.2, 1200, 500, 8)]}>
       <VA c={ELE} x={760} y={y0.parlour} k={SK} e={[[0, 4]]} talk={[is, dur]} gesture={8} />
       <VA c={TRU} x={1220} y={y0.parlour} k={SK} flip e={[[0, 4], [tr + 4, 3]]} sweat={tr + 8} />
-      {qp(1660, y0.parlour, [[0, "speaking_facing_right"], [is, "nervous_side_glance"]], { flip: true, h: 380, talk: undefined })}
+      {qp(1560, y0.parlour, [[0, "speaking_facing_right"], [is, "nervous_side_glance"]], { flip: true, h: 380, talk: undefined })}
     </St>;
   }),
   // 176-177  Truman died on December 26th, 1972. / Remember that date.  Truman fades; Quill to camera on "remember".
@@ -1359,7 +1359,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="senate" g="warm" k={[K(0, 1.0, 960, 560), K(ke, 1.06, 960, 560, 14, "inOut")]}>
       <Crowd y={y0.senate - 30} x0={260} x1={760} n={4} h={240} rows={2} seed={15} />
       <VP c={BAR} p={5} x={1200} y={y0.senate} k={SK} flip />
-      {qp(1700, y0.senate, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1540, y0.senate, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }, [["crowd", 0.05]]),
   // 184  "I would rather be a servant in the House of the Lord than sit in the seat of the mighty."  Barkley speaks it.
@@ -1368,7 +1368,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="senate" g="warm" k={[K(0, 1.06, 1100, 540), K(wo, 1.16, 1160, 500, 20, "inOut")]}>
       <Crowd y={y0.senate - 30} x0={260} x1={760} n={4} h={240} rows={2} seed={15} />
       <VA c={BAR} x={1200} y={y0.senate} k={SK} flip e={5} talk={[wo, dur]} gesture={12} />
-      {qp(1700, y0.senate, [[0, "deadpan_wings_folded"]], { flip: true, h: 380, talk: false })}
+      {qp(1540, y0.senate, [[0, "deadpan_wings_folded"]], { flip: true, h: 380, talk: false })}
     </St>;
   }, [["crowd", 0.05]]),
   // 185-186  Then he collapsed. / And died.  Slumped beside the lectern (pose 6); flash; fades on "died".
@@ -1376,7 +1376,7 @@ export const SHOTS_REST: Shot[] = [
     const co = w("collapsed"), di = w("died", 186);
     return <St dur={dur} n="senate" g="dim" k={[K(0, 1.06, 1100, 560), K(co, 1.14, 1160, 600, 4)]} over={<Flash at={co} />}>
       <Fade at={di + 2}><VP c={BAR} p={6} x={1200} y={y0.senate} k={SK} flip /></Fade>
-      {qp(1700, y0.senate, [[0, "startled_recoil"], [di, "pardon_plea"]], { flip: true, h: 380 })}
+      {qp(1540, y0.senate, [[0, "startled_recoil"], [di, "pardon_plea"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(185, 185, "collapsed", 0, "thud", 0.14)]),
   // 187  He went out doing exactly what he loved.  The empty lectern; Quill speaks softly.
@@ -1464,7 +1464,7 @@ export const SHOTS_REST: Shot[] = [
       <VP c={HUM} p={5} x={700} y={y0.parlour} k={SK} at={ph} />
       <Swap t={ph} a={<VA c={HUM} x={700} y={y0.parlour} k={SK} e={0} />} b={null} />
       <VA c={NIX} x={1300} y={y0.parlour} k={SK} flip e={[[0, 0], [ni + 4, 3]]} at={ni} />
-      {qp(1740, y0.parlour, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1540, y0.parlour, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(200, 200, "phone", 0, "telegraph", 0.08)]),
   // 201  Humphrey invited him to his funeral.  The sealed invitation pops; Nixon shocked; Quill startled.
@@ -1500,7 +1500,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="capitol" g="dim" k={[K(0, 1.04, 1100, 560), K(re, 1.12, 1100, 540, 8)]}>
       <Pr n="resignation" x={760} y={440} w={300} at={re} pop />
       <VA c={NIX} x={1240} y={y0.capitol} k={SK} flip e={4} />
-      {qp(1700, y0.capitol, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1540, y0.capitol, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }, BIRDS),
   // 206  At the service, Vice President Walter Mondale said Humphrey "taught us all how to hope..."  Mondale at the
@@ -1511,7 +1511,7 @@ export const SHOTS_REST: Shot[] = [
       <Pr n="flag_casket" x={560} y={860} w={460} sfx={false} />
       <Pr n="lectern" x={1300} y={y0.capitol - 170} w={240} sfx={false} />
       <VA c={MON} x={1160} y={y0.capitol} k={SK} e={[[0, 4]]} talk={[ta, dur]} gesture={8} />
-      {qp(1720, y0.capitol, [[0, "speaking_facing_right"], [ta, "pardon_plea"]], { flip: true, h: 380, talk: undefined })}
+      {qp(1540, y0.capitol, [[0, "speaking_facing_right"], [ta, "pardon_plea"]], { flip: true, h: 380, talk: undefined })}
     </St>;
   }, BIRDS),
 
@@ -1608,7 +1608,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="title" k={[K(0, 1.0, 960, 560), K(tr, 1.06, 960, 560, 8)]}>
       <GhostOf><VA c={FOR} x={1260} y={TL} k={SK} flip e={0} /></GhostOf>
       <Swap t={tr} a={null} b={<GhostOf at={tr}><VA c={TRU} x={760} y={TL} k={SK} e={3} /></GhostOf>} />
-      {qp(1700, TL, [[0, "speaking_facing_right"], [tr + 4, "startled_recoil"]], { flip: true, h: 380 })}
+      {qp(1540, TL, [[0, "speaking_facing_right"], [tr + 4, "startled_recoil"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(220, 220, "truman", 0, "pop", 0.1)]),
 
@@ -1620,7 +1620,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="vproom" k={[K(0, 1.0, 960, 560), K(ro, 1.06, 1000, 560, 10, "inOut")]}>
       <VA c={FOR} x={760} y={y0.vproom} k={SK} e={[[0, 0], [ro, 5]]} gesture={10} />
       <Swap t={ro} a={<VA c={ROC} x={1180} y={y0.vproom} k={SK} flip e={0} />} b={<VP c={ROC} p={5} x={1180} y={y0.vproom} k={SK} flip />} />
-      {qp(1640, y0.vproom, [[0, "speaking_facing_right"]], { flip: true })}
+      {qp(1560, y0.vproom, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }),
   // 223-224  The second VP ever chosen under the 25th Amendment. / So two in a row nobody voted for.  The amendment
@@ -1676,7 +1676,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="parlour" g="night" k={[K(0, 1.0, 960, 560), K(ho, 1.1, 1100, 500, 10, "inOut")]}>
       <Pr n="phone" x={760} y={620} w={240} at={ca} pop />
       <ClockBack x={1240} y={420} r={140} at={ho} hours={-1} frames={30} />
-      {qp(1700, y0.parlour, [[0, "speaking_facing_right"], [ho + 4, "nervous_side_glance"]], { flip: true, h: 380 })}
+      {qp(1540, y0.parlour, [[0, "speaking_facing_right"], [ho + 4, "nervous_side_glance"]], { flip: true, h: 380 })}
     </St>;
   }, NIGHT),
   // 231-232  No autopsy was done. / The family said nothing more.  Quill, deadpan, slow push into close-up.
@@ -1754,7 +1754,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="title" k={[K(0, 1.0, 960, 560), K(no, 1.06, 960, 560, 10, "inOut")]}>
       <Swap t={da} a={null} b={<GhostOf at={da}><VP c={DAW} p={5} x={700} y={TL} k={SK} /></GhostOf>} />
       <Swap t={no} a={<VA c={GOR} x={1220} y={TL} k={SK} flip e={0} />} b={<VP c={GOR} p={6} x={1220} y={TL} k={SK} flip stress />} />
-      {qp(1680, TL, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
+      {qp(1560, TL, [[0, "speaking_facing_right"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(246, 246, "nobel", 0, "ding", 0.08)]),
 
@@ -1908,7 +1908,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="vproom" k={[K(0, 1.0, 960, 560), K(ch, 1.1, 1200, 520, 10, "inOut")]}>
       <Pr n="amend25" x={640} y={420} w={380} at={am} pop />
       <Pr n="senate_chair" x={1260} y={y0.vproom - 220} w={380} at={ch - 4} pop />
-      {qp(1700, y0.vproom, [[0, "speaking_facing_right"], [ch + 6, "closing_hoo"]], { flip: true, h: 400 })}
+      {qp(1540, y0.vproom, [[0, "speaking_facing_right"], [ch + 6, "closing_hoo"]], { flip: true, h: 400 })}
     </St>;
   }),
   // 275  Seven died in office.  Board (7), Quill holds his slate.
