@@ -314,7 +314,7 @@ export const SHOTS_REST: Shot[] = [
     return <St dur={dur} n="cuba" g="cold" k={[K(0, 1.0, 960, 540), K(ho, 1.04, 1000, 540, 20, "inOut"), K(di, 1.12, 1100, 560, 8)]}>
       <Swap t={ho} a={<Roll at={fl} vx={7}><Pr n="steamship" x={1300} y={470} w={240} bob={3} sfx={false} /></Roll>}
         b={<Roll at={ho} vx={-5}><Pr n="steamship" x={2000} y={470} w={240} bob={3} sfx={false} flip /></Roll>} />
-      <Fade at={di + 4}><VA c={BRK} x={1300} y={y0.cuba} k={SK} flip e={[[0, 4], [ho + 2, 5], [di, 4]]} /></Fade>
+      <Fade at={di + 4}><VA c={BRK} x={1080} y={y0.cuba} k={SK} flip e={[[0, 4], [ho + 2, 5], [di, 4]]} /></Fade>
       {qp(1540, y0.cuba, [[0, "speaking_facing_right"], [di + 6, "pardon_plea"]], { flip: true })}
     </St>;
   }, BIRDS, [fx(30, 30, "fled", 0, "whoosh", 0.08)]),
