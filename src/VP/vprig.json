@@ -12923,5 +12923,482 @@
 ],
 "ground": 924,
 "hem": 753
+},
+"vp_vd_hendricks/0": {
+"body": {
+"file": "tg2/rig/vp_vd_hendricks/0/body.png",
+"x": 7,
+"y": 7,
+"w": 519,
+"h": 962
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_hendricks/0/legR.png",
+"x": 311,
+"y": 810,
+"w": 89,
+"h": 196,
+"pivot": [
+330.0,
+812.5
+],
+"len": 200.1
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_hendricks/0/legL.png",
+"x": 167,
+"y": 811,
+"w": 75,
+"h": 199,
+"pivot": [
+203.8,
+813.6
+],
+"len": 197.3
+}
+],
+"ground": 1009,
+"hem": 805
+},
+"vp_vd_morton/0": {
+"body": {
+"file": "tg2/rig/vp_vd_morton/0/body.png",
+"x": 7,
+"y": 13,
+"w": 481,
+"h": 913
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_morton/0/legL.png",
+"x": 172,
+"y": 771,
+"w": 79,
+"h": 195,
+"pivot": [
+207.0,
+773.5
+],
+"len": 194.2
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_morton/0/legR.png",
+"x": 302,
+"y": 771,
+"w": 91,
+"h": 192,
+"pivot": [
+322.4,
+773.5
+],
+"len": 197.4
+}
+],
+"ground": 965,
+"hem": 766
+},
+"vp_vd_stevenson/0": {
+"body": {
+"file": "tg2/rig/vp_vd_stevenson/0/body.png",
+"x": 6,
+"y": 7,
+"w": 512,
+"h": 944
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_stevenson/0/legL.png",
+"x": 165,
+"y": 804,
+"w": 88,
+"h": 186,
+"pivot": [
+206.8,
+806.6
+],
+"len": 185.8
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_stevenson/0/legR.png",
+"x": 307,
+"y": 804,
+"w": 95,
+"h": 185,
+"pivot": [
+330.1,
+806.5
+],
+"len": 190.5
+}
+],
+"ground": 989,
+"hem": 799
+},
+"vp_vd_hobart/0": {
+"body": {
+"file": "tg2/rig/vp_vd_hobart/0/body.png",
+"x": 7,
+"y": 7,
+"w": 533,
+"h": 996
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_hobart/0/legL.png",
+"x": 177,
+"y": 849,
+"w": 82,
+"h": 195,
+"pivot": [
+209.1,
+851.7
+],
+"len": 194.9
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_hobart/0/legR.png",
+"x": 322,
+"y": 851,
+"w": 94,
+"h": 188,
+"pivot": [
+339.0,
+853.5
+],
+"len": 195.3
+}
+],
+"ground": 1043,
+"hem": 845
+},
+"vp_vd_fairbanks/0": {
+"body": {
+"file": "tg2/rig/vp_vd_fairbanks/0/body.png",
+"x": 7,
+"y": 6,
+"w": 422,
+"h": 928
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_fairbanks/0/legR.png",
+"x": 247,
+"y": 803,
+"w": 83,
+"h": 167,
+"pivot": [
+262.4,
+805.5
+],
+"len": 172.0
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_fairbanks/0/legL.png",
+"x": 131,
+"y": 804,
+"w": 65,
+"h": 171,
+"pivot": [
+160.5,
+806.5
+],
+"len": 168.9
+}
+],
+"ground": 974,
+"hem": 798
+},
+"vp_vd_marshall/0": {
+"body": {
+"file": "tg2/rig/vp_vd_marshall/0/body.png",
+"x": 7,
+"y": 7,
+"w": 450,
+"h": 927
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_vd_marshall/0/armL.png",
+"x": 39,
+"y": 535,
+"w": 99,
+"h": 205,
+"pivot": [
+125.8,
+562.4
+],
+"len": 185.8
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_marshall/0/legR.png",
+"x": 285,
+"y": 789,
+"w": 82,
+"h": 174,
+"pivot": [
+303.5,
+791.5
+],
+"len": 177.8
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_marshall/0/legL.png",
+"x": 160,
+"y": 790,
+"w": 70,
+"h": 180,
+"pivot": [
+190.3,
+792.5
+],
+"len": 178.4
+}
+],
+"ground": 969,
+"hem": 784
+},
+"vp_vd_dawes/0": {
+"body": {
+"file": "tg2/rig/vp_vd_dawes/0/body.png",
+"x": 6,
+"y": 7,
+"w": 492,
+"h": 980
+},
+"limbs": [],
+"ground": 986,
+"hem": 781
+},
+"vp_vd_curtis/0": {
+"body": {
+"file": "tg2/rig/vp_vd_curtis/0/body.png",
+"x": 7,
+"y": 7,
+"w": 480,
+"h": 780
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_curtis/0/legL.png",
+"x": 149,
+"y": 778,
+"w": 85,
+"h": 184,
+"pivot": [
+176.7,
+780.6
+],
+"len": 185.5
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_curtis/0/legR.png",
+"x": 285,
+"y": 778,
+"w": 88,
+"h": 181,
+"pivot": [
+302.4,
+780.7
+],
+"len": 186.4
+}
+],
+"ground": 961,
+"hem": 773
+},
+"vp_vd_garner/0": {
+"body": {
+"file": "tg2/rig/vp_vd_garner/0/body.png",
+"x": 6,
+"y": 7,
+"w": 489,
+"h": 935
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_garner/0/legL.png",
+"x": 170,
+"y": 796,
+"w": 84,
+"h": 186,
+"pivot": [
+197.7,
+798.5
+],
+"len": 188.0
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_garner/0/legR.png",
+"x": 302,
+"y": 796,
+"w": 92,
+"h": 182,
+"pivot": [
+318.9,
+798.6
+],
+"len": 189.4
+}
+],
+"ground": 981,
+"hem": 791
+},
+"vp_vd_wallace/0": {
+"body": {
+"file": "tg2/rig/vp_vd_wallace/0/body.png",
+"x": 7,
+"y": 7,
+"w": 468,
+"h": 821
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_wallace/0/legL.png",
+"x": 148,
+"y": 828,
+"w": 76,
+"h": 163,
+"pivot": [
+176.8,
+830.6
+],
+"len": 162.8
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_wallace/0/legR.png",
+"x": 269,
+"y": 828,
+"w": 87,
+"h": 161,
+"pivot": [
+282.9,
+830.6
+],
+"len": 168.1
+}
+],
+"ground": 990,
+"hem": 823
+},
+"vp_vd_barkley/0": {
+"body": {
+"file": "tg2/rig/vp_vd_barkley/0/body.png",
+"x": 8,
+"y": 7,
+"w": 517,
+"h": 943
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_barkley/0/legL.png",
+"x": 172,
+"y": 801,
+"w": 80,
+"h": 184,
+"pivot": [
+211.5,
+803.5
+],
+"len": 183.1
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_barkley/0/legR.png",
+"x": 325,
+"y": 802,
+"w": 91,
+"h": 181,
+"pivot": [
+339.7,
+804.6
+],
+"len": 188.6
+}
+],
+"ground": 984,
+"hem": 796
+},
+"vp_vd_humphrey/0": {
+"body": {
+"file": "tg2/rig/vp_vd_humphrey/0/body.png",
+"x": 6,
+"y": 7,
+"w": 513,
+"h": 828
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_humphrey/0/legL.png",
+"x": 179,
+"y": 828,
+"w": 76,
+"h": 221,
+"pivot": [
+213.9,
+830.6
+],
+"len": 219.8
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_humphrey/0/legR.png",
+"x": 320,
+"y": 828,
+"w": 94,
+"h": 218,
+"pivot": [
+335.9,
+830.5
+],
+"len": 223.8
+}
+],
+"ground": 1048,
+"hem": 823
 }
 }
