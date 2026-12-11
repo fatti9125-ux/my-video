@@ -12772,5 +12772,74 @@
 ],
 "ground": 1028,
 "hem": 827
+},
+"vp_vd_hamlin/0": {
+"body": {
+"file": "tg2/rig/vp_vd_hamlin/0/body.png",
+"x": 7,
+"y": 7,
+"w": 489,
+"h": 824
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_vd_hamlin/0/armL.png",
+"x": 37,
+"y": 553,
+"w": 120,
+"h": 239,
+"pivot": [
+143.9,
+577.7
+],
+"len": 224.2
+},
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_vd_hamlin/0/armR.png",
+"x": 432,
+"y": 573,
+"w": 115,
+"h": 219,
+"pivot": [
+445.6,
+597.9
+],
+"len": 202.9
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_hamlin/0/legR.png",
+"x": 333,
+"y": 827,
+"w": 97,
+"h": 200,
+"pivot": [
+348.8,
+829.6
+],
+"len": 207.4
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_hamlin/0/legL.png",
+"x": 194,
+"y": 828,
+"w": 89,
+"h": 202,
+"pivot": [
+222.8,
+830.5
+],
+"len": 204.5
+}
+],
+"ground": 1029,
+"hem": 822
 }
 }
