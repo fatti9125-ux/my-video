@@ -8,6 +8,7 @@ import META from "../Thanksgiving3/vp_sprites.json";
 import { ClockBack, Flash, Ghost, Hearts, Plate, Pr, Riches, type VBgName } from "./VPDKit";
 import { BIRDS, Board, FL, K, NIGHT, Q, QH, Ramp, ROOM, Roll, Sil, SK, Tick } from "./VPD5";
 import DATA from "./ep/vpd_rest.json";
+import HEADS from "../Thanksgiving3/vp_heads.json";
 
 /**
  * "Every US Vice President's Death, Explained", the rest of the film after the first five minutes: George M. Dallas
@@ -48,7 +49,8 @@ const qp = (x: number, y: number, seq: [number, string][], o: { h?: number; flip
 
 /* ---- characters (keys = vp/<key> sprites; missing sheets fall back to a silhouette stand-in) ---- */
 const MT = META as unknown as Record<string, number[]>;
-const has = (c: string) => !!MT[`vp/${c}/0`];
+const HD = HEADS as unknown as Record<string, unknown>;
+const has = (c: string) => !!MT[`vp/${c}/0`] && !!HD[`vp/${c}/0|8`];
 const DAL = "vd_dallas", FIL = "vd_fillmore", KNG = "vd_king", BRK = "vd_breckinridge", HAM = "vd_hamlin", AJO = "vd_ajohnson",
   LIN = "vd_lincoln", COL = "vd_colfax", HWL = "vd_hwilson", WHE = "vd_wheeler", ART = "vd_arthur", HEN = "vd_hendricks",
   CLE = "vd_cleveland", MOR = "vd_morton", STE = "vd_stevenson", HOB = "vd_hobart", MCK = "vd_mckinley", TR = "vd_troosevelt",
