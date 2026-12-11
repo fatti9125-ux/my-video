@@ -1707,9 +1707,9 @@ export const SHOTS_REST: Shot[] = [
   // 236  It started, "Well my time has come."  Holding the final email (pose 6); push in.
   sh(236, ({ dur, w }) => {
     const ti = w("time");
-    return <St dur={dur} n="parlour" g="warm" k={[K(0, 1.06, 1060, 540), K(ti, 1.18, 1120, 500, 14, "inOut")]}>
-      <GhostOf><VP c={MON} p={6} x={1160} y={y0.parlour} k={SK} flip /></GhostOf>
-      {qp(560, y0.parlour, [[0, "pardon_plea"]])}
+    return <St dur={dur} n="parlour" g="warm" k={[K(0, 1.04, 960, 540), K(ti, 1.14, 900, 520, 14, "inOut")]}>
+      <GhostOf><VP c={MON} p={6} x={760} y={y0.parlour} k={SK} /></GhostOf>
+      {qp(1420, y0.parlour, [[0, "pardon_plea"]], { flip: true })}
     </St>;
   }),
 
@@ -1793,7 +1793,7 @@ export const SHOTS_REST: Shot[] = [
     const row = [QUA, GOR, BID, PEN, HRS];
     return <St dur={dur} n="capitol" g="dim" k={[K(0, 1.06, 700, 600), K(ev, 1.0, 960, 560, 14, "inOut"), K(ro, 0.94, 960, 540, 12, "inOut")]}>
       <Pr n="flag_casket" x={420} y={880} w={460} sfx={false} />
-      {row.map((c, j) => <VA key={c} c={c} x={820 + j * 230} y={y0.capitol} k={SK * 0.9} flip e={c === BID ? 4 : 0} at={ev + j * 3} />)}
+      {row.map((c, j) => <VA key={c} c={c} x={720 + j * 215} y={y0.capitol} k={SK * 0.9} flip e={c === BID ? 4 : 0} at={ev + j * 3} />)}
     </St>;
   }, BIRDS),
 
