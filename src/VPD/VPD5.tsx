@@ -25,55 +25,55 @@ const ln = (i: number) => AL.ln(O(i));
 const wd = (i: number, w: string) => AL.wd(O(i), w);
 /** Part 2 shots use the vpd5 numbering directly. */
 const L = AL.ln, Wd = AL.wd;
-const K = (at: number, z: number, x = 960, y = 540, f = 8, ease?: "out" | "inOut"): CK => ({ at, z, x, y, f, ease });
+export const K = (at: number, z: number, x = 960, y = 540, f = 8, ease?: "out" | "inOut"): CK => ({ at, z, x, y, f, ease });
 const sx = (i: number, w: string, d = 0, base = i) => Math.round((wd(i, w) - ln(base)) * 30) + d;
 const sx2 = (i: number, w: string, d = 0, base = i) => Math.round((Wd(i, w) - L(base)) * 30) + d;
 /** Quill as the narrator: beak on the VO by default (talk={false} while a character speaks). */
-const Q: React.FC<React.ComponentProps<typeof Quill>> = ({ talk = true, ...p }) => <Quill talk={talk} {...p} />;
+export const Q: React.FC<React.ComponentProps<typeof Quill>> = ({ talk = true, ...p }) => <Quill talk={talk} {...p} />;
 /** Group that slides horizontally at vx px/frame from `at` (a carriage rolling along the road). */
-const Roll: React.FC<{ at: number; vx: number; children: React.ReactNode }> = ({ at, vx, children }) => {
+export const Roll: React.FC<{ at: number; vx: number; children: React.ReactNode }> = ({ at, vx, children }) => {
   const f = useCurrentFrame();
   return <g transform={`translate(${Math.max(0, f - at) * vx} 0)`}>{children}</g>;
 };
 
 const ADM = "vd_adams", JEF = "vd_jefferson", BUR = "vd_burr", HJR = "vd_hamjr", JUM = "vd_jumel", KNG = "vd_king", HWL = "vd_hwilson", SHR = "vd_sherman";
-const ROOM: [string, number][] = [["room", 0.07]];
-const BIRDS: [string, number][] = [["birds", 0.08]];
-const NIGHT: [string, number][] = [["night", 0.06]];
-const SK = 0.62;           // scene scale: a person ~640 px tall
-const QH = 430;            // Quill full-body height in a scene (~70 % of a person)
+export const ROOM: [string, number][] = [["room", 0.07]];
+export const BIRDS: [string, number][] = [["birds", 0.08]];
+export const NIGHT: [string, number][] = [["night", 0.06]];
+export const SK = 0.62;           // scene scale: a person ~640 px tall
+export const QH = 430;            // Quill full-body height in a scene (~70 % of a person)
 
 /** Quill's slate (scoreboard poses) centre + size on screen: pose canvas units measured from the PNG. */
 const SLATE: Record<string, { c: [number, number]; w: number; h: number; box: [number, number, number, number] }> = {
   scoreboard_facing_left: { c: [977, 1550], w: 464, h: 279, box: [518, 606, 1526, 1884] },
   scoreboard_celebration: { c: [951, 1498], w: 434, h: 264, box: [396, 589, 1648, 1884] },
 };
-const slate = (pose: string, x: number, y: number, h: number, flip = false) => {
+export const slate = (pose: string, x: number, y: number, h: number, flip = false) => {
   const S = SLATE[pose], [bx0, by0, bx1, by1] = S.box, s = h / (by1 - by0), cx = (bx0 + bx1) / 2;
   return { x: x + (flip ? -1 : 1) * (S.c[0] - cx) * s, y: y - (by1 - S.c[1]) * s, w: S.w * s, h: S.h * s };
 };
 
 /** SVG group whose opacity ramps from -> to over `frames` starting at `at` (hooks stay inside a component). */
-const Ramp: React.FC<{ at: number; frames: number; from: number; to: number; children: React.ReactNode }> = ({ at, frames, from, to, children }) => {
+export const Ramp: React.FC<{ at: number; frames: number; from: number; to: number; children: React.ReactNode }> = ({ at, frames, from, to, children }) => {
   const o = interpolate(useCurrentFrame(), [at, at + frames], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <g opacity={o}>{children}</g>;
 };
 /** Character as a black silhouette (the unnamed lawyer before the reveal). */
-const Sil: React.FC<{ children: React.ReactNode; id: string }> = ({ children, id }) => (
+export const Sil: React.FC<{ children: React.ReactNode; id: string }> = ({ children, id }) => (
   <g>
     <defs><filter id={`sil-${id}`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.07  0 0 0 0 0.09  0 0 0 0 0.16  0 0 0 1 0" /></filter></defs>
     <g filter={`url(#sil-${id})`}>{children}</g>
   </g>
 );
 /** Green tick drawn on over `frames` (the 1912 ballot). */
-const Tick: React.FC<{ x: number; y: number; s: number; at: number; frames?: number }> = ({ x, y, s, at, frames = 6 }) => {
+export const Tick: React.FC<{ x: number; y: number; s: number; at: number; frames?: number }> = ({ x, y, s, at, frames = 6 }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const p = interpolate(f - at, [0, frames], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   return <path transform={`translate(${x} ${y}) scale(${s})`} d="M -40 0 L -10 34 L 52 -46" fill="none" stroke="#1f9d3a" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - p} />;
 };
 /** Dashed red arrow with a label between two points (6 days). */
-const Span: React.FC<{ x0: number; x1: number; y: number; at: number; text: string }> = ({ x0, x1, y, at, text }) => {
+export const Span: React.FC<{ x0: number; x1: number; y: number; at: number; text: string }> = ({ x0, x1, y, at, text }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const p = interpolate(f - at, [0, 8], [0, 1], { extrapolateRight: "clamp" });
@@ -87,7 +87,7 @@ const Span: React.FC<{ x0: number; x1: number; y: number; at: number; text: stri
   );
 };
 /** A quill pen scratching a signature on the decree (moves on 2s). */
-const PenSign: React.FC<{ x: number; y: number; at: number; w: number }> = ({ x, y, at, w }) => {
+export const PenSign: React.FC<{ x: number; y: number; at: number; w: number }> = ({ x, y, at, w }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const t = f - at, p = Math.min(1, t / 24), st = Math.floor(t / 2) * 2;
@@ -105,7 +105,7 @@ const PenSign: React.FC<{ x: number; y: number; at: number; w: number }> = ({ x,
   );
 };
 /** Padlock icon (lock it in). */
-const Lock: React.FC<{ x: number; y: number; s: number; at: number }> = ({ x, y, s, at }) => {
+export const Lock: React.FC<{ x: number; y: number; s: number; at: number }> = ({ x, y, s, at }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const k = interpolate(f - at, [0, 4], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(2)) });
@@ -120,14 +120,14 @@ const Lock: React.FC<{ x: number; y: number; s: number; at: number }> = ({ x, y,
 };
 
 /** Gold down arrow (VP -> PRESIDENT). */
-const Arrow: React.FC<{ x: number; y: number; at: number }> = ({ x, y, at }) => {
+export const Arrow: React.FC<{ x: number; y: number; at: number }> = ({ x, y, at }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const k = interpolate(f - at, [0, 5], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(2)) });
   return <path transform={`translate(${x} ${y}) scale(${k})`} d="M -22 -40 H 22 V 10 H 52 L 0 66 L -52 10 H -22 Z" fill="#ffd23f" stroke={INK} strokeWidth={8} strokeLinejoin="round" />;
 };
 /* Set floors (feet y) per plate. */
-const FL = { cuba: 1010, vproom: 1015, cottage: 1020, capitol: 1030, title: 985, parlour: 1015, senate: 1010, road: 1035 };
+export const FL = { cuba: 1010, vproom: 1015, cottage: 1020, capitol: 1030, title: 985, parlour: 1015, senate: 1010, road: 1035 };
 
 export const SHOTS_P1: Shot[] = [
   // 0-1  One VP took his oath of office in Cuba... and never made it to Washington.  King raises his hand (oath) on the
@@ -728,7 +728,7 @@ const card = (i: number, c: string, name: string, plate: VBgName, floor: number,
   }, amb: plate === "capitol" || plate === "road" ? BIRDS : ROOM, sfx: [[0, "pop", 0.1]],
 });
 /** The board with a number tile; `to` slams in on `at` (replacing `from`). */
-const Board: React.FC<{ x: number; y: number; w: number; from: number; to?: number; at?: number }> = ({ x, y, w, from, to, at = 0 }) => {
+export const Board: React.FC<{ x: number; y: number; w: number; from: number; to?: number; at?: number }> = ({ x, y, w, from, to, at = 0 }) => {
   const tw = w * 0.236, ty = y + w * 0.458;
   return (<>
     <Pr n="board" x={x} y={y} w={w} sfx={false} />
@@ -1436,4 +1436,3 @@ export const VPDeaths5: React.FC<{ noAudio?: boolean }> = ({ noAudio }) => <Epis
 void Over; void ClockBack; void INK;
 /** For scripts/ae_export (walks the shot list). */
 export const SHOTS = SHOTS_V5;
-// TEMP (remove before commit): shots whose characters are already cut

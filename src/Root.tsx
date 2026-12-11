@@ -34,6 +34,8 @@ import { AJ4_DURATION, AndrewJackson4 } from "./AJ/AJ4";
 import { AJ_FULL_DURATION, AndrewJacksonFull } from "./AJ/AJFull";
 import { VPD1_DURATION, VPDeaths1 } from "./VPD/VPD1";
 import { VPD5_DURATION, VPDeaths5 } from "./VPD/VPD5";
+import { VPD_REST_DURATION, VPDeathsRest } from "./VPD/VPDRest";
+import { VPD_FULL_DURATION, VPDeathsFull } from "./VPD/VPDFull";
 import { WH2_DURATION, WhiteHouse2 } from "./WHD/WH2";
 import { WH_FIRST_DURATION, WhiteHouseFirst } from "./WHD/First";
 import { WH3_DURATION, WhiteHouse3 } from "./WHD/WH3";
@@ -67,6 +69,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="VPDeaths5" component={VPDeaths5} durationInFrames={VPD5_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeaths5-BG" component={VPD5_BG} durationInFrames={VPD5_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeaths5-FX" component={VPD5_FX} durationInFrames={VPD5_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="VPDeathsRest" component={VPDeathsRest} durationInFrames={VPD_REST_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="VPDeathsFull" component={VPDeathsFull} durationInFrames={VPD_FULL_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeaths1" component={VPDeaths1} durationInFrames={VPD1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeaths1-BG" component={VPD1_BG} durationInFrames={VPD1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeaths1-FX" component={VPD1_FX} durationInFrames={VPD1_DURATION} fps={30} width={1920} height={1080} />
