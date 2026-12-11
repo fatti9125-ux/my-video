@@ -13400,5 +13400,101 @@
 ],
 "ground": 1048,
 "hem": 823
+},
+"vp_vd_rockefeller/0": {
+"body": {
+"file": "tg2/rig/vp_vd_rockefeller/0/body.png",
+"x": 7,
+"y": 7,
+"w": 467,
+"h": 816
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_vd_rockefeller/0/armR.png",
+"x": 391,
+"y": 600,
+"w": 91,
+"h": 169,
+"pivot": [
+403.4,
+623.1
+],
+"len": 152.5
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_rockefeller/0/legR.png",
+"x": 308,
+"y": 813,
+"w": 87,
+"h": 201,
+"pivot": [
+321.7,
+815.6
+],
+"len": 204.6
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_rockefeller/0/legL.png",
+"x": 167,
+"y": 814,
+"w": 75,
+"h": 202,
+"pivot": [
+196.2,
+816.5
+],
+"len": 200.3
+}
+],
+"ground": 1015,
+"hem": 809
+},
+"vp_vd_mondale/0": {
+"body": {
+"file": "tg2/rig/vp_vd_mondale/0/body.png",
+"x": 6,
+"y": 7,
+"w": 519,
+"h": 812
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_mondale/0/legL.png",
+"x": 180,
+"y": 819,
+"w": 79,
+"h": 211,
+"pivot": [
+201.3,
+821.5
+],
+"len": 212.9
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_mondale/0/legR.png",
+"x": 325,
+"y": 819,
+"w": 89,
+"h": 206,
+"pivot": [
+339.2,
+821.5
+],
+"len": 212.0
+}
+],
+"ground": 1029,
+"hem": 814
 }
 }

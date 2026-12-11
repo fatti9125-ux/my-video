@@ -1373,8 +1373,8 @@ export const SHOTS_REST: Shot[] = [
   // 185-186  Then he collapsed. / And died.  Slumped beside the lectern (pose 6); flash; fades on "died".
   sh(185, ({ dur, w }) => {
     const co = w("collapsed"), di = w("died", 186);
-    return <St dur={dur} n="senate" g="dim" k={[K(0, 1.06, 1100, 560), K(co, 1.14, 1160, 600, 4)]} over={<Flash at={co} />}>
-      <Fade at={di + 2}><VP c={BAR} p={6} x={1200} y={y0.senate} k={SK} flip /></Fade>
+    return <St dur={dur} n="senate" g="dim" k={[K(0, 1.06, 1040, 560), K(co, 1.14, 1060, 600, 4)]} over={<Flash at={co} />}>
+      <Fade at={di + 2}><VP c={BAR} p={6} x={960} y={y0.senate} k={SK} flip /></Fade>
       {qp(1540, y0.senate, [[0, "startled_recoil"], [di, "pardon_plea"]], { flip: true, h: 380 })}
     </St>;
   }, ROOM, [fx(185, 185, "collapsed", 0, "thud", 0.14)]),
@@ -1451,7 +1451,7 @@ export const SHOTS_REST: Shot[] = [
   sh(199, ({ dur, w }) => {
     const te = w("terminal");
     return <St dur={dur} n="parlour" g="dim" k={[K(0, 1.0, 960, 560), K(te, 1.1, 1080, 580, 10, "inOut")]}>
-      <VP c={HUM} p={6} x={1160} y={y0.parlour} k={SK} flip />
+      <VP c={HUM} p={6} x={1280} y={y0.parlour} k={SK} flip />
       {qp(540, y0.parlour, [[0, "speaking_facing_right"], [te + 4, "pardon_plea"]])}
     </St>;
   }),

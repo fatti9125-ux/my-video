@@ -4850,5 +4850,93 @@
 "sprite__blink": "tg2/vp/vd_humphrey/0_h10__blink.png",
 "rig__blink": "tg2/rig/vp_vd_humphrey/0/body_h10__blink.png"
 }
+},
+"vd_rockefeller": {
+"_rect": [
+18,
+5,
+470,
+514
+],
+"_fit": 0.343,
+"_mode": "head",
+"8": {
+"sprite": "tg2/vp/vd_rockefeller/0_h8.png",
+"rig": "tg2/rig/vp_vd_rockefeller/0/body_h8.png",
+"sprite__blink": "tg2/vp/vd_rockefeller/0_h8__blink.png",
+"rig__blink": "tg2/rig/vp_vd_rockefeller/0/body_h8__blink.png"
+},
+"9": {
+"sprite": "tg2/vp/vd_rockefeller/0_h9.png",
+"rig": "tg2/rig/vp_vd_rockefeller/0/body_h9.png"
+},
+"11": {
+"sprite": "tg2/vp/vd_rockefeller/0_h11.png",
+"rig": "tg2/rig/vp_vd_rockefeller/0/body_h11.png",
+"sprite__blink": "tg2/vp/vd_rockefeller/0_h11__blink.png",
+"rig__blink": "tg2/rig/vp_vd_rockefeller/0/body_h11__blink.png"
+},
+"12": {
+"sprite": "tg2/vp/vd_rockefeller/0_h12.png",
+"rig": "tg2/rig/vp_vd_rockefeller/0/body_h12.png",
+"sprite__blink": "tg2/vp/vd_rockefeller/0_h12__blink.png",
+"rig__blink": "tg2/rig/vp_vd_rockefeller/0/body_h12__blink.png"
+},
+"13": {
+"sprite": "tg2/vp/vd_rockefeller/0_h13.png",
+"rig": "tg2/rig/vp_vd_rockefeller/0/body_h13.png",
+"sprite__blink": "tg2/vp/vd_rockefeller/0_h13__blink.png",
+"rig__blink": "tg2/rig/vp_vd_rockefeller/0/body_h13__blink.png"
+},
+"10": {
+"sprite": "tg2/vp/vd_rockefeller/0_h10.png",
+"rig": "tg2/rig/vp_vd_rockefeller/0/body_h10.png",
+"sprite__blink": "tg2/vp/vd_rockefeller/0_h10__blink.png",
+"rig__blink": "tg2/rig/vp_vd_rockefeller/0/body_h10__blink.png"
+}
+},
+"vd_mondale": {
+"_rect": [
+4,
+16,
+468,
+503
+],
+"_fit": 0.176,
+"_mode": "head",
+"8": {
+"sprite": "tg2/vp/vd_mondale/0_h8.png",
+"rig": "tg2/rig/vp_vd_mondale/0/body_h8.png",
+"sprite__blink": "tg2/vp/vd_mondale/0_h8__blink.png",
+"rig__blink": "tg2/rig/vp_vd_mondale/0/body_h8__blink.png"
+},
+"9": {
+"sprite": "tg2/vp/vd_mondale/0_h9.png",
+"rig": "tg2/rig/vp_vd_mondale/0/body_h9.png"
+},
+"11": {
+"sprite": "tg2/vp/vd_mondale/0_h11.png",
+"rig": "tg2/rig/vp_vd_mondale/0/body_h11.png",
+"sprite__blink": "tg2/vp/vd_mondale/0_h11__blink.png",
+"rig__blink": "tg2/rig/vp_vd_mondale/0/body_h11__blink.png"
+},
+"12": {
+"sprite": "tg2/vp/vd_mondale/0_h12.png",
+"rig": "tg2/rig/vp_vd_mondale/0/body_h12.png",
+"sprite__blink": "tg2/vp/vd_mondale/0_h12__blink.png",
+"rig__blink": "tg2/rig/vp_vd_mondale/0/body_h12__blink.png"
+},
+"13": {
+"sprite": "tg2/vp/vd_mondale/0_h13.png",
+"rig": "tg2/rig/vp_vd_mondale/0/body_h13.png",
+"sprite__blink": "tg2/vp/vd_mondale/0_h13__blink.png",
+"rig__blink": "tg2/rig/vp_vd_mondale/0/body_h13__blink.png"
+},
+"10": {
+"sprite": "tg2/vp/vd_mondale/0_h10.png",
+"rig": "tg2/rig/vp_vd_mondale/0/body_h10.png",
+"sprite__blink": "tg2/vp/vd_mondale/0_h10__blink.png",
+"rig__blink": "tg2/rig/vp_vd_mondale/0/body_h10__blink.png"
+}
 }
 }
