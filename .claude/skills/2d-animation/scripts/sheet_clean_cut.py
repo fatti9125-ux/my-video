@@ -20,6 +20,9 @@ import json, os, sys
 import numpy as np
 from PIL import Image
 import scipy.ndimage as nd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("RIM", "10")
+from defringe import defringe  # noqa: E402
 
 sheet, key, pub = sys.argv[1:4]
 scale = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
@@ -95,6 +98,7 @@ for cell in range(16):
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
     k = ORDER[cell]
     img.save(f"{out_dir}/{k}.png", optimize=True)
+    defringe(f"{out_dir}/{k}.png")  # strip the pale paper rim outside the ink outline (white edge on dark scenes)
     offs[k] = [round((X0 + 8) * scale, 2), round(Y0 * scale, 2)]
     meta[f"vp/{key}/{k}"] = [0, 0, img.width, img.height, img.width, img.height]
     print(f"{key}/{k}: {img.width}x{img.height} enclosed={ne}")

@@ -39,10 +39,38 @@ def peel(im, k=10):
 heads = {n: peel(Image.open(f"{D}/{n}.png").convert("RGBA")) for n in set(HEADS + [BLINK, 8])}
 W8, H8 = heads[8].size
 
+# per-head alignment to the neutral head by SILHOUETTE (the grid offsets alone put some heads 20-60 px off when the
+# sheet artist drew an expression off-centre in its cell, leaving a sliver of the old outline beside the face)
+SC = {n: 1.0 for n in heads}
+def _sil(im, f):
+    a = np.array(im.resize((max(1, round(im.width * f)), max(1, round(im.height * f))), Image.BILINEAR))[..., 3] > 100
+    return a
+def _align(n):
+    f = 0.25; A = _sil(heads[8], f); best = None
+    # start from the heads' own boxes (centre x, top y): the pack draws every expression at the same size, but the
+    # cell offsets are not comparable between cells (Humphrey's heads were 50-160 px apart by grid offset)
+    gx = (heads[8].width - heads[n].width) / 2 * f; gy = 0.0
+    for sn in (0.97, 1.0, 1.03):
+        B = _sil(heads[n].resize((max(1, round(heads[n].width * sn)), max(1, round(heads[n].height * sn)))), f)
+        for dy in range(-12, 13):
+            for dx in range(-12, 13):
+                ox, oy = int(round(gx + dx)), int(round(gy + dy))
+                H = max(A.shape[0], oy + B.shape[0]) - min(0, oy); Wd = max(A.shape[1], ox + B.shape[1]) - min(0, ox)
+                ax, ay = -min(0, ox), -min(0, oy)
+                ca = np.zeros((H, Wd), bool); ca[ay:ay + A.shape[0], ax:ax + A.shape[1]] = A
+                cb = np.zeros((H, Wd), bool); cb[ay + oy:ay + oy + B.shape[0], ax + ox:ax + ox + B.shape[1]] = B
+                iou = (ca & cb).sum() / max(1, (ca | cb).sum())
+                if best is None or iou > best[0]: best = (iou, ox / f, oy / f, sn)
+    iou, ox, oy, sn = best
+    print(f"  head {n}: silhouette IoU {iou:.3f}, offset {ox:.0f},{oy:.0f} px, scale {sn}" + ("  LOW" if iou < 0.85 else ""))
+    off[n] = [off[8][0] + ox, off[8][1] + oy]; SC[n] = sn
+for n in set(HEADS + [BLINK]) - {8}:
+    _align(n)
+
 def ink(a): return ((a[..., :3].sum(2) < 240) & (a[..., 3] > 128)).astype(np.float32)
 def placed(n, x, y, s):
     """head n as a full-body-size RGBA canvas, placed with neutral at (x,y) scale s."""
-    im = heads[n]; w, h = round(im.width * s), round(im.height * s)
+    im = heads[n]; w, h = round(im.width * s * SC[n]), round(im.height * s * SC[n])
     hx = int(round(x + (off[n][0] - off[8][0]) * s)); hy = int(round(y + (off[n][1] - off[8][1]) * s))
     src = np.array(im.resize((w, h), Image.LANCZOS)).astype(np.float32)
     can = np.zeros((BH, BW, 4), np.float32)
