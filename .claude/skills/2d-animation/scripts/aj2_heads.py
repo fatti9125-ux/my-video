@@ -154,11 +154,23 @@ def strip(img, er, ox=0, oy=0):
     m = out[..., 3] > 20
     disk = np.hypot(*np.mgrid[-5:6, -5:6]) <= 5
     thin = m & ~nd.binary_opening(m, structure=disk) & nd.binary_dilation(E, iterations=30)
+    # wider band above the jaw: an old outline arc can sit 30-80 px beside the new head when the sheet head is placed
+    # off the body's own head (Dawes, Quayle); body parts there are never thin lines (arms start below the jaw)
+    if E.any():
+        jr = np.nonzero(E.any(1))[0].max() - int(0.10 * hh)
+        band = nd.binary_dilation(E, iterations=int(0.30 * hh)) & (np.arange(h)[:, None] < jr)
+        # alpha>20 includes the soft ink edge, so an old 5-6 px outline measures ~12 px here: open with a 17 px disk
+        disk8 = np.hypot(*np.mgrid[-8:9, -8:9]) <= 8
+        thin |= m & ~nd.binary_opening(m, structure=disk8) & band
     out[..., 3][thin] = 0
     lab, n = nd.label(out[..., 3] > 20)
     if n > 1:
         sz = nd.sum(np.ones_like(lab), lab, range(1, n + 1)); big = sz.max()
         keep = np.isin(lab, 1 + np.nonzero(sz >= 0.02 * big)[0])
+        # a detached piece lying wholly above the chin is old head outline (Dawes' 12 px hair arc, 2.2 % of the body)
+        if E.any():
+            top = nd.maximum(np.arange(h)[:, None] * np.ones((1, w)), lab, range(1, n + 1))
+            keep &= ~np.isin(lab, 1 + np.nonzero((top < jr) & (sz < 0.08 * big))[0])
         out[..., 3][~keep & (lab > 0)] = 0
     return out
 

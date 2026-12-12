@@ -3714,7 +3714,7 @@
 458,
 480
 ],
-"_fit": 0.496,
+"_fit": 0.498,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_sherman/0_h8.png",
@@ -3846,7 +3846,7 @@
 502,
 600
 ],
-"_fit": 0.697,
+"_fit": 0.695,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_tompkins/0_h8.png",
@@ -3934,7 +3934,7 @@
 699,
 522
 ],
-"_fit": 0.349,
+"_fit": 0.357,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_vanburen/0_h8.png",
@@ -3973,12 +3973,12 @@
 },
 "vd_rmjohnson": {
 "_rect": [
-4,
-6,
-490,
-527
+2,
+5,
+491,
+529
 ],
-"_fit": 0.286,
+"_fit": 0.296,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_rmjohnson/0_h8.png",
@@ -4022,7 +4022,7 @@
 463,
 548
 ],
-"_fit": 0.299,
+"_fit": 0.312,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_tyler/0_h8.png",
@@ -4286,7 +4286,7 @@
 478,
 531
 ],
-"_fit": 0.352,
+"_fit": 0.36,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_wheeler/0_h8.png",
@@ -4371,10 +4371,10 @@
 "_rect": [
 -4,
 9,
-489,
-503
+488,
+501
 ],
-"_fit": 0.273,
+"_fit": 0.274,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_morton/0_h8.png",
@@ -4413,12 +4413,12 @@
 },
 "vd_stevenson": {
 "_rect": [
-12,
-9,
-505,
-516
+8,
+7,
+510,
+521
 ],
-"_fit": 0.286,
+"_fit": 0.297,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_stevenson/0_h8.png",
@@ -4721,12 +4721,12 @@
 },
 "vd_wallace": {
 "_rect": [
-11,
-4,
+13,
+5,
 441,
 557
 ],
-"_fit": 0.48,
+"_fit": 0.483,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_wallace/0_h8.png",
@@ -4858,7 +4858,7 @@
 470,
 514
 ],
-"_fit": 0.343,
+"_fit": 0.348,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_rockefeller/0_h8.png",
@@ -4941,12 +4941,12 @@
 },
 "vd_quayle": {
 "_rect": [
-35,
+34,
 5,
 454,
-541
+540
 ],
-"_fit": 0.292,
+"_fit": 0.296,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_quayle/0_h8.png",
@@ -5073,12 +5073,12 @@
 },
 "vd_pence": {
 "_rect": [
-66,
-8,
-401,
-508
+54,
+3,
+414,
+524
 ],
-"_fit": 0.218,
+"_fit": 0.243,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_pence/0_h8.png",
@@ -5161,7 +5161,7 @@
 },
 "vd_vance": {
 "_rect": [
-17,
+18,
 7,
 447,
 512
