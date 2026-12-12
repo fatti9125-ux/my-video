@@ -13176,29 +13176,71 @@
 "vp_vd_morton/0": {
 "body": {
 "file": "tg2/rig/vp_vd_morton/0/body.png",
-"x": 6,
-"y": 5,
-"w": 482,
-"h": 962
+"x": 9,
+"y": 15,
+"w": 449,
+"h": 754
 },
 "limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_vd_morton/0/armL.png",
+"x": 47,
+"y": 494,
+"w": 110,
+"h": 232,
+"pivot": [
+145.9,
+518.8
+],
+"len": 216.9
+},
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_vd_morton/0/armR.png",
+"x": 390,
+"y": 547,
+"w": 96,
+"h": 180,
+"pivot": [
+400.8,
+571.6
+],
+"len": 163.3
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_morton/0/legL.png",
+"x": 174,
+"y": 769,
+"w": 75,
+"h": 195,
+"pivot": [
+206.8,
+771.5
+],
+"len": 194.0
+},
 {
 "kind": "leg",
 "side": "R",
 "file": "tg2/rig/vp_vd_morton/0/legR.png",
-"x": 305,
-"y": 933,
-"w": 89,
-"h": 31,
+"x": 303,
+"y": 769,
+"w": 87,
+"h": 193,
 "pivot": [
-332.3,
-952.4
+322.2,
+771.5
 ],
-"len": 60.8
+"len": 197.7
 }
 ],
-"ground": 966,
-"hem": 766
+"ground": 963,
+"hem": 764
 },
 "vp_vd_stevenson/0": {
 "body": {
@@ -13340,43 +13382,71 @@
 "vp_vd_marshall/0": {
 "body": {
 "file": "tg2/rig/vp_vd_marshall/0/body.png",
-"x": 6,
-"y": 6,
-"w": 452,
-"h": 930
+"x": 8,
+"y": 8,
+"w": 409,
+"h": 781
 },
 "limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_vd_marshall/0/armL.png",
+"x": 40,
+"y": 528,
+"w": 101,
+"h": 210,
+"pivot": [
+129.8,
+552.6
+],
+"len": 194.8
+},
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_vd_marshall/0/armR.png",
+"x": 367,
+"y": 560,
+"w": 89,
+"h": 179,
+"pivot": [
+378.5,
+585.9
+],
+"len": 157.7
+},
 {
 "kind": "leg",
 "side": "R",
 "file": "tg2/rig/vp_vd_marshall/0/legR.png",
-"x": 284,
-"y": 789,
-"w": 84,
+"x": 287,
+"y": 787,
+"w": 78,
 "h": 175,
 "pivot": [
-303.0,
-791.6
+303.5,
+789.6
 ],
-"len": 178.8
+"len": 178.1
 },
 {
 "kind": "leg",
 "side": "L",
 "file": "tg2/rig/vp_vd_marshall/0/legL.png",
-"x": 159,
-"y": 790,
-"w": 73,
+"x": 161,
+"y": 788,
+"w": 67,
 "h": 180,
 "pivot": [
-191.0,
-792.6
+190.5,
+790.5
 ],
-"len": 178.8
+"len": 178.6
 }
 ],
-"ground": 969,
-"hem": 784
+"ground": 967,
+"hem": 782
 },
 "vp_vd_dawes/0": {
 "body": {
@@ -13723,43 +13793,57 @@
 "vp_vd_mondale/0": {
 "body": {
 "file": "tg2/rig/vp_vd_mondale/0/body.png",
-"x": 6,
-"y": 6,
-"w": 520,
-"h": 985
+"x": 8,
+"y": 8,
+"w": 515,
+"h": 809
 },
 "limbs": [
 {
-"kind": "leg",
-"side": "R",
-"file": "tg2/rig/vp_vd_mondale/0/legR.png",
-"x": 324,
-"y": 820,
-"w": 90,
-"h": 206,
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_vd_mondale/0/armL.png",
+"x": 18,
+"y": 550,
+"w": 114,
+"h": 235,
 "pivot": [
-338.9,
-822.5
+121.0,
+573.0
 ],
-"len": 212.1
+"len": 222.6
 },
 {
 "kind": "leg",
 "side": "L",
 "file": "tg2/rig/vp_vd_mondale/0/legL.png",
-"x": 179,
-"y": 826,
-"w": 81,
-"h": 205,
+"x": 181,
+"y": 817,
+"w": 77,
+"h": 212,
 "pivot": [
-201.0,
-828.5
+201.4,
+819.5
 ],
-"len": 206.9
+"len": 212.9
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_mondale/0/legR.png",
+"x": 326,
+"y": 817,
+"w": 86,
+"h": 207,
+"pivot": [
+338.8,
+819.6
+],
+"len": 212.0
 }
 ],
-"ground": 1030,
-"hem": 815
+"ground": 1028,
+"hem": 812
 },
 "vp_vd_quayle/0": {
 "body": {
@@ -13915,43 +13999,71 @@
 "vp_vd_pence/0": {
 "body": {
 "file": "tg2/rig/vp_vd_pence/0/body.png",
-"x": 6,
-"y": 6,
-"w": 488,
-"h": 918
+"x": 42,
+"y": 15,
+"w": 405,
+"h": 755
 },
 "limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_vd_pence/0/armL.png",
+"x": 9,
+"y": 528,
+"w": 104,
+"h": 213,
+"pivot": [
+97.6,
+551.6
+],
+"len": 197.1
+},
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_vd_pence/0/armR.png",
+"x": 392,
+"y": 549,
+"w": 101,
+"h": 192,
+"pivot": [
+405.7,
+572.2
+],
+"len": 176.1
+},
 {
 "kind": "leg",
 "side": "L",
 "file": "tg2/rig/vp_vd_pence/0/legL.png",
-"x": 150,
-"y": 773,
-"w": 89,
-"h": 190,
+"x": 152,
+"y": 770,
+"w": 84,
+"h": 192,
 "pivot": [
-180.8,
-775.5
+180.0,
+772.5
 ],
-"len": 192.2
+"len": 192.8
 },
 {
 "kind": "leg",
 "side": "R",
 "file": "tg2/rig/vp_vd_pence/0/legR.png",
-"x": 291,
-"y": 924,
-"w": 88,
-"h": 33,
+"x": 293,
+"y": 770,
+"w": 85,
+"h": 185,
 "pivot": [
-312.0,
-926.5
+308.1,
+772.5
 ],
-"len": 68.8
+"len": 189.3
 }
 ],
-"ground": 962,
-"hem": 767
+"ground": 961,
+"hem": 765
 },
 "vp_vd_harris/0": {
 "body": {
