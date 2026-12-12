@@ -1,11 +1,11 @@
 import React from "react";
 import { useCurrentFrame, interpolate, Easing } from "remotion";
-import { Episode, epDuration, makeAlign, Over, type Shot, Steps, Svg, Swap } from "../Thanksgiving3/Episode";
+import { Episode, epDuration, makeAlign, Over, type Shot, Steps, Svg as SvgBase, Swap } from "../Thanksgiving3/Episode";
 import { QMarks, Quill, Speed } from "../Thanksgiving3/Kit";
 import { Bubble, V } from "../VP/VKit";
 import { CamK, type CK } from "../WHD/WKit";
 import { Blast, GunSmoke, NameCardL } from "../AJ/AJ1bParts";
-import { A, Crowd, fc, hs, P } from "../AJ/AJ2Parts";
+import { A, Crowd as CrowdBase, fc, hs, P } from "../AJ/AJ2Parts";
 import { ClockBack, Flash, Ghost, Hearts, INK, Plate, Pr, Riches, type VBgName } from "./VPDKit";
 import DATA from "./ep/vpd5.json";
 
@@ -25,7 +25,20 @@ const ln = (i: number) => AL.ln(O(i));
 const wd = (i: number, w: string) => AL.wd(O(i), w);
 /** Part 2 shots use the vpd5 numbering directly. */
 const L = AL.ln, Wd = AL.wd;
-export const K = (at: number, z: number, x = 960, y = 540, f = 8, ease?: "out" | "inOut"): CK => ({ at, z, x, y, f, ease });
+/** Camera key. User rule: every character keeps ONE small size through the whole film, so camera zooms are flattened
+ * to 15 % of what a shot asks for (a 1.36 push-in becomes a 1.05 drift; pull-outs below 1 clamp to 1 in CamK). */
+export const K = (at: number, z: number, x = 960, y = 540, f = 8, ease?: "out" | "inOut"): CK => ({ at, z: 1 + (z - 1) * 0.15, x, y, f, ease });
+/** Scene shrink: everything placed in a scene (characters, Quill, props, effects) is drawn at SHRINK about the floor
+ * line (960, SHY), so a person is ~1/3 of the frame height like the reference clips and the sheets' small figures,
+ * while each shot keeps its own layout. */
+export const SHRINK = 0.58, SHY = 1015;
+export const Svg: React.FC<React.ComponentProps<typeof SvgBase>> = ({ children, ...p }) => (
+  <SvgBase {...p}><g transform={`translate(960 ${SHY}) scale(${SHRINK}) translate(${-960} ${-SHY})`}>{children}</g></SvgBase>
+);
+/** Crowds keep their on-screen span (x0..x1 pre-widened against the shrink) at the smaller figure size. */
+export const Crowd: React.FC<React.ComponentProps<typeof CrowdBase>> = (p) => (
+  <CrowdBase {...p} x0={960 + (p.x0 - 960) / SHRINK} x1={960 + (p.x1 - 960) / SHRINK} n={Math.round(p.n / SHRINK)} />
+);
 const sx = (i: number, w: string, d = 0, base = i) => Math.round((wd(i, w) - ln(base)) * 30) + d;
 const sx2 = (i: number, w: string, d = 0, base = i) => Math.round((Wd(i, w) - L(base)) * 30) + d;
 /** Quill as the narrator: beak on the VO by default (talk={false} while a character speaks). */

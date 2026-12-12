@@ -1,12 +1,12 @@
 import React from "react";
-import { Episode, epDuration, makeAlign, type Shot, Svg, Swap } from "../Thanksgiving3/Episode";
+import { Episode, epDuration, makeAlign, type Shot, Swap } from "../Thanksgiving3/Episode";
 import { QMarks, Speed } from "../Thanksgiving3/Kit";
 import { CamK, type CK } from "../WHD/WKit";
 import { Blast, GunSmoke, NameCardL } from "../AJ/AJ1bParts";
-import { A, Crowd, fc, P } from "../AJ/AJ2Parts";
+import { A, fc, P } from "../AJ/AJ2Parts";
 import META from "../Thanksgiving3/vp_sprites.json";
 import { ClockBack, Flash, Ghost, Hearts, Plate, Pr, Riches, type VBgName } from "./VPDKit";
-import { BIRDS, Board, FL, K, NIGHT, Q, QH, Ramp, ROOM, Roll, Sil, SK, Tick } from "./VPD5";
+import { BIRDS, Board, Crowd, FL, K, NIGHT, Q, QH, Ramp, ROOM, Roll, Sil, SK, Svg, Tick } from "./VPD5";
 import DATA from "./ep/vpd_rest.json";
 import HEADS from "../Thanksgiving3/vp_heads.json";
 
