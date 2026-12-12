@@ -3406,7 +3406,7 @@
 433,
 488
 ],
-"_fit": 0.609,
+"_fit": 0.607,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_burr/0_h8.png",
@@ -3450,7 +3450,7 @@
 610,
 507
 ],
-"_fit": 0.225,
+"_fit": 0.236,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_adams/0_h8.png",
@@ -3890,7 +3890,7 @@
 541,
 552
 ],
-"_fit": 0.286,
+"_fit": 0.295,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_calhoun/0_h8.png",
@@ -4154,7 +4154,7 @@
 479,
 528
 ],
-"_fit": 0.608,
+"_fit": 0.606,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_breckinridge/0_h8.png",
@@ -4770,7 +4770,7 @@
 499,
 538
 ],
-"_fit": 0.25,
+"_fit": 0.261,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_barkley/0_h8.png",
@@ -4811,8 +4811,8 @@
 "_rect": [
 17,
 -3,
-497,
-569
+496,
+567
 ],
 "_fit": 0.22,
 "_mode": "head",
@@ -5034,7 +5034,7 @@
 522,
 553
 ],
-"_fit": 0.34,
+"_fit": 0.348,
 "_mode": "head",
 "8": {
 "sprite": "tg2/vp/vd_cheney/0_h8.png",
