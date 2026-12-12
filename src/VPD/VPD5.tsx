@@ -32,12 +32,14 @@ export const K = (at: number, z: number, x = 960, y = 540, f = 8, ease?: "out" |
  * line (960, SHY), so a person is ~1/3 of the frame height like the reference clips and the sheets' small figures,
  * while each shot keeps its own layout. */
 export const SHRINK = 0.58, SHY = 1015;
+/** a rect covering the whole frame from INSIDE the shrunk Svg (dim/flash overlays). */
+export const FULL = { x: 960 - 960 / SHRINK, y: SHY - SHY / SHRINK, width: 1920 / SHRINK, height: 1080 / SHRINK };
 export const Svg: React.FC<React.ComponentProps<typeof SvgBase>> = ({ children, ...p }) => (
   <SvgBase {...p}><g transform={`translate(960 ${SHY}) scale(${SHRINK}) translate(${-960} ${-SHY})`}>{children}</g></SvgBase>
 );
-/** Crowds keep their on-screen span (x0..x1 pre-widened against the shrink) at the smaller figure size. */
+/** Crowds keep their on-screen span (x0..x1 pre-widened against the shrink) and head count, so the smaller figures stand apart (n/SHRINK packed them into one dark smudge). */
 export const Crowd: React.FC<React.ComponentProps<typeof CrowdBase>> = (p) => (
-  <CrowdBase {...p} x0={960 + (p.x0 - 960) / SHRINK} x1={960 + (p.x1 - 960) / SHRINK} n={Math.round(p.n / SHRINK)} />
+  <CrowdBase {...p} x0={960 + (p.x0 - 960) / SHRINK} x1={960 + (p.x1 - 960) / SHRINK} />
 );
 const sx = (i: number, w: string, d = 0, base = i) => Math.round((wd(i, w) - ln(base)) * 30) + d;
 const sx2 = (i: number, w: string, d = 0, base = i) => Math.round((Wd(i, w) - L(base)) * 30) + d;
@@ -223,7 +225,7 @@ export const SHOTS_P1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.12, 960, 600, 60, "inOut")]}>
         <Svg bg={<Plate n="title" />}>
-          <Swap t={ex + 10} a={<Q pose="speaking_facing_right" x={900} y={FL.title} h={470} />} b={<Q pose="closing_hoo" x={960} y={FL.title} h={470} />} />
+          <Swap t={ex + 10} a={<Q pose="speaking_facing_right" x={900} y={FL.title} h={QH} />} b={<Q pose="closing_hoo" x={960} y={FL.title} h={QH} />} />
         </Svg>
       </CamK>
     );
@@ -234,7 +236,7 @@ export const SHOTS_P1: Shot[] = [
     <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(2, 1.04, 960, 560, 20, "inOut")]}>
       <Svg bg={<Plate n="title" />}>
         <Crowd y={FL.title - 50} x0={1000} x1={1760} n={8} h={250} rows={2} seed={4} />
-        <Q pose="speaking_facing_right" x={640} y={FL.title} h={460} />
+        <Q pose="speaking_facing_right" x={640} y={FL.title} h={QH} />
       </Svg>
     </CamK>
   ), amb: ROOM },
@@ -243,7 +245,7 @@ export const SHOTS_P1: Shot[] = [
   { a: ln(9), el: (t, dur) => (
     <CamK dur={dur} keys={[K(0, 1.15, 960, 640), K(3, 1.35, 960, 620, 20, "inOut")]}>
       <Svg bg={<Plate n="title" />}>
-        <Q pose="deadpan_wings_folded" x={960} y={FL.title} h={460} talk />
+        <Q pose="deadpan_wings_folded" x={960} y={FL.title} h={QH} talk />
       </Svg>
     </CamK>
   ), amb: ROOM },
@@ -258,7 +260,7 @@ export const SHOTS_P1: Shot[] = [
         <Svg bg={<Plate n="title" />}>
           <Pr n="board" x={bx} y={by} w={720} at={bo} drop />
           <Pr n="tile_0" x={bx} y={by + 330} w={170} at={ze} pop />
-          <Q pose="speaking_facing_right" x={640} y={FL.title} h={460} talk />
+          <Q pose="speaking_facing_right" x={640} y={FL.title} h={QH} talk />
         </Svg>
       </CamK>
     </>);
@@ -272,7 +274,7 @@ export const SHOTS_P1: Shot[] = [
         <Svg bg={<Plate n="title" />}>
           <Pr n="board" x={bx} y={by} w={720} sfx={false} />
           <Pr n="tile_0" x={bx} y={by + 330} w={170} sfx={false} />
-          <Q pose="nervous_side_glance" x={700} y={FL.title} h={460} talk />
+          <Q pose="nervous_side_glance" x={700} y={FL.title} h={QH} talk />
         </Svg>
       </CamK>
     </>);
@@ -282,7 +284,7 @@ export const SHOTS_P1: Shot[] = [
   // Quill holds up his slate: "?" -> question marks -> a padlock snaps shut -> he folds his wings.
   { a: ln(13), el: (t, dur) => {
     const ho = t(ln(14)), lo = t(ln(15)), fi = t(ln(16));
-    const pose = "scoreboard_facing_left", qx = 820, qy = FL.title, qh = 480;
+    const pose = "scoreboard_facing_left", qx = 820, qy = FL.title, qh = QH;
     const sl = slate(pose, qx, qy, qh);
     return (<>
       <CamK dur={dur} keys={[K(0, 1.1, 960, 600), K(ho, 1.2, 960, 600, 10, "inOut"), K(fi, 1.08, 960, 590, 10, "inOut")]}>
@@ -303,11 +305,10 @@ export const SHOTS_P1: Shot[] = [
 
   // 17  John Adams.  Parlour; Adams stands right of centre; name card on the left (over empty wall).
   { a: ln(17), el: (t, dur) => {
-    const af = fc(ADM, 1300, FL.parlour, SK);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.3, af[0] - 260, af[1] + 140), K(3, 1.36, af[0] - 250, af[1] + 130, 30, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <A c={ADM} x={1300} y={FL.parlour} k={SK} e={0} />
+          <A c={ADM} x={1700} y={FL.parlour} k={SK} e={0} />
         </Svg>
       </CamK>
       <NameCardL name="John Adams" sub="" />
@@ -372,10 +373,10 @@ export const SHOTS_P1: Shot[] = [
         <Svg bg={<Plate n="parlour" />}>
           <P c={ADM} p={6} x={1250} y={y} k={SK} />
           <Swap t={di + 4} a={<>
-            <Q pose={pose} x={qx} y={y} h={QH + 30} />
+            <Q pose={pose} x={qx} y={y} h={QH} />
             <Pr n="cal_1826" x={sl.x} y={sl.y - sl.h * 0.15} w={sl.w * 1.08} at={ju} pop />
-          </>} b={<Q pose="pardon_plea" x={qx} y={y} h={QH + 10} />} />
-          <Ramp at={di} frames={10} from={0} to={0.3}><rect width={1920} height={1080} fill="#10131f" /></Ramp>
+          </>} b={<Q pose="pardon_plea" x={qx} y={y} h={QH} />} />
+          <Ramp at={di} frames={10} from={0} to={0.3}><rect {...FULL} fill="#10131f" /></Ramp>
         </Svg>
       </CamK>
     </>);
@@ -389,7 +390,7 @@ export const SHOTS_P1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.08, 1180, 680), K(3, 1.12, 1180, 675, 40, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
           <P c={ADM} p={6} x={1250} y={y} k={SK} />
-          <rect width={1920} height={1080} fill="#10131f" opacity={0.3} />
+          <rect {...FULL} fill="#10131f" opacity={0.3} />
           <Bubble x={1250} y={290} w={900} text="Jefferson still survives." at={je - 2} tail={[1200, 440]} size={54} />
         </Svg>
       </CamK>
@@ -398,11 +399,10 @@ export const SHOTS_P1: Shot[] = [
 
   // 23  Thomas Jefferson.  Jefferson right of centre in the parlour; name card left.
   { a: ln(23), el: (t, dur) => {
-    const jf = fc(JEF, 1300, FL.parlour, SK);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.3, jf[0] - 260, jf[1] + 140), K(3, 1.36, jf[0] - 250, jf[1] + 130, 30, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <A c={JEF} x={1300} y={FL.parlour} k={SK} e={0} />
+          <A c={JEF} x={1700} y={FL.parlour} k={SK} e={0} />
         </Svg>
       </CamK>
       <NameCardL name="Thomas Jefferson" sub="" />
@@ -447,9 +447,9 @@ export const SHOTS_P1: Shot[] = [
         <Svg bg={<Plate n="parlour" grade="dim" />}>
           <Pr n="cal_1826" x={520} y={270} w={260} pop />
           <Pr n="cal_1826" x={1400} y={270} w={260} pop at={3} />
-          <A c={ADM} x={520} y={y} k={0.36} e={[[0, 0], [an, 4]]} />
-          <A c={JEF} x={1400} y={y} k={0.36} flip e={[[0, 0], [an + 3, 4]]} at={3} />
-          <Q pose="nervous_side_glance" x={960} y={y} h={QH - 30} />
+          <A c={ADM} x={520} y={y} k={SK} e={[[0, 0], [an, 4]]} />
+          <A c={JEF} x={1400} y={y} k={SK} flip e={[[0, 0], [an + 3, 4]]} at={3} />
+          <Q pose="nervous_side_glance" x={960} y={y} h={QH} />
         </Svg>
       </CamK>
     );
@@ -477,7 +477,7 @@ export const SHOTS_P1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.1, 820, 620), K(3, 1.18, 820, 640, 30, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <Q pose="deadpan_wings_folded" x={760} y={FL.parlour} h={QH + 20} />
+          <Q pose="deadpan_wings_folded" x={760} y={FL.parlour} h={QH} />
         </Svg>
       </CamK>
       <QMarks x={1300} y={420} at={my} />
@@ -486,11 +486,10 @@ export const SHOTS_P1: Shot[] = [
 
   // 30  Aaron Burr.  Burr right of centre outside the Capitol; name card left.
   { a: ln(30), el: (t, dur) => {
-    const bf = fc(BUR, 1320, FL.capitol, SK);
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.3, bf[0] - 260, bf[1] + 140), K(3, 1.36, bf[0] - 250, bf[1] + 130, 30, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30, "inOut")]}>
         <Svg bg={<Plate n="capitol" />}>
-          <A c={BUR} x={1320} y={FL.capitol} k={SK} e={0} />
+          <A c={BUR} x={1700} y={FL.capitol} k={SK} e={0} />
         </Svg>
       </CamK>
       <NameCardL name="Aaron Burr" sub="" />
@@ -600,7 +599,7 @@ export const SHOTS_P1: Shot[] = [
             <A c={JUM} x={1240} y={y} k={SK} flip e={[[0, 0], [ma + 6, 5]]} />
             <Hearts x={970} y={360} at={ma} />
             <Riches x={1240} y={300} at={ri} />
-            <Q pose="closing_hoo" x={1640} y={y} h={QH - 40} at={ma + 6} />
+            <Q pose="closing_hoo" x={1640} y={y} h={QH} at={ma + 6} />
           </Svg>
         </CamK>],
         [el, <CamK dur={dur} keys={[K(0, 1.75, jf[0] - 300, jf[1] + 70), K(4, 1.8, jf[0] - 290, jf[1] + 60, 30, "inOut")]}>
@@ -638,7 +637,7 @@ export const SHOTS_P1: Shot[] = [
           <P c={JUM} p={5} x={760} y={y} k={SK} />
           <Swap t={la} a={null} b={<Sil id="hjr"><P c={HJR} p={0} x={1420} y={y} k={SK} flip enter={{ from: "right", frames: 10, dist: 600 }} /></Sil>} />
           <QMarks x={1420} y={y - hs(HJR, 0, SK) - 30} at={na} />
-          <Swap t={na + 4} a={<Q pose="speaking_facing_right" x={300} y={y} h={QH - 20} />} b={<Q pose="pardon_plea" x={300} y={y} h={QH - 20} />} />
+          <Swap t={na + 4} a={<Q pose="speaking_facing_right" x={300} y={y} h={QH} />} b={<Q pose="pardon_plea" x={300} y={y} h={QH} />} />
         </Svg>
       </CamK>
     );
@@ -667,7 +666,7 @@ export const SHOTS_P1: Shot[] = [
         <Svg bg={<Plate n="parlour" />}>
           <P c={BUR} p={4} x={560} y={y} k={SK} />
           <P c={HJR} p={6} x={1400} y={y} k={SK} flip />
-          <Q pose="deadpan_wings_folded" x={980} y={y} h={QH - 30} />
+          <Q pose="deadpan_wings_folded" x={980} y={y} h={QH} />
         </Svg>
       </CamK>
     </>);
@@ -695,7 +694,7 @@ export const SHOTS_P1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.05, 960, 560), K(di, 1.12, 900, 600, 20, "inOut")]}>
         <Svg bg={<Plate n="cottage" />}>
           <Ramp at={di} frames={12} from={1} to={0}><P c={BUR} p={4} x={760} y={y} k={SK} /></Ramp>
-          <Ramp at={di} frames={12} from={0} to={0.32}><rect width={1920} height={1080} fill="#0f1220" /></Ramp>
+          <Ramp at={di} frames={12} from={0} to={0.32}><rect {...FULL} fill="#0f1220" /></Ramp>
           <Swap t={di + 4} a={<Q pose="nervous_side_glance" x={1400} y={y} h={QH} />} b={<Q pose="pardon_plea" x={1400} y={y} h={QH} />} />
         </Svg>
       </CamK>
@@ -729,11 +728,11 @@ const JQA = "aj2_jqadams", JAX = "aj2_president";
 /** VP intro: close on the face (right of centre), the name card on the left over empty wall. Name only. */
 const card = (i: number, c: string, name: string, plate: VBgName, floor: number, e: number = 0): Shot => ({
   a: L(i), el: (t, dur) => {
-    const f = fc(c, 1300, floor, SK);
+    // small figure well right of centre (screen x ~1390) so the two-line name never reaches the hair
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.3, f[0] - 260, f[1] + 140), K(3, 1.36, f[0] - 250, f[1] + 130, 30, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30, "inOut")]}>
         <Svg bg={<Plate n={plate} />}>
-          <A c={c} x={1300} y={floor} k={SK} e={e} />
+          <A c={c} x={1700} y={floor} k={SK} e={e} />
         </Svg>
       </CamK>
       <NameCardL name={name} sub="" />
@@ -842,7 +841,7 @@ export const SHOTS_P2: Shot[] = [
         <Svg bg={<Plate n="cottage" />}>
           <P c={CLN} p={6} x={1180} y={y} k={SK} />
           <Pr n="lamp" x={1640} y={y - 260} w={120} sfx={false} />
-          <Ramp at={di} frames={12} from={0} to={0.32}><rect width={1920} height={1080} fill="#0f1220" /></Ramp>
+          <Ramp at={di} frames={12} from={0} to={0.32}><rect {...FULL} fill="#0f1220" /></Ramp>
           <Swap t={di + 4} a={<Q pose="nervous_side_glance" x={480} y={y} h={QH} />} b={<Q pose="pardon_plea" x={480} y={y} h={QH} />} />
         </Svg>
       </CamK>
@@ -905,7 +904,7 @@ export const SHOTS_P2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.05, 1000, 560), K(fi, 1.14, 1200, 600, 8)]}>
         <Svg bg={<Plate n="title" />}>
           <Board x={1340} y={640} w={720} from={0} to={1} at={fi} />
-          <Swap t={fi + 4} a={<Q pose="speaking_facing_right" x={640} y={FL.title} h={460} />} b={<Q pose="nervous_side_glance" x={640} y={FL.title} h={460} />} />
+          <Swap t={fi + 4} a={<Q pose="speaking_facing_right" x={640} y={FL.title} h={QH} />} b={<Q pose="nervous_side_glance" x={640} y={FL.title} h={QH} />} />
         </Svg>
       </CamK>
     );
@@ -921,7 +920,7 @@ export const SHOTS_P2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.1, 1100, 600), K(ag, 1.2, 1000, 620, 10, "inOut")]}>
         <Svg bg={<Plate n="title" />}>
           <Board x={1340} y={640} w={720} from={1} />
-          <Swap t={ag} a={<Q pose="speaking_facing_right" x={700} y={FL.title} h={460} />} b={<Q pose="nervous_side_glance" x={700} y={FL.title} h={460} />} />
+          <Swap t={ag} a={<Q pose="speaking_facing_right" x={700} y={FL.title} h={QH} />} b={<Q pose="nervous_side_glance" x={700} y={FL.title} h={QH} />} />
           <QMarks x={700} y={FL.title - 520} at={ag + 4} />
         </Svg>
       </CamK>
@@ -989,7 +988,7 @@ export const SHOTS_P2: Shot[] = [
         </CamK>],
         [he, <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(4, 1.08, 980, 560, 60, "inOut")]}>
           <Svg bg={<Plate n="road" grade="warm" />}>
-            <P c={GRY} p={6} x={960} y={y} k={SK * 1.05} />
+            <P c={GRY} p={6} x={960} y={y} k={SK} />
           </Svg>
         </CamK>],
       ]} />
@@ -1003,8 +1002,8 @@ export const SHOTS_P2: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.08, 980, 560), K(st, 1.2, 960, 520, 4)]} shake={[[st, 6, 8]]}>
         <Svg bg={<Plate n="road" grade="warm" />}>
-          <P c={GRY} p={6} x={960} y={y} k={SK * 1.05} />
-          <Ramp at={st} frames={14} from={0} to={0.35}><rect width={1920} height={1080} fill="#0f1220" /></Ramp>
+          <P c={GRY} p={6} x={960} y={y} k={SK} />
+          <Ramp at={st} frames={14} from={0} to={0.35}><rect {...FULL} fill="#0f1220" /></Ramp>
         </Svg>
       </CamK>
       <Flash at={st} />
@@ -1015,7 +1014,7 @@ export const SHOTS_P2: Shot[] = [
   { a: L(64), el: (t, dur) => (
     <CamK dur={dur} keys={[K(0, 1.2, 900, 620), K(2, 1.28, 900, 640, 40, "inOut")]}>
       <Svg bg={<Plate n="parlour" grade="dim" />}>
-        <Q pose="pardon_plea" x={900} y={FL.parlour} h={QH + 20} />
+        <Q pose="pardon_plea" x={900} y={FL.parlour} h={QH} />
       </Svg>
     </CamK>
   ), amb: ROOM },
@@ -1058,9 +1057,9 @@ export const SHOTS_P2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(de, 1.08, 1000, 560, 8), K(sh, 1.2, 760, 640, 10, "inOut")]}>
         <Svg bg={<Plate n="title" />}>
           <Board x={1060} y={600} w={600} from={1} to={2} at={de} />
-          <Ghost at={0}><A c={CLN} x={1500} y={y} k={0.45} flip e={4} /></Ghost>
-          <Ghost at={4}><A c={GRY} x={1760} y={y} k={0.45} flip e={4} /></Ghost>
-          <Swap t={sh} a={<Q pose="speaking_facing_right" x={480} y={y} h={440} />} b={<Q pose="deadpan_wings_folded" x={600} y={y} h={440} />} />
+          <Ghost at={0}><A c={CLN} x={1500} y={y} k={SK} flip e={4} /></Ghost>
+          <Ghost at={4}><A c={GRY} x={1760} y={y} k={SK} flip e={4} /></Ghost>
+          <Swap t={sh} a={<Q pose="speaking_facing_right" x={480} y={y} h={QH} />} b={<Q pose="deadpan_wings_folded" x={600} y={y} h={QH} />} />
         </Svg>
       </CamK>
     );
@@ -1081,7 +1080,7 @@ export const SHOTS_P2: Shot[] = [
           <A c={TMP} x={760} y={y} k={SK} e={[[0, 0], [bo, 5], [mi, 0]]} gesture={10} />
           <Pr n="iou" x={1120} y={y - 420} w={260} at={bo} pop rot={-6} />
           <Riches x={1120} y={y - 520} at={hu} until={mi} />
-          <Q pose="speaking_facing_right" x={300} y={y} h={QH - 20} />
+          <Q pose="speaking_facing_right" x={300} y={y} h={QH} />
         </Svg>
       </CamK>
     );
@@ -1127,7 +1126,7 @@ export const SHOTS_P2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(de, 1.1, 900, 600, 20, "inOut")]}>
         <Svg bg={<Plate n="cottage" />}>
           <Ramp at={de} frames={14} from={1} to={0}><P c={TMP} p={4} x={760} y={y} k={SK} /></Ramp>
-          <Ramp at={de} frames={14} from={0} to={0.32}><rect width={1920} height={1080} fill="#0f1220" /></Ramp>
+          <Ramp at={de} frames={14} from={0} to={0.32}><rect {...FULL} fill="#0f1220" /></Ramp>
           <Swap t={de + 4} a={<Q pose="nervous_side_glance" x={1380} y={y} h={QH} />} b={<Q pose="pardon_plea" x={1380} y={y} h={QH} />} />
         </Svg>
       </CamK>
@@ -1192,7 +1191,7 @@ export const SHOTS_P2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.05, 960, 580), K(3, 1.12, 900, 600, 60, "inOut")]}>
         <Svg bg={<Plate n="title" />}>
           <A c={JAX} x={1360} y={y} k={SK} flip e={2} />
-          <Q pose="speaking_facing_right" x={700} y={y} h={460} />
+          <Q pose="speaking_facing_right" x={700} y={y} h={QH} />
         </Svg>
       </CamK>
     );
@@ -1208,7 +1207,7 @@ export const SHOTS_P2: Shot[] = [
         <Svg bg={<Plate n="senate" grade="dim" />}>
           <A c={JAX} x={600} y={y} k={SK} e={2} vein={ha} />
           <A c={CAL} x={1400} y={y} k={SK} flip e={[[0, 0], [ha + 4, 3]]} sweat={ha + 6} />
-          <Swap t={ha + 4} a={<Q pose="speaking_facing_right" x={1000} y={y + 20} h={QH - 60} />} b={<Q pose="nervous_side_glance" x={1000} y={y + 20} h={QH - 60} />} />
+          <Swap t={ha + 4} a={<Q pose="speaking_facing_right" x={1000} y={y + 20} h={QH} />} b={<Q pose="nervous_side_glance" x={1000} y={y + 20} h={QH} />} />
         </Svg>
       </CamK>
     );
@@ -1253,7 +1252,7 @@ export const SHOTS_P2: Shot[] = [
           <V c="wh_sil_period" p={1} x={700} y={y} h={hs(CAL, 0, SK) * 0.98} />
           <Pr n="podium" x={740} y={y - 175} w={300} sfx={false} />
           <P c={CAL} p={4} x={1360} y={y} k={SK} flip />
-          <Q pose="nervous_side_glance" x={1760} y={y} h={QH - 40} flip />
+          <Q pose="nervous_side_glance" x={1760} y={y} h={QH} flip />
         </Svg>
       </CamK>
     );
@@ -1302,7 +1301,7 @@ export const SHOTS_P2: Shot[] = [
         <Svg bg={<Plate n="parlour" />}>
           <Ramp at={ho} frames={16} from={1} to={0}><P c={MVB} p={4} x={1080} y={y} k={SK} /></Ramp>
           <Pr n="lamp" x={1420} y={y - 260} w={120} sfx={false} />
-          <Ramp at={di} frames={16} from={0} to={0.32}><rect width={1920} height={1080} fill="#0f1220" /></Ramp>
+          <Ramp at={di} frames={16} from={0} to={0.32}><rect {...FULL} fill="#0f1220" /></Ramp>
           <Swap t={di + 4} a={<Q pose="nervous_side_glance" x={520} y={y} h={QH} />} b={<Q pose="pardon_plea" x={520} y={y} h={QH} />} />
         </Svg>
       </CamK>
@@ -1321,7 +1320,7 @@ export const SHOTS_P2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(se, 1.1, 1060, 560, 10, "inOut"), K(no, 1.02, 960, 560, 12, "inOut")]}>
         <Svg bg={<Plate n="senate" />}>
           <Swap t={se} a={<A c={RMJ} x={1160} y={y} k={SK} flip e={0} />} b={<P c={RMJ} p={6} x={1160} y={y} k={SK} stress />} />
-          <QMarks x={1560} y={360} at={no} />
+          <QMarks x={1160} y={y - hs(RMJ, 6, SK) - 70} at={no} />
           <Q pose="speaking_facing_right" x={540} y={y} h={QH} />
         </Svg>
       </CamK>
@@ -1403,7 +1402,7 @@ export const SHOTS_P2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(fr, 1.14, 860, 600, 10, "inOut")]}>
         <Svg bg={<Plate n="title" />}>
           <A c={TYL} x={1360} y={y} k={SK} flip e={[[0, 0], [fr, 5]]} />
-          <Q pose="speaking_facing_right" x={700} y={y} h={460} />
+          <Q pose="speaking_facing_right" x={700} y={y} h={QH} />
         </Svg>
       </CamK>
     );
