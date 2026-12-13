@@ -15630,5 +15630,46 @@
 ],
 "ground": 978,
 "hem": 801
+},
+"vp_vd_biden/0": {
+"body": {
+"file": "tg2/rig/vp_vd_biden/0/body.png",
+"x": 9,
+"y": 15,
+"w": 463,
+"h": 780
+},
+"limbs": [
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_biden/0/legL.png",
+"x": 143,
+"y": 795,
+"w": 67,
+"h": 198,
+"pivot": [
+176.7,
+797.5
+],
+"len": 196.0
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_biden/0/legR.png",
+"x": 281,
+"y": 795,
+"w": 86,
+"h": 193,
+"pivot": [
+297.0,
+797.5
+],
+"len": 198.4
+}
+],
+"ground": 992,
+"hem": 790
 }
 }
