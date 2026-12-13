@@ -15313,5 +15313,74 @@
 ],
 "ground": 1008,
 "hem": 877
+},
+"vp_vd_nixon/0": {
+"body": {
+"file": "tg2/rig/vp_vd_nixon/0/body.png",
+"x": 7,
+"y": 8,
+"w": 441,
+"h": 800
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_vd_nixon/0/armL.png",
+"x": 9,
+"y": 539,
+"w": 103,
+"h": 229,
+"pivot": [
+100.5,
+563.2
+],
+"len": 213.1
+},
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_vd_nixon/0/armR.png",
+"x": 374,
+"y": 573,
+"w": 100,
+"h": 197,
+"pivot": [
+383.8,
+596.8
+],
+"len": 182.1
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_nixon/0/legL.png",
+"x": 157,
+"y": 807,
+"w": 68,
+"h": 186,
+"pivot": [
+181.1,
+809.6
+],
+"len": 185.5
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_nixon/0/legR.png",
+"x": 283,
+"y": 808,
+"w": 80,
+"h": 183,
+"pivot": [
+295.4,
+810.5
+],
+"len": 187.9
+}
+],
+"ground": 992,
+"hem": 802
 }
 }

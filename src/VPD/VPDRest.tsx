@@ -327,7 +327,7 @@ export const SHOTS_REST: Shot[] = [
   sh(32, ({ dur, w }) => {
     const li = w("lived");
     return <St dur={dur} n="capitol" k={[K(0, 1.0, 960, 560), K(li, 1.08, 1120, 560, 12, "inOut")]}>
-      <VA c={LIN} x={820} y={y0.capitol} k={SK} e={0} />
+      <VA c={LIN} x={820} y={y0.capitol} k={SK * 1.1} e={0} />
       <VA c={HAM} x={1260} y={y0.capitol} k={SK} flip e={[[0, 0], [li, 5]]} />
       {qp(1560, y0.capitol, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
@@ -418,7 +418,7 @@ export const SHOTS_REST: Shot[] = [
   sh(45, ({ dur, w }) => {
     const cl = w("closes");
     return <St dur={dur} n="senate" g="dim" k={[K(0, 1.06, 1100, 540), K(cl, 1.18, 1160, 520, 10, "inOut")]}>
-      <VA c={LIN} x={1180} y={y0.senate} k={SK} flip e={[[0, 0], [cl, 4]]} />
+      <VA c={LIN} x={1180} y={y0.senate} k={SK * 1.1} flip e={[[0, 0], [cl, 4]]} />
       {qp(560, y0.senate, [[0, "speaking_facing_right"], [cl + 4, "pardon_plea"]])}
     </St>;
   }),
@@ -426,7 +426,7 @@ export const SHOTS_REST: Shot[] = [
   sh(46, ({ dur, w }) => {
     const an = w("andy", 47);
     return <St dur={dur} n="senate" k={[K(0, 1.0, 960, 560), K(an, 1.14, 1120, 520, 8)]}>
-      <VA c={LIN} x={1180} y={y0.senate} k={SK} flip e={[[0, 0], [an, 5]]} talk={[an, dur]} gesture={10} />
+      <VA c={LIN} x={1180} y={y0.senate} k={SK * 1.1} flip e={[[0, 0], [an, 5]]} talk={[an, dur]} gesture={10} />
       <Swap t={an} a={<Q pose="speaking_facing_right" x={560} y={y0.senate} h={QH} />} b={<Q pose="nervous_side_glance" x={560} y={y0.senate} h={QH} talk={false} />} />
     </St>;
   }),
