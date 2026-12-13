@@ -5898,5 +5898,155 @@
 "sprite__blink": "tg2/vp/vd_coolidge/0_h10__blink.png",
 "rig__blink": "tg2/rig/vp_vd_coolidge/0/body_h10__blink.png"
 }
+},
+"vd_coolidge_sr": {
+"_rect": [
+4,
+3,
+422,
+511
+],
+"_fit": 0.221,
+"_mode": "head",
+"_rbox": [
+-6,
+-1,
+439,
+760
+],
+"8": {
+"sprite": "tg2/vp/vd_coolidge_sr/0_h8.png",
+"rig": "tg2/rig/vp_vd_coolidge_sr/0/body_h8.png",
+"sprite__blink": "tg2/vp/vd_coolidge_sr/0_h8__blink.png",
+"rig__blink": "tg2/rig/vp_vd_coolidge_sr/0/body_h8__blink.png"
+},
+"9": {
+"sprite": "tg2/vp/vd_coolidge_sr/0_h9.png",
+"rig": "tg2/rig/vp_vd_coolidge_sr/0/body_h9.png"
+},
+"11": {
+"sprite": "tg2/vp/vd_coolidge_sr/0_h11.png",
+"rig": "tg2/rig/vp_vd_coolidge_sr/0/body_h11.png",
+"sprite__blink": "tg2/vp/vd_coolidge_sr/0_h11__blink.png",
+"rig__blink": "tg2/rig/vp_vd_coolidge_sr/0/body_h11__blink.png"
+},
+"12": {
+"sprite": "tg2/vp/vd_coolidge_sr/0_h12.png",
+"rig": "tg2/rig/vp_vd_coolidge_sr/0/body_h12.png",
+"sprite__blink": "tg2/vp/vd_coolidge_sr/0_h12__blink.png",
+"rig__blink": "tg2/rig/vp_vd_coolidge_sr/0/body_h12__blink.png"
+},
+"13": {
+"sprite": "tg2/vp/vd_coolidge_sr/0_h13.png",
+"rig": "tg2/rig/vp_vd_coolidge_sr/0/body_h13.png",
+"sprite__blink": "tg2/vp/vd_coolidge_sr/0_h13__blink.png",
+"rig__blink": "tg2/rig/vp_vd_coolidge_sr/0/body_h13__blink.png"
+},
+"10": {
+"sprite": "tg2/vp/vd_coolidge_sr/0_h10.png",
+"rig": "tg2/rig/vp_vd_coolidge_sr/0/body_h10.png",
+"sprite__blink": "tg2/vp/vd_coolidge_sr/0_h10__blink.png",
+"rig__blink": "tg2/rig/vp_vd_coolidge_sr/0/body_h10__blink.png"
+}
+},
+"vd_truman": {
+"_rect": [
+10,
+5,
+439,
+511
+],
+"_fit": 0.25,
+"_mode": "head",
+"_rbox": [
+3,
+1,
+456,
+770
+],
+"8": {
+"sprite": "tg2/vp/vd_truman/0_h8.png",
+"rig": "tg2/rig/vp_vd_truman/0/body_h8.png",
+"sprite__blink": "tg2/vp/vd_truman/0_h8__blink.png",
+"rig__blink": "tg2/rig/vp_vd_truman/0/body_h8__blink.png"
+},
+"9": {
+"sprite": "tg2/vp/vd_truman/0_h9.png",
+"rig": "tg2/rig/vp_vd_truman/0/body_h9.png"
+},
+"11": {
+"sprite": "tg2/vp/vd_truman/0_h11.png",
+"rig": "tg2/rig/vp_vd_truman/0/body_h11.png",
+"sprite__blink": "tg2/vp/vd_truman/0_h11__blink.png",
+"rig__blink": "tg2/rig/vp_vd_truman/0/body_h11__blink.png"
+},
+"12": {
+"sprite": "tg2/vp/vd_truman/0_h12.png",
+"rig": "tg2/rig/vp_vd_truman/0/body_h12.png",
+"sprite__blink": "tg2/vp/vd_truman/0_h12__blink.png",
+"rig__blink": "tg2/rig/vp_vd_truman/0/body_h12__blink.png"
+},
+"13": {
+"sprite": "tg2/vp/vd_truman/0_h13.png",
+"rig": "tg2/rig/vp_vd_truman/0/body_h13.png",
+"sprite__blink": "tg2/vp/vd_truman/0_h13__blink.png",
+"rig__blink": "tg2/rig/vp_vd_truman/0/body_h13__blink.png"
+},
+"10": {
+"sprite": "tg2/vp/vd_truman/0_h10.png",
+"rig": "tg2/rig/vp_vd_truman/0/body_h10.png",
+"sprite__blink": "tg2/vp/vd_truman/0_h10__blink.png",
+"rig__blink": "tg2/rig/vp_vd_truman/0/body_h10__blink.png"
+}
+},
+"vd_eleanor": {
+"_rect": [
+1,
+8,
+489,
+613
+],
+"_fit": 0.461,
+"_mode": "head",
+"_rbox": [
+-10,
+4,
+505,
+880
+],
+"8": {
+"sprite": "tg2/vp/vd_eleanor/0_h8.png",
+"rig": "tg2/rig/vp_vd_eleanor/0/body_h8.png",
+"sprite__blink": "tg2/vp/vd_eleanor/0_h8__blink.png",
+"rig__blink": "tg2/rig/vp_vd_eleanor/0/body_h8__blink.png"
+},
+"9": {
+"sprite": "tg2/vp/vd_eleanor/0_h9.png",
+"rig": "tg2/rig/vp_vd_eleanor/0/body_h9.png"
+},
+"11": {
+"sprite": "tg2/vp/vd_eleanor/0_h11.png",
+"rig": "tg2/rig/vp_vd_eleanor/0/body_h11.png",
+"sprite__blink": "tg2/vp/vd_eleanor/0_h11__blink.png",
+"rig__blink": "tg2/rig/vp_vd_eleanor/0/body_h11__blink.png"
+},
+"12": {
+"sprite": "tg2/vp/vd_eleanor/0_h12.png",
+"rig": "tg2/rig/vp_vd_eleanor/0/body_h12.png",
+"sprite__blink": "tg2/vp/vd_eleanor/0_h12__blink.png",
+"rig__blink": "tg2/rig/vp_vd_eleanor/0/body_h12__blink.png"
+},
+"13": {
+"sprite": "tg2/vp/vd_eleanor/0_h13.png",
+"rig": "tg2/rig/vp_vd_eleanor/0/body_h13.png",
+"sprite__blink": "tg2/vp/vd_eleanor/0_h13__blink.png",
+"rig__blink": "tg2/rig/vp_vd_eleanor/0/body_h13__blink.png"
+},
+"10": {
+"sprite": "tg2/vp/vd_eleanor/0_h10.png",
+"rig": "tg2/rig/vp_vd_eleanor/0/body_h10.png",
+"sprite__blink": "tg2/vp/vd_eleanor/0_h10__blink.png",
+"rig__blink": "tg2/rig/vp_vd_eleanor/0/body_h10__blink.png"
+}
 }
 }

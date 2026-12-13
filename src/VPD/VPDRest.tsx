@@ -1795,7 +1795,7 @@ export const SHOTS_REST: Shot[] = [
     const row = [QUA, GOR, BID, PEN, HRS];
     return <St dur={dur} n="capitol" g="dim" k={[K(0, 1.06, 700, 600), K(ev, 1.0, 960, 560, 14, "inOut"), K(ro, 0.94, 960, 540, 12, "inOut")]}>
       <Pr n="flag_casket" x={300} y={880} w={460} sfx={false} />
-      {row.map((c, j) => <VA key={c} c={c} x={680 + j * 290} y={y0.capitol} k={SK} flip e={c === BID ? 4 : 0} at={ev + j * 3} />)}
+      {row.map((c, j) => <VA key={c} c={c} x={620 + j * 225} y={y0.capitol} k={SK} flip e={c === BID ? 4 : 0} at={ev + j * 3} />)}
     </St>;
   }, BIRDS),
 
