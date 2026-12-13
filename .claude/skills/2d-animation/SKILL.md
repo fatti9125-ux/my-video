@@ -647,3 +647,27 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - **Audit the framing of the WHOLE film after any framing change:** one 0.25-scale still every 3 s, labelled contact
       sheets, and fix every shot where a face or body is cut at the frame edge by a push-in (figures authored at
       x >= 1650 or <= 250 are the usual cases). Send 4K samples with 100 % crops and get approval before the full render.
+
+59. **Round-4 feedback on VP Deaths (user: "you missed eye blinks, use full face movements ... for next we will divide
+    in parts and work in good quality ... quality same as Agent Flappy ... all characters must be in high quality").**
+    - **Future films are made IN PARTS** (a few minutes each), each finished at full quality and approved before the next.
+      In every part: blinks on every visible character all the way through (not only early scenes), talking mouths on
+      the character's own lines, an expression change on each story beat, gestures. Never let the last third of a
+      film drift into static stand-and-hold shots. The bar is the user's "Agent Flappy" reference.
+    - **Paper-white gaps in action poses.** Sheet action poses (Dawes at the piano, pose 6) keep the paper colour in
+      closed gaps between arms, body, legs and props. Find enclosed near-white components that are not shirt/keys/sheet
+      music, make them transparent, then fade the 3 px ring around them (alpha by darkness). Check on a dark background.
+    - **Three-quarter jaw leftovers beside the neck.** When a front head replaces a three-quarter one, the old jaw curl
+      can survive beside the collar and the chin can float above the collar with background showing (Woodrow Wilson).
+      Erase the curl and build a NECK: skin only in the columns under the chin, a short ink line on the open side, the
+      rest left transparent. Never fill past the chin (that made a skin wedge) and never fill the gap with coat black.
+    - **Props are never behind or touching a head.** A `Pr` book or lamp placed near a character ended up behind his
+      head (Coolidge Sr.). Use the sheet's own action pose that holds the prop (Coolidge Sr. 6 = NOTARY BOOK,
+      5 = paper + kerosene lamp on a table; Calvin 7 = raised hand for the oath), and check background details
+      (andiron knobs, lamp tops) don't poke out beside a face.
+    - **Blinks keep glasses.** A sheet Blink head drawn without glasses makes the glasses vanish on every blink. Rebuild
+      the blink from the open frame: `scripts/glasses_blink.py <open.png> <blink.png> ...` (lens interiors refilled
+      with skin + a drawn closed-lid arc). Check every glasses wearer's blink at 2x.
+    - **Title text only when asked.** The user asked for the title on the yellow opening sunburst: `TitleText` in
+      VPD5.tsx (Montserrat 800, white, thick black stroke, the word DEATH in red, each line pops on its spoken word),
+      in the top band above Quill, outside the camera so the push-in never crops it.

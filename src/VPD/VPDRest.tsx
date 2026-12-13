@@ -1102,19 +1102,17 @@ export const SHOTS_REST: Shot[] = [
   sh(144, ({ dur, w }) => {
     const no = w("notary"), sw = w("swore");
     return <St dur={dur} n="parlour" g="night" k={[K(0, 1.0, 960, 560), K(sw, 1.08, 1000, 560, 10, "inOut")]}>
-      <Pr n="notary_book" x={760} y={600} w={200} at={no} pop />
-      <VA c={CJC} x={700} y={y0.parlour} k={SK} e={0} />
-      <VA c={COO} x={1180} y={y0.parlour} k={SK} flip e={[[0, 0], [sw, 5]]} gesture={14} />
-      {qp(1560, y0.parlour, [[0, "speaking_facing_right"]], { flip: true })}
+      <Swap t={no} a={<VA c={CJC} x={600} y={y0.parlour} k={SK} e={[[0, 0], [Math.max(0, no - 14), 5]]} />} b={<VP c={CJC} p={6} x={600} y={y0.parlour} k={SK} stress />} />
+      <Swap t={sw + 4} a={<VA c={COO} x={1180} y={y0.parlour} k={SK} flip e={[[0, 0], [no + 4, 5]]} />} b={<VP c={COO} p={7} x={1180} y={y0.parlour} k={SK} flip stress />} />
+      {qp(1610, y0.parlour, [[0, "speaking_facing_right"]], { flip: true })}
     </St>;
   }, NIGHT),
   // 145  The only light was a kerosene lamp.  Dark room, the lamp glowing; push in.
   sh(145, ({ dur, w }) => {
     const la = w("lamp");
     return <St dur={dur} n="parlour" g="night" k={[K(0, 1.0, 960, 560), K(la, 1.24, 960, 600, 14, "inOut")]}>
-      <Pr n="lamp" x={960} y={640} w={200} at={0} pop />
+      <VP c={CJC} p={5} x={640} y={y0.parlour} k={SK} />
       <VA c={COO} x={1340} y={y0.parlour} k={SK} flip e={0} />
-      <VA c={CJC} x={580} y={y0.parlour} k={SK} e={0} />
     </St>;
   }, NIGHT),
   // 146  The whole town had about twenty-nine people.  A tiny crowd; Quill deadpan.

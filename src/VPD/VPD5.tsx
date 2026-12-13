@@ -159,6 +159,26 @@ export const Arrow: React.FC<{ x: number; y: number; at: number }> = ({ x, y, at
 /* Set floors (feet y) per plate. */
 export const FL = { cuba: 1010, vproom: 1015, cottage: 1020, capitol: 1030, title: 985, parlour: 1015, senate: 1010, road: 1035 };
 
+/** Opening title (user round 4): white Montserrat ExtraBold, thick black outline + drop shadow, each line pops
+ * 0.6 -> 1.08 -> 1 in 6 f on its word. Sits in the top band, above Quill's head. */
+const TitleLine: React.FC<{ at: number; y: number; size: number; children: React.ReactNode }> = ({ at, y, size, children }) => {
+  const f = useCurrentFrame() - at;
+  if (f < 0) return null;
+  const s = interpolate(f, [0, 3, 6], [0.6, 1.08, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) });
+  return (
+    <div style={{ position: "absolute", left: 0, width: 1920, top: y, textAlign: "center", fontFamily: "Montserrat",
+      fontWeight: 800, fontSize: size, lineHeight: 1, color: "#fff", letterSpacing: 1, transform: `scale(${s})`,
+      transformOrigin: "960px 50%", WebkitTextStroke: `${Math.round(size * 0.13)}px #111`, paintOrder: "stroke fill",
+      textShadow: "0 8px 0 rgba(0,0,0,0.35)" }}>{children}</div>
+  );
+};
+const TitleText: React.FC<{ at1: number; at2: number }> = ({ at1, at2 }) => (
+  <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+    <TitleLine at={at1} y={58} size={84}>EVERY US VICE PRESIDENT&apos;S</TitleLine>
+    <TitleLine at={at2} y={158} size={128}><span style={{ color: "#ff3b2f" }}>DEATH</span>, EXPLAINED</TitleLine>
+  </div>
+);
+
 export const SHOTS_P1: Shot[] = [
   // 0-1  One VP took his oath of office in Cuba... and never made it to Washington.  King raises his hand (oath) on the
   // Matanzas porch; the ship waits at sea; on "never" he coughs into his handkerchief, Quill (presenting) turns sad.
@@ -235,15 +255,17 @@ export const SHOTS_P1: Shot[] = [
 
   // 6  This is every US vice president's death, explained.  (Spoken once now: the VO's second reading was cut.) No
   // title text (user: no headings): Quill presents on the orange sunburst, talking, then smiles on the last word.
+  // User round 4: the title IS shown here, above Quill, on the yellow sunburst (line 1 on "every", line 2 on "death").
   { a: ln(6), el: (t, dur) => {
-    const ex = t(wd(6, "explained"));
-    return (
+    const ex = t(wd(6, "explained")), ev = t(wd(6, "every")), de = t(wd(6, "death"));
+    return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.12, 960, 600, 60, "inOut")]}>
         <Svg bg={<Plate n="title" />}>
           <Swap t={ex + 10} a={<Q pose="speaking_facing_right" x={900} y={FL.title} h={QH} />} b={<Q pose="closing_hoo" x={960} y={FL.title} h={QH} />} />
         </Svg>
       </CamK>
-    );
+      <TitleText at1={ev} at2={de} />
+    </>);
   }, amb: ROOM, sfx: [[0, "whoosh", 0.12]] },
 
   // 8  Fifty of them.  Fifty period silhouettes (three rows) beside Quill, talking.
