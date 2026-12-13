@@ -27,20 +27,35 @@ const wd = (i: number, w: string) => AL.wd(O(i), w);
 const L = AL.ln, Wd = AL.wd;
 /** Camera key. User rule: every character keeps ONE small size through the whole film, so camera zooms are flattened
  * to 15 % of what a shot asks for (a 1.36 push-in becomes a 1.05 drift; pull-outs below 1 clamp to 1 in CamK). */
-export const K = (at: number, z: number, x = 960, y = 540, f = 8, ease?: "out" | "inOut"): CK => ({ at, z: 1 + (z - 1) * 0.15, x, y, f, ease });
+export const K = (at: number, z: number, x = 960, y = 540, f = 8, ease?: "out" | "inOut"): CK =>
+  ({ at, z: 1 + (z - 1) * ZA, x: 960 + (x - 960) * SS, y: SHY + (y - SHY) * SS, f, ease });
 /** Scene shrink: everything placed in a scene (characters, Quill, props, effects) is drawn at SHRINK about the floor
  * line (960, SHY), so a person is ~1/3 of the frame height like the reference clips and the sheets' small figures,
  * while each shot keeps its own layout. */
 export const SHRINK = 0.58, SHY = 1015;
-/** a rect covering the whole frame from INSIDE the shrunk Svg (dim/flash overlays). */
-export const FULL = { x: 960 - 960 / SHRINK, y: SHY - SHY / SHRINK, width: 1920 / SHRINK, height: 1080 / SHRINK };
-export const Svg: React.FC<React.ComponentProps<typeof SvgBase>> = ({ children, ...p }) => (
-  <SvgBase {...p}><g transform={`translate(960 ${SHY}) scale(${SHRINK}) translate(${-960} ${-SHY})`}>{children}</g></SvgBase>
+/** BASE FRAMING (user round 3, after the 5 reference clips: "too much vacant space on top, zoom in, characters in
+ * focus"). Every scene is framed ZB x closer about the floor point (960, SHY): the plate's empty top third (ceiling,
+ * sky) is cropped away, the floor stays near the frame bottom (feet always visible), and characters fill ~55-60 % of
+ * the frame height like the references' medium shots. Characters and set keep the SAME ratio as before (one size
+ * for the whole film); camera keys keep ZA of their push-in (close-ups on expressions, like the references). */
+export const ZB = 1.8, ZA = 0.5;
+/** total scale of scene content (authored coordinates -> screen, before the camera) */
+export const SS = SHRINK * ZB;
+/** a rect covering the whole frame from INSIDE the scaled Svg (dim/flash overlays). */
+export const FULL = { x: 960 - 960 / SS, y: SHY - SHY / SS, width: 1920 / SS, height: 1080 / SS };
+export const Svg: React.FC<React.ComponentProps<typeof SvgBase>> = ({ children, bg, ...p }) => (
+  <SvgBase {...p} bg={<g transform={`translate(960 ${SHY}) scale(${ZB}) translate(${-960} ${-SHY})`}>{bg}</g>}>
+    <g transform={`translate(960 ${SHY}) scale(${SS}) translate(${-960} ${-SHY})`}>{children}</g>
+  </SvgBase>
 );
 /** Crowds keep their on-screen span (x0..x1 pre-widened against the shrink) and head count, so the smaller figures stand apart (n/SHRINK packed them into one dark smudge). */
-export const Crowd: React.FC<React.ComponentProps<typeof CrowdBase>> = (p) => (
-  <CrowdBase {...p} x0={960 + (p.x0 - 960) / SHRINK} x1={960 + (p.x1 - 960) / SHRINK} />
-);
+/* With the closer base framing (ZB) the figures are ~1.8x bigger on screen than when these crowds were laid out, so
+ * the span is kept inside the visible frame (x 220-1700) and the head count is thinned to ~60 % (16 figures had
+ * merged into one dark band). */
+export const Crowd: React.FC<React.ComponentProps<typeof CrowdBase>> = (p) => {
+  const a = Math.max(220, Math.min(1700, p.x0)), b = Math.max(220, Math.min(1700, p.x1));
+  return <CrowdBase {...p} n={Math.max(1, Math.round(p.n * 0.6))} x0={960 + (a - 960) / SS} x1={960 + (b - 960) / SS} />;
+};
 const sx = (i: number, w: string, d = 0, base = i) => Math.round((wd(i, w) - ln(base)) * 30) + d;
 const sx2 = (i: number, w: string, d = 0, base = i) => Math.round((Wd(i, w) - L(base)) * 30) + d;
 /** Quill as the narrator: beak on the VO by default (talk={false} while a character speaks). */
@@ -308,7 +323,7 @@ export const SHOTS_P1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <A c={ADM} x={1700} y={FL.parlour} k={SK} e={0} />
+          <A c={ADM} x={1400} y={FL.parlour} k={SK} e={0} />
         </Svg>
       </CamK>
       <NameCardL name="John Adams" sub="" />
@@ -402,7 +417,7 @@ export const SHOTS_P1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30, "inOut")]}>
         <Svg bg={<Plate n="parlour" />}>
-          <A c={JEF} x={1700} y={FL.parlour} k={SK} e={0} />
+          <A c={JEF} x={1400} y={FL.parlour} k={SK} e={0} />
         </Svg>
       </CamK>
       <NameCardL name="Thomas Jefferson" sub="" />
@@ -489,7 +504,7 @@ export const SHOTS_P1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30, "inOut")]}>
         <Svg bg={<Plate n="capitol" />}>
-          <A c={BUR} x={1700} y={FL.capitol} k={SK} e={0} />
+          <A c={BUR} x={1400} y={FL.capitol} k={SK} e={0} />
         </Svg>
       </CamK>
       <NameCardL name="Aaron Burr" sub="" />
@@ -728,11 +743,11 @@ const JQA = "aj2_jqadams", JAX = "aj2_president";
 /** VP intro: close on the face (right of centre), the name card on the left over empty wall. Name only. */
 const card = (i: number, c: string, name: string, plate: VBgName, floor: number, e: number = 0): Shot => ({
   a: L(i), el: (t, dur) => {
-    // small figure well right of centre (screen x ~1390) so the two-line name never reaches the hair
+    // figure right of centre (screen x ~1420 after the base framing) so the two-line name never reaches the hair
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30, "inOut")]}>
         <Svg bg={<Plate n={plate} />}>
-          <A c={c} x={1700} y={floor} k={SK} e={e} />
+          <A c={c} x={1400} y={floor} k={SK} e={e} />
         </Svg>
       </CamK>
       <NameCardL name={name} sub="" />
@@ -1054,12 +1069,12 @@ export const SHOTS_P2: Shot[] = [
     const de = t(Wd(68, "deaths")), sh = t(L(69));
     const y = FL.title;
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(de, 1.08, 1000, 560, 8), K(sh, 1.2, 760, 640, 10, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(de, 1.08, 1000, 560, 8), K(sh, 1.2, 640, 640, 10, "inOut")]}>
         <Svg bg={<Plate n="title" />}>
-          <Board x={1060} y={600} w={600} from={1} to={2} at={de} />
-          <Ghost at={0}><A c={CLN} x={1500} y={y} k={SK} flip e={4} /></Ghost>
-          <Ghost at={4}><A c={GRY} x={1760} y={y} k={SK} flip e={4} /></Ghost>
-          <Swap t={sh} a={<Q pose="speaking_facing_right" x={480} y={y} h={QH} />} b={<Q pose="deadpan_wings_folded" x={600} y={y} h={QH} />} />
+          <Board x={900} y={600} w={560} from={1} to={2} at={de} />
+          <Ghost at={0}><A c={CLN} x={1340} y={y} k={SK} flip e={4} /></Ghost>
+          <Ghost at={4}><A c={GRY} x={1550} y={y} k={SK} flip e={4} /></Ghost>
+          <Swap t={sh} a={<Q pose="speaking_facing_right" x={330} y={y} h={QH} />} b={<Q pose="deadpan_wings_folded" x={420} y={y} h={QH} />} />
         </Svg>
       </CamK>
     );

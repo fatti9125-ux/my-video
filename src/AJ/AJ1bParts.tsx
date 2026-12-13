@@ -45,13 +45,17 @@ export const ActF: React.FC<Omit<RigProps, "c" | "pose" | "overlay" | "bodyFile"
     const open = talking && mouthAt(f, env ?? [], offset).open;
     const face = FC[c][String(HEAD[c][open ? 1 : talking && ex === 1 ? 0 : ex])];
     const blink = !open && !!face.rig__blink && (f + seed * 3) % (96 + (seed % 41)) < 3;
-    const file = (blink ? face.rig__blink : face.rig).replace(/\.png$/, "__fill.png");
+    // padded expression bodies (aj2_heads.py writes "_rbox") are clean and complete: use them as they are. The older
+    // `__fill` copies are stale for re-cut characters (wrong size: a gap between the coat and the legs).
+    const box = (FC[c] as unknown as { _rbox?: number[] })._rbox;
+    const raw = blink ? face.rig__blink : face.rig;
+    const file = box ? raw : raw.replace(/\.png$/, "__fill.png");
     const r = HRECT[`vp/${c}/0|${HEAD[c][0]}`];
     const fx = (<>
       {vein !== undefined && <Vein x={r[0] + r[2] * 0.86} y={r[1] + r[3] * 0.2} at={vein} s={r[3] / 300} />}
       {sweat !== undefined && <Sweat x={r[0] + r[2] * 0.95} y={r[1] + r[3] * 0.3} at={sweat} s={r[3] / 380} />}
     </>);
-    return <Rig c={`vp_${c}`} pose="0" {...rp} bodyFile={file} overlay={fx} />;
+    return <Rig c={`vp_${c}`} pose="0" {...rp} bodyFile={file} bodyBox={box} overlay={fx} />;
   };
 
 /** A whole sheet drawing from an explicit file (e.g. a `__fill` expression sprite) with the house idle (breathing about

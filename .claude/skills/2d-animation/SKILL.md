@@ -617,3 +617,33 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **No pale rim.** The sheets anti-alias the ink into white paper, leaving a 2-4 px opaque light edge around every character (white outline on dark/red scenes, white notches in arm gaps). `scripts/defringe.py` (RIM=10, now called by `sheet_clean_cut.py`) turns every light pixel reachable from outside without crossing ink back into ink coverage and drops ink-less paper specks. Check on a dark red background at 3x zoom.
    - **Expression heads are aligned by silhouette, not by grid offset.** Cell offsets differ between cells (Humphrey's heads came out 50-160 px off, leaving a sliver of the old outline beside the face). `aj2_heads.py` now starts each head from its own box (same size as the neutral head) and refines by silhouette IoU (prints `LOW` below 0.85: look at that character's contact sheet).
    - **No old-outline arc beside a swapped head.** When the sheet head sits 30+ px off the body's own head (Dawes, Quayle), a 5-6 px arc of the old hair outline survived beside the face. `aj2_heads.py` `strip()` now (a) removes ink thinner than 17 px (soft edge included) within 0.30 x head height of the erase and above the chin, and (b) drops any detached piece lying wholly above the chin that is under 8 % of the body. Check every character on dark red (`qchead.py`) after any head rebuild.
+
+58. **ALWAYS use the user's Google Drive for characters, and frame like the references (VP Deaths round 3; user: "use my
+    drive for characters, always remember"; "half cut legs, blur characters, too much vacant space on top, zoom in").**
+    - **Drive first.** Before calling any character "missing", search the user's Drive (Google Drive connector
+      `search_files`, e.g. `'<project folder id>' in ancestors`) and read the pack README/Asset_Index. The VP pack
+      (`VP_Deaths_Flappy_Style_Production_Assets`, zips `VP_Deaths_Characters_Part_01..07`) holds ALL 50 VPs plus Lincoln,
+      Cleveland, McKinley, Wilson, Eleanor Roosevelt, Butler, John Coolidge Sr, Mason, H. R. Tyler and White Plume; only
+      Part 01 had been downloaded, so 18 characters were wrongly shown as silhouettes. Download a Drive file with
+      `curl -sSL -o f.zip "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`.
+      The packs' "8K" PNGs are enlargements of 1536x1024 originals (README says so): cut from the 8K sheet, never
+      super-resolve or redraw the user's art (anime SR thickens lines and drops texture: rejected for plates too).
+    - **Base framing = medium shot.** `VPD5.Svg` zooms every scene ZB = 1.8 about the floor point (960, SHY): the plate's
+      empty top third is cropped, feet stay near the frame bottom, people fill ~55-62 % of the frame height (references:
+      60-85 %). Characters and set keep one ratio (one size for the whole film); camera keys keep ZA = 0.5 of their
+      push-in, with targets mapped through the scene scale (`K`). Name-card figures stand at x ~1400 (screen ~1420).
+      Crowds are thinned to 60 % and kept inside x 220-1700 (`Crowd` wrapper) or they merge into a dark band.
+      At this size the cut sprites (~1000 px) are shown at ~1.1-1.3x on 4K: check a 100 % crop of a face; it must be crisp.
+    - **Leg gap = stale `__fill` bodies.** `ActF` drew `body_h*__fill.png` (an old, differently sized cut) for re-cut
+      characters: the coat floated above the legs. Expression bodies with `_rbox` in faces.json are used as they are.
+    - **Clipped heads.** `aj2_heads.py` now PADS the sprite and rig canvases to hold every expression head (91 heads had been
+      cut flat at the canvas edge): sprite meta = original drawing box inside the padded image, rig body box =
+      faces.json `_rbox` (Rig `bodyBox`). `REUSE=1` reuses the earlier neutral placement (2 min instead of 7).
+    - **JSON safety.** Scripts that rewrite the shared json (faces / vp_sprites / vp_heads / vprig) write a temp file and
+      rename it, and re-read right before writing: a crash inside `json.dump` (numpy int64) truncated faces.json and
+      broke every later character. Cast numpy numbers to int/float before dumping; `set -o pipefail` in batch scripts
+      (a `| tail` hid the failure and marked characters DONE). A character counts as present (`has()`) only when its
+      faces.json entry exists: a render started mid-cut crashed on a half-cut character.
+    - **Audit the framing of the WHOLE film after any framing change:** one 0.25-scale still every 3 s, labelled contact
+      sheets, and fix every shot where a face or body is cut at the frame edge by a push-in (figures authored at
+      x >= 1650 or <= 250 are the usual cases). Send 4K samples with 100 % crops and get approval before the full render.

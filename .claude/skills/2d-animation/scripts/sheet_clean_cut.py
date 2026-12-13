@@ -102,5 +102,8 @@ for cell in range(16):
     offs[k] = [round((X0 + 8) * scale, 2), round(Y0 * scale, 2)]
     meta[f"vp/{key}/{k}"] = [0, 0, img.width, img.height, img.width, img.height]
     print(f"{key}/{k}: {img.width}x{img.height} enclosed={ne}")
+_new = {k: v for k, v in meta.items() if k.startswith(f"vp/{key}/")} if "key" in dir() else None
+if _new is not None:  # re-read before writing: other batches may have updated other characters' entries meanwhile
+    meta = json.load(open(META)) if os.path.exists(META) else {}; meta.update(_new)
 json.dump(meta, open(META, "w"), separators=(",", ":"))
 json.dump(offs, open(f"{out_dir}/_offsets.json", "w"))

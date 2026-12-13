@@ -114,6 +114,25 @@ export const HEAD: Record<string, (number | string)[]> = {
   aj2_crockett: [8, 9, 11, 12, 13, 10],
   // VP Deaths pack (vd_, same grid layout as the Jackson pack)
   vd_adams: [8, 9, 11, 12, 13, 10],
+  // round 3: sheets from the user's Drive pack (VP_Deaths_Characters_Part_02..06)
+  vd_ajohnson: [8, 9, 11, 12, 13, 10],
+  vd_lincoln: [8, 9, 11, 12, 13, 10],
+  vd_arthur: [8, 9, 11, 12, 13, 10],
+  vd_cleveland: [8, 9, 11, 12, 13, 10],
+  vd_mckinley: [8, 9, 11, 12, 13, 10],
+  vd_troosevelt: [8, 9, 11, 12, 13, 10],
+  vd_butler: [8, 9, 11, 12, 13, 10],
+  vd_wwilson: [8, 9, 11, 12, 13, 10],
+  vd_coolidge: [8, 9, 11, 12, 13, 10],
+  vd_coolidge_sr: [8, 9, 11, 12, 13, 10],
+  vd_truman: [8, 9, 11, 12, 13, 10],
+  vd_eleanor: [8, 9, 11, 12, 13, 10],
+  vd_nixon: [8, 9, 11, 12, 13, 10],
+  vd_lbj: [8, 9, 11, 12, 13, 10],
+  vd_agnew: [8, 9, 11, 12, 13, 10],
+  vd_ford: [8, 9, 11, 12, 13, 10],
+  vd_hwbush: [8, 9, 11, 12, 13, 10],
+  vd_biden: [8, 9, 11, 12, 13, 10],
   vd_jefferson: [8, 9, 11, 12, 13, 10],
   vd_burr: [8, 9, 11, 12, 13, 10],
   vd_hamjr: [8, 9, 11, 12, 13, 10],
@@ -211,7 +230,7 @@ export const Act: React.FC<Omit<RigProps, "c" | "pose" | "overlay" | "bodyFile">
     </g>
   );
   const rig = RIGS[`vp_${c}/0`];
-  if (rig && face.rig) return <Rig c={`vp_${c}`} pose="0" {...rp} bodyFile={blink ? face["rig__blink"] : face.rig} overlay={fx} />;
+  if (rig && face.rig) return <Rig c={`vp_${c}`} pose="0" {...rp} bodyFile={blink ? face["rig__blink"] : face.rig} bodyBox={(FACES as unknown as Record<string, { _rbox?: number[] }>)[c]._rbox} overlay={fx} />;
   const sk = (blink ? face["sprite__blink"] : face.sprite).slice(4, -4);
   return <Spr s={sk} x={rp.x} y={rp.y} h={rp.h} flip={rp.flip} at={rp.at} until={rp.until} enter={rp.enter} stress={rp.stress}>{fx}</Spr>;
 };

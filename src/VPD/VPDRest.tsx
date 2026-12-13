@@ -9,6 +9,7 @@ import { ClockBack, Flash, Ghost, Hearts, Plate, Pr, Riches, type VBgName } from
 import { BIRDS, Board, Crowd, FL, K, NIGHT, Q, QH, Ramp, ROOM, Roll, Sil, SK, Svg, Tick } from "./VPD5";
 import DATA from "./ep/vpd_rest.json";
 import HEADS from "../Thanksgiving3/vp_heads.json";
+import FACES from "../VP/faces.json";
 
 /**
  * "Every US Vice President's Death, Explained", the rest of the film after the first five minutes: George M. Dallas
@@ -50,7 +51,8 @@ const qp = (x: number, y: number, seq: [number, string][], o: { h?: number; flip
 /* ---- characters (keys = vp/<key> sprites; missing sheets fall back to a silhouette stand-in) ---- */
 const MT = META as unknown as Record<string, number[]>;
 const HD = HEADS as unknown as Record<string, unknown>;
-const has = (c: string) => !!MT[`vp/${c}/0`] && !!HD[`vp/${c}/0|8`];
+/** a character is usable only when its cut is complete: pose sprite, neutral head fit AND the expression bodies */
+const has = (c: string) => !!MT[`vp/${c}/0`] && !!HD[`vp/${c}/0|8`] && !!(FACES as unknown as Record<string, Record<string, unknown>>)[c]?.["8"];
 const DAL = "vd_dallas", FIL = "vd_fillmore", KNG = "vd_king", BRK = "vd_breckinridge", HAM = "vd_hamlin", AJO = "vd_ajohnson",
   LIN = "vd_lincoln", COL = "vd_colfax", HWL = "vd_hwilson", WHE = "vd_wheeler", ART = "vd_arthur", HEN = "vd_hendricks",
   CLE = "vd_cleveland", MOR = "vd_morton", STE = "vd_stevenson", HOB = "vd_hobart", MCK = "vd_mckinley", TR = "vd_troosevelt",
@@ -81,7 +83,7 @@ const card = (i: number, c: string, name: string, n: VBgName, floor: number, e =
   // small figure well right of centre (screen x ~1390) so even a two-line name ("John C. Breckinridge") clears the hair
   return <St dur={dur} n={n} g={g} k={[K(0, 1.0, 960, 560), K(3, 1.1, 1000, 560, 30 + span, "inOut")]}
     over={<NameCardL name={name} sub="" />}>
-    <VA c={c} x={1700} y={floor} k={SK} e={e} />
+    <VA c={c} x={1400} y={floor} k={SK} e={e} />
   </St>;
 }, n === "capitol" || n === "road" ? BIRDS : n === "cuba" ? BIRDS : ROOM, [[0, "pop", 0.1]]);
 
@@ -1530,8 +1532,8 @@ export const SHOTS_REST: Shot[] = [
   sh(209, ({ dur, w }) => {
     const am = w("25th");
     return <St dur={dur} n="senate" k={[K(0, 1.0, 960, 560), K(am, 1.08, 1060, 520, 8)]}>
-      <Pr n="amend25" x={1260} y={440} w={420} at={am} pop />
-      <VA c={AGN} x={1700} y={y0.senate} k={SK} flip e={4} />
+      <Pr n="amend25" x={1120} y={440} w={400} at={am} pop />
+      <VA c={AGN} x={1540} y={y0.senate} k={SK} flip e={4} />
       {qp(520, y0.senate, [[0, "speaking_facing_right"]])}
     </St>;
   }),

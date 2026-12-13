@@ -10,7 +10,11 @@ Because all frames use pack heads, the outline never changes between expressions
      (pack-head hair colours, plus its ink) hanging behind/below the head; then drop disconnected fragments;
   4. paste head X; write sprite + rig body (+ blink with head 15) and faces.json entries in face_swap's format.
 Usage: python3 -I aj2_heads.py <key> [heads=8,9,11,12,13,10] [blink=15]  (repo root)"""
-import json, sys
+import json, sys, os
+def jdump(o, path, **kw):
+    tmp = path + f".tmp{os.getpid()}"
+    with open(tmp, "w") as fh: json.dump(o, fh, **kw)
+    os.replace(tmp, path)
 import numpy as np
 from PIL import Image
 import scipy.ndimage as nd
@@ -83,7 +87,11 @@ def placed(n, x, y, s):
 x0, y0, w0, h0 = HJ[f"vp/{key}/0|8"]
 bi = nd.gaussian_filter(ink(body), 2)
 best = None
-for ds in np.linspace(-0.05, 0.05, 11):
+# REUSE=1: take the neutral placement found by an earlier run (faces.json _rect) instead of searching again (~5 min)
+_prev = F.get(key, {}) if isinstance(F.get(key), dict) else {}
+if __import__("os").environ.get("REUSE") == "1" and _prev.get("_mode") == "head" and "_rect" in _prev:
+    _r = _prev["_rect"]; best = (float(_prev.get("_fit", 0)), _r[0], _r[1], _r[2] / W8)
+for ds in ([] if best else np.linspace(-0.05, 0.05, 11)):
     s = w0 / W8 * (1 + ds)
     for dy in range(-14, 15, 2):
         for dx in range(-14, 15, 2):
@@ -93,6 +101,24 @@ for ds in np.linspace(-0.05, 0.05, 11):
             if best is None or sc > best[0]: best = (sc, x0 + dx, y0 + dy, s)
 sc, X, Y, S = best
 print(f"{key}: neutral head at {X},{Y} scale {S:.3f} outline corr {sc:.3f} (head_fit {x0},{y0})")
+
+# 1b. PAD the canvas so no expression head is clipped (shocked hair / a wider jaw ran past the pose-0 canvas and the
+# tight rig body box: 91 heads came out cut flat at an edge). Every output is padded by exactly what the heads need;
+# the sprite meta keeps the original drawing box (feet and scale unchanged), the rig box grows by the same pad
+# (faces.json "_rbox", used by Act/ActF as the body box).
+X0, Y0 = X, Y
+def _hbox(n):
+    w, h = round(heads[n].width * S * SC[n]), round(heads[n].height * S * SC[n])
+    hx = int(round(X + (off[n][0] - off[8][0]) * S)); hy = int(round(Y + (off[n][1] - off[8][1]) * S))
+    return hx, hy, hx + w, hy + h
+HB = np.array([_hbox(n) for n in set(HEADS + [BLINK])])
+pl, pt = int(max(0, -HB[:, 0].min() + 4)), int(max(0, -HB[:, 1].min() + 4))
+pr, pb = int(max(0, HB[:, 2].max() - BW + 4)), int(max(0, HB[:, 3].max() - BH + 4))
+BW0, BH0 = BW, BH
+body = np.pad(body, ((pt, pb), (pl, pr), (0, 0)))
+BH, BW = body.shape[:2]
+X, Y = X + pl, Y + pt
+print(f"  canvas pad l{pl} t{pt} r{pr} b{pb}")
 
 # 2. union of every head used + its jaw line
 P = {n: placed(n, X, Y, S) for n in set(HEADS + [BLINK])}
@@ -192,10 +218,18 @@ def fill_holes(img, orig):
 
 rb = R[f"vp_{key}/0"]["body"]; rfile = "public/" + rb["file"]
 rigbody = np.array(Image.open(rfile).convert("RGBA")).astype(np.float32)
-bx, by = rb["x"], rb["y"]
+# rig body box in (padded) body coords, grown to hold every head
+bx, by = rb["x"] + pl, rb["y"] + pt
+rh0, rw0 = rigbody.shape[:2]
+ql = int(max(0, bx - HB[:, 0].min() - pl + 4)); qt = int(max(0, by - HB[:, 1].min() - pt + 4))
+qr = int(max(0, HB[:, 2].max() + pl + 4 - (bx + rw0))); qb = int(max(0, HB[:, 3].max() + pt + 4 - (by + rh0)))
+rigbody = np.pad(rigbody, ((qt, qb), (ql, qr), (0, 0)))
+bx, by = bx - ql, by - qt
 ERS = {n: erase_for(n) for n in set(HEADS + [BLINK])}
 ent = F.get(key, {}) if isinstance(F.get(key), dict) else {}
-ent = {"_rect": [int(X), int(Y), int(W8 * S), int(H8 * S)], "_fit": round(float(sc), 3), "_mode": "head"}
+# _rect / HM rect stay in the ORIGINAL pose-0 pixel space (fx placement inside Rig, sp()/fc() helpers)
+ent = {"_rect": [int(X0), int(Y0), int(W8 * S), int(H8 * S)], "_fit": round(float(sc), 3), "_mode": "head",
+       "_rbox": [rb["x"] - ql, rb["y"] - qt, rw0 + ql + qr, rh0 + qt + qb]}
 for n in HEADS:
     for tag, hn in (("", n), ("__blink", BLINK)):
         if tag and n in (9,):  # talking frames never blink
@@ -206,15 +240,18 @@ for n in HEADS:
         e = ent.setdefault(str(n), {})
         e["sprite" + ("__blink" if tag else "")] = f"tg2/vp/{key}/0_h{n}{tag}.png"
         e["rig" + ("__blink" if tag else "")] = rfn
-F[key] = ent
-json.dump(F, open("src/VP/faces.json", "w"), indent=0)
+# re-read each json right before writing it (another character's batch may have written it meanwhile)
+F = json.load(open("src/VP/faces.json")); F[key] = ent
+jdump(F, "src/VP/faces.json", indent=0)
 meta = json.load(open("src/Thanksgiving3/vp_sprites.json"))
 for n in HEADS:
     for tag in ("", "__blink"):
         k = f"vp/{key}/0_h{n}{tag}"
-        meta[k] = [0, 0, BW, BH, BW, BH]
-json.dump(meta, open("src/Thanksgiving3/vp_sprites.json", "w"), separators=(",", ":"))
+        m0 = meta[f"vp/{key}/0"]
+        meta[k] = [m0[0] + pl, m0[1] + pt, m0[2] + pl, m0[3] + pt, BW, BH]
+jdump(meta, "src/Thanksgiving3/vp_sprites.json", separators=(",", ":"))
 # HM rect for Act fx placement (vein/sweat/tears use vp_heads 0|<neutral>)
-HJ[f"vp/{key}/0|{HEADS[0]}"] = [int(X), int(Y), int(W8 * S), int(H8 * S)]
-json.dump(HJ, open("src/Thanksgiving3/vp_heads.json", "w"), indent=0)
+HJ = json.load(open("src/Thanksgiving3/vp_heads.json"))
+HJ[f"vp/{key}/0|{HEADS[0]}"] = [int(X0), int(Y0), int(W8 * S), int(H8 * S)]
+jdump(HJ, "src/Thanksgiving3/vp_heads.json", indent=0)
 print(f"{key}: wrote {len(HEADS)} expressions (+blink)")

@@ -448,6 +448,7 @@ export type RigProps = {
   bounce?: number;                  // excited jumps (px)
   enter?: SprProps["enter"];
   bodyFile?: string;                // replacement body layer (e.g. headless body for head swaps)
+  bodyBox?: number[];               // box of bodyFile in pose px when it differs from the rig body box (padded expression bodies)
   overlay?: React.ReactNode;        // drawn in the pose's own pixel space after the body (expression head)
 };
 
@@ -464,7 +465,7 @@ const LIMB = (l: Limb, rot: number) => (
  * GESTURE: free arms lift outward on stressed VO beats and drift slightly every frame.
  * Limbs rotate only about the joint where they meet the body: they can never detach.
  */
-export const Rig: React.FC<RigProps> = ({ c, pose, x, y, h, flip, at = 0, until, walk = 0, walkUntil, gesture = 0, stress, bounce = 0, enter, bodyFile, overlay }) => {
+export const Rig: React.FC<RigProps> = ({ c, pose, x, y, h, flip, at = 0, until, walk = 0, walkUntil, gesture = 0, stress, bounce = 0, enter, bodyFile, bodyBox, overlay }) => {
   const f = useCurrentFrame();
   const xm = useExportMode();
   if (xm !== "normal") return null;
@@ -535,7 +536,7 @@ export const Rig: React.FC<RigProps> = ({ c, pose, x, y, h, flip, at = 0, until,
         <g transform={`scale(${k}) translate(${-cx} ${-y1 + drop})`}>
           {legs.map((l) => LIMB(l, legRot(l)))}
           {arms.map((l) => LIMB(l, armRot(l)))}
-          <SImg key={bodyFile ?? r.body.file} href={staticFile(bodyFile ?? r.body.file)} x={r.body.x} y={r.body.y} width={r.body.w} height={r.body.h} />
+          <SImg key={bodyFile ?? r.body.file} href={staticFile(bodyFile ?? r.body.file)} x={bodyBox ? bodyBox[0] : r.body.x} y={bodyBox ? bodyBox[1] : r.body.y} width={bodyBox ? bodyBox[2] : r.body.w} height={bodyBox ? bodyBox[3] : r.body.h} />
           {overlay}
         </g>
       </g>
