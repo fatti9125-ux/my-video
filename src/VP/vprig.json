@@ -15451,5 +15451,74 @@
 ],
 "ground": 1023,
 "hem": 832
+},
+"vp_vd_agnew/0": {
+"body": {
+"file": "tg2/rig/vp_vd_agnew/0/body.png",
+"x": 77,
+"y": 15,
+"w": 375,
+"h": 776
+},
+"limbs": [
+{
+"kind": "arm",
+"side": "L",
+"file": "tg2/rig/vp_vd_agnew/0/armL.png",
+"x": 9,
+"y": 540,
+"w": 117,
+"h": 237,
+"pivot": [
+112.8,
+563.9
+],
+"len": 223.0
+},
+{
+"kind": "arm",
+"side": "R",
+"file": "tg2/rig/vp_vd_agnew/0/armR.png",
+"x": 412,
+"y": 574,
+"w": 106,
+"h": 203,
+"pivot": [
+421.8,
+597.0
+],
+"len": 188.8
+},
+{
+"kind": "leg",
+"side": "L",
+"file": "tg2/rig/vp_vd_agnew/0/legL.png",
+"x": 176,
+"y": 790,
+"w": 79,
+"h": 222,
+"pivot": [
+211.7,
+792.5
+],
+"len": 220.7
+},
+{
+"kind": "leg",
+"side": "R",
+"file": "tg2/rig/vp_vd_agnew/0/legR.png",
+"x": 317,
+"y": 791,
+"w": 90,
+"h": 217,
+"pivot": [
+333.4,
+793.5
+],
+"len": 222.4
+}
+],
+"ground": 1011,
+"hem": 786
 }
 }
