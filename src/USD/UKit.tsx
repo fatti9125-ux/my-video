@@ -1,7 +1,7 @@
 import React from "react";
 import { Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { MONTSERRAT } from "../fonts";
-import { Quill } from "../Thanksgiving3/Kit";
+import { Quill, SImg } from "../Thanksgiving3/Kit";
 import { VChar, type VCProps } from "./VChar";
 
 /**
@@ -19,11 +19,11 @@ export type PlateN = "50_nc" | "51_nc" | "52_nc" | "53_nc" | "70_gen" | "01_co" 
 /** grade = plain tinted overlay (mix-blend-mode does not apply in renders) */
 const GR: Record<string, [string, number]> = { warm: ["#ff9a3c", 0.13], night: ["#0d1b3a", 0.42], dusk: ["#5b2a6e", 0.22], fire: ["#ff5a1f", 0.16], cold: ["#9fc6ff", 0.14], sepia: ["#8a6a3c", 0.18], dim: ["#0b0f14", 0.35] };
 export const Plate: React.FC<{ n: PlateN; z?: number; cx?: number; cy?: number; grade?: keyof typeof GR; children?: React.ReactNode }> = ({ n, z = 1, cx = 960, cy = 1080, grade, children }) => {
-  const src = staticFile(`usd/bg/${n}.${/_\d|gen/.test(n) && !/^(fire|chamber|mine)/.test(n) ? "svg" : "jpg"}`);
+  const src = staticFile(`usd/bg/${n}.${/^\d/.test(n) ? "svg" : "jpg"}`);
   return (
     <g>
       <g transform={`translate(${cx} ${cy}) scale(${z}) translate(${-cx} ${-cy})`}>
-        <image href={src} x={0} y={0} width={1920} height={1080} preserveAspectRatio="none" />
+        <SImg href={src} x={0} y={0} width={1920} height={1080} preserveAspectRatio="none" />
         {children}
       </g>
       {grade && <rect width={1920} height={1080} fill={GR[grade][0]} opacity={GR[grade][1]} />}
@@ -168,7 +168,7 @@ export const Cal: React.FC<{ big: string; small?: string; red?: boolean }> = ({ 
     <rect x={-85} y={-100} width={170} height={52} rx={8} fill={red ? "#c8372d" : "#3c5a8a"} {...ST} />
     {[-50, 0, 50].map((x) => <circle key={x} cx={x} cy={-100} r={8} fill="#cfc6b4" stroke={INK} strokeWidth={3} />)}
     <text y={-62} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={30} fill="#fff" dominantBaseline="middle">{small}</text>
-    <text y={36} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={big.length > 3 ? 58 : 92} fill={INK} dominantBaseline="middle">{big}</text>
+    <text y={36} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={big.length > 4 ? 42 : big.length > 3 ? 58 : 92} fill={INK} dominantBaseline="middle">{big}</text>
   </g>
 );
 /** clock face; hands advance from h0 to h1 hours between f0 and f1 */

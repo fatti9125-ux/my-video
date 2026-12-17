@@ -48,14 +48,14 @@ const Walker: React.FC<{ c: string; x: number; y?: number; h?: number; w: [numbe
 const wEnd = (x: number, w: [number, number], dir: 1 | -1, h = PH) => x + walkX(w[1], w, h, dir);
 
 /** Quill's studio: the pack's light-blue narrator studio dressed with a floor, a flag and a soft spotlight. */
-const Studio: React.FC<{ dark?: number; children?: React.ReactNode }> = ({ dark = 0, children }) => (
+const Studio: React.FC<{ dark?: number; flag?: boolean; children?: React.ReactNode }> = ({ dark = 0, flag = true, children }) => (
   <g>
     <P n="70_gen" />
     <rect x={0} y={860} width={1920} height={220} fill="#8fb4cc" />
     <rect x={0} y={856} width={1920} height={10} fill="#6f93ab" />
     <Glow x={960} y={520} r={760} c="#ffffff" o={0.35} id="studio" />
     {/* flag on the back wall */}
-    <g transform="translate(1260 210)">
+    {flag && <g transform="translate(1260 210)">
       <rect x={-10} y={-20} width={14} height={640} fill="#8a6a3c" stroke={INK} strokeWidth={4} />
       <circle cx={-3} cy={-26} r={14} fill="#e0b85a" stroke={INK} strokeWidth={4} />
       <g transform="translate(4 0)">
@@ -65,7 +65,7 @@ const Studio: React.FC<{ dark?: number; children?: React.ReactNode }> = ({ dark 
         {Array.from({ length: 20 }, (_, i) => <circle key={i} cx={20 + (i % 5) * 35} cy={22 + Math.floor(i / 5) * 42} r={6} fill="#f6f0e3" />)}
         <rect x={0} y={0} width={420} height={338} fill="none" stroke={INK} strokeWidth={5} />
       </g>
-    </g>
+    </g>}
     {children}
     {dark > 0 && <rect width={1920} height={1080} fill="#0b0f14" opacity={dark} />}
   </g>
@@ -154,13 +154,13 @@ export const SHOTS_USD1: Shot[] = [
   // daylight: the editor at the office door; on "armed" the Red Shirts march in from the left; he turns, worried.
   { a: 0, el: (t, dur) => {
     const ar = t(wd(1, "armed")), ma = t(wd(2, "marched"));
-    const w: [number, number] = [ar - 30, dur];
+    const w: [number, number] = [0, dur];
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(ma - 10, 1.12, 900, 560, 30, "inOut")]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(ma - 10, 1.12, 960, 560, 30, "inOut")]}>
         <Svg bg={<P n="51_nc" {...OUT} />}>
-          <C c={ED} pose={1} x={1480} y={FY} e={[[0, "neutral"], [ar + 8, "worried"], [ma + 4, "surprised"]]} />
-          {[0, 1, 2, 3, 4].map((i) => <Walker key={i} c={RS} x={-160 - i * 170 + (i % 2) * 40} y={FY - (i % 2) * 24} h={PH - (i % 2) * 30} w={w} dir={1} e="angry" />)}
-          <Q pose="nervous_side_glance" x={1760} y={QY} at={ma + 4} />
+          <C c={ED} pose={1} x={1360} y={FY} e={[[0, "neutral"], [ar + 8, "worried"], [ma + 4, "surprised"]]} />
+          {[0, 1, 2, 3, 4].map((i) => <Walker key={i} c={RS} x={-120 - i * 170 + (i % 2) * 40} y={FY - (i % 2) * 24} h={PH - (i % 2) * 30} w={w} dir={1} e="angry" />)}
+          <Q pose="nervous_side_glance" x={1600} y={QY} at={ma + 4} />
         </Svg>
       </CamK>
     );
@@ -222,7 +222,7 @@ export const SHOTS_USD1: Shot[] = [
   // (pardon_plea), the fire still glowing in a framed picture behind him.
   { a: ln(7), el: (t, dur) => (
     <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(4, 1.12, 900, 560, dur - 4, "inOut")]}>
-      <Svg bg={<Studio dark={0.35} />}>
+      <Svg bg={<Studio dark={0.35} flag={false} />}>
         <g transform="translate(1360 380)">
           <rect x={-250} y={-150} width={500} height={300} rx={8} fill="#d8b46a" stroke={INK} strokeWidth={6} />
           <svg x={-232} y={-132} width={464} height={264} viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><P n="fire_nc" /></svg>
@@ -239,7 +239,7 @@ export const SHOTS_USD1: Shot[] = [
     const ev = t(wd(10, "every"));
     return (
       <CamK dur={dur} keys={[K(0, 1.05, 900, 560), K(ev, 1.0, 960, 540, 10)]}>
-        <Svg bg={<Studio />}>
+        <Svg bg={<Studio flag={false} />}>
           {STATES.map((s, i) => <Pop key={s} at={ev + Math.floor(i / 10) * 3 + (i % 10)} x={760 + (i % 10) * 108} y={130 + Math.floor(i / 10) * 108} s={1}><Tile t={s} c={i % 3 ? "#3c5a8a" : "#c8372d"} /></Pop>)}
           <Q pose="speaking_facing_right" x={380} y={QY} />
         </Svg>
@@ -253,7 +253,7 @@ export const SHOTS_USD1: Shot[] = [
     const da = t(wd(11, "dark")), ri = t(wd(12, "ridiculous")), wo = t(wd(13, "worse"));
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(wo, 1.18, 760, 560, 10)]}>
-        <Svg bg={<Studio />}>
+        <Svg bg={<Studio flag={false} />}>
           {STATES.map((s, i) => <g key={s} transform={`translate(${760 + (i % 10) * 108} ${130 + Math.floor(i / 10) * 108})`}><Swap t={da + i} a={<Tile t={s} c={i % 3 ? "#3c5a8a" : "#c8372d"} />} b={<Tile t={s} c="#2a2730" />} /></g>)}
           <Steps s={[[0, <Q key="a" pose="speaking_facing_right" x={380} y={QY} />], [ri + 4, <Q key="b" pose="deadpan_wings_folded" x={380} y={QY} />], [wo + 4, <Q key="c" pose="pardon_plea" x={380} y={QY} />]]} />
           <DimAt at={wo} to={0.4} />
@@ -307,7 +307,7 @@ export const SHOTS_USD1: Shot[] = [
           <C c={ADA} x={620} y={FY} at={th} e={[[0, "pleased"]]} />
           <C c={PEA} x={960} y={FY} at={go} e="neutral" />
           <C c={MCD} x={1300} y={FY} at={go + 8} e={[[0, "neutral"], [da + 4, "surprised"]]} />
-          <Swap t={da + 4} a={<Q pose="speaking_facing_right" x={260} y={QY} />} b={<Q pose="deadpan_wings_folded" x={260} y={QY} />} />
+          <Swap t={da + 4} a={<Q pose="speaking_facing_right" x={340} y={QY} at={th - 12} />} b={<Q pose="deadpan_wings_folded" x={340} y={QY} at={th - 12} />} />
         </Svg>
       </CamK>
     );
@@ -319,8 +319,8 @@ export const SHOTS_USD1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(wi, 1.35, 1180, 520, 8)]}>
         <Svg bg={<P n="chamber_co" z={1.12} />}>
-          <Pop x={760} y={930} s={1.1}><BallotBox /></Pop>
-          {[0, 1, 2].map((i) => <Pop key={i} at={4 + i * 6} x={740 + i * 20} y={830} drop s={0.6}><Ballot /></Pop>)}
+          <Pop x={720} y={870} s={1.6}><BallotBox /></Pop>
+          {[0, 1, 2].map((i) => <Pop key={i} at={4 + i * 6} x={700 + i * 20} y={740} drop s={0.8}><Ballot /></Pop>)}
           <C c={ADA} pose={3} x={1200} y={FY} flip e={[[0, "neutral"], [wi, "pleased"]]} gesture={8} />
           <Burst x={1200} y={430} at={wi} r={140} />
         </Svg>
@@ -336,8 +336,8 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(de, 1.15, 960, 520, 8)]}>
         <Svg bg={<P n="chamber_co" z={1.12} />}>
-          <C c={ADA} x={520} y={FY} pose={2} e={[[0, "neutral"], [fr + 4, "surprised"], [de + 4, "worried"]]} />
-          <C c={PEA} x={1400} y={FY} pose={2} flip e={[[0, "neutral"], [bo + 4, "surprised"], [de + 4, "worried"]]} />
+          <C c={ADA} x={520} y={FY} pose={3} e={[[0, "neutral"], [fr + 4, "surprised"], [de + 4, "worried"]]} />
+          <C c={PEA} x={1400} y={FY} pose={3} flip e={[[0, "neutral"], [bo + 4, "surprised"], [de + 4, "worried"]]} />
           {[[860, 380], [1060, 380]].map(([x, y], i) => (
             <Pop key={i} at={fr - 4 + i * 6} x={x} y={y} s={1.2}><Ballot />
               <Swap t={fr + 6 + i * 6} a={null} b={<path d="M-40 -50 L40 50 M40 -50 L-40 50" stroke="#d8262b" strokeWidth={12} strokeLinecap="round" />} />
@@ -396,12 +396,12 @@ export const SHOTS_USD1: Shot[] = [
   { a: ln(27), el: (t, dur) => {
     const je = t(wd(27, "jesse")), th = t(wd(28, "three")), ov = t(wd(28, "over"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(th, 1.3, 1200, 500, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(th, 1.2, 1050, 520, 8)]}>
         <Svg bg={<P n="chamber_co" z={1.12} grade="dusk" />}>
           <Glow x={1500} y={300} r={700} c="#ffb35a" o={0.4} id="sun" />
           <C c={MCD} pose={3} x={1240} y={FY} flip e={[[0, "neutral"], [th, "pleased"]]} gesture={8} />
           <Pop at={ov - 6} x={1600} y={330} s={0.9}><Clock h0={11.5} h1={11.9} f0={ov - 6} f1={dur} /></Pop>
-          <Swap t={th + 4} a={<Q pose="speaking_facing_right" x={420} y={QY} />} b={<Q pose="deadpan_wings_folded" x={420} y={QY} />} />
+          <Q pose="deadpan_wings_folded" x={560} y={QY} at={th} />
         </Svg>
       </CamK>
       <Name name="Jesse McDonald" at={je} until={th} />
@@ -441,10 +441,11 @@ export const SHOTS_USD1: Shot[] = [
           <C c={LAN} pose={4} x={1250} y={FY} e={[[0, "neutral"], [cv, "surprised"], [wk, "pleased"], [rm, "angry"]]} />
           <Pop at={cv - 8} x={1600} y={820}><GavelHit x={0} y={0} at={8} /></Pop>
           {[0, 1, 2].map((i) => <C key={i} c={AG} x={340 + i * 190} y={FY} h={PH * 0.9} recolor={SUIT[i + 1]} at={wk - 4} e={[[0, "worried"]]} />)}
-          {[0, 1, 2].map((i) => <Pop key={i} at={wk + 6 + i * 4} x={430 + i * 190} y={560} s={0.5}><Money n={2} /></Pop>)}
-          <Move f0={wk + 18} f1={ne + 6} dx={700} dy={-40}>
-            {[0, 1, 2].map((i) => <Pop key={i} at={wk + 18} x={430 + i * 190} y={520} s={0.5}><Money n={2} /></Pop>)}
-          </Move>
+          {[0, 1, 2].map((i) => (
+            <Move key={i} f0={wk + 20 + i * 3} f1={ne + 8 + i * 3} dx={1480 - (430 + i * 190)} dy={70 - i * 90}>
+              <Pop at={wk + 6 + i * 4} x={430 + i * 190} y={790}><MoneyBag s={0.9} /></Pop>
+            </Move>
+          ))}
           <Vein x={1300} y={420} at={rm + 4} s={1.2} />
         </Svg>
       </CamK>
@@ -461,7 +462,7 @@ export const SHOTS_USD1: Shot[] = [
         <Svg bg={<P n="02_nd" {...IN} />}>
           <C c={LAN} pose={3} x={1100} y={FY - 40} e={[[0, "angry"]]} talk={[de, dur]} gesture={10} />
           <Pop at={ba} x={1060} y={FY + 30} drop s={1.05}><Barricade /></Pop>
-          {[0, 1].map((i) => <Walker key={i} c={NG} x={-120 - i * 150} w={[mt, mt + 40]} dir={1} e="solemn" />)}
+          {[0, 1].map((i) => <Walker key={i} c={NG} x={-130 - i * 150} w={[mt - 30, dur]} dir={1} e="solemn" />)}
         </Svg>
       </CamK>
     );
@@ -491,7 +492,7 @@ export const SHOTS_USD1: Shot[] = [
           <C c={LAN} pose={3} x={1100} y={FY} flip e={[[0, "solemn"], [ov, "surprised"], [el, "pleased"]]} gesture={8} talk={[el + 6, dur]} />
           <Pop at={el} x={760} y={420} s={1.3} rot={-8}><Ballot /></Pop>
           <Burst x={1100} y={420} at={el} r={150} />
-          <Q pose="nervous_side_glance" x={1650} y={QY} at={0} />
+          <Q pose="nervous_side_glance" x={1520} y={QY} at={0} />
         </Svg>
       </CamK>
     );
@@ -515,8 +516,8 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.15, 960, 380), K(co - 6, 1.0, 960, 540, 14, "inOut"), K(fl, 1.12, 960, 560, 10)]}>
         <Svg bg={<P n="03_me" {...OUT} grade="cold" />}>
-          <Pop x={960} y={950} s={1.2}><BallotBox /></Pop>
-          {[0, 1, 2].map((i) => <C key={i} c={AG} pose={i === 1 ? 4 : 1} x={620 + i * 340} y={FY} recolor={SUIT[i]} at={co + i * 3} e={[[0, "neutral"], [th, "pleased"]]} />)}
+          <Pop at={co} x={960} y={950} s={1.2}><BallotBox /></Pop>
+          {[0, 1, 2].map((i) => <C key={i} c={AG} pose={i === 1 ? 3 : 1} x={620 + i * 340} y={FY} recolor={SUIT[i]} at={co + i * 3} e={[[0, "neutral"], [th, "pleased"]]} />)}
           {Array.from({ length: 8 }, (_, i) => <BallotFly key={i} at={th + i * 4} x={960} y={860} dx={(i % 2 ? 1 : -1) * (300 + i * 40)} />)}
           <Swap t={fl} a={null} b={<Pop at={fl} x={1640} y={300}><Cal big="FLIP" small="HOUSE" red /></Pop>} />
         </Svg>
@@ -531,8 +532,8 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(ga, 1.1, 960, 580, 10)]}>
         <Svg bg={<P n="03_me" {...OUT} grade="cold" />}>
-          {[[MIN, -1], [SET, -1], [FAR, -1]].map(([c, _], i) => <Walker key={`l${i}`} c={c as string} x={-140 - i * 170} y={FY - (i % 2) * 18} w={w} dir={1} e="angry" />)}
-          {[[FAR, 1], [MIN, 1], [SET, 1]].map(([c, _], i) => <Walker key={`r${i}`} c={c as string} x={2060 + i * 170} y={FY - ((i + 1) % 2) * 18} w={w} dir={-1} e="angry" recolor={{ "#736348": "#4f5d3a", "#6c5d43": "#5d3a3a", "#755b47": "#3a4a5d" }} />)}
+          {[[MIN, -1], [SET, -1], [FAR, -1]].map(([c, _], i) => <Walker key={`l${i}`} c={c as string} x={380 - i * 150} y={FY - (i % 2) * 18} w={w} dir={1} e="angry" />)}
+          {[[FAR, 1], [MIN, 1], [SET, 1]].map(([c, _], i) => <Walker key={`r${i}`} c={c as string} x={1540 + i * 150} y={FY - ((i + 1) % 2) * 18} w={w} dir={-1} e="angry" recolor={{ "#736348": "#4f5d3a", "#6c5d43": "#5d3a3a", "#755b47": "#3a4a5d" }} />)}
           <Vein x={700} y={430} at={ga + 6} />
         </Svg>
       </CamK>
@@ -544,12 +545,12 @@ export const SHOTS_USD1: Shot[] = [
   { a: ln(46), el: (t, dur) => {
     const jo = t(wd(46, "joshua")), pe = t(wd(47, "peace")), tw = t(wd(47, "12")), so = t(wd(48, "sorts"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.35, 1180, 470), K(pe, 1.0, 960, 540, 12, "inOut"), K(so, 1.2, 1300, 520, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.35, 1020, 470), K(pe, 1.0, 960, 540, 1), K(so, 1.1, 1000, 540, 8)]}>
         <Svg bg={<P n="03_me" {...OUT} grade="cold" />}>
-          <C c={MIN} x={320} y={FY - 18} flip={false} e={[[0, "angry"], [pe + 6, "neutral"]]} />
-          <C c={SET} x={520} y={FY} e={[[0, "angry"], [pe + 10, "neutral"]]} />
+          <C c={MIN} x={320} y={FY - 18} at={pe} e={[[0, "angry"], [pe + 6, "neutral"]]} />
+          <C c={SET} x={520} y={FY} at={pe} e={[[0, "angry"], [pe + 10, "neutral"]]} />
           <C c={CHA} pose={5} x={1180} y={FY} e={[[0, "solemn"], [pe, "neutral"]]} talk={[jo, so]} />
-          <C c={FAR} x={1560} y={FY - 18} flip e={[[0, "angry"], [pe + 8, "neutral"]]} />
+          <C c={FAR} x={1560} y={FY - 18} flip at={pe} e={[[0, "angry"], [pe + 8, "neutral"]]} />
           <Pop at={tw - 6} x={1180} y={210} s={0.85}><CalCount at={tw - 6} to={12} f1={tw + 8} /></Pop>
           <Pop at={so - 8} x={1640} y={720} s={0.9}><GavelHit x={0} y={0} at={8} /></Pop>
         </Svg>
@@ -582,15 +583,24 @@ export const SHOTS_USD1: Shot[] = [
   { a: ln(51), el: (t, dur) => {
     const ow = t(wd(51, "own")), th = t(wd(52, "thomas")), go = t(wd(52, "governor"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(th, 1.3, 1220, 500, 10)]}>
-        <Svg bg={<P n="04_ri" {...IN} grade="warm" />}>
-          <Glow x={960} y={360} r={560} c="#ffd27a" o={0.35} id="ri2" flicker />
-          {[[FAR, 360], [MIN, 560], [SET, 760]].map(([c, x], i) => <C key={i} c={c as string} pose={i === 1 ? 5 : 1} x={x as number} y={FY - (i % 2) * 14} e={[[0, "neutral"], [ow + i * 3, "pleased"]]} />)}
-          <Pop at={ow} x={560} y={400} s={0.9}><BallotBox /></Pop>
-          <C c={DOR} pose={1} x={1240} y={FY} at={th - 6} e={[[0, "pleased"]]} />
-          <Burst x={1240} y={440} at={go} r={150} />
-        </Svg>
-      </CamK>
+      <Steps s={[[0, (
+        <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(ow, 1.1, 900, 560, 10)]}>
+          <Svg bg={<P n="04_ri" {...IN} grade="warm" />}>
+            <Glow x={960} y={360} r={560} c="#ffd27a" o={0.35} id="ri2" flicker />
+            {[[FAR, 420], [MIN, 640], [SET, 1360]].map(([c, x], i) => <C key={i} c={c as string} pose={i === 1 ? 5 : 1} x={x as number} flip={i === 2} y={FY - (i % 2) * 14} e={[[0, "neutral"], [ow + i * 3, "pleased"]]} />)}
+            <Pop at={ow} x={980} y={930}><BallotBox /></Pop>
+            {[0, 1, 2].map((i) => <Pop key={i} at={ow + 6 + i * 5} x={960 + i * 16} y={820} drop s={0.6}><Ballot /></Pop>)}
+          </Svg>
+        </CamK>
+      )], [th, (
+        <CamK dur={dur} keys={[K(th, 1.25, 1180, 520), K(go, 1.35, 1200, 500, 10)]}>
+          <Svg bg={<P n="04_ri" {...IN} grade="warm" />}>
+            <Glow x={1200} y={400} r={520} c="#ffd27a" o={0.4} id="ri3" flicker />
+            <C c={DOR} pose={1} x={1320} y={FY} e={[[0, "neutral"], [go, "pleased"]]} />
+            <Burst x={1320} y={440} at={go} r={150} />
+          </Svg>
+        </CamK>
+      )]]} />
       <Name name="Thomas Dorr" at={th} side="left" />
     </>);
   }, amb: CROWD, sfx: [[sx(51, "own", 51), "cheer", 0.08]] },
@@ -615,7 +625,7 @@ export const SHOTS_USD1: Shot[] = [
   { a: ln(54), el: (t, dur) => {
     const lo = t(wd(54, "loses")), cv = t(wd(54, "convicted")), li = t(wd(55, "life"));
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(cv, 1.2, 900, 520, 8), K(li, 1.45, 820, 480, 6)]} shake={[[li + 5, 8, 6]]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(cv, 1.2, 900, 520, 8), K(li, 1.3, 900, 500, 6)]} shake={[[li + 5, 8, 6]]}>
         <Svg bg={<P n="04_ri" {...IN} grade="dim" />}>
           <C c={DOR} pose={1} x={820} y={FY} e={[[0, "neutral"], [lo, "worried"], [cv, "surprised"], [li + 5, "solemn"]]} />
           <C c={JDG} pose={3} x={1500} y={FY} flip e="angry" />
@@ -665,9 +675,9 @@ export const SHOTS_USD1: Shot[] = [
 
   // 60  Wyman by 355.  Push in on Wyman, pleased; the board shows 355; name card right.
   { a: ln(60), el: (t, dur) => (<>
-    <CamK dur={dur} keys={[K(0, 1.45, 620, 500)]}>
+    <CamK dur={dur} keys={[K(0, 1.4, 620, 500), K(2, 1.45, 600, 500, dur - 2, "inOut")]}>
       <Svg bg={<P n="05_nh" {...IN} />}>
-        <Tally x={960} y={700} a="WYMAN" b="DURKIN" na="+355" nb="" win="a" />
+        <Pop at={4} x={250} y={420}><Sign txt="+355" /></Pop>
         <C c={WYM} pose={4} x={480} y={FY} e={[[0, "pleased"]]} />
         <C c={DUR} pose={1} x={1460} y={FY} flip e="worried" />
       </Svg>
@@ -681,8 +691,8 @@ export const SHOTS_USD1: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(du - 6, 1.45, 1340, 500, 8)]}>
         <Svg bg={<P n="05_nh" {...IN} />}>
-          <Swap t={du} a={<Tally x={960} y={700} a="WYMAN" b="DURKIN" na="" nb="..." />} b={<Tally x={960} y={700} a="WYMAN" b="DURKIN" na="" nb="+10" win="b" />} />
-          <C c={WYM} pose={4} x={480} y={FY} e={[[0, "pleased"], [du + 4, "surprised"]]} />
+          <Swap t={du - 6} a={<Tally x={960} y={700} a="WYMAN" b="DURKIN" na="" nb="..." />} b={<Pop at={du + 2} x={1720} y={420}><Sign txt="+10" /></Pop>} />
+          <C c={WYM} pose={4} x={480} y={FY} until={du} e={[[0, "pleased"], [du - 4, "surprised"]]} />
           <C c={DUR} pose={1} x={1460} y={FY} flip e={[[0, "worried"], [du, "pleased"]]} />
         </Svg>
       </CamK>
@@ -731,7 +741,7 @@ export const SHOTS_USD1: Shot[] = [
     const an = t(wd(66, "another"));
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(an, 1.15, 960, 560, 8)]}>
-        <Svg bg={<Studio />}>
+        <Svg bg={<Studio flag={false} />}>
           <Pop x={1260} y={930} s={1.3}><BallotBox /></Pop>
           {[0, 1, 2, 3].map((i) => <Pop key={i} at={an + i * 5} x={1240 + i * 12} y={800} drop s={0.7}><Ballot /></Pop>)}
           <Swap t={an} a={<Q pose="speaking_facing_right" x={700} y={QY} />} b={<Q pose="deadpan_wings_folded" x={700} y={QY} />} />
@@ -746,7 +756,7 @@ export const SHOTS_USD1: Shot[] = [
   { a: ln(67), el: (t, dur) => {
     const ke = t(wd(68, "key")), he = t(wd(68, "heart"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.15, 960, 420), K(ke - 10, 1.0, 960, 540, 12), K(he, 1.4, 760, 500, 6)]} shake={[[he + 2, 8, 5]]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(he, 1.4, 760, 500, 6)]} shake={[[he + 2, 8, 5]]}>
         <Svg bg={<P n="06_nv" {...IN} />}>
           <Swap t={he} a={<C c={PIT} pose={1} x={760} y={FY} e="neutral" />} b={<C c={PIT} pose={5} x={760} y={FY} e="surprised" />} />
           <Pop at={he + 2} x={860} y={600} s={0.9}><path d="M0 30 C-60 -10 -40 -60 0 -30 C40 -60 60 -10 0 30 Z" fill="#d8262b" stroke={INK} strokeWidth={5} /></Pop>
@@ -763,15 +773,15 @@ export const SHOTS_USD1: Shot[] = [
   { a: ln(69), el: (t, dur) => {
     const el = t(wd(69, "election")), wi = t(wd(70, "wins")), di = t(wd(70, "dies"));
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(di, 1.25, 1150, 640, 10)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(di, 1.15, 900, 480, 10)]}>
         <Svg bg={<P n="06_nv" {...IN} />}>
           <Swap t={di} a={<C c={PIT} pose={1} x={BED.fx} y={BED.y} h={BED.h} rot={-90} e={[[0, "worried"], [wi, "pleased"]]} />}
             b={<C c={PIT} pose={1} x={BED.fx} y={BED.y} h={BED.h} rot={-90} e="solemn" blinkNow />} />
           <Blanket />
-          <Pop at={el} x={600} y={330} s={0.9}><Cal big="NOV 4" small="1940" /></Pop>
-          <Pop at={wi} x={600} y={330} s={1}><g><rect x={-120} y={-60} width={240} height={120} rx={14} fill="#3a8a3a" stroke={INK} strokeWidth={5} /><text y={22} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={64} fill="#fff">WIN</text></g></Pop>
+          <Pop at={el} x={1350} y={220} s={0.9} until={wi}><Cal big="NOV 4" small="1940" /></Pop>
+          <Pop at={wi} x={1350} y={220} s={1}><g><rect x={-120} y={-60} width={240} height={120} rx={14} fill="#3a8a3a" stroke={INK} strokeWidth={5} /><text y={22} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={64} fill="#fff">WIN</text></g></Pop>
           <DimAt at={di} to={0.35} />
-          <Swap t={di + 4} a={<Q pose="speaking_facing_right" x={380} y={QY} />} b={<Q pose="pardon_plea" x={380} y={QY} />} />
+          <Swap t={di + 4} a={<Q pose="speaking_facing_right" x={480} y={QY} />} b={<Q pose="pardon_plea" x={480} y={QY} />} />
         </Svg>
       </CamK>
     );
@@ -786,10 +796,10 @@ export const SHOTS_USD1: Shot[] = [
         <Svg bg={<Legend><P n="63_nv" {...IN} /></Legend>}>
           <Legend>
             <g clipPath="url(#tubclip)">
-              <C c={PIT} pose={1} x={960} y={1060} h={PH} e="solemn" blinkNow />
+              <C c={PIT} pose={1} x={960} y={770} h={PH} e="solemn" blinkNow />
             </g>
-            <defs><clipPath id="tubclip"><rect x={0} y={0} width={1920} height={745} /></clipPath></defs>
-            {Array.from({ length: 7 }, (_, i) => <Pop key={i} at={ic + i * 3} x={760 + i * 65} y={735 - (i % 2) * 14} drop s={1}><Ice r={i * 17} /></Pop>)}
+            <defs><clipPath id="tubclip"><rect x={0} y={0} width={1920} height={470} /></clipPath></defs>
+            {Array.from({ length: 7 }, (_, i) => <Pop key={i} at={ic + i * 3} x={660 + i * 95 + (i > 2 ? 130 : 0)} y={478 - (i % 2) * 12} drop s={1}><Ice r={i * 17} /></Pop>)}
             {[0, 1, 2, 3, 4].map((i) => <Pop key={i} at={co + i * 3} x={1560} y={900 - i * 24} drop s={0.6}><g transform="rotate(90)"><Ballot tick={false} /></g></Pop>)}
             <QMarks x={1250} y={330} at={t(wd(71, "legend"))} />
           </Legend>
@@ -837,7 +847,7 @@ export const SHOTS_USD1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(sa, 1.12, 960, 540, 8)]}>
         <Svg bg={<P n="07_ma" {...IN} grade="dim" />}>
           <g transform="translate(960 520)"><Salamander at={tw} legs={sa} /></g>
-          <Q pose="nervous_side_glance" x={1700} y={QY} h={340} />
+          <Q pose="nervous_side_glance" x={1620} y={QY} h={340} />
         </Svg>
       </CamK>
     );
@@ -871,7 +881,7 @@ export const SHOTS_USD1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.15, 960, 420), K(ja - 8, 1.0, 960, 540, 12), K(de, 1.25, 1200, 480, 8), K(ma + 10, 1.0, 960, 540, 14)]}>
         <Svg bg={<P n="08_ok" {...OUT} />}>
           <C c={WAL} pose={3} x={1240} y={FY} flip e={[[0, "neutral"], [de, "angry"]]} talk={[de, dur]} gesture={10} />
-          {[0, 1, 2].map((i) => <Walker key={i} c={NG} x={-120 - i * 170} w={[ma, ma + 70]} dir={1} e="solemn" />)}
+          {[0, 1].map((i) => <Walker key={i} c={NG} x={-130 - i * 150} w={[ma - 20, dur]} dir={1} e="solemn" />)}
           <Pop at={kl} x={560} y={330} s={1}><Paper title="KLAN" w={220} /></Pop>
         </Svg>
       </CamK>
@@ -885,10 +895,10 @@ export const SHOTS_USD1: Shot[] = [
     const st = t(wd(86, "stop")), im = t(wd(87, "impeach"));
     const w: [number, number] = [0, st + 10];
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(im, 1.25, 1500, 500, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(im, 1.2, 1400, 520, 8)]}>
         <Svg bg={<P n="08_ok" {...OUT} />}>
           {[0, 1, 2].map((i) => <C key={i} c={NG} pose={1} x={820 + i * 150} y={FY - 30} h={PH * 0.95} e="solemn" />)}
-          {[0, 1].map((i) => <Walker key={i} c={AG} x={-160 - i * 180} w={w} dir={1} recolor={SUIT[i]} e={[[0, "neutral"], [st + 10, "worried"]]} />)}
+          {[0, 1].map((i) => <Walker key={i} c={AG} x={400 - i * 160} w={w} dir={1} recolor={SUIT[i]} e={[[0, "neutral"], [st + 10, "worried"]]} />)}
           <C c={WAL} pose={1} x={1520} y={FY} flip e={[[0, "pleased"], [im + 4, "pleased"]]} />
         </Svg>
       </CamK>
@@ -962,7 +972,7 @@ export const SHOTS_USD1: Shot[] = [
           <Pop at={re} x={1300} y={930} s={1.2}><BallotBox /></Pop>
           <Pop at={re + 6} x={1300} y={330}><Cal big="MAY 17" small="RECALL" /></Pop>
           <Pop at={fi - 8} x={820} y={830} s={1.3}><GavelHit x={0} y={0} at={8} /></Pop>
-          <Q pose="deadpan_wings_folded" x={380} y={QY} at={0} />
+          <Q pose="deadpan_wings_folded" x={480} y={QY} at={0} />
         </Svg>
       </CamK>
     );
@@ -985,7 +995,7 @@ export const SHOTS_USD1: Shot[] = [
     const di = t(wd(97, "died")), so = t(wd(98, "soon")), mo = t(wd(98, "money"));
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(so, 1.2, 760, 560, 8), K(mo, 1.0, 960, 540, 8)]}>
-        <Svg bg={<Studio />}>
+        <Svg bg={<Studio flag={false} />}>
           <Steps s={[[0, <Q key="a" pose="speaking_facing_right" x={700} y={QY} />], [di + 4, <Q key="b" pose="pardon_plea" x={700} y={QY} />], [so + 4, <Q key="c" pose="nervous_side_glance" x={700} y={QY} />]]} />
           <Pop at={mo} x={1300} y={980} drop s={1.6}><Money n={7} /></Pop>
           <Pop at={mo + 6} x={1480} y={980} drop s={1.2}><Money n={4} /></Pop>
@@ -1032,7 +1042,7 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540)]}>
         <Svg bg={<P n="10_mt" {...OUT} />}>
-          {[0, 1, 2].map((i) => <C key={i} c={AG} x={300 + i * 210} y={FY - (i % 2) * 14} recolor={SUIT[i]} at={le + i * 3} e="pleased" />)}
+          {[0, 1, 2].map((i) => <C key={i} c={AG} x={300 + i * 210} y={FY - (i % 2) * 14} recolor={SUIT[i]} at={i * 3} e={[[0, "neutral"], [le, "pleased"]]} />)}
           <Swap t={ne} a={<>
             <C c={VOT} pose={4} x={1300} y={FY} at={nv - 4} e={[[0, "neutral"], [nv + 6, "worried"]]} />
             <C c={FAR} x={1560} y={FY - 14} at={nv - 2} e={[[0, "neutral"], [nv + 8, "worried"]]} />
@@ -1053,8 +1063,8 @@ export const SHOTS_USD1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(pr, 1.15, 820, 520, 8)]}>
         <Svg bg={<P n="10_mt" {...OUT} />}>
           {[0, 1, 2, 3].map((i) => <C key={i} c={AG} x={300 + i * 240} y={FY - (i % 2) * 14} recolor={SUIT[i]} e={[[0, "neutral"], [pr + i * 3, "pleased"]]} />)}
-          {[0, 1, 2, 3].map((i) => <Pop key={i} at={pr + i * 3} x={360 + i * 240} y={600 - (i % 2) * 14} drop><PriceTag txt={["$500", "$1,000", "$5,000", "$10,000"][i]} /></Pop>)}
-          <C c={CLK} pose={4} x={1560} y={FY} flip={false} e={[[0, "pleased"]]} />
+          {[0, 1, 2, 3].map((i) => <Pop key={i} at={pr + i * 3} x={360 + i * 240} y={740 - (i % 2) * 14} drop><PriceTag txt={["$500", "$1,000", "$5,000", "$10,000"][i]} /></Pop>)}
+          <C c={CLK} pose={4} x={1450} y={FY} flip={false} e={[[0, "pleased"]]} />
         </Svg>
       </CamK>
     );
@@ -1066,7 +1076,7 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540)]}>
         <Svg bg={<P n="62_mt" {...IN} />}>
-          {[0, 1, 2, 3, 4].map((i) => <Walker key={i} c={[MIN, SET, FAR, AG, MIN][i]} x={-140 - i * 210} y={FY - (i % 2) * 12} w={[0, dur + 30]} dir={1} e="worried" recolor={i === 3 ? SUIT[3] : undefined} />)}
+          {[0, 1, 2, 3].map((i) => <Walker key={i} c={[MIN, SET, FAR, AG][i]} x={620 - i * 210} y={FY - (i % 2) * 12} w={[0, dur + 30]} dir={1} e="worried" recolor={i === 3 ? SUIT[3] : undefined} />)}
           <Pop at={wi} x={1580} y={300}><CalCount at={wi} to={96} f1={wi + 24} small="WITNESSES" /></Pop>
         </Svg>
       </CamK>
@@ -1080,10 +1090,12 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(th, 1.1, 1100, 560, 8)]} shake={[[th + 8, 8, 6]]}>
         <Svg bg={<P n="62_mt" {...IN} grade="dim" />}>
-          <Pop at={hu} x={560} y={FY} drop s={0.8}><Money n={1} /></Pop>
-          <Pop at={hu + 4} x={560} y={830} s={0.9}><PriceTag txt="$200" /></Pop>
-          <Pop at={th} x={1250} y={FY} drop s={1.6}><Money n={16} /></Pop>
-          <Pop at={th + 8} x={1500} y={430} s={1.2}><PriceTag txt="$100,000" /></Pop>
+          <C c={CLK} pose={1} x={860} y={FY} e={[[0, "worried"], [th + 8, "surprised"]]} />
+          <Sweat x={800} y={470} at={th + 10} />
+          <Pop at={hu} x={560} y={FY} drop s={1.7}><Money n={2} /></Pop>
+          <Pop at={hu + 4} x={560} y={780} s={1.5}><PriceTag txt="$200" /></Pop>
+          <Pop at={th} x={1250} y={FY} drop s={2.3}><Money n={16} /></Pop>
+          <Pop at={th + 8} x={1250} y={300} s={1.7}><PriceTag txt="$100,000" /></Pop>
           <Q pose="startled_recoil" x={1700} y={QY} h={340} at={th + 10} talk={false} />
         </Svg>
       </CamK>
@@ -1095,9 +1107,9 @@ export const SHOTS_USD1: Shot[] = [
   { a: ln(110), el: (t, dur) => {
     const un = t(wd(110, "unanimous")), no = t(wd(111, "not"));
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(no, 1.3, 1350, 500, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(no, 1.15, 1150, 520, 8)]}>
         <Svg bg={<P n="62_mt" {...IN} />}>
-          {[0, 1, 2].map((i) => <Swap key={i} t={un + i * 2} a={<C c={AG} x={300 + i * 230} y={FY - (i % 2) * 12} recolor={SUIT[i]} e="solemn" />} b={<C c={AG} pose={5} x={300 + i * 230} y={FY - (i % 2) * 12} recolor={SUIT[i]} e="solemn" />} />)}
+          {[0, 1, 2].map((i) => <Swap key={i} t={un + i * 2} a={<C c={AG} x={420 + i * 220} y={FY - (i % 2) * 12} recolor={SUIT[i]} e="solemn" />} b={<C c={AG} pose={5} x={420 + i * 220} y={FY - (i % 2) * 12} recolor={SUIT[i]} e="solemn" />} />)}
           <Move f0={no} f1={no + 14} dx={500}><g transform="translate(1100 960) scale(1.1)"><Chair /></g></Move>
           <C c={CLK} pose={1} x={1380} y={FY} flip e={[[0, "neutral"], [no, "surprised"]]} />
         </Svg>
@@ -1110,10 +1122,10 @@ export const SHOTS_USD1: Shot[] = [
   { a: ln(112), el: (t, dur) => {
     const re = t(wd(112, "resigns")), im = t(wd(112, "impressive"));
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(im, 1.3, 760, 500, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(im, 1.2, 900, 600, 8)]}>
         <Svg bg={<P n="62_mt" {...IN} />}>
           <Swap t={re} a={<C c={CLK} pose={1} x={760} y={FY} e="angry" />} b={<C c={CLK} pose={5} x={760} y={FY} e={[[0, "solemn"], [im - re, "pleased"]]} />} />
-          <Swap t={im + 4} a={<Q pose="speaking_facing_right" x={1450} y={QY} flip />} b={<Q pose="nervous_side_glance" x={1450} y={QY} />} />
+          <Swap t={im + 4} a={<Q pose="speaking_facing_right" x={1250} y={QY} flip />} b={<Q pose="nervous_side_glance" x={1250} y={QY} />} />
         </Svg>
       </CamK>
     );
@@ -1126,8 +1138,8 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(fi, 1.2, 1100, 520, 10)]}>
         <Svg bg={<P n="10_mt" {...OUT} />}>
-          <Walker c={AG} x={1200} w={[ou - 10, dur + 30]} dir={1} recolor={SUIT[0]} e="pleased" />
-          <C c={AG} pose={4} x={820} y={FY} recolor={SUIT[4]} at={ac - 4} e={[[0, "pleased"]]} />
+          <Walker c={AG} x={1700} w={[0, dur + 30]} dir={1} recolor={SUIT[0]} e="pleased" />
+          <C c={AG} pose={3} x={820} y={FY} recolor={SUIT[4]} at={ac - 4} e={[[0, "pleased"]]} />
           <Pop at={fi} x={1060} y={520} s={1}><Doc /></Pop>
           <C c={CLK} pose={1} x={1320} y={FY} flip at={ac} e={[[0, "neutral"], [fi + 4, "pleased"]]} />
         </Svg>
@@ -1143,8 +1155,7 @@ export const SHOTS_USD1: Shot[] = [
       <Steps s={[[0, (
         <CamK dur={dur} keys={[K(0, 1.0, 960, 540)]}>
           <Svg bg={<P n="10_mt" {...OUT} />}>
-            <Walker c={AG} x={2080} w={[ru - 6, na]} dir={-1} recolor={SUIT[0]} e="angry" end={4} />
-            <Speed x={1500} y={560} at={ru} frames={20} />
+            <Walker c={AG} x={1900} w={[0, na]} dir={-1} recolor={SUIT[0]} e="angry" end={1} flipEnd />
             <Pop at={na} x={1060} y={520} s={1}><Doc seal={false} /></Pop>
             <C c={CLK} pose={1} x={600} y={FY} e={[[0, "pleased"], [na + 4, "surprised"]]} />
           </Svg>
@@ -1171,7 +1182,7 @@ export const SHOTS_USD1: Shot[] = [
           <g transform="translate(1200 960)"><Chair /></g>
           <C c={CLK} pose={3} x={980} y={FY} e={[[0, "neutral"], [el, "pleased"]]} gesture={8} />
           {[0, 1].map((i) => <C key={i} c={AG} x={340 + i * 200} y={FY - (i % 2) * 12} recolor={SUIT[i + 2]} at={no - 4} e="neutral" />)}
-          <Q pose="deadpan_wings_folded" x={1620} y={QY} at={no} />
+          <Q pose="deadpan_wings_folded" x={1520} y={QY} at={no} />
         </Svg>
       </CamK>
     );
@@ -1185,10 +1196,10 @@ export const SHOTS_USD1: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(vo, 1.12, 900, 560, 12)]}>
         <Svg bg={<P n="10_mt" {...OUT} />}>
           <Pop at={am} x={1500} y={320} s={1}><Doc /></Pop>
-          <Pop x={1380} y={940} s={1.2}><BallotBox /></Pop>
+          <Pop x={1250} y={900} s={1.2}><BallotBox /></Pop>
           {[VOT, FAR, BV, SET].map((c, i) => <C key={c} c={c} pose={c === VOT ? 4 : 1} x={300 + i * 230} y={FY - (i % 2) * 14} at={vo + i * 3} e={[[0, "pleased"]]} />)}
-          {[0, 1, 2].map((i) => <Pop key={i} at={vo + 12 + i * 5} x={1370 + i * 10} y={820} drop s={0.6}><Ballot /></Pop>)}
-          <Q pose="speaking_facing_right" x={1750} y={QY} h={340} flip at={se} />
+          {[0, 1, 2].map((i) => <Pop key={i} at={vo + 12 + i * 5} x={1240 + i * 10} y={790} drop s={0.6}><Ballot /></Pop>)}
+          <Q pose="speaking_facing_right" x={1600} y={QY} h={340} flip at={se} />
         </Svg>
       </CamK>
     );
@@ -1196,6 +1207,16 @@ export const SHOTS_USD1: Shot[] = [
 ];
 
 /* ---------------------------------------------------------------------------------------- small helpers */
+/** a small chalk number sign on a stick (bottom of the stick at y + 230) */
+function Sign({ txt }: { txt: string }) {
+  return (
+    <g>
+      <rect x={-8} y={40} width={16} height={190} fill="#6b4226" stroke={INK} strokeWidth={4} />
+      <rect x={-120} y={-70} width={240} height={120} rx={10} fill="#2f4a3a" stroke="#6b4226" strokeWidth={12} />
+      <text y={12} textAnchor="middle" dominantBaseline="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={txt.length > 3 ? 62 : 72} fill="#ffe27a">{txt}</text>
+    </g>
+  );
+}
 /** a ballot thrown over the shoulder: arcs from (x, y) by dx and spins */
 function BallotFly({ at, x, y, dx }: { at: number; x: number; y: number; dx: number }) {
   const f = useCurrentFrame() - at;
@@ -1211,12 +1232,12 @@ function CalCount({ at, to, f1, small = "DAYS" }: { at: number; to: number; f1: 
 }
 /** Pittman lying in the hospital plate's own bed (feet at fx, head on the pillow to the left); a blanket is drawn in
  * front from the chest down. Measured on the IN-framed 06_nv plate. */
-const BED = { fx: 1735, y: 790, h: 380, x0: 1440, x1: 1760, top: 742 };
+const BED = { fx: 1210, y: 380, h: 500, x0: 930, x1: 1320, top: 300 };
 function Blanket() {
   const { x0, x1, top, y } = BED;
   return (
     <g>
-      <path d={`M${x0} ${top + 8} Q${(x0 + x1) / 2} ${top - 10} ${x1} ${top + 4} L${x1 + 6} ${y + 40} L${x0 - 6} ${y + 40} Z`} fill="#e9e4d8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d={`M${x0} ${top + 8} Q${(x0 + x1) / 2} ${top - 10} ${x1} ${top + 4} L${x1 + 6} ${y + 62} L${x0 - 6} ${y + 62} Z`} fill="#e9e4d8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <path d={`M${x0 + 30} ${top + 30} Q${(x0 + x1) / 2} ${top + 14} ${x1 - 30} ${top + 28}`} fill="none" stroke="#c9c2b2" strokeWidth={5} />
     </g>
   );
