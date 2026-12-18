@@ -15,7 +15,8 @@ export const PH = 560;     // a person's on-screen height in a medium shot
 export const QH = 400;     // Quill (~70 % of a person)
 
 export type PlateN = "50_nc" | "51_nc" | "52_nc" | "53_nc" | "70_gen" | "01_co" | "02_nd" | "03_me" | "04_ri" | "05_nh" | "06_nv" | "63_nv"
-  | "07_ma" | "08_ok" | "09_az" | "10_mt" | "62_mt" | "fire_nc" | "chamber_co" | "mine_mt";
+  | "07_ma" | "08_ok" | "09_az" | "10_mt" | "62_mt" | "fire_nc" | "chamber_co" | "mine_mt"
+  | "11_ny" | "12_ct" | "13_nm" | "14_md" | "15_il" | "16_ak" | "17_wi" | "18_sc" | "19_nj" | "20_tn" | "21_id" | "29_wy" | "60_il" | "61_il" | "67_id";
 /** grade = plain tinted overlay (mix-blend-mode does not apply in renders) */
 const GR: Record<string, [string, number]> = { warm: ["#ff9a3c", 0.13], night: ["#0d1b3a", 0.42], dusk: ["#5b2a6e", 0.22], fire: ["#ff5a1f", 0.16], cold: ["#9fc6ff", 0.14], sepia: ["#8a6a3c", 0.18], dim: ["#0b0f14", 0.35] };
 export const Plate: React.FC<{ n: PlateN; z?: number; cx?: number; cy?: number; grade?: keyof typeof GR; children?: React.ReactNode }> = ({ n, z = 1, cx = 960, cy = 1080, grade, children }) => {
@@ -73,14 +74,15 @@ export const Counter: React.FC<{ x: number; y: number; h: number; from: number; 
   ({ x, y, h, from, to, at, pose = "scoreboard_facing_left", flip, talk = true }) => {
     const f = useCurrentFrame();
     const S = slate(pose, x, y, h, flip);
-    const n = f < at ? from : to;
+    const v = f < at ? from : to;
+    const n = Number.isInteger(v) ? String(v) : `${Math.floor(v)}\u00bd`;
     const k = f < at ? 1 : interpolate(f - at, [0, 3, 6], [0.6, 1.12, 1], { ...CL, easing: Easing.out(Easing.quad) });
     const wipe = f >= at - 4 && f < at ? (at - f) / 4 : 0;
     return (
       <g>
         <Q pose={pose} x={x} y={y} h={h} flip={flip} talk={talk} />
         <g transform={`translate(${S.x} ${S.y + S.h * 0.08}) scale(${k})`}>
-          <text x={0} y={S.h * 0.3} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={S.h * 0.86} fill="#f4f1ea" opacity={1 - wipe * 0.8}>{n}</text>
+          <text x={0} y={S.h * 0.3} textAnchor="middle" fontFamily={MONTSERRAT} fontWeight={800} fontSize={S.h * (n.length > 2 ? 0.64 : 0.86)} fill="#f4f1ea" opacity={1 - wipe * 0.8}>{n}</text>
         </g>
         {f >= at && f < at + 8 && [0, 1, 2, 3, 4, 5].map((i) => {
           const a = (i / 6) * Math.PI * 2, r = S.h * (0.55 + (f - at) * 0.06);

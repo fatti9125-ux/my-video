@@ -671,3 +671,31 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - **Title text only when asked.** The user asked for the title on the yellow opening sunburst: `TitleText` in
       VPD5.tsx (Montserrat 800, white, thick black stroke, the word DEATH in red, each line pops on its spoken word),
       in the top band above Quill, outside the camera so the push-in never crops it.
+
+60. **US States film round 2 (user: "use MY characters, you didn't use motion graphics, expressions not exaggerated like
+    Agent Flappy; when you say a state's name show that state like our backgrounds + its name; how Quill must appear").**
+    Worked example: `src/USD/USD1.tsx`, `USD2.tsx`, kit `src/USD/MG.tsx`, fx in `src/USD/VChar.tsx`.
+    - **The user's own characters only, as drawn.** No recoloured stand-ins (`recolor` suit swaps were rejected): extras
+      rotate through the pack's own generic characters (`LEG(i)`). Read each character's poses on a cast sheet
+      (`USDCast` comp) before staging: pose 4 props differ per person (cane, pistol, phone, oil can, NEWS paper).
+    - **State title on every state name** (`StateTitle`): the state's real outline (us-atlas counties-10m + d3-geo,
+      `tools/usd_geo.mjs` -> `src/USD/geo.json`, cities added there) as beige land with county lines and white coast
+      rings on mottled blue water, a red pin dropping on the city, an eased push toward the pin, the name in big white
+      outlined Montserrat at the top, date/year as a bottom caption. Quill rotates `point` (presenter + pointer),
+      `peek` (bottom-left, sweating), `side` (deadpan), `none` for serious chapters.
+    - **Motion graphics kit (MG.tsx), use several per part:** USMap filling red, Chart easel with a red zig-zag arrow
+      (Quill presents with `Pointer`), Battle screen (Pokemon-style HP boxes, menu, typewriter text, Block3D attack word
+      placed AWAY from the opponent's head), spiky shout / round speech `Bubble` (typewriter), Tally boards, CalCount,
+      archive photos (`Arch`), `Name` cards (name only, over empty space), date/year `Cap`s used sparingly.
+    - **Exaggerated Flappy expressions = `fx` on VChar**: shock (huge eyes, tiny pupils), squint, xeyes, wide; shout
+      (huge mouth, flaps with talk), gasp, grin, cry (tear streams), tongue, frown; sweat, vein, qm, blush, gloom; sulk
+      (grey-purple tint), tremble. Change them on the motivating word, with a 1.6-2.0 push-in on the face.
+    - **Quill roles in story shots:** small peek from the bottom-left of a close-up (`Peek`), companion beside the
+      character, presenter with pointer at a chart/map, deadpan side-eye, startled recoil, pardon plea for sad beats,
+      the counter slate (`Counter` shows halves as ½).
+    - **Checks that caught real problems:** a push-in cut a speech bubble / battle text box / a face at the frame edge
+      (compute `(x - cx) * z + 960` for every face and bubble at every key); name cards over other people's faces (bring
+      the others in AFTER the card, or frame the named person solo); walkers move only ~4 px/frame at PH 560, so a
+      walk-in from off-screen never arrives: start them with `from(endX, w)`; gavels / props visible before their beat
+      float in outdoor sets (show them from `at - 8`); lying bodies at FY+30 fall below the frame (use FY-40).
+    - ImageMagick cannot rasterise the plate SVGs: preview plates with Playwright (gridded, at the shot's IN/OUT zoom).

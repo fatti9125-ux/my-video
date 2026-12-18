@@ -37,8 +37,9 @@ import { VPD5_DURATION, VPDeaths5 } from "./VPD/VPD5";
 import { VPD_REST_DURATION, VPDeathsRest } from "./VPD/VPDRest";
 import { VPD_FULL_DURATION, VPDeathsFull } from "./VPD/VPDFull";
 import { VPDThumb } from "./VPD/Thumb";
-import { USDTest, USDCast } from "./USD/Test";
+import { USDTest, USDCast, USDFxTest } from "./USD/Test";
 import { USD1_DURATION, USDPart1 } from "./USD/USD1";
+import { USD2_DURATION, USDPart2 } from "./USD/USD2";
 import { WH2_DURATION, WhiteHouse2 } from "./WHD/WH2";
 import { WH_FIRST_DURATION, WhiteHouseFirst } from "./WHD/First";
 import { WH3_DURATION, WhiteHouse3 } from "./WHD/WH3";
@@ -74,7 +75,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="VPDeaths5-FX" component={VPD5_FX} durationInFrames={VPD5_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeathsRest" component={VPDeathsRest} durationInFrames={VPD_REST_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="USDPart1" component={USDPart1} durationInFrames={USD1_DURATION} fps={30} width={1920} height={1080} />
+      <Composition id="USDPart2" component={USDPart2} durationInFrames={USD2_DURATION} fps={30} width={1920} height={1080} />
       <Composition id="USDCast" component={USDCast} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ cs: ["elbridge_gerry"] }} />
+      <Composition id="USDFxTest" component={USDFxTest} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="USDTest" component={USDTest} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ c: "elbridge_gerry" }} />
     <Composition id="VPDThumb" component={VPDThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="VPDeathsFull" component={VPDeathsFull} durationInFrames={VPD_FULL_DURATION} fps={30} width={1920} height={1080} />
