@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame, Easing, AbsoluteFill } from "remotion";
 import { Episode, epDuration, makeAlign, type Shot, Steps, Svg, Swap } from "../Thanksgiving3/Episode";
-import { Arch, QMarks, Speed } from "../Thanksgiving3/Kit";
+import { Arch, QMarks } from "../Thanksgiving3/Kit";
 import { CamK, type CK } from "../WHD/WKit";
 import { MONTSERRAT } from "../fonts";
 import {
@@ -158,8 +158,7 @@ export const SHOTS_USD2: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540)]}>
         <Svg bg={<P n="11_ny" {...OUT} />}>
           <Walker c={TW} x={500} w={[0, dur + 20]} dir={1} e="worried" fx="sweat" />
-          <Pop at={sp} x={1560} y={330} s={1}><Plaque t="SPAIN \u2192" c="#c8a22d" /></Pop>
-          <Speed x={420} y={760} at={0} frames={dur} dir={-1} />
+          <Pop at={sp} x={1560} y={330} s={1}><Plaque t={"SPAIN \u2192"} c="#c8a22d" /></Pop>
         </Svg>
       </CamK>
     );
@@ -255,11 +254,11 @@ export const SHOTS_USD2: Shot[] = [
   { a: ln(15), el: (t, dur) => {
     const fa = t(wd(15, "fall")), se = t(wd(15, "secretary")), te = t(wd(16, "teapot")), oi = t(wd(17, "oil")), fo = t(wd(17, "fortune"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(te, 1.0, 960, 500, 8), K(fo, 1.35, 1050, 540, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(te, 1.0, 960, 500, 8), K(fo, 1.25, 1150, 540, 8)]}>
         <Svg bg={<P n="13_nm" {...OUT} />}>
           <Pop at={te} x={860} y={560} s={0.9}><Teapot /></Pop>
           <C c={FAL} pose={4} x={1250} y={FY} e={[[0, "neutral"], [se, "pleased"]]} fx={[[se, "grin"], [fo, "grin squint blush"]]} />
-          {[0, 1].map((i) => <C key={i} c={LEG(i * 2)} pose={1} x={260 + i * 200} y={FY - i * 10} at={oi + i * 3} e="pleased" fx="grin" />)}
+          {[0, 1].map((i) => <C key={i} c={LEG(i * 2)} pose={1} x={470 + i * 170} y={FY - i * 10} at={oi + i * 3} e="pleased" fx="grin" />)}
           <Pop at={fo} x={1050} y={860} s={1}><MoneyBag /></Pop>
         </Svg>
       </CamK>
@@ -431,7 +430,7 @@ export const SHOTS_USD2: Shot[] = [
           <Glow x={860} y={800} r={240} c="#ffe27a" o={0.4} id="seat" />
           <Swap t={le} a={<C c={OBA} pose={1} x={1200} y={FY} e={[[0, "neutral"], [el, "pleased"]]} fx={[[el, "grin"]]} gesture={8} />}
             b={<Walker c={OBA} x={1200} w={[le, dur + 30]} dir={-1} e="pleased" />} />
-          <Walker c={BLA} x={1900} w={[em - 20, go + 4]} dir={-1} end={3} flipEnd e="pleased" fx={[[0, "grin"], [go + 4, "grin squint"]]} />
+          <Walker c={BLA} x={from(1650, [0, go + 4], -1)} w={[0, go + 4]} dir={-1} end={3} flipEnd e="pleased" fx={[[0, "grin"], [go + 4, "grin squint"]]} />
         </Svg>
       </CamK>
     );
@@ -525,7 +524,7 @@ export const SHOTS_USD2: Shot[] = [
         <Svg bg={<P n="61_il" {...IN} />}>
           <C c={BLA} pose={1} x={960} y={FY} e={[[0, "worried"], [cm + 4, "pleased"]]} fx={[[0, "sweat"], [cm + 4, "grin"], [pa + 4, "grin blush"]]} />
           <Move f0={cm} f1={cm + 14} dy={-900}><Bars x0={700} x1={1220} y0={300} y1={FY + 20} at={-99} /></Move>
-          <Walker c={TRU} x={1900} w={[0, tr + 34]} dir={-1} end={4} e="pleased" fx="grin" />
+          <Walker c={TRU} x={from(1450, [0, tr + 34], -1)} w={[0, tr + 34]} dir={-1} end={4} e="pleased" fx="grin" />
           <Pop at={pa} x={1250} y={420} s={1.1}><Doc /></Pop>
         </Svg>
       </CamK>
@@ -654,10 +653,10 @@ export const SHOTS_USD2: Shot[] = [
   { a: ln(69), el: (t, dur) => {
     const de = t(wd(69, "decency"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(de, 1.2, 760, 520, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(de, 1.2, 760, 460, 8)]}>
         <Svg bg={<P n="17_wi" {...IN} />}>
           <C c={WEL} pose={3} x={620} y={FY} e={[[0, "solemn"], [de, "angry"]]} talk={[0, dur]} gesture={8} fx={[[de, "squint"]]} />
-          <Bubble x={720} y={190} w={760} h={170} text="HAVE YOU NO SENSE OF DECENCY, SIR?" tx={640} ty={340} at={0} size={42} />
+          <Bubble x={720} y={190} w={840} h={170} text="HAVE YOU NO SENSE OF DECENCY, SIR?" tx={640} ty={340} at={0} size={42} />
           <C c={MCC} pose={1} x={1360} y={FY} flip e={[[0, "angry"], [de + 4, "surprised"]]} fx={[[de + 4, "shock sweat"]]} />
         </Svg>
       </CamK>
@@ -832,17 +831,17 @@ export const SHOTS_USD2: Shot[] = [
   { a: ln(87), el: (t, dur) => {
     const ed = t(wd(87, "edward")), sh = t(wd(87, "shot")), fe = t(wd(88, "feud"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(sh, 1.3, 840, 560, 5), K(fe, 1.0, 960, 540, 12)]} shake={[[sh, 6, 8]]}>
+      <CamK dur={dur} keys={[K(0, 1.5, 600, 560), K(sh - 6, 1.0, 960, 540, 6), K(sh, 1.3, 840, 560, 5), K(fe, 1.0, 960, 540, 12)]} shake={[[sh, 6, 8]]}>
         <Svg bg={<P n="20_tn" {...OUT} />}>
           <Swap t={sh + 4} a={<C c={CAR} pose={4} x={700} y={FY} e={[[0, "angry"], [sh, "surprised"]]} fx={[[sh, "shock"]]} />}
             b={<C c={CAR} pose={1} x={900} y={FY - 40} rot={-82} e="solemn" fx="squint" />} />
           <C c={COO} pose={3} x={1400} y={FY} flip e="angry" fx={[[0, "frown"], [sh, "shout vein"]]} />
           <Burst x={1250} y={640} at={sh} r={60} c="#e0242b" />
           <Hit x={700} y={800} at={sh + 1} r={90} />
-          <Smoke x={1240} y={630} s={0.6} n={3} />
+          <Swap t={sh} a={null} b={<Smoke x={1240} y={630} s={0.6} n={3} />} />
         </Svg>
       </CamK>
-      <Name name="Edward Carmack" at={ed} until={sh - 4} side="right" />
+      <Name name="Edward Carmack" at={ed} until={sh - 6} side="left" />
     </>);
   }, amb: CROWD, sfx: [[sx(87, "shot", 87), "pistol", 0.4]] },
 
@@ -871,8 +870,8 @@ export const SHOTS_USD2: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(pu + 4, 1.2, 1200, 540, 8)]}>
         <Svg bg={<P n="20_tn" {...OUT} />}>
-          {[VOT, FAR, BV].map((c, i) => <C key={c} c={c} pose={i === 1 ? 3 : 1} x={300 + i * 200} y={FY - (i % 2) * 12} e={[[0, "neutral"], [pu, "angry"]]} fx={[[pu, "shout vein"]]} />)}
-          <Pop at={pu} x={960} y={950} s={1}><BallotBox /></Pop>
+          {[VOT, FAR, BV].map((c, i) => <C key={c} c={c} pose={i === 1 ? 3 : 1} x={520 + i * 190} y={FY - (i % 2) * 12} e={[[0, "neutral"], [pu, "angry"]]} fx={[[pu, "shout vein"]]} />)}
+          <Pop at={pu} x={1140} y={950} s={1}><BallotBox /></Pop>
           <C c={ED} pose={5} x={1360} y={FY} flip e="worried" fx={[[pu + 4, "sweat tremble"]]} />
         </Svg>
       </CamK>
@@ -922,7 +921,7 @@ export const SHOTS_USD2: Shot[] = [
   { a: ln(98), el: (t, dur) => {
     const bb = t(wd(98, "big")), cl = t(wd(98, "clarence")), aq = t(wd(99, "acquitted"));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(aq, 1.2, 1100, 540, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(cl - 4, 1.5, 520, 560, 6), K(aq, 1.15, 1100, 540, 8)]}>
         <Svg bg={<P n="67_id" {...IN} />}>
           <C c={BBH} pose={1} x={1400} y={FY} flip e={[[0, "worried"], [aq + 4, "pleased"]]} fx={[[0, "sweat"], [aq + 4, "grin blush"]]} />
           <C c={DAR} pose={3} x={820} y={FY} at={cl - 4} e="angry" talk={[cl, aq]} gesture={10} fx="shout" />
@@ -930,7 +929,7 @@ export const SHOTS_USD2: Shot[] = [
         </Svg>
       </CamK>
       <Name name="Big Bill Haywood" at={bb} until={cl - 4} side="left" />
-      <Name name="Clarence Darrow" at={cl} until={aq} side="right" />
+      <Name name="Clarence Darrow" at={cl} until={aq} side="left" />
     </>);
   }, amb: ROOM, sfx: [[sx(99, "acquitted", 98), "sub_thump", 0.2]] },
 
