@@ -225,7 +225,7 @@ export const SHOTS_USD1: Shot[] = [
     const fo = t(wd(4, "forced"));
     const w: [number, number] = [fo, dur];
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(fo, 1.1, 820, 600, 10)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 560), K(fo, 1.06, 900, 580, 10)]}>
         <Svg bg={<P n="53_nc" {...IN} grade="warm" />}>
           <Pop x={960} y={300} s={0.9}><Clock h0={3.6} h1={4.3} f0={0} f1={dur} r={70} /></Pop>
           <Swap t={fo} a={<>
@@ -952,7 +952,7 @@ export const SHOTS_USD1: Shot[] = [
     const st = t(wd(86, "stop")), im = t(wd(87, "impeach"));
     const w: [number, number] = [0, st + 10];
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(im, 1.2, 1400, 520, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(im, 1.12, 1400, 520, 8)]}>
         <Svg bg={<P n="08_ok" {...OUT} />}>
           {[0, 1, 2].map((i) => <C key={i} c={NG} pose={1} x={820 + i * 150} y={FY - 30} h={PH * 0.95} e="solemn" />)}
           {[0, 1].map((i) => <Walker key={i} c={LEG(i)} x={400 - i * 160} w={w} dir={1} e={[[0, "neutral"], [st + 10, "worried"]]} fx={[[st + 10, "sweat"]]} />)}
@@ -1179,7 +1179,7 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(no, 2.0, 1380, FY - PH * 0.76, 5)]}>
         <Svg bg={<P n="62_mt" {...IN} />}>
-          {[0, 1, 2].map((i) => <Swap key={i} t={un + i * 2} a={<C c={LEG(i)} x={420 + i * 220} y={FY - (i % 2) * 12} e="solemn" />} b={<C c={LEG(i)} pose={5} x={420 + i * 220} y={FY - (i % 2) * 12} e="solemn" />} />)}
+          {[0, 1, 2].map((i) => <Swap key={i} t={un + i * 2} a={<C c={LEG(i)} x={360 + i * 190} y={FY - (i % 2) * 12} e="solemn" />} b={<C c={LEG(i)} pose={5} x={360 + i * 190} y={FY - (i % 2) * 12} e="solemn" />} />)}
           <Move f0={no} f1={no + 14} dx={500}><g transform="translate(1100 960) scale(1.1)"><Chair /></g></Move>
           <C c={CLK} pose={1} x={1380} y={FY} flip e={[[0, "neutral"], [no, "surprised"]]} fx={[[no, "shock gasp"]]} />
         </Svg>
@@ -1208,7 +1208,7 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(fi, 1.2, 1100, 520, 10)]}>
         <Svg bg={<P n="10_mt" {...OUT} />}>
-          <Walker c={LEG(0)} x={1180} w={[0, dur + 30]} dir={1} e="pleased" />
+          <Swap t={fi + 4} a={<Walker c={LEG(0)} x={1400} w={[0, dur + 30]} dir={1} e="pleased" />} b={null} />
           <C c={LEG(1)} pose={3} x={820} y={FY} e={[[0, "neutral"], [ac, "pleased"]]} fx={[[ac, "grin"]]} />
           <Q pose="nervous_side_glance" x={330} y={QY} h={340} at={fi} />
           <Pop at={fi} x={1060} y={520} s={1}><Doc /></Pop>
