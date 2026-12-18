@@ -134,8 +134,8 @@ export const SHOTS_USD3: Shot[] = [
         <Svg bg={<P n="22_ky" />}>
           <Muzzle x={528} y={172} at={sh} r={40} />
           <Swap t={dn} a={<C c={GOE} pose={1} x={980} y={FY} e={[[0, "neutral"], [sh + 2, "surprised"]]} fx={[[sh + 2, "shock sweat"]]} />}
-            b={<C c={GOE} pose={1} x={1250} y={FY - 60} h={PH} rot={-90} e="worried" fx="sweat" />} />
-          <Hit x={990} y={640} at={sh + 1} r={90} />
+            b={<C c={GOE} pose={1} x={1250} y={FY - 110} h={PH} rot={-90} e="worried" fx="sweat" />} />
+          <Hit x={990} y={790} at={sh + 1} r={75} />
         </Svg>
       </CamK>
       <Peek at={dn + 6} pose="startled_recoil" />
@@ -152,7 +152,7 @@ export const SHOTS_USD3: Shot[] = [
           <C c={GOE} pose={1} x={1110} y={340} h={520} rot={-90} e={[[0, "worried"], [gv, "pleased"]]} fx={[[0, "sweat"], [gv, "blush"]]} />
           <Blanket />
           <C c={JDG} pose={4} x={1640} y={FY} flip e="solemn" talk={[sw, dur]} />
-          <Pop at={gv} x={1160} y={150} s={0.95}><Plaque t="GOVERNOR" /></Pop>
+          <Pop at={gv} x={1160} y={235} s={0.95}><Plaque t="GOVERNOR" /></Pop>
         </Svg>
       </CamK>
     );
@@ -270,7 +270,7 @@ export const SHOTS_USD3: Shot[] = [
           <Swap t={sh + 2} a={<C c={HUE} pose={4} x={1300} y={FY} e="pleased" talk={[0, sh]} gesture={10} fx="grin" />}
             b={<C c={HUE} pose={5} x={1300} y={FY} e="surprised" fx="shock sweat tremble" />} />
           <Muzzle x={560} y={690} at={sh} r={50} />
-          <Hit x={1290} y={720} at={sh + 1} r={90} />
+          <Hit x={1290} y={800} at={sh + 1} r={75} />
         </Svg>
       </CamK>
       <Name name="Huey Long" at={hu} until={sh - 2} />
@@ -373,10 +373,10 @@ export const SHOTS_USD3: Shot[] = [
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(sh + 2, 1.15, 1000, 600, 5)]} shake={[[sh + 1, 8, 8]]}>
         <Svg bg={<P n="24_ca" {...IN} />}>
           <Swap t={sh + 4} a={<C c={RFK} pose={1} x={860} y={FY} e={[[0, "pleased"], [sh + 1, "surprised"]]} fx={[[0, "grin"], [sh + 1, "shock"]]} />}
-            b={<C c={RFK} pose={1} x={1140} y={FY - 50} rot={-90} e="worried" blinkNow />} />
+            b={<C c={RFK} pose={1} x={1140} y={FY - 110} rot={-90} e="worried" blinkNow />} />
           <C c={SIR} pose={3} x={1500} y={FY} flip e="angry" fx="squint" />
           <Muzzle x={1275} y={735} at={sh} r={40} />
-          <Hit x={870} y={700} at={sh + 1} r={80} />
+          <Hit x={870} y={790} at={sh + 1} r={70} />
         </Svg>
       </CamK>
       <Name name="Sirhan Sirhan" at={si} until={dur} />
@@ -459,8 +459,8 @@ export const SHOTS_USD3: Shot[] = [
                 b={<C c={JFK} pose={1} x={CX + RIDE.jfk + 30} y={RIDE.y + 40} h={RIDE.h} rot={-28} e="worried" blinkNow />} />}
               jac={<C c={JAC} pose={1} x={CX + RIDE.jac} y={RIDE.y - 14} h={RIDE.h * 0.95} e={[[0, "pleased"], [hd + 4, "surprised"]]} fx={[[0, "grin"], [hd + 4, "shock sweat"]]} />}
               con={<C c={CON} pose={1} x={CX + RIDE.con} y={RIDE.y} h={RIDE.h} e={[[0, "pleased"], [sh + 4, "surprised"]]} fx={[[sh + 4, "shock"]]} />} />
-            <Hit x={CX + RIDE.jfk} y={RIDE.y - RIDE.h * 0.62} at={ne} r={60} />
-            <Hit x={CX + RIDE.jfk} y={RIDE.y - RIDE.h * 0.8} at={hd} r={70} />
+            <Hit x={CX + RIDE.jfk} y={RIDE.y - RIDE.h * 0.48} at={ne} r={50} />
+            <Hit x={CX + RIDE.jfk - 75} y={RIDE.y - RIDE.h * 0.95} at={hd} r={42} />
           </Svg>
         </CamK>],
         [sh - 4, <CamK key="w" dur={dur} keys={[K(sh - 4, 1.8, 330, 420)]} shake={[[sh, 6, 6]]}>
@@ -473,8 +473,8 @@ export const SHOTS_USD3: Shot[] = [
                 b={<C c={JFK} pose={1} x={CX + RIDE.jfk + 30} y={RIDE.y + 40} h={RIDE.h} rot={-28} e="worried" blinkNow />} />}
               jac={<C c={JAC} pose={1} x={CX + RIDE.jac} y={RIDE.y - 14} h={RIDE.h * 0.95} e={[[0, "pleased"], [hd + 4, "surprised"]]} fx={[[0, "grin"], [hd + 4, "shock sweat"]]} />}
               con={<C c={CON} pose={1} x={CX + RIDE.con} y={RIDE.y} h={RIDE.h} e={[[0, "pleased"], [sh + 4, "surprised"]]} fx={[[sh + 4, "shock"]]} />} />
-            <Hit x={CX + RIDE.jfk} y={RIDE.y - RIDE.h * 0.62} at={ne} r={60} />
-            <Hit x={CX + RIDE.jfk} y={RIDE.y - RIDE.h * 0.8} at={hd} r={70} />
+            <Hit x={CX + RIDE.jfk} y={RIDE.y - RIDE.h * 0.48} at={ne} r={50} />
+            <Hit x={CX + RIDE.jfk - 75} y={RIDE.y - RIDE.h * 0.95} at={hd} r={42} />
           </Svg>
         </CamK>],
       ]} />
@@ -576,11 +576,11 @@ export const SHOTS_USD3: Shot[] = [
           <Pop at={tv} x={1760} y={FY} s={1}><TVCam /></Pop>
           <C c={PO} pose={1} x={1460} y={FY} flip e={[[0, "neutral"], [sh + 4, "surprised"]]} fx={[[sh + 4, "shock"]]} />
           <Swap t={sh + 4} a={<C c={OSW} pose={1} x={1250} y={FY} e="worried" fx={[[sh + 1, "shock"]]} />}
-            b={<C c={OSW} pose={1} x={1560} y={FY - 40} rot={-90} e="worried" blinkNow />} />
+            b={<C c={OSW} pose={1} x={1560} y={FY - 110} rot={-90} e="worried" blinkNow />} />
           <Swap t={sh - 4} a={<Walker c={RUB} x={from(720, w, 1)} w={w} dir={1} e="angry" />}
             b={<C c={RUB} pose={3} x={720} y={FY} e="angry" fx="squint" />} />
           <Muzzle x={935} y={735} at={sh} r={40} />
-          <Hit x={1250} y={700} at={sh + 1} r={80} />
+          <Hit x={1250} y={790} at={sh + 1} r={70} />
         </Svg>
       </CamK>
       <Name name="Jack Ruby" at={ja} until={dur} side="right" />
@@ -748,7 +748,7 @@ export const SHOTS_USD3: Shot[] = [
     return (<>
       <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(ki, 1.06, 1100, 520, 14)]}>
         <Svg bg={<P n="27_mo" {...OUT} grade="dusk" />}>
-          <March cs={[RSM, SET]} x0={from(300, [mi - 20, ki + 10], 1)} dx={175} n={5} w={[mi - 20, ki + 10]} dir={1} e="angry" fx="squint" />
+          <March cs={[RSM, SET]} x0={from(420, [mi - 20, ki + 10], 1)} dx={250} n={4} w={[mi - 20, ki + 10]} dir={1} e="angry" fx="squint" />
           <At at={ki}><Smoke x={1620} y={420} s={1.6} n={6} c="#4a4440" /></At>
         </Svg>
       </CamK>
@@ -786,7 +786,7 @@ export const SHOTS_USD3: Shot[] = [
           <C c={AG} pose={3} x={1650} y={FY} flip e="angry" fx="squint" at={ma - 4} />
           <Pop at={ma} x={1650} y={300} s={0.9}><Plaque t="MAYOR" /></Pop>
           <March cs={[CHI, CHI]} x0={700} dx={220} n={3} w={[mr - 30, dur + 20]} dir={-1} e="worried" fx="sweat" />
-          <March cs={[VOT, MIN, FAR]} x0={1300} dx={220} n={3} w={[mr - 10, dur + 20]} dir={-1} e="angry" fx="shout" />
+          <March cs={[VOT, MIN, FAR]} x0={1480} dx={230} n={3} w={[mr - 10, dur + 20]} dir={-1} e="angry" fx="shout" />
         </Svg>
       </CamK>
       <Big text="300" at={n} y={150} />
@@ -959,10 +959,10 @@ export const SHOTS_USD3: Shot[] = [
   { a: ln(95), el: (t, dur) => {
     const la = t(wd(95, "largest"));
     return (
-      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(la, 1.08, 1060, 500, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.0, 960, 540), K(la, 1.08, 1000, 520, 8)]}>
         <Svg bg={<P n="30_wv" {...OUT} grade="dim" />}>
           <Chart x={1120} y={420} w={860} h={520} pts={[[0, 0.08], [0.3, 0.18], [0.55, 0.12], [0.8, 0.2], [1, 0.96]]} labels={["1865", "", "", "", "1921"]} title="ARMED UPRISINGS" at={la - 6} frames={14} />
-          <Q2 pose="speaking_facing_right" x={340} y={1080} h={380}><Pointer a={-26} len={160} /></Q2>
+          <Q2 pose="speaking_facing_right" x={430} y={1060} h={380}><Pointer a={-26} len={160} /></Q2>
         </Svg>
       </CamK>
     );

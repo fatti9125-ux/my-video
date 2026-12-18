@@ -378,18 +378,18 @@ export const SHOTS_USD4: Shot[] = [
   // hands; Bradley terrified; the FORECLOSURE order crossed out.
   { a: ln(30), el: (t, dur) => {
     const ch = t(wd(30, "charles")), co = t(wd(30, "courtroom")), dr = t(wd(31, "drag")), ro = t(wd(32, "rope")), fo = t(wd(33, "foreclosures"));
-    const w: [number, number] = [co - 6, co + 34];
+    const w: [number, number] = [co, co + 40];
     return (<>
       <CamK dur={dur} keys={[K(0, 1.15, 1300, 560), K(co, 1.0, 960, 540, 10), K(dr, 1.08, 1000, 540, 8)]} shake={[[co + 4, 6, 5]]}>
         <Svg bg={<P n="35_ia" {...IN} />}>
           <C c={BRA} pose={4} x={1420} y={FY} flip e={[[0, "solemn"], [co + 4, "surprised"]]} fx={[[co + 4, "shock sweat"], [ro, "shock sweat tremble"]]} />
-          {[0, 1, 2].map((i) => <Walker key={i} c={[FAR, FAR, SET][i]} x={from(560 + i * 190, w, 1)} w={w} dir={1} e="angry" fx="shout" />)}
+          <At at={co}>{[0, 1, 2].map((i) => <Walker key={i} c={[FAR, FAR, SET][i]} x={from(560 + i * 190, w, 1)} w={w} dir={1} e="angry" fx="shout" />)}</At>
           <Pop at={ro} x={1000} y={640} s={1}><g><ellipse cx={0} cy={0} rx={60} ry={22} fill="none" stroke={INK} strokeWidth={14} /><ellipse cx={0} cy={0} rx={60} ry={22} fill="none" stroke="#c8a46a" strokeWidth={8} /></g></Pop>
           <Pop at={fo} x={1050} y={320} s={1} rot={-5}><Paper title="FORECLOSURE" w={270} /></Pop>
           <g transform="translate(1050 320)"><XSlash at={fo + 4} s={0.9} /></g>
         </Svg>
       </CamK>
-      <Name name="Charles Bradley" at={ch} until={co - 4} />
+      <Name name="Charles Bradley" at={ch} until={co - 2} />
     </>);
   }, amb: CROWD },
 
@@ -926,12 +926,12 @@ export const SHOTS_USD4: Shot[] = [
   { a: ln(96), el: (t, dur) => {
     const ei = t(wd(96, "eight")), ly = t(wd(96, "lyndon")), go = t(wd(97, "goes")), we = t(ln(98));
     return (<>
-      <CamK dur={dur} keys={[K(0, 1.1, 1150, 560), K(go, 1.0, 960, 540, 10), K(we, 1.2, 1150, 520, 8)]}>
+      <CamK dur={dur} keys={[K(0, 1.1, 1150, 560), K(go, 1.0, 960, 540, 10), K(we, 1.05, 1000, 540, 8)]}>
         <Svg bg={<P n="65_al" {...IN} />}>
           <Pop at={ei} x={560} y={300} s={0.8} until={go}><Cal big="8" small="DAYS" /></Pop>
           <C c={LBJ} pose={3} x={1300} y={FY} flip e={[[0, "solemn"], [we, "solemn"]]} talk={[we, dur]} gesture={10} />
           <At at={go}><Row cs={[AG, JDG, ED, AG]} xs={[300, 480, 660, 840]} y={FY + 10} h={PH * 0.9} e="solemn" /></At>
-          <Bubble x={1020} y={230} w={780} h={180} text="AND WE SHALL OVERCOME." tx={1250} ty={430} at={we} size={52} />
+          <Bubble x={1020} y={230} w={780} h={180} text="AND WE SHALL OVERCOME." tx={1250} ty={430} at={we} size={44} />
         </Svg>
       </CamK>
       <Name name="Lyndon Johnson" at={ly} until={go} />
