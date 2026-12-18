@@ -699,3 +699,18 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       walk-in from off-screen never arrives: start them with `from(endX, w)`; gavels / props visible before their beat
       float in outdoor sets (show them from `at - 8`); lying bodies at FY+30 fall below the frame (use FY-40).
     - ImageMagick cannot rasterise the plate SVGs: preview plates with Playwright (gridded, at the shot's IN/OUT zoom).
+61. **US States Parts 3-4: staging checks that caught real bugs before the preview.**
+    - **Measure plate coordinates on a full-size gridded plate, never on a 1/3-scale contact-sheet tile.** The deathbed
+      framing was computed from thumbnail coordinates and showed only floor. Bed plates 59_ky / 66_al: `Plate z 1.3,
+      cx 960, cy 700`; the patient lies `rot -90` with feet at (1110, 340), h 520 (head on the pillow), then a blanket
+      drawn over the body, merging into the plate's own bed cover.
+    - **Props never sit in front of the Studio flag pole** (a calendar, a gavel or a teapot read as hanging on it): use
+      `Studio flag={false}` whenever a prop stands in the right half.
+    - **Crowds: >= 220 px between walkers**, at most 6-7 per row. Faces then read as people, not a blob.
+    - **Vehicles: windshields and pillars stay clear of riders' faces** in every close-up. Check the zoomed still.
+    - **A "snap to the window" camera move inside a car shot cropped two faces at the frame edge.** Cut to a separate
+      plate-only close-up instead (`Steps`: wide -> window CU -> back to the car).
+    - **Long numbers on a tally board are squeezed to fit their half** (`Tally` uses `textLength` above 3 characters);
+      round numbers ("191K") when the VO doesn't read them.
+    - **"angry" + "shout" on some generic packs reads as a grin** (police officer, state trooper): in serious beats use
+      `angry` + `squint` only.
