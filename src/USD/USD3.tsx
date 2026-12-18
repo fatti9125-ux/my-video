@@ -575,7 +575,7 @@ export const SHOTS_USD3: Shot[] = [
         <Svg bg={<P n="58_tx" {...IN} />}>
           <Pop at={tv} x={1760} y={FY} s={1}><TVCam /></Pop>
           <C c={PO} pose={1} x={1460} y={FY} flip e={[[0, "neutral"], [sh + 4, "surprised"]]} fx={[[sh + 4, "shock"]]} />
-          <Swap t={sh + 4} a={<C c={OSW} pose={1} x={1250} y={FY} e="worried" fx={[[sh + 1, "shock"]]} />}
+          <Swap t={sh + 6} a={<C c={OSW} pose={1} x={1250} y={FY} e="worried" fx={[[sh + 1, "shock"]]} />}
             b={<C c={OSW} pose={1} x={1560} y={FY - 110} rot={-90} e="worried" blinkNow />} />
           <Swap t={sh - 4} a={<Walker c={RUB} x={from(720, w, 1)} w={w} dir={1} e="angry" />}
             b={<C c={RUB} pose={3} x={720} y={FY} e="angry" fx="squint" />} />
