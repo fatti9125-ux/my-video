@@ -82,14 +82,16 @@ const Legend: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <g transform={`rotate(${Math.sin(f / 14) * 0.6} 960 540)`}>{children}<rect width={1920} height={1080} fill="#8a6a3c" opacity={0.22} /></g>;
 };
 /** chalky tally board on a stand (two names + numbers) */
+/** long tally numbers are squeezed to fit their half of the board */
+const fitW = (v: string) => (v.length > 3 ? { textLength: 138, lengthAdjust: "spacingAndGlyphs" as const } : {});
 export const Tally: React.FC<{ x: number; y: number; a: string; b: string; na: string; nb: string; win?: "a" | "b" }> = ({ x, y, a, b, na, nb, win }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x={-8} y={0} width={16} height={260} fill="#6b4226" stroke={INK} strokeWidth={4} />
     <rect x={-170} y={-170} width={340} height={190} rx={8} fill="#2f4a3a" stroke="#6b4226" strokeWidth={14} />
     <g fontFamily={MONTSERRAT} fontWeight={800} fill="#f4f1ea" textAnchor="middle">
       <text x={-80} y={-118} fontSize={30}>{a}</text><text x={80} y={-118} fontSize={30}>{b}</text>
-      <text x={-80} y={-36} fontSize={66} fill={win === "a" ? "#ffe27a" : "#f4f1ea"}>{na}</text>
-      <text x={80} y={-36} fontSize={66} fill={win === "b" ? "#ffe27a" : "#f4f1ea"}>{nb}</text>
+      <text x={-80} y={-36} fontSize={66} fill={win === "a" ? "#ffe27a" : "#f4f1ea"} {...fitW(na)}>{na}</text>
+      <text x={80} y={-36} fontSize={66} fill={win === "b" ? "#ffe27a" : "#f4f1ea"} {...fitW(nb)}>{nb}</text>
       <line x1={0} y1={-150} x2={0} y2={0} stroke="#f4f1ea" strokeWidth={4} opacity={0.6} />
     </g>
   </g>
@@ -166,7 +168,9 @@ export const StateTitle: React.FC<{ st: string; pin?: string; pinT?: number; dat
 export const STATE_NAME: Record<string, string> = { nc: "NORTH CAROLINA", co: "COLORADO", nd: "NORTH DAKOTA", me: "MAINE", ri: "RHODE ISLAND", nh: "NEW HAMPSHIRE",
   nv: "NEVADA", ma: "MASSACHUSETTS", ok: "OKLAHOMA", az: "ARIZONA", mt: "MONTANA", ny: "NEW YORK", ct: "CONNECTICUT", nm: "NEW MEXICO", wy: "WYOMING",
   md: "MARYLAND", il: "ILLINOIS", ak: "ALASKA", wi: "WISCONSIN", sc: "SOUTH CAROLINA", nj: "NEW JERSEY", tn: "TENNESSEE", id: "IDAHO", ky: "KENTUCKY",
-  la: "LOUISIANA", ca: "CALIFORNIA", tx: "TEXAS", ks: "KANSAS", mo: "MISSOURI", wa: "WASHINGTON", wv: "WEST VIRGINIA" };
+  la: "LOUISIANA", ca: "CALIFORNIA", tx: "TEXAS", ks: "KANSAS", mo: "MISSOURI", wa: "WASHINGTON", wv: "WEST VIRGINIA",
+  in: "INDIANA", mi: "MICHIGAN", ga: "GEORGIA", ne: "NEBRASKA", ia: "IOWA", mn: "MINNESOTA", ut: "UTAH", sd: "SOUTH DAKOTA", or: "OREGON", vt: "VERMONT",
+  ar: "ARKANSAS", va: "VIRGINIA", al: "ALABAMA", ms: "MISSISSIPPI", oh: "OHIO", de: "DELAWARE", pa: "PENNSYLVANIA", fl: "FLORIDA", hi: "HAWAII" };
 /** small Quill peeking up from the bottom-left corner of a close-up (outside the camera, rises in 5 f) */
 export const Peek: React.FC<{ at: number; until?: number; pose?: string; x?: number }> = ({ at, until, pose = "nervous_side_glance", x = 150 }) => {
   const f = useCurrentFrame();

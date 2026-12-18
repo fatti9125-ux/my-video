@@ -15,7 +15,13 @@ const CITY = {
   ny:{nyc:[-74.006,40.7128]}, ct:{waterbury:[-73.0515,41.5582]}, nm:{santafe:[-105.9378,35.687]}, wy:{teapot:[-106.22,43.25]}, md:{annapolis:[-76.4922,38.9784]},
   il:{springfield:[-89.6501,39.7817],chicago:[-87.6298,41.8781]}, ak:{anchorage:[-149.9003,61.2181],juneau:[-134.4197,58.3019]}, wi:{appleton:[-88.4154,44.2619]},
   sc:{columbia:[-81.0348,34.0007],edgefield:[-81.9298,33.7896]}, nj:{weehawken:[-74.0204,40.7695]}, tn:{nashville:[-86.7816,36.1627]}, id:{caldwell:[-116.6874,43.6629],boise:[-116.2023,43.615]},
-  ky:{frankfort:[-84.8733,38.2009]}, la:{batonrouge:[-91.1871,30.4515]}, ca:{la:[-118.2437,34.0522],sf:[-122.4194,37.7749]}, tx:{dallas:[-96.797,32.7767]}, wv:{charleston:[-81.6326,38.3498]},
+  ky:{frankfort:[-84.8733,38.2009]}, la:{batonrouge:[-91.1871,30.4515]}, ca:{la:[-118.2437,34.0522],sf:[-122.4194,37.7749]}, tx:{dallas:[-96.797,32.7767]}, wv:{charleston:[-81.6326,38.3498],logan:[-81.9935,37.8487]},
+  ks:{lawrence:[-95.2353,38.9717]}, mo:{haunsmill:[-93.84,39.73]}, wa:{tacoma:[-122.4443,47.2529]}, in:{indianapolis:[-86.1581,39.7684]},
+  mi:{detroit:[-83.0458,42.3314]}, ga:{marietta:[-84.5499,33.9526],atlanta:[-84.388,33.749]}, ne:{omaha:[-95.9345,41.2565]}, ia:{lemars:[-96.1656,42.7942]},
+  mn:{mankato:[-93.9994,44.1636]}, ut:{mountainmeadows:[-113.62,37.47]}, sd:{woundedknee:[-102.364,43.144]}, or:{salem:[-123.0351,44.9429]},
+  vt:{montpelier:[-72.5754,44.2601]}, ar:{littlerock:[-92.2896,34.7465]}, va:{farmville:[-78.3917,37.302]}, al:{selma:[-87.0211,32.4074],montgomery:[-86.2999,32.3668]},
+  ms:{philadelphia:[-89.1167,32.7715]}, oh:{kent:[-81.3579,41.1537]}, de:{wilmington:[-75.5466,39.7447]}, pa:{philadelphia:[-75.1652,39.9526]},
+  fl:{ocoee:[-81.5442,28.5692]}, hi:{honolulu:[-157.8583,21.3069]},
 };
 const r = (n) => Math.round(n * 10) / 10;
 const pathStr = (gen, g) => (gen(g) || "").replace(/\d+\.\d+/g, (m) => String(r(+m)));
