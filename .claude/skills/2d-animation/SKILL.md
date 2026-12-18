@@ -714,3 +714,20 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       round numbers ("191K") when the VO doesn't read them.
     - **"angry" + "shout" on some generic packs reads as a grin** (police officer, state trooper): in serious beats use
       `angry` + `squint` only.
+
+62. **US States Part 5: checks that caught real bugs in the stills.**
+    - **`Bubble` x / y are the bubble's CENTRE**, not its top-left. A quote placed at y 50 was cut off by the frame top.
+      Bottom edge = y + h/2; keep it >= 80 px above the speaker's hair.
+    - **Muzzle flashes go in front of the shooters, not on them.** Pack guardsmen and police have no rifles; a flash
+      drawn at chest height on a figure reads as that figure being shot. Put a column of flashes beside the line,
+      on the side facing the target.
+    - **Casualty / count icons sit on a light card** (`#f4f1ea`, ink border). Dark icons on a dimmed plate disappeared.
+      One `Figures` per count: a second, smaller `Figures` laid over it is centred differently and piles up in the
+      middle. Use tint order instead (later tints win).
+    - **Vehicles enter from the side whose edge their tail won't cross.** A helicopter facing left that stops near the
+      right edge had its tail cut; flip it and fly it in from the left.
+    - **The studio flag sits behind props**: turn it off (`flag={false}`) when a paper, calendar or portrait goes on
+      the right half.
+    - **Check every pose number against the sheet before using it**: pose 5 is "Reaction" (hands on head), not an
+      oath. New pose-4 props with lettering: Mose Norman (VOTE), the newspaper editor (NEWS), the Kent State student,
+      the Black voter, the civil rights marcher and the poll voter (VOTE). Never flip them.
