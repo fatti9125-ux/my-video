@@ -18,7 +18,8 @@ export type PlateN = "50_nc" | "51_nc" | "52_nc" | "53_nc" | "70_gen" | "01_co" 
   | "07_ma" | "08_ok" | "09_az" | "10_mt" | "62_mt" | "fire_nc" | "chamber_co" | "mine_mt"
   | "11_ny" | "12_ct" | "13_nm" | "14_md" | "15_il" | "16_ak" | "17_wi" | "18_sc" | "19_nj" | "20_tn" | "21_id" | "29_wy" | "60_il" | "61_il" | "67_id"
   | "22_ky" | "23_la" | "24_ca" | "25_tx" | "26_ks" | "27_mo" | "28_wa" | "30_wv" | "31_in" | "32_mi" | "33_ga" | "34_ne" | "35_ia" | "36_mn"
-  | "37_ut" | "38_sd" | "39_or" | "40_vt" | "41_ar" | "42_va" | "43_al" | "57_tx" | "58_tx" | "59_ky" | "65_al" | "66_al" | "69_ar";
+  | "37_ut" | "38_sd" | "39_or" | "40_vt" | "41_ar" | "42_va" | "43_al" | "57_tx" | "58_tx" | "59_ky" | "65_al" | "66_al" | "69_ar"
+  | "44_ms" | "45_oh" | "46_de" | "47_pa" | "48_fl" | "49_hi" | "54_hi" | "55_hi" | "56_hi" | "64_fl" | "68_pa";
 /** grade = plain tinted overlay (mix-blend-mode does not apply in renders) */
 const GR: Record<string, [string, number]> = { warm: ["#ff9a3c", 0.13], night: ["#0d1b3a", 0.42], dusk: ["#5b2a6e", 0.22], fire: ["#ff5a1f", 0.16], cold: ["#9fc6ff", 0.14], sepia: ["#8a6a3c", 0.18], dim: ["#0b0f14", 0.35] };
 export const Plate: React.FC<{ n: PlateN; z?: number; cx?: number; cy?: number; grade?: keyof typeof GR; children?: React.ReactNode }> = ({ n, z = 1, cx = 960, cy = 1080, grade, children }) => {
