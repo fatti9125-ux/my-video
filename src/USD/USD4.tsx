@@ -299,7 +299,7 @@ export const SHOTS_USD4: Shot[] = [
         [0, <CamK key="a" dur={dur} keys={[K(0, 1.0, 960, 540), K(bu, 1.06, 960, 520, 12)]}>
           <Svg bg={<P n="34_ne" {...OUT} grade="fire" />}>
             <At at={bu}><Fire x={700} y={420} s={1.2} seed={2} /><Smoke x={760} y={260} s={1.4} n={6} c="#4a4440" /></At>
-            <g opacity={0.92}><Row cs={[VOT, FAR, MIN, SET]} xs={[300, 500, 700, 900, 1100, 1300, 1500, 1700]} e="angry" fx="shout" /></g>
+            <Row cs={[VOT, FAR, MIN, SET]} xs={[300, 500, 700, 900, 1100, 1300, 1500, 1700]} e="angry" fx="shout" />
           </Svg>
         </CamK>],
         [se, <CamK key="b" dur={dur} keys={[K(se, 1.1, 1250, 560)]}>
