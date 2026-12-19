@@ -731,7 +731,7 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - **Check every pose number against the sheet before using it**: pose 5 is "Reaction" (hands on head), not an
       oath. New pose-4 props with lettering: Mose Norman (VOTE), the newspaper editor (NEWS), the Kent State student,
       the Black voter, the civil rights marcher and the poll voter (VOTE). Never flip them.
-61. **Characters are never drawn semi-transparent** (except ghosts and intended fade-outs). A crowd wrapped in
+63. **Characters are never drawn semi-transparent** (except ghosts and intended fade-outs). A crowd wrapped in
     `<g opacity={0.92}>` (USD Part 4, Omaha mob) let the building windows show through every face; at half-res preview
     it was invisible, at 4K it was obvious. Grep `<g opacity` over the shot code before every 4K render and check one
     100 % crop of every crowd shot. A prop drawn in front of a character standing behind it (a ballot box over the
