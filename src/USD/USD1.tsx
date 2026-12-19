@@ -560,8 +560,9 @@ export const SHOTS_USD1: Shot[] = [
     return (
       <CamK dur={dur} keys={[K(0, 1.15, 960, 380), K(co - 6, 1.0, 960, 540, 14, "inOut"), K(fl, 1.12, 960, 560, 10)]}>
         <Svg bg={<P n="03_me" {...OUT} grade="cold" />}>
-          <Pop at={co} x={960} y={950} s={1.2}><BallotBox /></Pop>
           {[0, 1, 2].map((i) => <C key={i} c={LEG(i)} pose={i === 1 ? 3 : 1} x={620 + i * 340} y={FY} at={co + i * 3} e={[[0, "neutral"], [th, "pleased"]]} fx={[[th, i === 1 ? "grin squint" : "tongue"]]} />)}
+          {/* box drawn after the councillors so it hides the legs of the one standing behind it */}
+          <Pop at={co} x={960} y={950} s={1.2}><BallotBox /></Pop>
           {Array.from({ length: 8 }, (_, i) => <BallotFly key={i} at={th + i * 4} x={960} y={860} dx={(i % 2 ? 1 : -1) * (300 + i * 40)} />)}
           <Swap t={fl} a={null} b={<Pop at={fl} x={1640} y={300}><Cal big="FLIP" small="HOUSE" red /></Pop>} />
         </Svg>
