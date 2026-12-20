@@ -736,3 +736,17 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     it was invisible, at 4K it was obvious. Grep `<g opacity` over the shot code before every 4K render and check one
     100 % crop of every crowd shot. A prop drawn in front of a character standing behind it (a ballot box over the
     legs) must come AFTER that character in the draw order.
+64. **4K delivery of a film in parts (US States, 5 parts x ~5 min; all five passed first time except one chunk).**
+    - Start it detached from the repo root: `PREFIX=<CompPrefix> NAME=<File> OUTDIR=out/<dir> PARTS="1 2 3 4 5" nohup setsid
+      bash .claude/skills/2d-animation/scripts/parts4k.sh > out/<dir>/run.log 2>&1 &`, plus
+      `nohup setsid bash .claude/skills/2d-animation/scripts/watch_spikes.sh out/<dir> &`. About 2-2.5 h per 5-min
+      part; each part is ~255-310 MiB at maxrate 9 Mbps (under the 370 MiB send limit), High@5.1 yuv420p, -16 LUFS.
+    - Send each part as soon as it passes QC; don't wait for the whole batch. Wait with a polling loop on `DONE P<n>`
+      in run.log (`timeout 590 bash -c 'until grep -q ...; do sleep 30; done'`); a long background waiter can time out
+      before a part ends, so re-arm it.
+    - QC per part before sending: ffprobe (3840x2160, level 51, yuv420p, frame count = comp length), ebur128 about
+      -16 LUFS, `spikes.log` clean for every chunk of that part, a contact sheet every 2 s of the whole part (read ALL of
+      them against the approved preview), 100 % crops of 2-3 close-ups, and a 100 % crop of every crowd shot
+      (rule 63). Faces at the frame edge are fine only while a walker is entering; a held face cut by the edge is a bug.
+    - A flaw in one shot = fix the code, move only that 600-frame chunk to `p<P>/old/`, rerun with `ONLY=<k> PARTS=<P>`
+      (re-concat and re-mux are automatic, ~15 min instead of 2 h), then commit the code fix.
