@@ -1,3 +1,4 @@
+import { Sample40, SAMPLE40_DURATION } from "./VPD/Sample40";
 import { Composition } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { MotionDemo } from "./MotionDemo";
@@ -86,6 +87,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="USDFxTest" component={USDFxTest} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="USDTest" component={USDTest} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ c: "elbridge_gerry" }} />
     <Composition id="VPDThumb" component={VPDThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="Sample40" component={Sample40} durationInFrames={SAMPLE40_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeathsFull" component={VPDeathsFull} durationInFrames={VPD_FULL_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeaths1" component={VPDeaths1} durationInFrames={VPD1_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeaths1-BG" component={VPD1_BG} durationInFrames={VPD1_DURATION} fps={30} width={1920} height={1080} />

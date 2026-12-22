@@ -33,7 +33,7 @@ for (let a = 0, k = 0; a < N; a += 600, k++) {
   fs.writeFileSync(`${raw}.txt`, subs.map((p) => `file '${path.resolve(p)}'`).join("\n") + "\n");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", `${raw}.txt`, "-c", "copy", raw]);
   for (const p of subs) fs.rmSync(p); fs.rmSync(`${raw}.txt`);
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", raw, "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-c:v", "libx264",
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", raw, "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264",
     "-preset", "slow", "-tune", "animation", "-profile:v", "high", "-level:v", "5.1", "-crf", "20", "-maxrate", process.env.MAXR || "12000k", "-bufsize", process.env.BUFS || "24000k",
     "-x264-params", "keyint=60:min-keyint=1:scenecut=40:ref=4", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
     "-color_trc", "bt709", "-an", enc + ".tmp.mp4"]);
