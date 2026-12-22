@@ -816,6 +816,8 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       after a push-in (for a small push keep the camera centre x <= ~880; for a close-up leave him fully out); a year
       caption (outside the camera) landing on a forehead when the camera pushes in (end it on the push word); heads
       touching the top edge on vote columns (`unit` <= ~5.8 for 71-73 votes). Check each shot at its LAST zoom + drift.
+    - **Re-framing after a head change:** new heads can be taller than the old ones, so re-check every push-in for a cropped
+      crown, every title / door sign above a head, and faces inside screens or panels (keep z <= ~1.45 on these heads).
     - **Fixing shots after a full render:** render only those ranges (`--frames=a-b --muted` to `patch/a-b.mp4`), then
       `scripts/splice/splice_encode.py` (trim + concat by frame number) and `splice_check.py` (every patch must match).
       Do not splice with `overlay` + `enable`: it silently kept the old picture. Always look at the changed shots in the

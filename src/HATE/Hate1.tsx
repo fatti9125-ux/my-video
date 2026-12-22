@@ -98,7 +98,7 @@ const shots: Shot[] = [
   { a: ln(10), sfx: [[0, "whoosh", 0.12], [Math.round((wd(10, "hated") - ln(10)) * 30), "sub_thump", 0.25]],
     el: (t, d) => { const h = t(wd(10, "hated")), row: [string, number, number, boolean, number][] = [[ADA, 0, 250, false, 0], [JEF, 1, 520, false, 3], [BUR, 0, 790, false, 6], [AJ, 0, 1130, false, 9], [JCC, 0, 1420, false, 12], [NIX, 0, 1690, false, 15]];
       return <Stage dur={d} drift={0.02} shake={[[h, 8, 10]]} bg={<Sun />}
-        over={<svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}><Word x={960} y={92} t="VICE PRESIDENTS WHO" at={t(wd(10, "vice"))} fs={92} /><Word x={700} y={206} t="SECRETLY" at={t(wd(10, "secretly"))} fs={104} c="#ffe27a" /><Word x={1240} y={206} t="HATED" at={h} fs={124} c="#ff3b30" /><Word x={960} y={318} t="THEIR PRESIDENT" at={t(wd(10, "their"))} fs={92} /></svg>}>
+        over={<svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}><Word x={960} y={76} t="VICE PRESIDENTS WHO" at={t(wd(10, "vice"))} fs={92} /><Word x={700} y={182} t="SECRETLY" at={t(wd(10, "secretly"))} fs={104} c="#ffe27a" /><Word x={1240} y={182} t="HATED" at={h} fs={124} c="#ff3b30" /><Word x={960} y={284} t="THEIR PRESIDENT" at={t(wd(10, "their"))} fs={84} /></svg>}>
         {row.map(([c, p, x, fl, a]) => <P key={c} c={c} p={p} x={x} y={1052} k={0.56} flip={fl} at={a} e={[[0, "happy"], [h, "angry"]]} fx={[[0, []], [h + 3, ["vein"]]]} bounce={0} />)}</Stage>; } },
   // 11 --- not very good at the secretly part
   { a: ln(11), amb: ROOM, sfx: [[Math.round((wd(11, "very") - ln(11)) * 30), "click", 0.2]],
@@ -185,7 +185,7 @@ const shots: Shot[] = [
           <Column x={1290} keys={kj} c={VCOL.b} unit={5.8} label="VICE PRESIDENT" labelAt={v}><HC c={JEF} x={1290} y={1080} k={0.5} e={[[0, "worried"], [w, "sad"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Column>
           {talkQ(280, G, 480)}</Stage>],
         [nx, <Stage key="b" dur={d} keys={[C(nx, 1.0, 960, 540, 1)]} bg={<BG n="17" />}>
-          {[[470, "PRESIDENT"], [1450, "VICE PRESIDENT"]].map(([x, l], i) => <g key={i} stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d={`M ${Number(x) - 240} 130 h 480 v 850 h -480 Z`} fill="#efe6d3" /><path d={`M ${Number(x) - 200} 210 h 400 v 770 h -400 Z`} fill="#8a4a24" /><path d={`M ${Number(x) - 160} 260 h 140 v 280 h -140 Z m 180 0 h 140 v 280 h -140 Z m -180 340 h 140 v 330 h -140 Z m 180 0 h 140 v 330 h -140 Z`} fill="#743b1a" strokeWidth={7} /><rect x={Number(x) - 215} y={116} width={430} height={84} rx={10} fill="#f2b821" /><text x={Number(x)} y={174} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={i ? 42 : 52} fill={INK} stroke="none">{l}</text></g>)}
+          {[[470, "PRESIDENT"], [1450, "VICE PRESIDENT"]].map(([x, l], i) => <g key={i} stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d={`M ${Number(x) - 240} 130 h 480 v 850 h -480 Z`} fill="#efe6d3" /><path d={`M ${Number(x) - 200} 210 h 400 v 770 h -400 Z`} fill="#8a4a24" /><path d={`M ${Number(x) - 160} 260 h 140 v 280 h -140 Z m 180 0 h 140 v 280 h -140 Z m -180 340 h 140 v 330 h -140 Z m 180 0 h 140 v 330 h -140 Z`} fill="#743b1a" strokeWidth={7} /><rect x={Number(x) - 215} y={52} width={430} height={84} rx={10} fill="#f2b821" /><text x={Number(x)} y={110} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={i ? 42 : 52} fill={INK} stroke="none">{l}</text></g>)}
           <P c={ADA} p={1} x={620} y={G} e="grin" gesture={8} /><P c={JEF} p={1} x={1290} y={G} flip e={[[0, "angry"], [nx + 14, "sad"]]} /></Stage>]]} />; } },
   // 31 --- your prize
   { a: ln(31), amb: ROOM, sfx: [[Math.round((wd(31, "prize") - ln(31)) * 30), "ding", 0.12], [Math.round((wd(31, "backup") - ln(31)) * 30), "boing", 0.1]],
@@ -356,7 +356,7 @@ const shots: Shot[] = [
         <On at={m}><P c={MAD} p={1} x={580} y={G} at={m} enter="left" e="happy" /></On></Stage>; } },
   // 74 --- wanted the top job; skipped the inauguration
   { a: ln(74), amb: CROWD, sfx: [[Math.round((wd(74, "passed") - ln(74)) * 30) - 4, "whoosh", 0.12], [Math.round((wd(74, "skipped") - ln(74)) * 30) + 8, "swish", 0.1]],
-    el: (t, d) => { const r = t(wd(74, "resented")), p = t(wd(74, "passed")) - 6, s = t(wd(74, "skipped")), c = near(CLI, 1, 500, G, K); return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(t(wd(74, "top")), 1.12, 1040, 520, 9), C(r, 1.6, c[0] + 60, c[1] + 40, 8), C(p, 1.0, 960, 540, 6)]} bg={<BG n="02" />}>
+    el: (t, d) => { const r = t(wd(74, "resented")), p = t(wd(74, "passed")) - 6, s = t(wd(74, "skipped")), c = near(CLI, 1, 500, G, K); return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(t(wd(74, "top")), 1.12, 1040, 520, 9), C(r, 1.42, c[0] + 60, c[1] + 30, 8), C(p, 1.0, 960, 540, 6)]} bg={<BG n="02" />}>
           <Pop x={1300} y={G - 50} s={1.35}><ChairG throne /></Pop><On at={p}><HC c={MAD} x={1300} y={G - 30} k={0.62} at={p} e="grin" enter="right" /></On>
           <P c={CLI} p={1} x={500} y={G} e={[[0, "happy"], [r, "angry"], [p + 4, "shock"], [p + 18, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Stage>],
         [s, <Stage key="b" dur={d} keys={[C(s, 1.04, 960, 550, 1), C(t(wd(74, "inauguration")), 1.0, 960, 540, 14)]} bg={<BG n="25" />}>
