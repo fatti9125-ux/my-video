@@ -5,7 +5,7 @@ import { Exp, HC } from "./HC";
 import CH from "./chars.json";
 /** contact sheet: every puppet pose x every expression (frame = page of 4 poses); talk rows from frame 100 on */
 const EX: Exp[] = ["n", "happy", "grin", "angry", "worried", "shock", "smug", "sad"];
-const LIST = Object.entries(CH as Record<string, Record<string, unknown>>).flatMap(([c, ps]) => Object.keys(ps).map((p) => [c, p] as const));
+const LIST = Object.entries(CH as unknown as Record<string, { poses: object }>).flatMap(([c, ps]) => Object.keys(ps.poses).map((p) => [c, p] as const));
 export const CAST_FRAMES = Math.ceil(LIST.length / 2) * 20;
 export const HateCast: React.FC = () => {
   const f = useCurrentFrame(), page = Math.floor(f / 20), talk = f % 20 >= 10;

@@ -784,13 +784,25 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
 67. **SVG puppets from generated sheets (`src/HATE/`, "Vice Presidents Who Secretly Hated Their President").** The user
     asked for SVG art. SVG files supplied in a pack can be rough auto-traces: open one at 4x before using it. If it is
     rough, rebuild clean SVGs from the pack's own PNG sheet (same drawing, never a redesign):
-    - `sheet_svg.py up` (super-resolved master) -> `svg_puppets/parts.py` (3 poses + 4 heads) -> `svg_puppets/comps.py`
-      (numbers every ink piece of the face) -> a line per pose in `specs.json` (brows / eyes / mouth as piece numbers
-      or boxes) -> `svg_puppets/pup.sh` (`sheet_puppet.py`: body, limbs, brows, eyes as separate SVGs) ->
-      `svg_puppets/meta.py`. A brow or eye that touches the face outline stays in the body (leave its list empty).
-      A sheet with a pale full-width line at its edge fuses all parts: clear those rows first.
-    - `HC.tsx` acts them: 8 expressions, talk, blink, walk, gesture, sweat / vein / tears. View the `HateCast` sheet for
-      every new character. `HKit.tsx` holds the vector props (Hate-O-Meter, trapdoor, bars, columns, bank, map, stamps).
+    - **THE FACE IS ALWAYS THE SHEET'S OWN DRAWN HEAD (user, after the first cut: "characters are not looking good ...
+      their eyes, and their faces are not good").** The first build ignored the four drawn expression heads and built brows,
+      goggle eyes and mouths in code on flattened skin. Never synthesise a brow, an eye or a mouth, and never flatten the
+      drawing's own shading.
+    - Pipeline: `sheet_svg.py up` (super-resolved master) -> `svg_puppets/parts.py` (3 poses + 4 heads: 3 neutral,
+      4 happy, 5 angry, 6 worried) -> `svg_puppets/pup.sh` (only its limb layers `arm*/leg*.svg` and joints are used now) ->
+      `svg_puppets/meta.py` -> **`sheet_heads.py`** (`svg_puppets/heads_all.sh`, spec in `heads_spec.json`, eye / mouth
+      pieces found by `heads_auto.py`) -> `heads_merge.py` into `src/HATE/chars.json`.
+      `sheet_heads.py` writes each whole head (vector outline + ink over the drawing's own colour), a headless torso per
+      pose with the collar closed, and small patches cut from the SAME head: blink, closed / half / open mouth.
+      Heads are laid on the pose by silhouette overlap with the chin pinned; one tilt for all heads of a pose.
+    - Faults to look for in its sheets: a patch's rectangle showing as a thin line (patches fade over their own border:
+      never a hard edge, never black under them); old outline arcs or whiskers beside the collar; the old hair ribbon
+      showing under the new one; striped collar fill (`paint` in the spec: a polygon + colour, or null = cut away); a head
+      cut in half by its glasses; an angry blink that bites the brow (`noblink`).
+    - `HC.tsx` acts them: expression -> drawn head, 1-frame swap with a small squash about the chin (the head never slides),
+      silent mouth = as drawn for the first beat, then shut; talk, blink, walk, gesture, sweat / vein / tears. View the
+      `HateCast` sheet (silent AND talking) for every new character at full size on a dark red background, next to the
+      user's own sheet. `HKit.tsx` holds the vector props (Hate-O-Meter, trapdoor, bars, columns, bank, map, stamps).
     - **Staging faults found in the still review (check each of these first):** a push-in that cuts the OTHER person's
       face (at zoom z the frame shows 1920/z px: either fit both faces, or go close enough to leave the other out);
       actors standing ON a plate's foreground table or behind a desk that hides the face (redraw the desk with `FG`,
