@@ -788,6 +788,12 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       their eyes, and their faces are not good").** The first build ignored the four drawn expression heads and built brows,
       goggle eyes and mouths in code on flattened skin. Never synthesise a brow, an eye or a mouth, and never flatten the
       drawing's own shading.
+    - **"TOO SHARP, DOESN'T LOOK HAND DRAWN" (user, on the drawn-head version).** Side by side with the sheet, tracing the
+      ink to vector gave razor edges, evened out the line, wiped the soft paint texture, turned skin pinker and left a pale
+      rim beside the lines. For the user's NEW sheets do NOT trace or super-resolve: cut the PNG as it is (soft edge,
+      line wobble and paint kept), and use SVG only for props. Check each head beside the sheet at the same size before
+      any shot. This pack's heads were only ~250 px tall (its 8K file is an enlargement), shown at ~700 px: measure the
+      real drawing size first and tell the user if heads are under ~1000 px. Test ONE character, get a yes, then the rest.
     - Pipeline: `sheet_svg.py up` (super-resolved master) -> `svg_puppets/parts.py` (3 poses + 4 heads: 3 neutral,
       4 happy, 5 angry, 6 worried) -> `svg_puppets/pup.sh` (only its limb layers `arm*/leg*.svg` and joints are used now) ->
       `svg_puppets/meta.py` -> **`sheet_heads.py`** (`svg_puppets/heads_all.sh`, spec in `heads_spec.json`, eye / mouth
