@@ -175,14 +175,14 @@ const shots: Shot[] = [
         <On at={y}><P c={ADA} p={1} x={560} y={G} e="smug" /><P c={JEF} p={1} x={1360} y={G} flip e="angry" /></On></Stage>; } },
   // 28 --- no ticket
   { a: ln(28), amb: FIRE, sfx: [[Math.round((wd(28, "no") - ln(28)) * 30), "slash", 0.16]],
-    el: (t, d) => { const n = t(wd(28, "no")); return <Stage dur={d} keys={[C(0, 1.0), C(n, 1.06, 960, 520, 6)]} bg={<><BG n="01" /><Tint o={0.5} /></>}><Ticket x={1180} y={430} a="ADAMS" b="JEFFERSON" tear={n} s={1.22} /><Swap t={n + 4} a={talkQ(330, G, 600)} b={<><Shadow x={330} y={G - 4} /><Q pose="deadpan_wings_folded" x={330} y={G} h={600} /></>} /></Stage>; } },
+    el: (t, d) => { const n = t(wd(28, "no")); return <Stage dur={d} keys={[C(0, 1.0), C(n, 1.04, 940, 530, 6)]} bg={<><BG n="01" /><Tint o={0.5} /></>}><Ticket x={1150} y={430} a="ADAMS" b="JEFFERSON" tear={n} s={1.05} /><Swap t={n + 4} a={talkQ(300, G, 560)} b={<><Shadow x={300} y={G - 4} /><Q pose="deadpan_wings_folded" x={300} y={G} h={560} /></>} /></Stage>; } },
   // 29-30 - second place becomes vice president
   { a: ln(29), amb: CROWD, sfx: [[Math.round((wd(29, "second") - ln(29)) * 30), "ding", 0.1], [Math.round((wd(30, "wins") - ln(29)) * 30), "cheer", 0.12]],
     el: (t, d) => { const s = t(wd(29, "second")), v = t(wd(29, "vice")), w = t(wd(30, "wins")), r = t(wd(30, "jefferson")), nx = t(wd(30, "gets"));
       const ka: [number, number][] = [[0, 20], [6, 71]], kj: [number, number][] = [[0, 20], [10, 68]], je = near(JEF, 0, 1290, 620, 0.5);
-      return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(s, 1.12, 1100, 520, 9), C(w - 3, 1.0, 960, 540, 7), C(r, 2.0, je[0] + 110, je[1] + 40, 9)]} bg={<><BG n="02" /><Tint o={0.35} /></>}>
-          <Column x={760} keys={ka} c={VCOL.a} unit={6.6} label="PRESIDENT" labelAt={w}><HC c={ADA} x={760} y={1080} k={0.5} e={[[0, "worried"], [w, "grin"]]} bounce={0} /></Column>
-          <Column x={1290} keys={kj} c={VCOL.b} unit={6.3} label="VICE PRESIDENT" labelAt={v}><HC c={JEF} x={1290} y={1080} k={0.5} e={[[0, "worried"], [w, "sad"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Column>
+      return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(s, 1.1, 880, 440, 9), C(w - 3, 1.0, 960, 540, 7), C(r, 2.0, je[0] + 110, je[1] + 40, 9)]} bg={<><BG n="02" /><Tint o={0.35} /></>}>
+          <Column x={760} keys={ka} c={VCOL.a} unit={6.0} label="PRESIDENT" labelAt={w}><HC c={ADA} x={760} y={1080} k={0.5} e={[[0, "worried"], [w, "grin"]]} bounce={0} /></Column>
+          <Column x={1290} keys={kj} c={VCOL.b} unit={5.8} label="VICE PRESIDENT" labelAt={v}><HC c={JEF} x={1290} y={1080} k={0.5} e={[[0, "worried"], [w, "sad"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Column>
           {talkQ(280, G, 480)}</Stage>],
         [nx, <Stage key="b" dur={d} keys={[C(nx, 1.0, 960, 540, 1)]} bg={<BG n="17" />}>
           {[[470, "PRESIDENT"], [1450, "VICE PRESIDENT"]].map(([x, l], i) => <g key={i} stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d={`M ${Number(x) - 240} 130 h 480 v 850 h -480 Z`} fill="#efe6d3" /><path d={`M ${Number(x) - 200} 210 h 400 v 770 h -400 Z`} fill="#8a4a24" /><path d={`M ${Number(x) - 160} 260 h 140 v 280 h -140 Z m 180 0 h 140 v 280 h -140 Z m -180 340 h 140 v 330 h -140 Z m 180 0 h 140 v 330 h -140 Z`} fill="#743b1a" strokeWidth={7} /><rect x={Number(x) - 215} y={116} width={430} height={84} rx={10} fill="#f2b821" /><text x={Number(x)} y={174} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={i ? 42 : 52} fill={INK} stroke="none">{l}</text></g>)}
@@ -190,13 +190,13 @@ const shots: Shot[] = [
   // 31 --- your prize
   { a: ln(31), amb: ROOM, sfx: [[Math.round((wd(31, "prize") - ln(31)) * 30), "ding", 0.12], [Math.round((wd(31, "backup") - ln(31)) * 30), "boing", 0.1]],
     el: (t, d) => { const p = t(wd(31, "prize")), b = t(wd(31, "backup")), e = near(JEF, 0, 1130, G, K);
-      return <Stage dur={d} keys={[C(0, 1.06, 900, 550), C(p, 1.22, 930, 520, 8), C(b, 1.7, e[0], e[1] + 40, 7)]} bg={<BG n="17" />}>
+      return <Stage dur={d} keys={[C(0, 1.06, 900, 550), C(p, 1.22, 930, 520, 8), C(b, 1.7, e[0] + 100, e[1] + 40, 7)]} bg={<BG n="17" />}>
         <P c={JEF} x={1130} y={G} e={[[0, "sad"], [p + 6, "shock"], [b, "angry"]]} fx={[[0, []], [b, ["vein"]]]} />
-        <Pop x={850} y={790} at={p} s={1.15}><Trophy /></Pop>{talkQ(480, G, 560)}</Stage>; } },
+        <Pop x={850} y={790} at={p} s={1.15}><Trophy /></Pop>{talkQ(430, G, 560)}</Stage>; } },
   // 32 --- Adams signs
   { a: ln(32), amb: FIRE, sfx: [[Math.round((wd(32, "signs") - ln(32)) * 30), "scribble", 0.15], [Math.round((wd(32, "alien") - ln(32)) * 30), "paper", 0.16]],
     el: (t, d) => { const s = t(wd(32, "signs")), a = t(wd(32, "alien")), e = near(ADA, 2, 700, 1100, 0.8);
-      return <Stage dur={d} keys={[C(0, 1.0), C(s, 1.4, e[0] - 40, e[1] + 170, 9), C(a, 1.0, 960, 540, 8)]} bg={<BG n="01" flip />} over={<Cap text="1798" until={a - 2} pos="top" size={96} />}>
+      return <Stage dur={d} keys={[C(0, 1.0), C(s, 1.27, e[0] + 20, e[1] + 80, 9), C(a, 1.0, 960, 540, 8)]} bg={<BG n="01" flip />} over={<Cap text="1798" until={s} pos="top" size={96} />}>
         <HC c={ADA} p={2} x={700} y={1100} k={0.8} e={[[0, "n"], [s, "angry"], [a + 6, "grin"]]} /><Pr n="Alien_and_Sedition_Acts" x={1470} y={520} w={680} r={R.doc} rot={5} at={a} anim="drop" /></Stage>; } },
   // 33 --- criticise in print -> jail
   { a: ln(33), amb: ROOM, sfx: [[Math.round((wd(33, "print") - ln(33)) * 30), "paper", 0.12], [Math.round((wd(33, "jail") - ln(33)) * 30) + 3, "clang", 0.25]],
@@ -217,7 +217,7 @@ const shots: Shot[] = [
         [ar - 2, <Stage key="b" dur={d} keys={[C(ar, 1.0, 960, 540, 1), C(v, 1.08, 1080, 500, 6)]} shake={[[v + 5, 8, 10]]} bg={<><BG n="03" /><Tint o={0.72} /></>}>
           <StateShape st="ky" cx={660} cy={520} w={980} h={620} at={ar - 2} /><Word x={690} y={560} t="KENTUCKY" at={ar} fs={86} /><Pr n="Alien_and_Sedition_Acts" x={1430} y={480} w={620} r={R.doc} rot={4} at={t(wd(35, "laws"))} anim="drop" /><Slam x={1420} y={640} t="VOID" at={v - 2} fs={190} /></Stage>]]} />; } },
   // 36 --- only a few close allies knew
-  { a: ln(36), amb: NIGHT, el: (t, d) => { const c = t(wd(36, "close")); return <Stage dur={d} keys={[C(0, 1.1, 900, 520), C(c, 1.35, 960, 450, 9)]} bg={<BG n="01" flip />}><Tint o={0.6} /><Beam x={930} y={1010} w={1250} o={0.72} id="ally" at={-30} /><Glow x={930} y={640} r={560} o={0.35} />
+  { a: ln(36), amb: NIGHT, el: (t, d) => { const c = t(wd(36, "close")); return <Stage dur={d} keys={[C(0, 1.1, 900, 520), C(c, 1.17, 860, 600, 9)]} bg={<BG n="01" flip />}><Tint o={0.6} /><Beam x={930} y={1010} w={1250} o={0.72} id="ally" at={-30} /><Glow x={930} y={640} r={560} o={0.35} />
         <P c={JEF} p={1} x={700} y={G} e="smug" talk={[0, d]} lean={3} /><P c={MAD} p={0} x={1160} y={G} e={[[0, "worried"], [c, "smug"]]} lean={-3} /><Q pose="nervous_side_glance" x={260} y={G} h={480} /></Stage>; } },
   // 37 --- prosecuted under the very law
   { a: ln(37), amb: ROOM, sfx: [[Math.round((wd(37, "prosecuted") - ln(37)) * 30) + 3, "clang", 0.24], [Math.round((wd(37, "law") - ln(37)) * 30), "paper", 0.14]],
@@ -244,7 +244,7 @@ const shots: Shot[] = [
     el: (t, d) => { const h = t(wd(41, "hideous")), c = t(wd(41, "character")), a = near(ADA, 0, 1470, G, K), m = eyes(CAL, 1, 420, G, K);
       return <Stage dur={d} keys={[C(0, 1.05, 960, 560), C(h, 1.0, 960, 540, 6), C(c, 1.55, a[0], a[1] + 40, 7)]} bg={<BG n="04" />}><Tint o={0.12} />
         <P c={CAL} p={1} x={420} y={G} e="angry" talk={[t(wd(41, "called")), d]} gesture={13} /><Tbl o={0.12} /><P c={ADA} x={1470} y={G} e={[[0, "n"], [h + 6, "shock"], [c, "angry"]]} fx={[[0, []], [c, ["vein"]]]} />
-        <Bubble x={800} y={150} w={1180} lines={["A HIDEOUS", "HERMAPHRODITICAL CHARACTER!"]} tip={[m[0] + 60, m[1] - 190]} at={h} until={c + 1} fs={58} c="#a5151a" /></Stage>; } },
+        <Bubble x={800} y={126} w={1180} lines={["A HIDEOUS", "HERMAPHRODITICAL CHARACTER!"]} tip={[m[0] + 60, m[1] - 190]} at={h} until={c + 1} fs={58} c="#a5151a" /></Stage>; } },
   // 42 --- nine months in jail
   { a: ln(42), amb: WIND, sfx: [[0, "clang", 0.22], ...Array.from({ length: 9 }, (_, i): [number, string, number] => [Math.round((wd(42, "nine") - ln(42)) * 30) + i * 6, "click", 0.1])],
     el: (t, d) => { const n = t(wd(42, "nine")), a = t(wd(42, "adams")) - 6; return <Stage dur={d} keys={[C(0, 1.25, 760, 520), C(n, 1.05, 860, 540, 10), C(a, 1.0, 960, 540, 8)]} shake={[[2, 8, 12]]} bg={<Cell />}>
@@ -257,16 +257,16 @@ const shots: Shot[] = [
         <Bars x={960} w={600} y1={1064} at={l} n={6} /></Stage>; } },
   // 44 --- 1800: Jefferson beats Adams
   { a: ln(44), amb: CROWD, sfx: [[Math.round((wd(44, "beats") - ln(44)) * 30), "cheer", 0.12]],
-    el: (t, d) => { const b = t(wd(44, "beats")); return <Stage dur={d} keys={[C(0, 1.0), C(b, 1.07, 1060, 520, 8)]} bg={<><BG n="02" /><Tint o={0.35} /></>} over={b > 6 ? <On until={b - 4}><svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}><Word x={1290} y={150} t="1800" fs={104} /></svg></On> : undefined}>
-          <Column x={760} keys={[[0, 71], [b, 65]]} c={VCOL.a} unit={6.2}><HC c={ADA} x={760} y={1080} k={0.5} e={[[0, "smug"], [b + 4, "shock"]]} fx={[[0, []], [b + 4, ["sweat"]]]} /></Column>
-          <Column x={1290} keys={[[0, 40], [b - 4, 73]]} c={VCOL.b} unit={6.2}><HC c={JEF} x={1290} y={1080} k={0.5} e={[[0, "worried"], [b, "grin"]]} /></Column>{talkQ(280, G, 480)}</Stage>; } },
+    el: (t, d) => { const b = t(wd(44, "beats")); return <Stage dur={d} keys={[C(0, 1.0), C(b, 1.07, 880, 440, 8)]} bg={<><BG n="02" /><Tint o={0.35} /></>} over={b > 6 ? <On until={b - 4}><svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}><Word x={1290} y={150} t="1800" fs={104} /></svg></On> : undefined}>
+          <Column x={760} keys={[[0, 71], [b, 65]]} c={VCOL.a} unit={5.7}><HC c={ADA} x={760} y={1080} k={0.5} e={[[0, "smug"], [b + 4, "shock"]]} fx={[[0, []], [b + 4, ["sweat"]]]} /></Column>
+          <Column x={1290} keys={[[0, 40], [b - 4, 73]]} c={VCOL.b} unit={5.7}><HC c={JEF} x={1290} y={1080} k={0.5} e={[[0, "worried"], [b, "grin"]]} /></Column>{talkQ(280, G, 480)}</Stage>; } },
   // 45 --- the 4 am coach
   { a: ln(45), amb: NIGHT, sfx: [[6, "gallop", 0.16]],
     el: (t, d) => { const f = t(wd(45, "4")); return <Stage dur={d} keys={[C(0, 1.04, 1000, 600), C(t(wd(45, "stagecoach")), 1.0, 960, 560, 20, "inOut")]} bg={<BG n="05" flip />} over={<Cap text="4 A.M." at={f - 2} pos="top" size={96} />}>
         <Tint c="#070c2c" o={0.62} /><Coach /></Stage>; } },
   // 46 --- skips the whole thing
-  { a: ln(46), amb: CROWD, el: (t, d) => { const w = t(wd(46, "whole")), j = near(JEF, 0, 1180, G, K); return <Stage dur={d} keys={[C(0, 1.0), C(w, 1.35, j[0] - 180, j[1] + 100, 8)]} bg={<BG n="02" />}>
-        <P c={JEF} x={1180} y={G} e={[[0, "happy"], [w, "sad"]]} /><Pop x={700} y={G - 40}><ChairG /></Pop><Q pose="nervous_side_glance" x={330} y={G} h={500} /></Stage>; } },
+  { a: ln(46), amb: CROWD, el: (t, d) => { const w = t(wd(46, "whole")), j = near(JEF, 0, 1180, G, K); return <Stage dur={d} keys={[C(0, 1.0), C(w, 1.35, 1235, j[1] + 100, 8)]} bg={<BG n="02" />}>
+        <P c={JEF} x={1180} y={G} e={[[0, "happy"], [w, "sad"]]} /><Pop x={700} y={G - 40}><ChairG /></Pop><Q pose="nervous_side_glance" x={250} y={G} h={480} /></Stage>; } },
   // 47-48 - seven, rivalry
   { a: ln(47), amb: ROOM, sfx: [[Math.round((wd(47, "seven") - ln(47)) * 30), "rattle", 0.12], [Math.round((wd(48, "rivalry") - ln(47)) * 30), "sub_thump", 0.25]],
     el: (t, d) => <Score d={d} v={7} at={t(wd(47, "seven")) - 10} plate={[["RIVALRY", t(wd(48, "rivalry"))]]} l={[ADA, 1]} r={[JEF, 1]} /> },
@@ -295,8 +295,8 @@ const shots: Shot[] = [
         <On until={n}><Tint o={0.66} /></On><P c={BUR} x={1370} y={G} e={[[0, "n"], [12, "smug"], [v, "grin"]]} /><On at={n}><P c={JEF} p={1} x={560} y={G} e={[[0, "happy"], [v + 4, "worried"]]} fx={[[0, []], [v + 4, ["sweat"]]]} enter="left" at={n} /></On></Stage>; } },
   // 57-58 - the tie and 36 ballots
   { a: ln(57), amb: CROWD, sfx: [[Math.round((wd(57, "tie") - ln(57)) * 30), "ding", 0.12], ...[0, 1, 2, 3].map((i): [number, string, number] => [Math.round((wd(58, "needs") - ln(57)) * 30) + i * 14, "paper", 0.08]), [Math.round((wd(58, "pick") - ln(57)) * 30), "cheer", 0.1]],
-    el: (t, d) => { const ti = t(wd(57, "tie")), h = t(ln(58)) - 2, p = t(wd(58, "pick")); return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(ti, 1.1, 1020, 520, 7)]} bg={<><BG n="02" /><Tint o={0.35} /></>}>
-          <Column x={760} keys={[[0, 30], [4, 73]]} c={VCOL.b} unit={6.1}><HC c={JEF} x={760} y={1080} k={0.5} e={[[0, "happy"], [ti, "shock"]]} /></Column><Column x={1290} keys={[[0, 30], [8, 73]]} c="#4b3f72" unit={6.1}><HC c={BUR} x={1290} y={1080} k={0.5} e={[[0, "smug"], [ti, "grin"]]} /></Column>{talkQ(280, G, 480)}</Stage>],
+    el: (t, d) => { const ti = t(wd(57, "tie")), h = t(ln(58)) - 2, p = t(wd(58, "pick")); return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(ti, 1.08, 880, 440, 7)]} bg={<><BG n="02" /><Tint o={0.35} /></>}>
+          <Column x={760} keys={[[0, 30], [4, 73]]} c={VCOL.b} unit={5.6}><HC c={JEF} x={760} y={1080} k={0.5} e={[[0, "happy"], [ti, "shock"]]} /></Column><Column x={1290} keys={[[0, 30], [8, 73]]} c="#4b3f72" unit={5.6}><HC c={BUR} x={1290} y={1080} k={0.5} e={[[0, "smug"], [ti, "grin"]]} /></Column>{talkQ(280, G, 480)}</Stage>],
         [h, <Stage key="b" dur={d} keys={[C(h, 1.06, 960, 560, 1), C(p, 1.0, 960, 540, 6)]} bg={<BG n="02" />}><P c={JEF} x={420} y={G} e={[[0, "worried"], [p, "grin"]]} fx={[[0, ["sweat"]], [p, []]]} /><P c={BUR} x={1500} y={G} e={[[0, "smug"], [p + 4, "angry"]]} fx={[[0, []], [p + 4, ["vein"]]]} /><BallotBox x={960} y={1030} at={h + 2} end={p - 2} n={36} s={1.3} /></Stage>]]} />; } },
   // 59 --- private notes: distrust
   { a: ln(59), amb: NIGHT, sfx: [[6, "scribble", 0.13], [Math.round((wd(59, "distrust") - ln(59)) * 30), "sub_thump", 0.22]],

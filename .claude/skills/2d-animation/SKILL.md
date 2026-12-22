@@ -800,3 +800,12 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - `wd()` throws when the word is not in the line, and numbers are digits there ("1796", "4"): check every
       `wd(i,"word")` against `ep/<k>.json` with a script before the first still.
     - Review order that worked: a still every 1.5 s -> fix -> frames a-1 / a / a+1 of every cut -> full-size stills.
+    - **Faults only the full-film sheet showed (every 12th frame of the raw render):** Quill at x 260-330 held half-cut
+      after a push-in (for a small push keep the camera centre x <= ~880; for a close-up leave him fully out); a year
+      caption (outside the camera) landing on a forehead when the camera pushes in (end it on the push word); heads
+      touching the top edge on vote columns (`unit` <= ~5.8 for 71-73 votes). Check each shot at its LAST zoom + drift.
+    - **Fixing shots after a full render:** render only those ranges (`--frames=a-b --muted` to `patch/a-b.mp4`), then
+      `scripts/splice/splice_encode.py` (trim + concat by frame number) and `splice_check.py` (every patch must match).
+      Do not splice with `overlay` + `enable`: it silently kept the old picture. Always look at the changed shots in the
+      final file, not only in the stills.
+    - 1080p delivery: crf 17 with `-maxrate 8500k` = 308 MiB for 5 min; crf 16 without a cap gave 543 MiB (too big to send).
