@@ -780,3 +780,23 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - **Colour in the final encode:** Remotion writes BT.601 (`bt470bg`) colour. Tagging the encode bt709 without converting turns reds
       orange and teals blue (the 4K US-state parts have this mild shift). Always convert (`in_color_matrix=bt601:out_color_matrix=bt709`,
       now in rule 23 and `render_chunks.mjs`) and compare 3-4 frames of the final file with the raw render: mean difference per channel < 4.
+
+67. **SVG puppets from generated sheets (`src/HATE/`, "Vice Presidents Who Secretly Hated Their President").** The user
+    asked for SVG art. SVG files supplied in a pack can be rough auto-traces: open one at 4x before using it. If it is
+    rough, rebuild clean SVGs from the pack's own PNG sheet (same drawing, never a redesign):
+    - `sheet_svg.py up` (super-resolved master) -> `svg_puppets/parts.py` (3 poses + 4 heads) -> `svg_puppets/comps.py`
+      (numbers every ink piece of the face) -> a line per pose in `specs.json` (brows / eyes / mouth as piece numbers
+      or boxes) -> `svg_puppets/pup.sh` (`sheet_puppet.py`: body, limbs, brows, eyes as separate SVGs) ->
+      `svg_puppets/meta.py`. A brow or eye that touches the face outline stays in the body (leave its list empty).
+      A sheet with a pale full-width line at its edge fuses all parts: clear those rows first.
+    - `HC.tsx` acts them: 8 expressions, talk, blink, walk, gesture, sweat / vein / tears. View the `HateCast` sheet for
+      every new character. `HKit.tsx` holds the vector props (Hate-O-Meter, trapdoor, bars, columns, bank, map, stamps).
+    - **Staging faults found in the still review (check each of these first):** a push-in that cuts the OTHER person's
+      face (at zoom z the frame shows 1920/z px: either fit both faces, or go close enough to leave the other out);
+      actors standing ON a plate's foreground table or behind a desk that hides the face (redraw the desk with `FG`,
+      raise the actor); microphones painted into the plate showing beside the actor's shoulders; coins, letters or
+      papers whose arc crosses a face (draw them behind the actor, or route them below / above); a label wider than its
+      plate; the light beam missing on a shot's first frame (`Beam at={-30}`); `Q` must pass its children on.
+    - `wd()` throws when the word is not in the line, and numbers are digits there ("1796", "4"): check every
+      `wd(i,"word")` against `ep/<k>.json` with a script before the first still.
+    - Review order that worked: a still every 1.5 s -> fix -> frames a-1 / a / a+1 of every cut -> full-size stills.

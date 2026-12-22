@@ -43,6 +43,7 @@ def x4(rgb, tile=192, pad=12):
         for x0 in range(0, W, tile):
             y1, x1 = min(H, y0 + tile), min(W, x0 + tile)
             ya, xa, yb, xb = max(0, y0 - pad), max(0, x0 - pad), min(H, y1 + pad), min(W, x1 + pad)
+            if not rgb[ya:yb, xa:xb].any(): continue            # blank tile
             t = rgb[ya:yb, xa:xb].transpose(2, 0, 1)[None].astype(np.float32) / 255.0
             r = s.run(None, {inp: t})[0][0].transpose(1, 2, 0)
             out[y0 * 4:y1 * 4, x0 * 4:x1 * 4] = r[(y0 - ya) * 4:(y1 - ya) * 4, (x0 - xa) * 4:(x1 - xa) * 4]

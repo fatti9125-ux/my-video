@@ -44,7 +44,7 @@ const Lids: React.FC<{ pose: string }> = ({ pose }) => {
     </g>
   );
 };
-const Q: React.FC<React.ComponentProps<typeof Q0>> = (p) => <Q0 {...p}><Lids pose={p.pose} /></Q0>;
+export const Q: React.FC<React.ComponentProps<typeof Q0>> = (p) => <Q0 {...p}><Lids pose={p.pose} />{p.children}</Q0>;
 type M = "talk" | "wide" | "none";
 /** Barkley at his own lectern (cut from the sheet's oration pose). `x,y` = centre / foot of the lectern drawing;
  * his face stays on the same spot when he throws his arms wide. */
@@ -69,7 +69,7 @@ const Speaker: React.FC<{ x: number; y: number; k: number; m?: [number, M][]; e?
 const Shade: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => <ellipse cx={x} cy={y} rx={r} ry={r * 0.13} fill="#1a0e08" opacity={0.32} />;
 
 /** Everything goes dark except one soft cone of light from above. */
-const Beam: React.FC<{ x: number; y: number; w: number; at?: number; frames?: number; o: number; id: string }> = ({ x, y, w, at = 0, frames = 1, o, id }) => {
+export const Beam: React.FC<{ x: number; y: number; w: number; at?: number; frames?: number; o: number; id: string }> = ({ x, y, w, at = 0, frames = 1, o, id }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [at, at + frames], [0, 1], CL);
   if (p <= 0) return null;
@@ -105,7 +105,7 @@ const Tower: React.FC<{ x: number; y: number; n: number; at: number; every?: num
   );
 };
 /** Wall clock whose hands race. */
-const Clock: React.FC<{ x: number; y: number; at: number; r?: number }> = ({ x, y, at, r = 78 }) => {
+export const Clock: React.FC<{ x: number; y: number; at: number; r?: number }> = ({ x, y, at, r = 78 }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const s = interpolate(f - at, [0, 4, 7], [0.2, 1.12, 1], CL), a = (f - at) * 34;
