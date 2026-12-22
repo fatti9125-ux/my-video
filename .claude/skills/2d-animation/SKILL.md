@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-description: 2D cartoon history-explainer animation for this Remotion repo, in the house style measured frame by frame from the user's 18 reference clips ("Every Presidential Last" style), with Quill the owl playing the reference's "Flappy" mascot role. Use when the user asks to make or fix animated scenes or episodes, characters, expressions, talking/walking/war/slapstick animation, archive photo shots, maps, charts, timelines, captions, name cards, LAST stamps, FX or SFX; when they send character sheets or layered character packs to cut or rig; when they want historical figures as caricatures; or when they ask to analyze a reference animation. Triggers: "2d animation", "make chapter/scene/episode", "character sheet", "rig", "flappy", "Quill", "stamp", "map", "archive", "analyze this animation", Drive/video links to study.
+description: 2D cartoon history-explainer animation for this Remotion repo, in the house style measured from the user's reference film (18 clips frame by frame, then all 277 clips) ("Every Presidential Last" style), with Quill the owl playing the reference's "Flappy" mascot role. Use when the user asks to make or fix animated scenes or episodes, characters, expressions, talking/walking/war/slapstick animation, archive photo shots, maps, charts, timelines, captions, name cards, LAST stamps, FX or SFX; when they send character sheets or layered character packs to cut or rig; when they want historical figures as caricatures; or when they ask to analyze a reference animation. Triggers: "2d animation", "make chapter/scene/episode", "character sheet", "rig", "flappy", "Quill", "stamp", "map", "archive", "analyze this animation", Drive/video links to study.
 ---
 
 # 2D Animation: house style + production pipeline
@@ -17,6 +17,8 @@ This repo is a **Remotion** project (`src/Root.tsx`, 1920×1080 @ 30 fps).
 | `references/clip-notes.md` | The raw per-clip observations (timestamps, frame numbers) behind the bible. Open it to see how a specific effect was used in context |
 | `references/character-style-guide.md` | The user's own character sheets: likeness caricatures, proportions, Quill's design |
 | `references/production-spec.md` | **The evidence-backed production playbook** from the frame-by-frame study of the 13 reference clips (every frame indexed, every rule cited as clip:frames). Top-10 rules, rig, acting timing, mascot roles, backgrounds and lighting recipes, the LAST stamp table, camera, maps, graphics, FX, sound, quick timing table. **Read §0 before any scene.** Per-clip reports: `reference_analysis/NN/analysis.md` |
+| `references/full-film-study.md` | **The whole reference film, all 277 clips**: chapter skeleton and lengths, clip index by president, techniques the older files lack (relight on a word, delayed face, quad split screen, telling violence in the dim, line-up pan, icon timeline), and where the film differs from the user's rules |
+| `references/character-performance.md` | Likeness lock, acting order, who may move their mouth, prop contact, Quill's asides, scene forms, act/hold test and cue sheet (from the user's uploaded `presidential-character-animation` skill, checked against the clips) |
 
 ## The style in one screen (details and frame counts in style-bible.md)
 
@@ -750,3 +752,16 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       (rule 63). Faces at the frame edge are fine only while a walker is entering; a held face cut by the edge is a bug.
     - A flaw in one shot = fix the code, move only that 600-frame chunk to `p<P>/old/`, rerun with `ONLY=<k> PARTS=<P>`
       (re-concat and re-mux are automatic, ~15 min instead of 2 h), then commit the code fix.
+65. **The full film and the user's `presidential-character-animation` skill (Dec 2026).** The user sent all 277 clips and a second
+    skill file and asked for both to be merged. Details: `full-film-study.md`, `character-performance.md`. Apply in every new film:
+    - **Chapter skeleton:** hook shot -> name card = the same shot dimmed and *still acting* (1-2 s) -> it resumes -> date/place ->
+      2-6 beats -> make room -> stamp -> next hook. Median chapter 28 s; strong stories 60-80 s, thin ones 10-15 s.
+    - **At least three of these per part, each on a motivating word:** relight (loser grey-purple, winner in a light wedge), delayed face
+      (~24 f after the bad thing lands), everyone-but-one dimmed, pile-up pull-back, line-up pan, quad split screen, icon timeline with
+      talking heads, Quill in the subject's costume or metaphor, a small pay-off action after the stamp.
+    - **Violent or tragic event:** play it dimmed (~25 %) behind a still Quill (212), or on a near-black plate. No foreground splat, no gag.
+    - **Before a new cast is used:** likeness line-up with names hidden, then an 8-15 s act/hold test with the camera locked.
+    - **Maps:** always real geography. People-led films get at most 2-3 map scenes; place-led films (US States) follow rule 60.
+    - **The user's rules beat the film:** blinks stay although the film has none, Quill talks although the eagle doesn't, name text and
+      stamps stay off faces, text stays Montserrat ExtraBold caps.
+    - Tools for a numbered clip pack: `scripts/ref_analysis/film_metrics.py`, `film_sheets.py`, `film_strip.py`.
