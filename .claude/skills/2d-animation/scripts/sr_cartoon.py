@@ -29,7 +29,7 @@ def session():
         if not os.path.exists(MODEL):
             os.makedirs(os.path.dirname(MODEL), exist_ok=True)
             urllib.request.urlretrieve(MODEL_URL, MODEL + ".part"); os.replace(MODEL + ".part", MODEL)
-        so = ort.SessionOptions(); so.intra_op_num_threads = os.cpu_count() or 4
+        so = ort.SessionOptions(); so.intra_op_num_threads = int(os.environ.get("SR_THREADS", os.cpu_count() or 4))
         _sess = ort.InferenceSession(MODEL, so, providers=["CPUExecutionProvider"])
     return _sess
 

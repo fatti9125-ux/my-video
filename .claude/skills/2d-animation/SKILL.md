@@ -829,3 +829,20 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       Do not splice with `overlay` + `enable`: it silently kept the old picture. Always look at the changed shots in the
       final file, not only in the stills.
     - 1080p delivery: crf 17 with `-maxrate 8500k` = 308 MiB for 5 min; crf 16 without a cap gave 543 MiB (too big to send).
+
+68. **HAND-DRAWN packs: keep the pen (`src/HATE/`, third build; scripts in `scripts/hand_puppets/`).** The user re-drew the whole
+    pack as wobbly felt-pen art because the traced version was "too sharp". How it is built now:
+    - `hand_up.py` = 4x master of the ORIGINAL png: half plain enlargement + half cartoon SR for the ink line only; the fill
+      colour comes from the drawing itself right up to the line (the SR model paints a pale glow beside every stroke: if a
+      light ring or a faint double line shows inside a fill, that colour step is broken). Never use the pack's
+      `Scalable.svg` / character `8K.png` (dashed outlines, black specks) - open them at 3x and look before believing them.
+      Loose lettering and rules on the sheet are dropped automatically (pieces with ink but no colour).
+    - Nothing is traced: `sheet_heads.py` / `sheet_puppet.py` write WebP layers (`public/hate/hc/`, `ext: "webp"` in chars.json).
+      Order: `all.sh` -> `parts.py` -> `auto.py` -> `fix.json` (corrected eye / mouth numbers, ribbon points) -> `spec.py` ->
+      `build.sh <Char>` -> `merge.py <Char...>`; plates and props: `install.py`. SR with `SR_THREADS=1`, 3 jobs side by side.
+    - Hands drawn as a blob count as body unless only the big pieces are the core (arms then never move): check the printed
+      `limbs [...]` shows armL / armR for every standing pose.
+    - **Everything on screen must look drawn by the same hand:** graphics built in code (doors, columns, cups, tickets, bars)
+      go inside `<Hand>` (small displacement + 1 px softening; `Pop` does it itself). Put `<HandDefs />` once in the Svg.
+    - A re-drawn pack usually keeps each plate's layout: put old and new plates side by side first; if they match, the
+      staging, foreground cut-outs and camera keys carry over and only the art is swapped.

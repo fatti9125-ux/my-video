@@ -13,7 +13,13 @@ import numpy as np
 from PIL import Image
 import scipy.ndimage as nd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import sheet_svg as V
+
+
+def raster(a, dst):
+    """layer -> WebP; colour under the soft edge is the nearest solid colour, so no rim can show"""
+    a = np.asarray(a).clip(0, 255).astype(np.uint8).copy(); s = a[..., 3] > 170
+    if s.any(): _, (iy, ix) = nd.distance_transform_edt(~s, return_indices=True); a[..., :3] = np.where(s[..., None], a[..., :3], a[iy, ix, :3])
+    Image.fromarray(a).save(dst, "WEBP", quality=94, method=5, exact=True, alpha_quality=100)
 
 
 def comps(a):
@@ -31,8 +37,8 @@ def main(src, root, rel, spec, out):
     def write(name, img, m, pad=6):
         ys, xs = np.nonzero(m); x0, x1, y0, y1 = max(0, xs.min() - pad), min(W, xs.max() + 1 + pad), max(0, ys.min() - pad), min(H, ys.max() + 1 + pad)
         p = img[y0:y1, x0:x1].copy(); p[..., 3] = np.where(m[y0:y1, x0:x1], p[..., 3], 0)
-        Image.fromarray(p).save(tmp); V.vec(tmp, f"{root}/{rel}/{name}.svg")
-        return {"f": f"{rel}/{name}.svg", "x": int(x0), "y": int(y0), "w": int(x1 - x0), "h": int(y1 - y0)}
+        raster(p, f"{root}/{rel}/{name}.webp")
+        return {"f": f"{rel}/{name}.webp", "x": int(x0), "y": int(y0), "w": int(x1 - x0), "h": int(y1 - y0)}
 
     def pick(items):
         m = np.zeros((H, W), bool)
@@ -82,17 +88,17 @@ def main(src, root, rel, spec, out):
     A = a[..., 3] > 100; meta["ground"] = int(np.nonzero(A.any(1))[0].max()); meta["limbs"] = []
     # stick limbs
     r = lambda n: np.hypot(*np.mgrid[-n:n + 1, -n:n + 1]) <= n
-    core = nd.binary_opening(A, r(17)); lay = np.zeros((H, W), bool)
+    core = nd.binary_opening(A, r(17)); lk, _ = nd.label(core); core = np.isin(lk, [i for i, z in enumerate(np.bincount(lk.ravel())) if i and z > 9000]); lay = np.zeros((H, W), bool)
     rows = np.nonzero(core.sum(1) > 130)[0]; hem = int(rows.max()); meta["hem"] = hem
     hx = np.nonzero(core[hem - 60:hem].any(0))[0]; meta["cx"] = float((hx.min() + hx.max()) / 2)
     if not spec.get("nolimb"):
-        near = nd.binary_dilation(core, r(5)); thin = A & ~near; l3, n3 = nd.label(thin, np.ones((3, 3))); touch = nd.binary_dilation(core, r(11))
+        near = nd.binary_dilation(core, r(5)); thin = A & ~near; l3, n3 = nd.label(thin, np.ones((3, 3))); touch = nd.binary_dilation(near, r(2))
         for i in range(1, n3 + 1):
             m = l3 == i
             if m.sum() < 900: continue
             ys, xs = np.nonzero(m)
             if max(np.ptp(ys), np.ptp(xs)) < 90: continue
-            la, na = nd.label(m & touch, np.ones((3, 3))); cl = [np.argwhere(la == j) for j in range(1, na + 1)]; cl = [c for c in cl if len(c) > 25]
+            la, na = nd.label(m & touch, np.ones((3, 3))); cl = [np.argwhere(la == j) for j in range(1, na + 1)]; cl = [c for c in cl if len(c) > 12]
             if len(cl) != 1: continue
             py, px = cl[0].mean(0); leg = py > hem - 40 and ys.max() > meta["ground"] - 25; name = "leg" if leg else "arm"
             if not leg and py < H * .3 and "top" not in spec: continue

@@ -15,7 +15,7 @@ type Box = [number, number, number, number];
 type Fit = { s: number; r: number; x: number; y: number };
 type Head = { W: number; H: number; chin: number; open: number; eyes: [number, number][]; b?: Box; mc?: Box; mm?: Box; mo?: Box };
 export type PMeta = { W: number; H: number; ground: number; top: number; cx: number; hem: number; body: L; limbs: Limb[]; fit: Record<string, Fit>; chin: number };
-const M = CH as unknown as Record<string, { poses: Record<string, PMeta>; heads: Record<string, Head>; exp: Record<string, string> }>;
+const M = CH as unknown as Record<string, { poses: Record<string, PMeta>; heads: Record<string, Head>; exp: Record<string, string>; ext?: string }>;
 export type Exp = "n" | "happy" | "grin" | "angry" | "worried" | "shock" | "smug" | "sad";
 /** which drawn head, and what its mouth does while the character is silent: open = as drawn, beat = as drawn for the first beat, then shut */
 const E: Record<Exp, { h: string[]; mouth: "open" | "beat" | "shut" }> = {
@@ -60,7 +60,7 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
   if (shiver && f % 2) dx += shiver;
   const br = Math.sin((f + seed) / 11) * 0.007, dy = bounce ? -Math.abs(Math.sin((f / 7) * Math.PI)) * bounce : 0;
   const armRot = (l: Limb) => { const o = l.side === "L" ? 1 : -1; return walking ? -o * th * 0.7 : gesture ? o * (pulse * gesture + Math.sin(f * 0.21 + (o > 0 ? 0 : 1.7)) * gesture * 0.25) : Math.sin((f + seed) / 21 + (o > 0 ? 0 : 2)) * 2.4; };
-  const hk = headOf(c, exp), H = M[c].heads[hk], q = m.fit[hk], [ey, ey2] = H.eyes.map((v) => place(q, v)), base = `hate/ch/${c}/h/${hk}`;
+  const hk = headOf(c, exp), H = M[c].heads[hk], q = m.fit[hk], [ey, ey2] = H.eyes.map((v) => place(q, v)), ext = M[c].ext ?? "svg", base = `hate/${ext === "svg" ? "ch" : "hc"}/${c}/h/${hk}`;
   const ct = since(e, f, at), ca = f - ct, bf = blink && !!H.b && exp !== "shock" && ca > 5 && (f + seed) % 79 < 4 && !(until !== undefined && until - f < 2);
   // mouth: the drawing's own, or one of its patches
   const want = talking ? (open <= 0 ? "c" : open < 0.45 ? "m" : "o") : X.mouth === "open" || (X.mouth === "beat" && ca < 26) ? "own" : "c";
@@ -75,13 +75,13 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
       {arms.map((l) => <g key={l.n} transform={`rotate(${armRot(l)} ${l.pivot[0]} ${l.pivot[1]})`}><circle cx={l.pivot[0]} cy={l.pivot[1]} r={11} fill={INKC} />{img(l)}</g>)}
       {img(m.body)}
       <g transform={`translate(${cn[0]} ${cn[1]}) rotate(${nod}) scale(${2 - pop} ${pop}) translate(${-cn[0]} ${-cn[1]}) translate(${q.x} ${q.y}) rotate(${q.r}) scale(${q.s})`}>
-        {img({ f: `${base}.svg`, x: 0, y: 0, w: H.W, h: H.H }, "head")}
-        {bf && H.b && img({ f: `${base}b.svg`, x: H.b[0], y: H.b[1], w: H.b[2], h: H.b[3] }, "bl")}
-        {mouth?.[1] && img({ f: `${base}${mouth[0]}.svg`, x: mouth[1][0], y: mouth[1][1], w: mouth[1][2], h: mouth[1][3] }, "mo")}
+        {img({ f: `${base}.${ext}`, x: 0, y: 0, w: H.W, h: H.H }, "head")}
+        {bf && H.b && img({ f: `${base}b.${ext}`, x: H.b[0], y: H.b[1], w: H.b[2], h: H.b[3] }, "bl")}
+        {mouth?.[1] && img({ f: `${base}${mouth[0]}.${ext}`, x: mouth[1][0], y: mouth[1][1], w: mouth[1][2], h: mouth[1][3] }, "mo")}
       </g>
       {fxs.includes("sweat") && [0, 1].map((i) => { const u = ((f + i * 17) % 34) / 34; return <path key={i} transform={`translate(${i ? ey2[0] + 105 : ey[0] - 95} ${ey[1] - 90 + u * 120}) scale(${1.5 - u * 0.3})`} opacity={u > 0.8 ? (1 - u) * 5 : 1} d="M 0 -22 C 12 -4 14 4 14 10 A 14 14 0 0 1 -14 10 C -14 4 -12 -4 0 -22 Z" fill="#8fd3f4" stroke={INKC} strokeWidth={5} />; })}
       {fxs.includes("tears") && [ey, ey2].map((q0, i) => { const u = ((f + i * 13) % 26) / 26; return <path key={i} transform={`translate(${q0[0]} ${q0[1] + 34 + u * 110}) scale(1.2)`} opacity={1 - u * u} d="M 0 -18 C 10 -4 12 4 12 8 A 12 12 0 0 1 -12 8 C -12 4 -10 -4 0 -18 Z" fill="#8fd3f4" stroke={INKC} strokeWidth={4} />; })}
-      {fxs.includes("vein") && <g transform={`translate(${ey2[0] + 30} ${ey2[1] - 150}) scale(${1.25 + Math.sin(f / 3) * 0.14})`} fill="none" stroke="#d62828" strokeWidth={9} strokeLinecap="round"><path d="M -24 -8 Q -8 -8 -8 -24 M 8 -24 Q 8 -8 24 -8 M 24 8 Q 8 8 8 24 M -8 24 Q -8 8 -24 8" /></g>}
+      {fxs.includes("vein") && <g transform={`translate(${(ey[0] + ey2[0]) / 2 + 26} ${(ey[1] + ey2[1]) / 2 - 112}) scale(${1.02 + Math.sin(f / 3) * 0.12})`} fill="none" stroke="#d62828" strokeWidth={9} strokeLinecap="round"><path d="M -24 -8 Q -8 -8 -8 -24 M 8 -24 Q 8 -8 24 -8 M 24 8 Q 8 8 8 24 M -8 24 Q -8 8 -24 8" /></g>}
       {children}
     </g>);
   return <>{enter && lf <= frames + 3 && <g fill="#fff" stroke={INKC} strokeWidth={3} opacity={1 - lf / (frames + 4)}>{[0.25, 0.45, 0.65].map((q, i) => { const d = enter === "right" ? 1 : -1; return <path key={i} d={`M ${x + dx + d * 60} ${y - 1100 * k * q} l ${d * (240 + i * 60)} -9 l 0 18 Z`} />; })}</g>}{g}</>;

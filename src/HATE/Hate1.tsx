@@ -9,7 +9,7 @@ import { Ghost } from "../VPD/VPDKit";
 import { Beam, Clock, Q } from "../VPD/Sample40";
 import { Backs } from "../VPD/Sample40Bg";
 import { eyes, HC, type HCProps } from "./HC";
-import { BallotBox, Bank, Bars, BG, Blast, BreakMap, Broom, Bubble, Bulb, Cell, Cloud, Coins, Column, Fall, FG, Fireworks, Glow, INK, Kick, Meter, Mv, NameC, NightSky, Notice, On, Panel, Paper, Papers, Pop, Pr, R, Rope, Shadow, Slam, Sun, Tally, Ticket, Tint, Trap, Trophy, TypePlate, Word } from "./HKit";
+import { BallotBox, Bank, Bars, BG, Blast, BreakMap, Broom, Bubble, Bulb, Cell, Cloud, Coins, Column, Fall, FG, Fireworks, Glow, Hand, HandDefs, INK, Kick, Meter, Mv, NameC, NightSky, Notice, On, Panel, Paper, Papers, Pop, Pr, R, Rope, Shadow, Slam, Sun, Tally, Ticket, Tint, Trap, Trophy, TypePlate, Word } from "./HKit";
 import DATA from "./ep/hate1.json";
 
 /** "Vice Presidents Who Secretly Hated Their President", first five minutes (VO 0 - 298.8 s): cold open, the rules of
@@ -23,7 +23,7 @@ const ROOM: [string, number][] = [["room", 0.06]], NIGHT: [string, number][] = [
 const near = (c: string, p: number | string, x: number, y: number, k: number, flip = false, dy = 60): [number, number] => { const e = eyes(c, p, x, y, k, flip); return [e[0], e[1] + dy]; };
 
 const Stage: React.FC<{ dur: number; bg: React.ReactNode; keys?: CK[]; shake?: [number, number, number][]; drift?: number; over?: React.ReactNode; children?: React.ReactNode }> = ({ dur, bg, keys = [C(0, 1)], shake, drift, over, children }) => (
-  <AbsoluteFill><CamK dur={dur} keys={keys} shake={shake} drift={drift}><Svg bg={bg}>{children}</Svg></CamK>{over}</AbsoluteFill>);
+  <AbsoluteFill><CamK dur={dur} keys={keys} shake={shake} drift={drift}><Svg bg={bg}><HandDefs />{children}</Svg></CamK>{over}</AbsoluteFill>);
 /** actor with a contact shadow */
 const P: React.FC<HCProps & { sh?: number }> = ({ sh, ...p }) => <>{sh !== 0 && !p.enter && !p.walk && <On at={p.at} until={p.until}><Shadow x={p.x} y={p.y} r={sh ?? 250 * (p.k ?? K)} /></On>}<HC k={K} {...p} /></>;
 const talkQ = (x: number, y = G, h = HQ, flip = false, k = "q") => <React.Fragment key={k}><Shadow x={x} y={y - 4} r={h * 0.27} /><Q pose="speaking_facing_right" x={x} y={y} h={h} flip={flip} /></React.Fragment>;
@@ -185,7 +185,7 @@ const shots: Shot[] = [
           <Column x={1290} keys={kj} c={VCOL.b} unit={5.8} label="VICE PRESIDENT" labelAt={v}><HC c={JEF} x={1290} y={1080} k={0.5} e={[[0, "worried"], [w, "sad"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Column>
           {talkQ(280, G, 480)}</Stage>],
         [nx, <Stage key="b" dur={d} keys={[C(nx, 1.0, 960, 540, 1)]} bg={<BG n="17" />}>
-          {[[470, "PRESIDENT"], [1450, "VICE PRESIDENT"]].map(([x, l], i) => <g key={i} stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d={`M ${Number(x) - 240} 130 h 480 v 850 h -480 Z`} fill="#efe6d3" /><path d={`M ${Number(x) - 200} 210 h 400 v 770 h -400 Z`} fill="#8a4a24" /><path d={`M ${Number(x) - 160} 260 h 140 v 280 h -140 Z m 180 0 h 140 v 280 h -140 Z m -180 340 h 140 v 330 h -140 Z m 180 0 h 140 v 330 h -140 Z`} fill="#743b1a" strokeWidth={7} /><rect x={Number(x) - 215} y={52} width={430} height={84} rx={10} fill="#f2b821" /><text x={Number(x)} y={110} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={i ? 42 : 52} fill={INK} stroke="none">{l}</text></g>)}
+          <Hand>{[[470, "PRESIDENT"], [1450, "VICE PRESIDENT"]].map(([x, l], i) => <g key={i} stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d={`M ${Number(x) - 240} 130 h 480 v 850 h -480 Z`} fill="#efe6d3" /><path d={`M ${Number(x) - 200} 210 h 400 v 770 h -400 Z`} fill="#8a4a24" /><path d={`M ${Number(x) - 160} 260 h 140 v 280 h -140 Z m 180 0 h 140 v 280 h -140 Z m -180 340 h 140 v 330 h -140 Z m 180 0 h 140 v 330 h -140 Z`} fill="#743b1a" strokeWidth={7} /><rect x={Number(x) - 215} y={52} width={430} height={84} rx={10} fill="#f2b821" /><text x={Number(x)} y={110} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={i ? 42 : 52} fill={INK} stroke="none">{l}</text></g>)}</Hand>
           <P c={ADA} p={1} x={620} y={G} e="grin" gesture={8} /><P c={JEF} p={1} x={1290} y={G} flip e={[[0, "angry"], [nx + 14, "sad"]]} /></Stage>]]} />; } },
   // 31 --- your prize
   { a: ln(31), amb: ROOM, sfx: [[Math.round((wd(31, "prize") - ln(31)) * 30), "ding", 0.12], [Math.round((wd(31, "backup") - ln(31)) * 30), "boing", 0.1]],

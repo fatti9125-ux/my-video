@@ -8,7 +8,7 @@ parts_dir/<Char>/<n>.png = 4x masters (sheet_svg.py up + parts.py). spec per cha
    "face": {"3": {"el":[ids|box], "er":[..], "m":[..], "open":0|1}}, "donor": {"3": ["Char", 4]}}
 Per head: full drawing `h<n>.svg` + small patches cut from the same drawing: blink, mouth closed / half / open. Per pose: the
 torso without its head + the fit (scale, x, y, rotation) of every head on the pose's own head (silhouette overlap, chin pinned).
-SVG = vector silhouette and ink over the drawing's own colour (soft shading kept).
+Every layer is the drawing itself as WebP (masters from hand_up.py: pen wobble and paint kept, nothing traced).
 """
 import sys, os, json, base64, io
 import numpy as np
@@ -16,31 +16,18 @@ from PIL import Image, ImageDraw
 import scipy.ndimage as nd
 import cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import sheet_svg as V
-K = V.K
+from sheet_puppet import raster
 LUM = np.array([.299, .587, .114])
 load = lambda p: np.asarray(Image.open(p).convert("RGBA")).copy()
 
 
 def svg(a, dst, clip=None):
-    """clip = [x0,y0,x1,y1] inside a: only that window is written"""
-    a = a.astype(np.float32); H, W = a.shape[:2]; rgb, A = a[..., :3], a[..., 3] / 255
-    lum = rgb @ LUM; chroma = rgb.max(2) - rgb.min(2)
-    core = (lum < 27) & (chroma < 24) & (A > .5)
-    loc = nd.maximum_filter(np.where(A > .9, lum, 0), 9)
-    ink = np.clip((loc - lum) / np.maximum(loc - 14, 16), 0, 1) * nd.binary_dilation(core, iterations=2); ink = np.where(core, 1, ink)
-    sil = V.mask_paths(A, 6); inner = V.mask_paths(nd.binary_erosion(A > .5, iterations=3, border_value=1).astype(np.float32), 6); lines = V.mask_paths(ink * (A > .4), 5)
-    # pull the colour a little under the outer line so no dark or pale AA ring can show
-    b = io.BytesIO(); Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).save(b, "WEBP", quality=93, method=6)
-    x0, y0, x1, y1 = clip or [0, 0, W, H]
-    # a patch fades out over its own border (same pixels as the head below), so its rectangle can never show as a thin line
-    soft = "" if not clip else (f'<filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="{2.4*K}"/></filter><mask id="f" maskUnits="userSpaceOnUse" x="{x0*K}" y="{y0*K}" width="{(x1-x0)*K}" height="{(y1-y0)*K}">'
-                                f'<rect x="{(x0+7)*K}" y="{(y0+7)*K}" width="{(x1-x0-14)*K}" height="{(y1-y0-14)*K}" fill="#fff" filter="url(#g)"/></mask>')
-    open(dst, "w").write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0*K} {y0*K} {(x1-x0)*K} {(y1-y0)*K}" width="{x1-x0}" height="{y1-y0}">'
-        f'<defs><clipPath id="s">{sil}</clipPath><clipPath id="i">{inner}</clipPath>{soft}</defs>{"<g mask='url(#f)'>" if clip else ""}<g fill="#0a090a">{sil}</g>'
-        f'<g clip-path="url(#i)"><image width="{W*K}" height="{H*K}" href="data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"/></g>'
-        f'<g clip-path="url(#s)" fill="#0a090a">{lines}</g>{"</g>" if clip else ""}</svg>')
+    """write a layer as the drawing itself (WebP, soft alpha): no tracing. clip = [x0,y0,x1,y1] inside a: only that window, fading out over its own border"""
+    a = a.astype(np.float32); H, W = a.shape[:2]
+    if clip:
+        x0, y0, x1, y1 = clip; a = a[y0:y1, x0:x1].copy(); h, w = a.shape[:2]
+        d = np.minimum(np.minimum(np.arange(w)[None], w - 1 - np.arange(w)[None]), np.minimum(np.arange(h)[:, None], h - 1 - np.arange(h)[:, None])); a[..., 3] *= np.clip(d / 9, 0, 1)
+    raster(a, dst)
 
 
 def biggest(a):
@@ -167,7 +154,7 @@ def run(P, spec, root, rel, mdir, dbg, c):
         ids = comps(load(f"{P}/{src}/{n}.png")); a0 = a.copy(); a[..., 3] = np.where(m, a[..., 3], 0); hs[n] = (m, chin)
         if only == "poses": continue
         bx = lambda it: (lambda z: [int(z[1].min()), int(z[0].min()), int(z[1].max()) + 1, int(z[0].max()) + 1])(np.nonzero(pick(a0, ids, it)))
-        h = {"W": a.shape[1], "H": a.shape[0], "chin": chin}; svg(a, f"{hdir}/{n}.svg"); views = [a]
+        h = {"W": a.shape[1], "H": a.shape[0], "chin": chin}; svg(a, f"{hdir}/{n}.webp"); views = [a]
         eyes = [bx(fs[k]) for k in ("el", "er") if fs.get(k)]; h["eyes"] = [[(e[0] + e[2]) / 2, (e[1] + e[3]) / 2] for e in (eyes or [fs["at"][0], fs["at"][1]])]
         if eyes and not fs.get("noblink"):
             v = a.copy(); rgb = a[..., :3].astype(int); white = (rgb.min(2) > 205) & (rgb.max(2) - rgb.min(2) < 40); em = np.zeros(ids.shape, bool); arcs = []
@@ -180,15 +167,15 @@ def run(P, spec, root, rel, mdir, dbg, c):
                 ys, xs = np.nonzero(q); em |= q; w = np.ptp(xs); hh = np.ptp(ys); cx = (xs.min() + xs.max()) / 2; cy = ys.min() + hh * .62; ww = max(27, w * .5 + 7); arcs.append(((cx - ww, cy - 5), (cx, cy + max(15, hh * .42)), (cx + ww, cy - 5)))
             v = wipe(v, em, 8)
             for z in arcs: v = stroke(v, z, 12)
-            h["b"] = patch(a, v, f"{hdir}/{n}b.svg"); views.append(v)
+            h["b"] = patch(a, v, f"{hdir}/{n}b.webp"); views.append(v)
         mb = bx(fs["m"]); mm = nd.binary_fill_holes(pick(a, ids, fs["m"])); clean = wipe(a, mm, 9); cx, cy, w, hh = (mb[0] + mb[2]) / 2, (mb[1] + mb[3]) / 2, mb[2] - mb[0], mb[3] - mb[1]; smile = inv[n] == "happy" or fs.get("smile")
         if fs["open"]:
             cut = mouthcut(a0, fs["m"]); y = mb[1] + hh * .42; d = w * (.2 if smile else -.13); lw = w * .43
-            closed = stroke(clean, ((cx - lw, y - d * .5), (cx, y + d * 1.3), (cx + lw, y - d * .5)), 12.5); h["mc"] = patch(a, closed, f"{hdir}/{n}c.svg")
-            mid = paste(clean, cut, cx, mb[1] + hh * .45, .86, .55); h["mm"] = patch(a, mid, f"{hdir}/{n}m.svg"); views += [closed, mid]
+            closed = stroke(clean, ((cx - lw, y - d * .5), (cx, y + d * 1.3), (cx + lw, y - d * .5)), 12.5); h["mc"] = patch(a, closed, f"{hdir}/{n}c.webp")
+            mid = paste(clean, cut, cx, mb[1] + hh * .45, .86, .55); h["mm"] = patch(a, mid, f"{hdir}/{n}m.webp"); views += [closed, mid]
         else:
             dc, dn = sp.get("donor", {}).get(n, [src, None]); ds = spec[dc]; dsrc = ds.get("src", dc); dn = dn or sp["heads"]["worried"]; D = load(f"{P}/{dsrc}/{dn}.png"); cut = mouthcut(D, ds["face"][str(dn)]["m"]); cw = cut[1].shape[1]; tw = min(max(w * .82, 95), 175); s = tw / cw; y = cy + (cut[1].shape[0] * s * .22 if smile else cut[1].shape[0] * s * .12)
-            opn = paste(clean, cut, cx, y, s, s); mid = paste(clean, cut, cx, cy, s * .88, s * .52); h["mo"] = patch(a, opn, f"{hdir}/{n}o.svg"); h["mm"] = patch(a, mid, f"{hdir}/{n}m.svg"); views += [mid, opn]
+            opn = paste(clean, cut, cx, y, s, s); mid = paste(clean, cut, cx, cy, s * .88, s * .52); h["mo"] = patch(a, opn, f"{hdir}/{n}o.webp"); h["mm"] = patch(a, mid, f"{hdir}/{n}m.webp"); views += [mid, opn]
         h["open"] = fs["open"]; meta["heads"][n] = h
         for v in views: tiles.append(v)
     meta["exp"] = {k: str(n) for k, n in sp["heads"].items()}
@@ -214,7 +201,7 @@ def run(P, spec, root, rel, mdir, dbg, c):
             v, s, r, (tx, ty) = fit(hm, m, hc, chin, ps.get("rot") and not F, next(iter(F.values()))[2] if F else 0.); cr, sr = np.cos(np.radians(r)) * s, np.sin(np.radians(r)) * s
             ty += (chin + 14 + ps.get("dy", 4)) - (sr * hm.shape[1] / 2 + cr * (hc + 14) + ty); tx += ps.get("dx", 0); F[n] = (v, s, r, tx, ty)
             allh &= cv2.warpAffine(hm.astype(np.uint8), np.float32([[cr, -sr, tx], [sr, cr, ty]]), (W, H)) > 0
-        hole = (hull > 0) & m & (np.arange(H)[:, None] > chin - ps.get("neck", 60)) & ps.get("hull", True); hole |= (hull > 0) & m & (np.arange(H)[:, None] > chin - ps.get("up", 110)) & (np.arange(H)[:, None] < chin + 60); hole = nd.binary_opening(hole, iterations=3); solid = nd.binary_erosion(body, iterations=5); _, (iy, ix) = nd.distance_transform_edt(~solid, return_indices=True)
+        hole = (hull > 0) & m & (np.arange(H)[:, None] > chin - ps.get("neck", 60)) & ps.get("hull", True); hole |= (hull > 0) & m & (np.arange(H)[:, None] > chin - ps.get("up", 110)) & (np.arange(H)[:, None] < chin + 60); hole = nd.binary_opening(hole, iterations=3); lm_ = a[..., :3].astype(np.float32) @ LUM; lo_ = nd.minimum_filter(lm_, 11); solid = nd.binary_erosion(body, iterations=5) & (lo_ > 38) & (nd.maximum_filter(lm_, 11) - lo_ < 34); _, (iy, ix) = nd.distance_transform_edt(~solid, return_indices=True)
         t[..., 3] = np.where(body, a[..., 3], np.where(hole, 255, 0)); t[..., :3] = np.where((hole | (m & ~body))[..., None], a[iy, ix, :3], a[..., :3])
         solid_ = nd.binary_closing(np.pad(body | hole, 9), iterations=6)[9:-9, 9:-9]; edge = hole & (nd.distance_transform_edt(np.pad(solid_ , 1))[1:-1, 1:-1] < 14); t[..., :3] = np.where(edge[..., None], 10, t[..., :3])
         gap = solid_ & ~(body | hole) & nd.binary_dilation(hole, iterations=12); t[..., 3] = np.where(gap, 255, t[..., 3]); t[..., :3] = np.where(gap[..., None], 10, t[..., :3])
@@ -236,7 +223,7 @@ def run(P, spec, root, rel, mdir, dbg, c):
             for L in om["limbs"]:
                 w_ = l3[L["y"]:L["y"] + L["h"], L["x"]:L["x"] + L["w"]]; bc = np.bincount(w_.ravel()); bc[0] = 0
                 if bc.max(initial=0): t[..., 3] = np.where(l3 == bc.argmax(), 0, t[..., 3])
-        svg(t, f"{out}/{p}/torso.svg"); meta["poses"][p]["torso"] = f"{rel}/{c}/{p}/torso.svg"
+        svg(t, f"{out}/{p}/torso.webp"); meta["poses"][p]["torso"] = f"{rel}/{c}/{p}/torso.webp"
         for n in hs:
             f = fits[n]; h_ = biggest(load(f"{P}/{src}/{n}.png")); h_[..., 3] = np.where(hs[n][0], h_[..., 3], 0); cr, sr = np.cos(np.radians(f["r"])) * f["s"], np.sin(np.radians(f["r"])) * f["s"]
             pm = h_.astype(np.float32); pm[..., :3] *= pm[..., 3:] / 255; w_ = cv2.warpAffine(pm, np.float32([[cr, -sr, f["x"] + 60], [sr, cr, f["y"] + 60]]), (W + 120, H + 120), flags=cv2.INTER_AREA)
