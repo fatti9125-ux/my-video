@@ -900,6 +900,9 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       (`limb.el` / `eh`, measured by joints.py), only the forearm in front. An arm that starts on top of the cloth, or a forearm whose
       elbow lies inside a wide coat, looks stuck on (seen on Adams and Jefferson at full size, invisible on a contact sheet).
     - Forearms folded over a dark coat get a thin grey edge on their inner part (`fold`, X / T / M only); a full edge reads as a pale rim.
+    - **Old face for one frame:** an image whose React key stays the same while its file changes is not awaited, so a frame can keep the
+      previous expression (4 frames in the 42 s test). `SImg` now keys itself by file. After every render run
+      `scripts/glitch_frames.py <new.mp4> [<old.mp4>]` and look at each listed frame (talking mouths are listed too, that is normal).
     - **Bodies touch their furniture:** the foreground polygon starts exactly at the wood's top edge (a strip of curtain showed between
       suit and lectern), and a knocked-down man lies ON the floor with a shadow, not at waist height.
     - Quill acts with his body too (`Quill.tsx`): leans into stressed words, rocks, hops on a new pose (`popAt`). Change his pose with

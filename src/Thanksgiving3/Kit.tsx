@@ -62,7 +62,10 @@ const hdUrl = (u: string) => {
   if (VEC.has(rel)) return `${u.slice(0, i)}/tg2/vec/${rel.replace(/\.png$/, ".svg")}`;
   return HD.has(rel) ? `${u.slice(0, i)}/tg2/hd/${rel}` : u;
 };
-export const SImg: React.FC<React.SVGProps<SVGImageElement> & { href: string; also?: string[] }> = ({ href: href0, also: also0 = [], ...rest }) => {
+type SImgProps = React.SVGProps<SVGImageElement> & { href: string; also?: string[] };
+/** Always remounts when the file changes: with a constant key the hold below never ran for the new file, and a frame kept the OLD face. */
+export const SImg: React.FC<SImgProps> = (p) => <SImgHeld {...p} key={p.href} />;
+const SImgHeld: React.FC<SImgProps> = ({ href: href0, also: also0 = [], ...rest }) => {
   const href = hdUrl(href0);
   const also = also0.map(hdUrl);
   // Hold the frame until (a) every new URL is fully decoded and (b) THIS <image> element has loaded and painted.
