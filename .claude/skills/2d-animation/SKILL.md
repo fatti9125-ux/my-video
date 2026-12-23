@@ -867,3 +867,10 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       while the camera is in, or bring the whole actor into frame.
     - Stop a render by the pid of its `node .../remotion` process, and check it is gone before starting the next one: two at once
       halve the speed and write the same file.
+70. **Two last checks on a finished film (both found faults that every-12th-frame contact sheets had missed).**
+    - **Edge strips:** left and right 240 px of a frame every 42 f side by side (ffmpeg crop + hstack + tile, 60 pairs per sheet):
+      any hand, hair or sweat drop alone at an edge while the camera is in = wrap that actor in `Hide` for the push-in.
+    - **Collars:** crop chin to waist of every character x pose on a flat pink ground. `sheet_heads.py` fills the collar with a
+      hull that can swell out beside a three-quarter chin (Clinton pose 1: a white scrap on the shoulder). Cut it with `paint`
+      in `fix.json` (ink band first, then `null` outside it), and list ALL poses of that character there.
+    - Repair by re-rendering only the changed shots (`--frames=a-b --muted`) and splicing them in one ffmpeg `concat` filter.
