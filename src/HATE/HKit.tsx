@@ -149,6 +149,8 @@ export const BallotBox: React.FC<{ x: number; y: number; at: number; end: number
     <circle cy={-140} r={100} fill="#fbe0bb" stroke={INK} strokeWidth={9} /><text {...T} y={-98} fontSize={k > 9 ? 116 : 126} fill="#a5151a">{k}</text></g></Hand>;
 };
 /** little stone bank; cracks and comes down at `crash` */
+/** one solid cartoon puff: outline of all lobes first, fills on top, so no see-through overlaps; it shrinks away */
+const Puffs: React.FC<{ p: number[][]; c: string }> = ({ p, c }) => <g>{p.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={Math.max(0, r + 7)} fill={INK} />)}{p.map(([x, y, r], i) => <circle key={"f" + i} cx={x} cy={y} r={Math.max(0, r)} fill={c} />)}</g>;
 export const Bank: React.FC<{ x: number; y: number; s?: number; crash?: number }> = ({ x, y, s = 1, crash = 1e9 }) => {
   const f = useCurrentFrame(), t = f - crash, sh = t > -6 && t < 14 ? Math.sin(f * 3) * 8 : 0, fall = (i: number) => (t < i * 1.5 ? "" : `translate(${(i % 2 ? 1 : -1) * Math.min(130, (t - i * 1.5) * 9)} ${Math.min(150, 0.9 * (t - i * 1.5) ** 2)}) rotate(${(i % 2 ? 1 : -1) * Math.min(74, (t - i * 1.5) * 6)} ${-210 + i * 105} -200)`);
   const st = { stroke: INK, strokeWidth: 9, strokeLinejoin: "round" as const };
@@ -156,7 +158,7 @@ export const Bank: React.FC<{ x: number; y: number; s?: number; crash?: number }
     {t < 6 && <rect x={-236} y={-330} width={472} height={248} fill="#6e6a62" {...st} />}{t < 6 && <path d="M -48 -84 V -240 A 48 48 0 0 1 48 -240 V -84 Z" fill="#5b371c" {...st} />}
     {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={fall(i)}><rect x={-240 + i * 105 - 5} y={-338} width={58} height={254} fill="#efe9da" {...st} /><path d={`M ${-226 + i * 105} -320 V -100 M ${-206 + i * 105} -320 V -100`} stroke="#b9b2a2" strokeWidth={6} /></g>)}
     <g transform={t < 4 ? "" : `translate(0 ${Math.min(232, 1.5 * (t - 4) ** 2)}) rotate(${Math.min(9, (t - 4) * 1.4)})`}><rect x={-290} y={-392} width={580} height={62} fill="#e4dccb" {...st} /><text {...T} y={-344} fontSize={46} fill={INK}>NATIONAL BANK</text><path d="M -310 -392 H 310 L 0 -520 Z" fill="#efe9da" {...st} /><circle cy={-438} r={30} fill="#f2b821" {...st} /></g>
-    {t > 2 && t < 26 && [0, 1, 2, 3, 4, 5, 6].map((i) => <circle key={i} cx={-300 + i * 100 + Math.sin(i * 5) * 30} cy={-60 - t * (3 + (i % 3) * 2)} r={50 + t * 4} fill="#d8cfbd" opacity={Math.max(0, 0.85 - t / 28)} stroke={INK} strokeWidth={4} />)}</g></Hand>;
+    {t > 2 && t < 26 && <Puffs c="#d8cfbd" p={[0, 1, 2, 3, 4, 5, 6].map((i) => [-300 + i * 100 + Math.sin(i * 5) * 30, -40 - t * (2 + (i % 3) * 2), (62 + (i % 2) * 22 + t * 2) * Math.min(1, (26 - t) / 10)])} />}</g></Hand>;
 };
 /** two-sided election ticket; tears in half at `tear` */
 export const Ticket: React.FC<{ x: number; y: number; a: string; b: string; tear?: number; s?: number }> = ({ x, y, a, b, tear = 1e9, s = 1 }) => {
@@ -217,7 +219,7 @@ export const NameC: React.FC<{ name: string; side: "L" | "R"; at?: number; until
   return <AbsoluteFill style={{ justifyContent: "center", alignItems: side === "L" ? "flex-start" : "flex-end", padding: "0 110px" }}><div style={{ transform: `translateX(${dx}px)`, width: 860, fontFamily: MONTSERRAT, fontWeight: 800, fontSize: 122, lineHeight: 1.04, color: "#fff", textAlign: "center", textTransform: "uppercase", textShadow: "0 6px 0 #0c0b0c, 5px 5px 0 #0c0b0c, -4px 4px 0 #0c0b0c, 4px -3px 0 #0c0b0c, -4px -3px 0 #0c0b0c" }}>{ls.map((l) => <div key={l}>{l}</div>)}</div></AbsoluteFill>;
 };
 /** three-frame jagged muzzle blast */
-export const Blast: React.FC<{ x: number; y: number; at: number; s?: number }> = ({ x, y, at, s = 1 }) => { const f = useCurrentFrame(), t = f - at; if (t < 0 || t > 20) return null; return <g transform={`translate(${x} ${y}) scale(${s})`}>{t < 4 && <g transform={`rotate(${t * 14}) scale(${1 + t * 0.15})`}><path d="M 0 0 L 60 -70 L 80 -24 L 170 -46 L 120 0 L 190 40 L 90 30 L 60 80 Z" fill="#ffd84a" stroke="#d62828" strokeWidth={14} strokeLinejoin="round" /></g>}{[0, 1, 2, 3].map((i) => <circle key={i} cx={40 + i * 40 + t * 5} cy={-t * (2 + i)} r={18 + t * 3 + i * 6} fill="#e8e6e0" opacity={Math.max(0, 0.8 - t / 20)} />)}</g>; };
+export const Blast: React.FC<{ x: number; y: number; at: number; s?: number }> = ({ x, y, at, s = 1 }) => { const f = useCurrentFrame(), t = f - at; if (t < 0 || t > 20) return null; return <g transform={`translate(${x} ${y}) scale(${s})`}>{t < 4 && <g transform={`rotate(${t * 14}) scale(${1 + t * 0.15})`}><path d="M 0 0 L 60 -70 L 80 -24 L 170 -46 L 120 0 L 190 40 L 90 30 L 60 80 Z" fill="#ffd84a" stroke="#d62828" strokeWidth={14} strokeLinejoin="round" /></g>}{t >= 3 && <Puffs c="#ece9e2" p={[0, 1, 2, 3].map((i) => [40 + i * 36 + t * 4, -t * (1.5 + (i % 3)), (24 + t * 1.6 + (i % 2) * 12) * Math.min(1, (20 - t) / 9)])} />}</g>; };
 /** red crescent of a kick */
 export const Kick: React.FC<{ x: number; y: number; at: number; s?: number }> = ({ x, y, at, s = 1 }) => { const f = useCurrentFrame(), t = f - at; if (t < 0 || t > 6) return null; return <g transform={`translate(${x} ${y}) scale(${s}) rotate(${-30 + t * 12})`} opacity={1 - t / 8}><path d="M -160 120 C -40 160 140 80 170 -120 C 120 20 0 90 -160 120 Z" fill="#d62828" stroke={INK} strokeWidth={6} /></g>; };
 /** sunburst for the title */
