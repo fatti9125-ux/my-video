@@ -12,12 +12,14 @@ import CH from "./chars.json";
  * and lift a brow in the drawing's own pen line. One scale `k` for the whole cast.
  */
 type L = { f: string; x: number; y: number; w: number; h: number };
-type Limb = L & { n: string; kind: "arm" | "leg"; side: "L" | "R"; pivot: [number, number]; sh?: [number, number]; el?: [number, number]; eh?: [number, number]; len: number };
+type Limb = L & { n: string; kind: "arm" | "leg"; side: "L" | "R"; pivot: [number, number]; sh?: [number, number]; el?: [number, number]; eh?: [number, number]; T?: number; hang?: [number, number]; sw?: number; len: number };
 type Box = [number, number, number, number];
-type Fit = { s: number; r: number; x: number; y: number };
+type Fit = { s: number; r: number; x: number; y: number; dx?: number; dy?: number };
 type Head = { W: number; H: number; chin: number; open: number; eyes: [number, number][]; mc?: Box; mm?: Box; mo?: Box; l?: Box; r?: Box; p?: Box; q?: Box; k?: Box; room?: Box };
 export type PMeta = { W: number; H: number; ground: number; top: number; cx: number; hem: number; body: L; limbs: Limb[]; fit: Record<string, Fit>; chin: number };
 const M = CH as unknown as Record<string, { poses: Record<string, PMeta>; heads: Record<string, Head>; exp: Record<string, string>; ext?: string }>;
+// the measured seat of each head in its collar (hand_puppets/seat.py) goes straight into its place, so eyes, chin and camera all follow
+for (const c of Object.values(M)) for (const m of Object.values(c.poses)) for (const q of Object.values(m.fit)) { q.x += q.dx ?? 0; q.y += q.dy ?? 0; q.dx = 0; q.dy = 0; }
 export type Exp = "n" | "happy" | "grin" | "angry" | "worried" | "shock" | "smug" | "sad" | "laugh" | "ouch" | "side";
 /** which drawn head, and what its mouth does while the character is silent: open = as drawn, beat = as drawn for the first beat, then shut */
 const E: Record<Exp, { h: string[]; mouth: "open" | "beat" | "shut" }> = {
@@ -28,7 +30,7 @@ const E: Record<Exp, { h: string[]; mouth: "open" | "beat" | "shut" }> = {
 const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const INKC = "#0c0b0c";
 /** pose 1 (one arm drawn on the hip) is only a costume view now: arms are drawn by Body.tsx, so the open pose 0 is used where the sheet has it */
-const real = (c: string, p: string | number) => (String(p) === "1" && M[c]?.poses["0"] ? "0" : String(p));
+const real = (c: string, p: string | number) => { const q = M[c]?.poses; return !q ? String(p) : String(p) === "1" && q["0"] ? "0" : String(p) === "0" && !q["0"] ? "1" : String(p); };
 export const meta = (c: string, p: string | number = 0) => { const m = M[c]?.poses[real(c, p)]; if (!m) throw new Error(`no puppet ${c}/${p}`); return m; };
 const headOf = (c: string, e: Exp) => { const x = M[c].exp; return x[E[e].h.find((h) => x[h]) ?? "n"]; };
 const place = (q: Fit, [a, b]: [number, number]): [number, number] => { const r = (q.r * Math.PI) / 180, co = Math.cos(r) * q.s, si = Math.sin(r) * q.s; return [co * a - si * b + q.x, si * a + co * b + q.y]; };
@@ -133,17 +135,17 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
   const list = Array.isArray(e) ? (e as [number, Exp][]) : null, prevE = list ? (list.filter(([t]) => t < ct).pop()?.[1] ?? exp) : exp, isTalk = (n: number) => (Array.isArray(talk) ? n >= talk[0] && n < talk[1] : !!talk);
   const beats = arms.length ? direct({ f, at, seed, exp: (n) => pick<Exp>(e as Exp | [number, Exp][], n), changes: list ? list.filter(([t], i) => t > at && (i === 0 || list[i - 1][1] !== list[i][1])).map(([t]) => Math.round(t)) : [], talking: isTalk, hits: (st ?? []).map((q0) => Math.round((q0 - offset) * 30)), act: typeof act === "string" ? [[at, act]] : act?.map(([t, a]) => [Math.round(t), a] as Beat) }) : [];
   const LEAN: Record<Exp, [number, number, number]> = { n: [0, 0, 0], happy: [-2, -4, -2], grin: [-4, -6, -4], angry: [5, 4, 3], worried: [-4, 12, 4], shock: [-8, -6, -5], smug: [-4, 0, -4], sad: [4, 20, 8], laugh: [-7, 0, -8], ouch: [6, 22, 8], side: [-3, 0, 3] };
-  const tw7 = changed ? swing(ca) : 1, mixL = (i: number) => LEAN[prevE][i] + (LEAN[exp][i] - LEAN[prevE][i]) * tw7;
+  const tw7 = changed ? swing(ca) : 1, mixL = (i: number) => 0.55 * (LEAN[prevE][i] + (LEAN[exp][i] - LEAN[prevE][i]) * tw7);
   const SL = 58 + (seed % 21), si = Math.floor((f + seed) / SL), su = Easing.inOut(Easing.cubic)(Math.min(1, ((f + seed) % SL) / 12)), side = (n: number) => (hash(n, seed + 11) * 2 - 1), sway = side(si - 1) + (side(si) - side(si - 1)) * su;
   const stand = !walking && legs.length > 0, still = legs.length ? 1 : 0.35;
   const HOP: Partial<Record<Exp, number[]>> = { shock: [12, 20, -34, -58, -46, -16, 14, 6, 0], grin: [10, 14, -22, -30, -14, 10, 4, 0], ouch: [6, 26, 30, 22, 14, 6, 0], angry: [-8, -14, 12, 16, 8, 2, 0], laugh: [8, -10, 6, -10, 5, -8, 3, 0] };
-  const hop = changed ? (HOP[exp]?.[ca] ?? 0) * still : 0, giggle = exp === "laugh" ? Math.abs(Math.sin(f * 0.55)) * -9 : 0;
+  const hop = changed ? (HOP[exp]?.[ca] ?? 0) * still * 0.5 : 0, giggle = exp === "laugh" ? Math.abs(Math.sin(f * 0.55)) * -9 : 0;
   const leanB = walking ? 0 : (mixL(0) + (talking ? 2 : 0) + sway * 1.6 + emph * 1.8) * (legs.length ? 1 : 0.5), hx = stand ? sway * 11 + leanB * 1.6 : 0, hy = stand ? mixL(1) + Math.max(0, hop) + giggle + emph * 9 + Math.abs(sway) * 3 : hop * 0.5, air = stand ? Math.min(0, hop) : 0;
   const tilt = walking ? 0 : mixL(2) + (hash(Math.floor((f + seed) / 47), seed + 5) * 2 - 1) * 2.6 * Easing.out(Easing.cubic)(Math.min(1, ((f + seed) % 47) / 5));
   // the chin always sits in the collar: 8 px deep, deeper the more the head tilts (joints.py checks the same numbers)
-  const ht = Math.max(-14, Math.min(14, nod + tilt));
+  const ht = Math.max(-8, Math.min(8, (nod + tilt) * 0.7));
   const qe = [ey, ey2], fw = Math.max(110, (H.W * q.s) * 0.33), hemY = legs.length ? legs[0].pivot[1] : m.ground;
-  const marks = arms.map((l): Mark => ({ s: l.sh ?? l.pivot, o: l.side === "L" ? -1 : 1, chin: cn, eye: [(qe[0][0] + qe[1][0]) / 2, (qe[0][1] + qe[1][1]) / 2], fw, cx: m.cx, hem: hemY, el: l.el, eh: l.eh }));
+  const marks = arms.map((l): Mark => ({ s: l.sh ?? l.pivot, o: l.side === "L" ? -1 : 1, chin: cn, eye: [(qe[0][0] + qe[1][0]) / 2, (qe[0][1] + qe[1][1]) / 2], fw, cx: m.cx, hem: hemY, el: l.el, eh: l.eh, T: l.T ?? 265, hang: l.hang ?? [92, 248], sw: l.sw ?? 18 }));
   const run = enter && lf <= frames, sg = marks.map((mk) => { const v = armAt(mk, beats, f, emph, seed); if (walking || run) { const w = (run ? Math.sin(lf * 1.3) * 40 : th * 1.25) * mk.o; return { ...v, a1: -82 + w * mk.o, a2: -58 + w * mk.o + (run ? 60 : 0), ah: -52, h: "rest" as const, fold: false, z: 0 as const }; } return v; });
   const armsZ = (z: 0 | 1 | 2) => marks.map((mk, i) => <React.Fragment key={mk.o}>{z === 0 && <Arm m={mk} q={sg[i]} part="up" />}{sg[i].z === z && <Arm m={mk} q={sg[i]} part="fore">{mk.o > 0 ? hold?.f : hold?.b}</Arm>}</React.Fragment>);
   const legT = (l: Limb) => { const L0 = m.ground - l.pivot[1], sc = (L0 - hy) / L0; return stand ? `matrix(1 0 ${-hx / L0} ${sc} ${(hx * m.ground) / L0} ${m.ground * (1 - sc)})` : ""; };
@@ -155,7 +157,7 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
       {armsZ(0)}
       {img(m.body)}
       {armsZ(1)}
-      <g transform={`translate(${cn[0]} ${cn[1] + 8 + Math.abs(ht) * 0.9}) rotate(${ht}) scale(${2 - pop} ${pop}) translate(${-cn[0]} ${-cn[1]}) translate(${q.x} ${q.y}) rotate(${q.r}) scale(${q.s})`}>
+      <g transform={`translate(${cn[0]} ${cn[1]}) rotate(${ht}) scale(${2 - pop} ${pop}) translate(${-cn[0]} ${-cn[1]}) translate(${q.x} ${q.y}) rotate(${q.r}) scale(${q.s})`}>
         {img({ f: `${base}.${ext}`, x: 0, y: 0, w: H.W, h: H.H }, "head")}
         {mouth?.[1] && img({ f: `${base}${mouth[0]}.${ext}`, x: mouth[1][0], y: mouth[1][1], w: mouth[1][2], h: mouth[1][3] }, "mo")}
         {H.l && <Eyes H={H} base={base} Y={Y} kind={kind} />}

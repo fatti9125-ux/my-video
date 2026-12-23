@@ -908,3 +908,19 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - Quill acts with his body too (`Quill.tsx`): leans into stressed words, rocks, hops on a new pose (`popAt`). Change his pose with
       the line (side glance on bad news, scoreboard on the number).
     - Before a long render: a 15-45 s test with speaker, listener, a held prop and a physical action, approved by the user.
+72. **BODIES EXACTLY AS ON THE USER'S SHEET; CALM ACTING (user: "the head looks detached from body, arms are long till foot, keep them
+    according to sheets", "in the first scene you gave too many unnecessary expressions, make it according to scene").**
+    - **Order after any re-cut:** `seat.py --write`, then `joints.py --write` (0 FAIL), then the all-characters `ActTest` pages.
+      `seat.py` measures from the sheet: arm length shoulder to finger tip (218-310 px, never a guess: the old arms were ~385), its
+      hanging direction and pen width; it writes `torsoc.webp` (torso without old arm stubs and collar corner spikes) and finds each
+      head's seat (`fit.dx/dy`) so the jaw sits in the collar with no gap at tilts -8/0/8.
+    - Hands of a standing man end at the coat hem. Gestures scale with his own arm (`reach`), never beyond it. A prop that needs a
+      longer arm uses the sheet's own holding pose (Jefferson writing = pose 2), not a stretched arm.
+    - Not too deep either: collar, cravat or tie stays visible under the chin (dy weight 13).
+    - Compare every character with their sheet side by side BEFORE rendering, not only one hero character.
+    - **Expressions follow the line.** Default: one expression per beat, arms down, blinks and small head moves. Change the face only
+      when the line gives that person a reason, at most 1-2 changes per shot; never happy -> side -> shock -> grin inside one sentence.
+      A deadpan man stays deadpan (Eisenhower: neutral all through, one look aside to think, one shrug on "I don't remember").
+      Sweat, vein and shiver only on the peak beat. Listeners listen.
+    - Shorter arms / lower heads move everything that was placed by eye: re-check ropes, tables, seats, trophies, close-up framing
+      (one still every ~2 s of the whole film) after any body change.

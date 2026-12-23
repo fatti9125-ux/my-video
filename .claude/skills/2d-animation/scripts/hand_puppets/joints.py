@@ -2,7 +2,7 @@
 """Attachment check for the hand-drawn cast (skill rules 33 + 71). Run from the repo root: joints.py [--write]
 Shoulders: the nearest point to each drawn arm root that lies >= 14 px inside the coat is stored as limb.sh, so the arm drawn by
 Body.tsx starts INSIDE the body at every angle; el / eh = elbow points just outside the coat for gestures in front of the body. Hips: the leg root reaches >= 14 px into the coat. Neck: every head, tilted
--14..14 degrees, rests on the collar over >= 70 px of its width. Exit 1 on any FAIL."""
+-8..8 degrees, rests on the collar over >= 70 px of its width. Exit 1 on any FAIL."""
 import json, sys, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -23,7 +23,7 @@ def one(c):
                 bot = int(np.nonzero(t.any(1))[0][-1]) - 25
                 def edge(dy):  # elbow point: just outside the coat, dy below the shoulder
                     ey = int(min(sy + dy, bot)); cols = np.nonzero(t[ey])[0]; return [round(float(cols[0] - 9 if left else cols[-1] + 9) - 120, 1), ey]
-                out[(p, l['n'])] = dict(sh=[round(sx - 120, 1), round(sy, 1)], el=edge(122), eh=edge(66))
+                out[(p, l['n'])] = dict(sh=[round(sx - 120, 1), round(sy, 1)], el=edge(int(0.4 * (l.get('T', 265) - 46))), eh=edge(int(0.24 * (l.get('T', 265) - 46))))
                 for e in ('el', 'eh'):
                     d1 = np.hypot(out[(p, l['n'])][e][0] - sx + 120, out[(p, l['n'])][e][1] - sy)
                     if d1 > 190: bad.append(f'{c}/{p}/{l["n"]} elbow {e} {d1:.0f}px from the shoulder')
@@ -32,9 +32,9 @@ def one(c):
         for h, q in m['fit'].items():
             H = d['heads'][h]; im = alpha(f'hate/hc/{c}/h/{h}.webp'); s = q['s']; hh = np.asarray(Image.fromarray(im).resize((round(H['W'] * s), round(H['H'] * s))).rotate(-q['r'], center=(0, 0)))
             cx, cy = H['W'] * s / 2, H['chin'] * s
-            for tilt in (-14, -7, 0, 7, 14):
+            for tilt in (-8, 0, 8):
                 r = np.asarray(Image.fromarray(hh).rotate(-tilt, center=(cx, cy), resample=2)) > 128
-                b = np.zeros_like(t); ox, oy = round(q['x']) + 120, round(q['y'] + 8 + abs(tilt) * 0.9); y0, x0 = max(0, oy), max(0, ox); sub = r[y0 - oy:, x0 - ox:]; hg, wd = min(sub.shape[0], b.shape[0] - y0), min(sub.shape[1], b.shape[1] - x0); b[y0:y0 + hg, x0:x0 + wd] = sub[:hg, :wd]
+                b = np.zeros_like(t); ox, oy = round(q['x'] + q.get('dx', 0)) + 120, round(q['y'] + q.get('dy', 0)); y0, x0 = max(0, oy), max(0, ox); sub = r[y0 - oy:, x0 - ox:]; hg, wd = min(sub.shape[0], b.shape[0] - y0), min(sub.shape[1], b.shape[1] - x0); b[y0:y0 + hg, x0:x0 + wd] = sub[:hg, :wd]
                 ch = int(q['x'] + cx) + 120; ov = int((b & t).sum()); u = b | t; touch = 0
                 for col in range(ch - 90, ch + 91):
                     hb = np.nonzero(b[:, col])[0]; tb = np.nonzero(t[:, col])[0]

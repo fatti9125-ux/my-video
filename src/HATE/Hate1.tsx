@@ -38,11 +38,6 @@ const TBL = "0,706 148,694 303,716 303,812 380,806 380,790 465,770 600,790 602,8
 const DESK = "0,918 130,888 250,846 400,833 1920,833 1920,1080 0,1080";
 const Tbl: React.FC<{ o?: number }> = ({ o = 0 }) => <><FG n="04" pts={TBL} />{o > 0 && <clipPath id="tbl"><polygon points={TBL} /></clipPath>}{o > 0 && <g clipPath="url(#tbl)"><Tint o={o} /></g>}</>;
 const IX = 1105, IY = 772, IK = 0.6;
-/** a sheet of handwriting and a quill pen, held in the hands (HC hold) */
-const Sheet: React.FC<{ s?: number; rot?: number; lines?: number }> = ({ s = 1, rot = -8, lines = 5 }) => <g transform={`rotate(${rot}) scale(${s})`} stroke={INK} strokeLinejoin="round" strokeLinecap="round"><path d="M -84 -104 L 86 -110 L 92 98 L -78 106 Z" fill="#f6ecd2" strokeWidth={11} />{Array.from({ length: Math.max(0, Math.min(5, Math.floor(lines))) }, (_, i) => <path key={i} d={`M -54 ${-66 + i * 34} q 14 -8 28 0 t 28 0 t 28 0 t ${i % 2 ? 10 : 26} -2`} fill="none" strokeWidth={5.5} />)}</g>;
-const Writing: React.FC<{ to: number }> = ({ to }) => { const f = useCurrentFrame(); return <g transform="translate(-62 -58)"><Sheet lines={1 + (f / to) * 4} /></g>; };
-const Pen: React.FC = () => <g stroke={INK} strokeLinejoin="round" strokeLinecap="round"><path d="M -34 40 L 16 -26" strokeWidth={9} /><path d="M 10 -18 C 6 -80 50 -150 104 -166 C 110 -110 74 -40 18 -20 Z" fill="#fbfaf4" strokeWidth={9} /><path d="M 18 -26 Q 48 -86 88 -140" fill="none" strokeWidth={4.5} /></g>;
-
 // ---- vote columns: the two men ride on their own totals
 const VCOL = { a: "#2f5fa8", b: "#b3282d" };
 
@@ -51,22 +46,22 @@ const shots: Shot[] = [
   { a: 0, amb: CROWD, sfx: [[2, "shutter", 0.14], [30, "shutter", 0.1], [Math.round(ln(1) * 30) + 34, "shutter", 0.1]],
     el: (t, d) => { const one = t(wd(1, "one")), e = near(IKE, 0, IX, IY, IK);
       return <Stage dur={d} keys={[C(0, 1.02, 960, 600), C(t(ln(1)), 1.26, 1080, 445, 14, "inOut"), C(one, 1.32, e[0], e[1] + 6)]} bg={<BG n="14b" />} over={<Cap text="August 24, 1960" at={4} until={t(ln(1))} />}>
-        <Press cheer={[t(wd(1, "reporter")), one + 8]}><HC c={IKE} x={IX} y={IY} k={IK} act={[[0, "GW"], [40, "GG"], [t(ln(1)), "DC"], [t(wd(1, "president")), "TG"], [one, "GI"]]} e={[[0, "happy"], [t(ln(1)), "n"], [t(wd(1, "president")), "happy"], [one + 6, "side"]]} /></Press></Stage>; } },
+        <Press cheer={[t(wd(1, "reporter")), one + 8]}><HC c={IKE} x={IX} y={IY} k={IK} act="DD" e="n" look={[[0, [0.2, 0]], [t(wd(1, "reporter")), [-0.8, 0.5]]]} /></Press></Stage>; } },
   // 2 ---- Nixon wants the job; name one idea
   { a: ln(2), amb: CROWD, sfx: [[Math.round((wd(2, "running") - ln(2)) * 30), "cheer", 0.09]],
     el: (t, d) => { const so = t(wd(2, "so")) - 2, nix = t(wd(2, "nixon"));
       return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.12, 700, 520), C(nix - 4, 1.3, 620, 420), C(t(wd(2, "is")) - 1, 1.06, 860, 540, 6)]} bg={<BG n="24" />} over={<NameC name="Richard|Nixon" side="R" at={nix - 4} until={t(wd(2, "is"))} />}>
             <On at={nix - 4} until={t(wd(2, "is"))}><Tint o={0.62} /></On>
-            <P c={NIX} p={1} x={620} y={1000} act={[[0, "HW"], [nix, "HH"], [t(wd(2, "running")), "UU"]]} e={[[0, "smug"], [nix, "happy"], [t(wd(2, "running")), "grin"]]} />
+            <P c={NIX} p={1} x={620} y={1000} act={[[0, "HD"], [t(wd(2, "running")), "HW"]]} e={[[0, "smug"], [t(wd(2, "running")), "happy"]]} />
             <On until={nix - 4}>{talkQ(1430, 1004, 540, true)}</On><On at={t(wd(2, "is"))}>{talkQ(1430, 1004, 540, true)}</On></Stage>],
         [so, <Stage key="b" dur={d} keys={[C(0, 1.24, 860, 430), C(t(wd(2, "major")), 1.34, 830, 400, 10)]} bg={<BG n="14b" />}>
-            <Press crowd={false}><HC c={IKE} x={IX} y={IY} k={IK} act={[[0, "GI"], [so + 14, "DC"], [t(wd(2, "idea")), "BG"], [t(wd(2, "adopted")), "KK"]]} e={[[0, "n"], [so + 14, "side"], [t(wd(2, "idea")), "worried"], [t(wd(2, "adopted")), "shock"]]} fx={[[0, []], [t(wd(2, "idea")), ["sweat"]]]} /></Press>
+            <Press crowd={false}><HC c={IKE} x={IX} y={IY} k={IK} act={[[0, "DD"], [t(wd(2, "idea")), "DC"]]} e="n" look={[[0, [-0.6, 0.3]], [t(wd(2, "idea")), [-0.7, -0.8]]]} /></Press>
             <Cloud x={560} y={290} s={0.95} at={so + 3} from={[930, 330]}><g transform="translate(-10 -6)"><Bulb flick={t(wd(2, "idea"))} /></g></Cloud></Stage>]]} />; } },
   // 3-4 ---- "if you give me a week" / "I don't remember"
   { a: ln(3), amb: CROWD, sfx: [[Math.round((ln(4) - ln(3)) * 30) + 24, "glass", 0.16]],
     el: (t, d) => { const iff = t(wd(3, "if")), wk = t(wd(3, "week")), no = t(ln(4)), e = near(IKE, 0, IX, IY, IK);
-      return <Stage dur={d} keys={[C(0, 1.34, 830, 400), C(iff, 1.24, 860, 430), C(no, 1.5, e[0] - 60, e[1] + 10, 6), C(no + 22, 1.24, 860, 430, 8)]} bg={<BG n="14b" />}>
-        <Press crowd={false}><HC c={IKE} x={IX} y={IY} k={IK}  talk={[iff, d]} act={[[0, "BC"], [iff, "OO"], [wk - 3, "GI"], [t(wd(3, "might")), "DC"], [no, "GG"], [no + 16, "SS"]]} e={[[0, "worried"], [iff, "n"], [wk, "happy"], [t(wd(3, "might")), "side"], [no, "worried"], [no + 16, "grin"]]} /></Press>
+      return <Stage dur={d} keys={[C(0, 1.34, 830, 400), C(iff, 1.24, 860, 430), C(no, 1.34, 905, e[1] + 60, 8)]} bg={<BG n="14b" />}>
+        <Press crowd={false}><HC c={IKE} x={IX} y={IY} k={IK}  talk={[iff, d]} act={[[0, "DC"], [iff, "DG"], [no, "GG"]]} e="n" look={[[0, [-0.7, -0.8]], [iff, [-0.5, 0.2]], [no, [0.2, 0]]]} /></Press>
         <Cloud x={560} y={290} s={0.95} from={[930, 330]}><Swap t={wk - 2} a={<g transform="translate(-10 -6)"><Bulb /></g>} b={<Swap t={no} a={<Pr n="Calendar" x={-14} y={-10} w={250} r={R.cal} at={wk - 2} />} b={<g transform="translate(-10 -6)"><Bulb smash={no + 24} /></g>} />} /></Cloud></Stage>; } },
   // 5 ---- eight years, zero ideas
   { a: ln(5), amb: ROOM, sfx: [[Math.round((wd(5, "zero") - ln(5)) * 30), "ding", 0.1]],
@@ -74,30 +69,30 @@ const shots: Shot[] = [
       return <Stage dur={d} keys={[C(0, 1.1, 1000, 560), C(z, 1.0), C(fr - 6, 1.5, n[0] - 60, n[1] + 20)]} bg={<BG n="08" />}>
         <g transform="translate(860 640)"><path d="M -220 210 L -250 392 M 220 210 L 250 392" stroke={INK} strokeWidth={16} /><Pr n="TV" x={0} y={0} w={560} r={R.tv} />
           <clipPath id="tvs"><path d="M -164 -148 Q -10 -168 106 -150 Q 122 -20 108 100 Q -20 118 -160 104 Q -176 -20 -164 -148 Z" /></clipPath><g clipPath="url(#tvs)"><rect x={-200} y={-200} width={400} height={400} fill="#8ea08e" /><HC c={IKE} x={-30} y={215} k={0.32} e="smug" /><rect x={-200} y={-200} width={400} height={400} fill="#5d7266" opacity={0.22} /></g></g>
-        <P c={NIX} x={1400} y={G} k={0.7} flip act={[[0, "KK"], [z - 10, "GG"], [z + 6, "BD"], [fr - 14, "HF"], [fr + 8, "FF"]]} e={[[0, "shock"], [z - 10, "worried"], [z + 6, "sad"], [fr - 14, "angry"]]} fx={[[0, ["sweat"]], [fr, ["vein"]]]} />
+        <P c={NIX} x={1400} y={G} k={0.7} flip act={[[0, "DD"], [z + 4, "GG"], [fr, "HV"]]} e={[[0, "n"], [z + 4, "worried"], [fr, "angry"]]} />
         <Swap t={z} a={<><Shadow x={330} y={G - 4} /><Q pose="nervous_side_glance" x={330} y={G} h={520} /></>} b={<><Shadow x={330} y={G - 4} /><Q popAt={z} pose="scoreboard_facing_left" x={330} y={G} h={560}><Board pose="scoreboard_facing_left" top="IDEAS" big="0" /></Q></>} />
       </Stage>; } },
   // 6 ---- secret manifesto
   { a: ln(6), amb: NIGHT, sfx: [[10, "scribble", 0.12], [Math.round((wd(6, "own") - ln(6)) * 30), "paper", 0.14]],
     el: (t, d) => { const se = t(wd(6, "secretly")), ag = t(wd(6, "against")), e = near(JEF, 2, 860, 1010, 0.7);
       return <Stage dur={d} keys={[C(0, 1.08, 900, 520), C(se, 1.5, e[0], e[1] + 40, 10), C(ag, 1.0, 960, 540, 10)]} bg={<BG n="03" />}>
-        <Tint o={0.42} /><Glow x={1492} y={520} r={760} o={0.7} /><Steps s={[[0, <HC key="w" c={JEF} x={860} y={1040} k={0.7} act="RL" look={[[0, [0.2, 0.9]], [se, [1, 0]], [se + 16, [-1, 0]], [se + 30, [0.2, 0.9]]]} e={[[0, "n"], [se, "side"], [se + 34, "smug"]]} hold={{ b: <Writing to={ag} />, f: <Pen /> }} />],
-          [ag, <HC key="x" c={JEF} x={960} y={1040} k={0.7} flip at={ag} act={[[ag, "VF"], [t(wd(6, "law")), "HP"]]} e="angry" talk={[ag, d]} fx={[[0, []], [ag + 8, ["vein"]]]} hold={{ b: <Sheet s={0.8} /> }} />]]} />
+        <Tint o={0.42} /><Glow x={1492} y={520} r={760} o={0.7} /><Steps s={[[0, <HC key="w" c={JEF} p={2} x={860} y={1010} k={0.7} look={[[0, [0.3, 0.9]], [se, [-0.9, 0]], [se + 26, [0.3, 0.9]]]} e="n" />],
+          [ag, <HC key="x" c={JEF} p={2} x={860} y={1010} k={0.7} at={ag} e="angry" look={[[ag, [-0.9, 0]]]} fx={[[0, []], [ag + 8, ["vein"]]]} />]]} />
         <FG n="03" pts={DESK} /><Tint o={0.12} /><Glow x={1492} y={520} r={420} o={0.5} />
         <Pr n="Alien_and_Sedition_Acts" x={350} y={480} w={500} r={R.doc} rot={-5} at={ag} anim="drop" /></Stage>; } },
   // 7 ---- dumped, then accused by his own boss
   { a: ln(7), amb: ROOM, sfx: [[Math.round((wd(7, "dumped") - ln(7)) * 30), "whack", 0.2], [Math.round((wd(7, "dumped") - ln(7)) * 30) + 13, "thud", 0.18], [Math.round((wd(7, "treason") - ln(7)) * 30), "boom", 0.12]],
     el: (t, d) => { const du = t(wd(7, "dumped")), ac = t(wd(7, "accused")), tr = t(wd(7, "treason")), b = near(BUR, 0, 560, G, K);
       return <Stage dur={d} keys={[C(0, 1.06), C(du, 1.12, 900, 600, 4), C(ac, 1.0, 960, 540, 10), C(tr, 1.7, b[0] + 10, b[1] + 20, 6)]} shake={[[du, 9, 14]]} bg={<BG n="10" />}>
-        <Hide from={tr + 3} to={9999}><P c={JEF} p={1} x={1420} y={G} flip act={[[0, "HV"], [du - 9, "HF"], [du, "HO"], [du + 26, "MM"], [ac, "HP"], [t(wd(7, "of")), "VI"], [tr, "FP"]]} e={[[0, "smug"], [du - 9, "angry"], [du + 26, "smug"], [ac, "angry"]]} talk={[ac, d]} fx={[[0, []], [ac, ["vein"]]]} /></Hide>
-        <Steps s={[[0, <P key="a" c={BUR} x={1010} y={G} e={[[0, "smug"], [du - 5, "shock"]]} act={[[0, "HG"], [du - 5, "OO"]]} />], [du, <React.Fragment key="b"><On at={du + 9}><Shadow x={700} y={1012} r={330} /></On><Mv at={du} f={12} dx={-215} dy={78} rot={-86} ox={1010} oy={840}><HC c={BUR} x={1010} y={G} k={K} act="UU" e="ouch" /></Mv></React.Fragment>], [du + 30, <P key="c" c={BUR} x={560} y={G} at={du + 30} act={[[du + 30, "BV"], [ac, "HT"], [tr, "KK"], [tr + 34, "OO"], [tr + 62, "KK"]]} e={[[0, "ouch"], [du + 42, "angry"], [ac, "worried"], [tr, "shock"]]} fx={[[0, []], [tr, ["sweat"]]]} />]]} />
+        <Hide from={tr + 3} to={9999}><P c={JEF} p={1} x={1420} y={G} flip act={[[0, "HD"], [du - 3, "HO"], [du + 26, "HD"], [ac, "HP"]]} e="angry" talk={[ac, d]} fx={[[0, []], [ac, ["vein"]]]} /></Hide>
+        <Steps s={[[0, <P key="a" c={BUR} x={1010} y={G} e={[[0, "smug"], [du - 5, "shock"]]} act={[[0, "HD"], [du - 4, "GG"]]} />], [du, <React.Fragment key="b"><On at={du + 9}><Shadow x={700} y={1012} r={330} /></On><Mv at={du} f={12} dx={-215} dy={78} rot={-86} ox={1010} oy={840}><HC c={BUR} x={1010} y={G} k={K} act="UU" e="ouch" /></Mv></React.Fragment>], [du + 30, <P key="c" c={BUR} x={560} y={G} at={du + 30} act={[[du + 30, "DD"], [ac, "GG"], [tr, "KK"]]} e={[[0, "angry"], [ac, "worried"], [tr, "shock"]]} fx={[[0, []], [tr, ["sweat"]]]} />]]} />
         <Kick x={1060} y={760} at={du} s={1.5} /></Stage>; } },
   // 8 ---- he simply quit
   { a: ln(8), amb: ROOM, sfx: [[Math.round((wd(8, "quit") - ln(8)) * 30), "paper", 0.2], [Math.round((wd(8, "quit") - ln(8)) * 30), "whoosh", 0.12]],
     el: (t, d) => { const so = t(wd(8, "so")), qu = t(wd(8, "quit")), m = near(JCC, 1, 520, G, K);
       return <Stage dur={d} keys={[C(0, 1.1, 960, 560), C(so, 1.5, m[0] - 10, m[1] + 40, 8), C(qu - 4, 1.0, 960, 540, 7)]} shake={[[qu, 6, 8]]} bg={<BG n="27" />}>
-        <Papers x={960} y={640} at={qu} n={12} vx={0} /><Hide from={so + 5} to={qu - 3}><P c={AJ} p={1} x={1420} y={G} flip act={[[0, "HP"], [t(wd(8, "hated")), "FF"], [t(wd(8, "president")), "HI"], [qu + 4, "KK"]]} e={[[0, "angry"], [qu + 4, "shock"]]} talk={[0, so]} fx={[[0, ["vein"]], [qu + 4, []]]} /></Hide>
-        <Swap t={qu} a={<P c={JCC} p={1} x={520} y={G} act={[[0, "XX"], [t(wd(8, "hated")), "VV"], [so, "HP"], [qu - 8, "VF"]]} e={[[0, "side"], [t(wd(8, "hated")), "angry"]]} talk={[so, qu]} fx={[[0, []], [so, ["vein"]]]} shiver={5} />} b={<P c={JCC} x={520} y={G} at={qu} act={[[qu, "UU"], [qu + 16, "SS"]]} e="grin" sh={170} />} /></Stage>; } },
+        <Papers x={960} y={640} at={qu} n={12} vx={0} /><Hide from={so + 5} to={qu - 3}><P c={AJ} p={1} x={1420} y={G} flip act={[[0, "HP"], [qu + 4, "GG"]]} e={[[0, "angry"], [qu + 4, "shock"]]} talk={[0, so]} fx={[[0, ["vein"]], [qu + 4, []]]} /></Hide>
+        <Swap t={qu} a={<P c={JCC} p={1} x={520} y={G} act={[[0, "HD"], [so, "HP"]]} e="angry" talk={[so, qu]} fx={[[0, []], [so, ["vein"]]]} />} b={<P c={JCC} x={520} y={G} at={qu} act={[[qu, "SS"], [qu + 26, "HD"]]} e="smug" sh={170} />} /></Stage>; } },
   // 9 ---- first ever: walks away at dawn
   { a: ln(9), amb: BIRDS, el: (t, d) => <Stage dur={d} keys={[C(0, 1.18, 900, 580), C(8, 1.05, 960, 560, 60, "inOut")]} bg={<BG n="05" />}>
         <HC c={JCC} p={1} x={740} y={1000} k={0.66} walk={1} e="smug" />{talkQ(350, 1010, 480)}</Stage> },
@@ -127,19 +122,19 @@ const shots: Shot[] = [
         <On until={f1 + 30}><Fall x={X} y={1000} at={f1}><HC c={RUM} x={X} y={985} k={K} flip e={[[0, "n"], [f1, "shock"]]} /></Fall></On>
         <On at={g0} until={f2 + 30}><Fall x={X} y={1000} at={f2}><HC c={HAI} x={X} y={985} k={K} flip e={[[0, "n"], [f2, "shock"]]} /></Fall></On>
         <On at={c0}><HC c={CHE} x={X} y={985} k={K} e={[[0, "n"], [f3 + 22, "smug"]]} /></On>
-        <Lev /><P c={GWB} p={1} x={560} y={1010} e={[[0, "grin"], [g0, "happy"], [f2, "grin"], [f3 + 6, "worried"], [f3 + 16, "shock"]]} gesture={9} fx={[[0, []], [f3 + 16, ["sweat"]]]} /></Stage>; } },
+        <Lev /><P c={GWB} p={1} x={560} y={1010} act={[[0, "HP"], [f3 + 14, "GG"]]} e={[[0, "happy"], [f3 + 14, "worried"]]} gesture={9} fx={[[0, []], [f3 + 16, ["sweat"]]]} /></Stage>; } },
   // 17 --- stuck together
   { a: ln(17), amb: ROOM, sfx: [[Math.round((wd(17, "stuck") - ln(17)) * 30), "whoosh", 0.12], [Math.round((wd(17, "stuck") - ln(17)) * 30) + 12, "thud", 0.13]],
     el: (t, d) => { const st = t(wd(17, "stuck"));
-      return <Stage dur={d} keys={[C(0, 1.05), C(st, 1.38, 1085, 470, 8)]} bg={<BG n="27" />}>
-        <P c={CHE} x={1240} y={G} e={[[0, "smug"], [st + 10, "angry"]]} sh={200} /><P c={GWB} x={880} y={G} e={[[0, "worried"], [st + 6, "shock"]]} fx={["sweat"]} sh={200} /><Rope x={1058} y={705} w={690} at={st} n={5} />{talkQ(215, G, 420)}</Stage>; } },
+      return <Stage dur={d} keys={[C(0, 1.05), C(st, 1.3, 1070, 560, 8)]} bg={<BG n="27" />}>
+        <P c={CHE} x={1240} y={G} e={[[0, "smug"], [st + 10, "angry"]]} sh={200} /><P c={GWB} x={880} y={G} e={[[0, "worried"], [st + 6, "shock"]]} fx={["sweat"]} sh={200} /><Rope x={1058} y={775} w={690} at={st} n={5} />{talkQ(215, G, 420)}</Stage>; } },
   // 18 --- a partnership
-  { a: ln(18), amb: ROOM, el: (t, d) => <Stage dur={d} keys={[C(0, 1.1, 960, 470), C(t(wd(18, "partnership")), 1.22, 980, 430)]} bg={<BG n="22" />}>
-        <HC c={CAR} x={720} y={1050} k={0.72} e="grin" gesture={6} bounce={4} /><HC c={MON} x={1240} y={1050} k={0.72} e="grin" gesture={6} bounce={4} /><FG n="22" pts="240,1080 240,850 330,790 480,752 700,730 960,722 1230,732 1400,760 1540,800 1640,870 1680,960 1680,1080" /></Stage> },
+  { a: ln(18), amb: ROOM, el: (t, d) => <Stage dur={d} keys={[C(0, 1.04, 960, 500), C(t(wd(18, "partnership")), 1.14, 980, 470)]} bg={<BG n="22" />}>
+        <HC c={CAR} x={720} y={955} k={0.72} act="DG" e="happy" /><HC c={MON} x={1240} y={955} k={0.72} act="GD" flip e="happy" /><FG n="22" pts="240,1080 240,850 330,790 480,752 700,730 960,722 1230,732 1400,760 1540,800 1640,870 1680,960 1680,1080" /></Stage> },
   // 19 --- a hostage situation
   { a: ln(19), amb: ROOM, sfx: [[0, "sub_thump", 0.2]], el: (t, d) => { const h = t(wd(19, "hostage")), e = near(HHH, 0, 1180, G, K);
       return <Stage dur={d} keys={[C(0, 1.0), C(h, 1.42, e[0] - 150, e[1] + 40, 8)]} bg={<BG n="17" />}><Beam x={1130} y={1010} w={1050} o={0.8} id="hst" at={-30} />
-        <P c={HHH} x={1180} y={G} e={[[0, "worried"], [h, "shock"]]} fx={["sweat"]} shiver={4} /><Rope x={1180} y={730} w={400} at={-60} n={5} /><P c={LBJ} p={1} x={690} y={G} e="grin" lean={3} /></Stage>; } },
+        <P c={HHH} x={1180} y={G} e={[[0, "worried"], [h, "shock"]]} fx={["sweat"]} shiver={4} /><Rope x={1180} y={790} w={400} at={-60} n={5} /><P c={LBJ} p={1} x={690} y={G} e="grin" lean={3} /></Stage>; } },
   // 20-22 - the Hate-O-Meter
   { a: ln(20), amb: ROOM, sfx: [[Math.round((wd(20, "hate") - ln(20)) * 30) - 2, "thud", 0.24], [Math.round((wd(22, "ten") - ln(20)) * 30) + 12, "boom", 0.14], [Math.round((wd(22, "pistols") - ln(20)) * 30) + 6, "pistol", 0.2]],
     el: (t, d) => { const m = t(wd(20, "hate")) - 8, z = t(ln(21)), te = t(ln(22)), pi = t(wd(22, "pistols"));
@@ -164,14 +159,14 @@ const shots: Shot[] = [
   // 25 --- loathed
   { a: ln(25), amb: ROOM, sfx: [[Math.round((wd(25, "loathed") - ln(25)) * 30), "sub_thump", 0.2]],
     el: (t, d) => { const l = t(wd(25, "loathed")); return <Stage dur={d} keys={[C(0, 1.1, 960, 560), C(l, 1.62, 960, 420, 8)]} bg={<><BG n="27" /><Tint c="#7a0f0a" o={0.22} at={l} /></>}>
-        <P c={AJ} p={1} x={690} y={G} k={0.7} e="angry" talk={[0, l]} fx={["vein"]} shiver={4} lean={2} /><P c={JCC} p={1} x={1240} y={G} k={0.7} flip e="angry" talk={[l, d]} fx={["vein"]} shiver={4} lean={-2} /></Stage>; } },
+        <P c={AJ} p={1} x={690} y={G} k={0.7} act="HV" e="angry" talk={[0, l]} fx={["vein"]} lean={2} /><P c={JCC} p={1} x={1240} y={G} k={0.7} flip act="HV" e="angry" talk={[l, d]} fx={["vein"]} lean={-2} /></Stage>; } },
   // 26 --- locked out of the room
   { a: ln(26), amb: ROOM, sfx: [[Math.round((wd(26, "locked") - ln(26)) * 30), "thud", 0.24], [Math.round((wd(26, "locked") - ln(26)) * 30) + 22, "click", 0.18]],
     el: (t, d) => { const l = t(wd(26, "locked")), e = near(HST, 1, 960, G, K);
       const Door: React.FC = () => <g stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d="M 1290 110 H 1790 V 1030 H 1290 Z" fill="#efe6d3" /><path d="M 1330 150 H 1750 V 1030 H 1330 Z" fill="#20130c" /><On until={l}><clipPath id="drw"><rect x={1335} y={155} width={410} height={872} /></clipPath><g clipPath="url(#drw)"><rect x={1335} y={155} width={410} height={872} fill="#e8b866" stroke="none" /><g strokeWidth={0}><HC c={FDR} x={1540} y={1050} k={0.62} e="smug" /></g></g><path d="M 1750 150 L 1850 100 V 1070 L 1750 1030 Z" fill="#7a3d1c" /></On>
         <On at={l}><path d="M 1330 150 H 1750 V 1030 H 1330 Z" fill="#8a4a24" /><path d="M 1378 200 H 1520 V 520 H 1378 Z M 1560 200 H 1702 V 520 H 1560 Z M 1378 590 H 1520 V 970 H 1378 Z M 1560 590 H 1702 V 970 H 1560 Z" fill="#743b1a" strokeWidth={7} /><circle cx={1372} cy={560} r={24} fill="#f2b821" /></On></g>;
       return <Stage dur={d} keys={[C(0, 1.06, 1080, 560), C(l, 1.0, 960, 540, 4), C(l + 20, 1.5, e[0] + 90, e[1] + 30, 8)]} shake={[[l, 9, 14]]} bg={<BG n="17" />}><Door />
-        <P c={HST} p={1} x={960} y={G} e={[[0, "happy"], [l + 3, "shock"], [l + 24, "sad"]]} fx={[[0, []], [l + 3, ["sweat"]]]} /></Stage>; } },
+        <P c={HST} p={1} x={960} y={G} e={[[0, "happy"], [l + 3, "sad"]]} /></Stage>; } },
 
   // ================================================================================ ADAMS / JEFFERSON
   { a: ln(27), amb: FIRE, sfx: [[0, "whoosh", 0.12], [Math.round((wd(27, "thomas") - ln(27)) * 30), "whoosh", 0.12]],
@@ -198,13 +193,13 @@ const shots: Shot[] = [
   { a: ln(31), amb: ROOM, sfx: [[Math.round((wd(31, "prize") - ln(31)) * 30), "ding", 0.12], [Math.round((wd(31, "backup") - ln(31)) * 30), "boing", 0.1]],
     el: (t, d) => { const p = t(wd(31, "prize")), b = t(wd(31, "backup")), e = near(JEF, 0, 1130, G, K);
       return <Stage dur={d} keys={[C(0, 1.06, 900, 550), C(p, 1.22, 930, 520, 8), C(b, 1.7, e[0] + 100, e[1] + 40, 7)]} bg={<BG n="17" />}>
-        <P c={JEF} x={1130} y={G} e={[[0, "sad"], [p + 6, "shock"], [b, "angry"]]} fx={[[0, []], [b, ["vein"]]]} />
+        <P c={JEF} x={1130} y={G} e={[[0, "sad"], [b, "angry"]]} fx={[[0, []], [b, ["vein"]]]} />
         <Pop x={850} y={790} at={p} s={1.15}><Trophy /></Pop>{talkQ(430, G, 560)}</Stage>; } },
   // 32 --- Adams signs
   { a: ln(32), amb: FIRE, sfx: [[Math.round((wd(32, "signs") - ln(32)) * 30), "scribble", 0.15], [Math.round((wd(32, "alien") - ln(32)) * 30), "paper", 0.16]],
     el: (t, d) => { const s = t(wd(32, "signs")), a = t(wd(32, "alien")), e = near(ADA, 2, 700, 1100, 0.8);
       return <Stage dur={d} keys={[C(0, 1.0), C(s, 1.27, e[0] + 20, e[1] + 80, 9), C(a, 1.0, 960, 540, 8)]} bg={<BG n="01" flip />} over={<Cap text="1798" until={s} pos="top" size={96} />}>
-        <HC c={ADA} p={2} x={700} y={1100} k={0.8} e={[[0, "n"], [s, "angry"], [a + 6, "grin"]]} /><Pr n="Alien_and_Sedition_Acts" x={1470} y={520} w={680} r={R.doc} rot={5} at={a} anim="drop" /></Stage>; } },
+        <HC c={ADA} p={2} x={700} y={1100} k={0.8} e={[[0, "n"], [a + 6, "smug"]]} /><Pr n="Alien_and_Sedition_Acts" x={1470} y={520} w={680} r={R.doc} rot={5} at={a} anim="drop" /></Stage>; } },
   // 33 --- criticise in print -> jail
   { a: ln(33), amb: ROOM, sfx: [[Math.round((wd(33, "print") - ln(33)) * 30), "paper", 0.12], [Math.round((wd(33, "jail") - ln(33)) * 30) + 3, "clang", 0.25]],
     el: (t, d) => { const pr = t(wd(33, "print")), j = t(wd(33, "jail"));
@@ -229,8 +224,8 @@ const shots: Shot[] = [
   // 37 --- prosecuted under the very law
   { a: ln(37), amb: ROOM, sfx: [[Math.round((wd(37, "prosecuted") - ln(37)) * 30) + 3, "clang", 0.24], [Math.round((wd(37, "law") - ln(37)) * 30), "paper", 0.14]],
     el: (t, d) => { const p = t(wd(37, "prosecuted")), l = t(wd(37, "very")), a = t(wd(37, "attacking")), e = near(JEF, 0, 760, G, K);
-      return <Stage dur={d} keys={[C(0, 1.5, e[0], e[1] + 50, 1), C(t(wd(37, "sitting")), 1.2, 820, 520, 12), C(p, 1.0, 960, 540, 4), C(a, 1.5, e[0], e[1] + 50, 8)]} shake={[[p + 3, 12, 15]]} bg={<Cell />}>
-        <P c={JEF} x={760} y={G} e={[[0, "worried"], [p + 3, "shock"], [l, "worried"]]} fx={["sweat"]} shiver={3} /><Bars x={760} w={760} y1={1064} at={p} n={6} />
+      return <Stage dur={d} keys={[C(0, 1.5, e[0], e[1] + 50, 1), C(t(wd(37, "sitting")), 1.2, 820, 520, 12), C(p, 1.0, 960, 540, 4), C(a, 1.42, e[0] + 70, e[1] + 60, 8)]} shake={[[p + 3, 12, 15]]} bg={<Cell />}>
+        <P c={JEF} x={760} y={G} e="worried" fx={["sweat"]} /><Bars x={760} w={760} y1={1064} at={p} n={6} />
         <On at={l - 6}><P c={ADA} p={1} x={1610} y={G} flip e="smug" enter="right" at={l - 6} /></On><Pr n="Alien_and_Sedition_Acts" x={1290} y={690} w={280} r={R.doc} rot={5} at={l} /></Stage>; } },
   // 38 --- until 1814
   { a: ln(38), amb: ROOM, sfx: [[Math.round((wd(38, "until") - ln(38)) * 30), "rattle", 0.12], [Math.round((wd(38, "until") - ln(38)) * 30) + 34, "ding", 0.1]],
@@ -255,12 +250,12 @@ const shots: Shot[] = [
   // 42 --- nine months in jail
   { a: ln(42), amb: WIND, sfx: [[0, "clang", 0.22], ...Array.from({ length: 9 }, (_, i): [number, string, number] => [Math.round((wd(42, "nine") - ln(42)) * 30) + i * 6, "click", 0.1])],
     el: (t, d) => { const n = t(wd(42, "nine")), a = t(wd(42, "adams")) - 6; return <Stage dur={d} keys={[C(0, 1.25, 760, 520), C(n, 1.05, 860, 540, 10), C(a, 1.0, 960, 540, 8)]} shake={[[2, 8, 12]]} bg={<Cell />}>
-        <Tally x={960} y={230} at={n} every={6} /><P c={CAL} x={640} y={G} e={[[0, "shock"], [18, "sad"], [a + 4, "angry"]]} fx={[[0, ["sweat"]]]} /><Bars x={640} w={720} y1={1064} at={0} n={6} />
+        <Tally x={960} y={230} at={n} every={6} /><P c={CAL} x={640} y={G} e={[[0, "sad"], [a + 4, "angry"]]} /><Bars x={640} w={720} y1={1064} at={0} n={6} />
         <On at={a}><P c={ADA} p={1} x={1500} y={G} flip at={a} enter="right" e="smug" /></On></Stage>; } },
   // 43 --- funded / locked up
   { a: ln(43), amb: WIND, sfx: [[Math.round((wd(43, "funded") - ln(43)) * 30), "ding", 0.1], [Math.round((wd(43, "locked") - ln(43)) * 30) + 3, "clang", 0.24]],
     el: (t, d) => { const f = t(wd(43, "funded")), p = t(wd(43, "president", 1)), l = t(wd(43, "locked")); return <Stage dur={d} keys={[C(0, 1.32, 640, 600), C(p, 1.52, 1330, 590, 12), C(l, 1.0, 960, 540, 5)]} shake={[[l + 3, 12, 15]]} bg={<Cell />}>
-        <P c={JEF} p={1} x={320} y={G} k={0.64} e={[[0, "smug"], [l + 5, "shock"]]} gesture={9} /><Coins a={[600, 720]} b={[930, 840]} at={f} n={10} every={5} h={50} /><P c={CAL} x={960} y={G} k={0.64} e={[[0, "grin"], [p, "worried"], [l + 3, "shock"]]} sh={150} /><Hide from={0} to={p}><P c={ADA} p={1} x={1580} y={G} k={0.64} flip e={[[0, "n"], [p, "angry"], [l + 6, "grin"]]} /></Hide>
+        <P c={JEF} p={1} x={320} y={G} k={0.64} e={[[0, "smug"], [l + 5, "shock"]]} gesture={9} /><Coins a={[600, 720]} b={[930, 840]} at={f} n={10} every={5} h={50} /><P c={CAL} x={960} y={G} k={0.64} e={[[0, "happy"], [l + 3, "worried"]]} sh={150} /><Hide from={0} to={p}><P c={ADA} p={1} x={1580} y={G} k={0.64} flip e="angry" /></Hide>
         <Bars x={960} w={600} y1={1064} at={l} n={6} /></Stage>; } },
   // 44 --- 1800: Jefferson beats Adams
   { a: ln(44), amb: CROWD, sfx: [[Math.round((wd(44, "beats") - ln(44)) * 30), "cheer", 0.12]],
@@ -325,7 +320,7 @@ const shots: Shot[] = [
   // 63 --- runs the Senate under indictment
   { a: ln(63), amb: CROWD, sfx: [[Math.round((wd(63, "runs") - ln(63)) * 30), "wood_crack", 0.18], [Math.round((wd(63, "two") - ln(63)) * 30), "paper", 0.16], [Math.round((wd(63, "two") - ln(63)) * 30) + 9, "paper", 0.16]],
     el: (t, d) => { const r = t(wd(63, "runs")), u = t(wd(63, "under")), w = t(wd(63, "two")); return <Stage dur={d} keys={[C(0, 1.0), C(r, 1.1, 960, 500, 8), C(u, 1.0, 960, 540, 10)]} bg={<BG n="02" z={1.75} ox={990} oy={520} />}>
-        <HC c={BUR} x={985} y={735} k={0.6} e={[[0, "n"], [r, "smug"], [w + 6, "shock"], [w + 24, "smug"]]} talk={[r, u]} />
+        <HC c={BUR} x={985} y={705} k={0.6} e={[[0, "n"], [r, "smug"]]} talk={[r, u]} />
         <FG n="02" pts="836,517 1198,517 1198,560 1280,568 1280,690 742,690 742,565 836,560" z={1.75} ox={990} oy={520} />
         <Mv at={r - 3} f={3} rot={-28} ox={1330} oy={560} back><Pr n="Gavel" x={1250} y={500} w={330} r={R.gavel} /></Mv>
         <Pop x={330} y={420} at={w} rot={-5}><Notice st="NEW|YORK" /></Pop><Pop x={1620} y={420} at={w + 9} rot={5}><Notice st="NEW|JERSEY" /></Pop><Backs y={940} n={8} r={84} seed={5} /></Stage>; } },
@@ -344,7 +339,7 @@ const shots: Shot[] = [
         [y, <Stage key="b" dur={d} keys={[C(y, 1.05, 960, 540, 1), C(a, 1.12, 820, 520, 6)]} bg={<BG n="20" />}><Tint o={0.12} /><P c={BUR} x={700} y={G} k={0.72} e={[[0, "worried"], [a, "grin"]]} fx={[[0, ["sweat"]], [a, []]]} /><Slam x={1275} y={600} t="ACQUITTED" at={a - 2} rot={-7} fs={84} c="#1f7a3a" fill="#f6ecd2" /></Stage>]]} />; } },
   // 68-69 - his letter
   { a: ln(68), amb: NIGHT, sfx: [[4, "scribble", 0.16], [Math.round((wd(69, "not") - ln(68)) * 30), "scribble", 0.14]],
-    el: (t, d) => { const n = t(ln(69)), dd = t(wd(69, "doubts")), e = near(JEF, 2, 700, 1010, 0.72); return <Stage dur={d} keys={[C(0, 1.3, e[0], e[1] + 40, 1), C(n, 1.0, 960, 540, 9), C(dd, 1.34, e[0], e[1] + 30, 7)]} bg={<BG n="03" />}><Tint o={0.4} /><Glow x={1492} y={520} r={760} o={0.6} /><HC c={JEF} p={2} x={700} y={1010} k={0.72} e="angry" fx={["vein"]} shiver={3} talk={[n, d]} /><FG n="03" pts={DESK} /><Pr n="Sealed_Letter" x={1360} y={480} w={620} r={R.letter} at={n} rot={3} /></Stage>; } },
+    el: (t, d) => { const n = t(ln(69)), dd = t(wd(69, "doubts")), e = near(JEF, 2, 700, 1010, 0.72); return <Stage dur={d} keys={[C(0, 1.3, e[0], e[1] + 40, 1), C(n, 1.0, 960, 540, 9), C(dd, 1.32, 960, e[1] + 60, 7)]} bg={<BG n="03" />}><Tint o={0.4} /><Glow x={1492} y={520} r={760} o={0.6} /><HC c={JEF} p={2} x={700} y={1010} k={0.72} e="angry" fx={["vein"]} shiver={3} talk={[n, d]} /><FG n="03" pts={DESK} /><Pr n="Sealed_Letter" x={1360} y={480} w={620} r={R.letter} at={n} rot={3} /></Stage>; } },
   // 70 --- the jury
   { a: ln(70), amb: ROOM, sfx: [[Math.round((wd(70, "jury") - ln(70)) * 30), "ding", 0.1]],
     el: (t, d) => { const j = t(wd(70, "jury")) - 5; return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.1, 900, 540)]} bg={<BG n="20" />}>{talkQ(880, G, 740)}</Stage>],
@@ -365,7 +360,7 @@ const shots: Shot[] = [
   { a: ln(74), amb: CROWD, sfx: [[Math.round((wd(74, "passed") - ln(74)) * 30) - 4, "whoosh", 0.12], [Math.round((wd(74, "skipped") - ln(74)) * 30) + 8, "swish", 0.1]],
     el: (t, d) => { const r = t(wd(74, "resented")), p = t(wd(74, "passed")) - 6, s = t(wd(74, "skipped")), c = near(CLI, 1, 500, G, K); return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(t(wd(74, "top")), 1.12, 1040, 520, 9), C(r, 1.42, c[0] + 60, c[1] + 30, 8), C(p, 1.0, 960, 540, 6)]} bg={<BG n="02" />}>
           <Pop x={1300} y={G - 50} s={1.35}><ChairG throne /></Pop><On at={p}><HC c={MAD} x={1300} y={G - 30} k={0.62} at={p} e="grin" enter="right" /></On>
-          <P c={CLI} p={1} x={500} y={G} e={[[0, "happy"], [r, "angry"], [p + 4, "shock"], [p + 18, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Stage>],
+          <P c={CLI} p={1} x={500} y={G} e={[[0, "happy"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Stage>],
         [s, <Stage key="b" dur={d} keys={[C(s, 1.04, 960, 550, 1), C(t(wd(74, "inauguration")), 1.0, 960, 540, 14)]} bg={<BG n="25" />}>
           <P c={MAD} x={1130} y={1000} e={[[0, "happy"], [s + 26, "worried"]]} fx={[[0, []], [s + 26, ["sweat"]]]} /><HC c={CLI} p={1} x={620} y={1040} k={K} flip walk={-1} at={s} e="smug" />{talkQ(1600, 1004, 480, true)}</Stage>]]} />; } },
   // 75 --- the bank vote is tied
@@ -377,7 +372,7 @@ const shots: Shot[] = [
   // 76-77 - breaks the tie: against it
   { a: ln(76), amb: CROWD, sfx: [[Math.round((wd(77, "against") - ln(76)) * 30), "wood_crack", 0.24], [Math.round((wd(77, "against") - ln(76)) * 30) + 3, "crumble", 0.24], [Math.round((wd(77, "against") - ln(76)) * 30) + 8, "debris", 0.18]],
     el: (t, d) => { const b = t(wd(76, "breaks")), a = t(ln(77)), c = near(CLI, 1, 1610, G, K, true); return <Stage dur={d} keys={[C(0, 1.0), C(b, 1.4, c[0], c[1] + 30, 8), C(a - 3, 1.0, 960, 540, 4)]} shake={[[a, 16, 16]]} bg={<><BG n="02" /><Tint o={0.22} /></>}>
-        <Bank x={960} y={G - 10} s={0.98} crash={a + 2} /><Hide from={b + 4} to={a - 2}><P c={MAD} p={1} x={310} y={G} e={[[0, "worried"], [a + 4, "shock"]]} fx={["sweat"]} /></Hide><P c={CLI} p={1} x={1610} y={G} flip e={[[0, "smug"], [a, "angry"], [a + 16, "grin"]]} talk={[a, d]} gesture={12} /></Stage>; } },
+        <Bank x={960} y={G - 10} s={0.98} crash={a + 2} /><Hide from={b + 4} to={a - 2}><P c={MAD} p={1} x={310} y={G} e={[[0, "worried"], [a + 4, "shock"]]} fx={["sweat"]} /></Hide><P c={CLI} p={1} x={1610} y={G} flip act={[[0, "HD"], [a, "HP"]]} e={[[0, "smug"], [a, "angry"]]} talk={[a, d]} gesture={12} /></Stage>; } },
   // 78-79 - six, open opposition
   { a: ln(78), amb: ROOM, sfx: [[Math.round((wd(78, "six") - ln(78)) * 30), "rattle", 0.12], [Math.round((wd(79, "open") - ln(78)) * 30), "sub_thump", 0.25]],
     el: (t, d) => <Score d={d} v={6} at={t(wd(78, "six")) - 10} plate={[["OPEN OPPOSITION", t(wd(79, "open"))]]} l={[MAD, 1]} r={[CLI, 1]} quill /> },

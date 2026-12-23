@@ -10,31 +10,34 @@ export type Pt = [number, number];
 export type Hand = "rest" | "open" | "point" | "fist";
 type Spec = { w: Pt; e: "d" | "o" | "u"; h: Hand; a: number; z: 0 | 1 | 2; m?: "rub" | "wave" | "shake" | "tap" | "write" };
 /** landmarks in the drawing: shoulder of this arm, side (-1 back, 1 front), chin, middle of the eyes, half face width, middle of the chest */
-export type Mark = { s: Pt; o: 1 | -1; chin: Pt; eye: Pt; fw: number; cx: number; hem: number; /** elbow points just outside the coat (joints.py): low, high */ el?: Pt; eh?: Pt };
-export const UP = 158, FO = 172;
-const out = (m: Mark, u: number, v: number): Pt => [m.s[0] + m.o * u, m.s[1] - v];
+export type Mark = { s: Pt; o: 1 | -1; chin: Pt; eye: Pt; fw: number; cx: number; hem: number; /** elbow points just outside the coat (joints.py): low, high */ el?: Pt; eh?: Pt; /** as drawn on the sheet: shoulder to finger tip, direction of the hanging arm, pen width */ T: number; hang: Pt; sw: number };
+const HS = 0.78, HL = 46;
+const reach = (m: Mark) => m.T - HL, UPS = 0.47;
+/** offsets are written for a 330 px arm and scaled to the arm this man has on his sheet */
+const out = (m: Mark, u: number, v: number): Pt => { const k = reach(m) / 330; return [m.s[0] + m.o * u * k, m.s[1] - v * k]; };
+const hang = (m: Mark): Pt => { const k = (reach(m) - 2) / Math.hypot(...m.hang); return [m.s[0] + m.o * m.hang[0] * k, m.s[1] + m.hang[1] * k]; };
 /** gesture letters. angle of the hand is in the arm's own frame: 0 = outwards, 90 = up, 180 = across the body */
 const G: Record<string, (m: Mark) => Spec> = {
-  D: (m) => ({ w: out(m, 74, -292), e: "o", h: "rest", a: -72, z: 0 }), // hanging
-  H: (m) => ({ w: out(m, 16, -200), e: "o", h: "fist", a: -140, z: 1 }), // on the hip
+  D: (m) => ({ w: hang(m), e: "o", h: "rest", a: -Math.atan2(m.hang[1], m.hang[0]) * D2, z: 0 }), // hanging
+  H: (m) => ({ w: out(m, 34, -205), e: "o", h: "fist", a: -165, z: 0 }), // on the hip
   N: (m) => ({ w: out(m, -74, -150), e: "o", h: "rest", a: -140, z: 0 }), // behind the back
   S: (m) => ({ w: out(m, 268, 120), e: "d", h: "open", a: 42, z: 0 }), // spread wide
-  U: (m) => ({ w: out(m, 150, 275), e: "o", h: "open", a: 74, z: 0 }), // thrown up
+  U: (m) => ({ w: out(m, 262, 190), e: "o", h: "open", a: 60, z: 0 }), // thrown up
   G: (m) => ({ w: out(m, 214, -18), e: "d", h: "open", a: 30, z: 0 }), // palm up / shrug
   P: (m) => ({ w: out(m, 312, 62), e: "d", h: "point", a: 9, z: 0, m: "tap" }), // pointing at the partner
-  I: (m) => ({ w: out(m, 172, 150), e: "d", h: "point", a: 84, z: 0, m: "tap" }), // finger in the air
-  F: (m) => ({ w: out(m, 176, 142), e: "d", h: "fist", a: 82, z: 0, m: "shake" }), // shaking a fist
-  V: (m) => ({ w: out(m, 118, -262), e: "o", h: "fist", a: -70, z: 0, m: "shake" }), // clenched at the side
+  I: (m) => ({ w: out(m, 238, 118), e: "d", h: "point", a: 84, z: 0, m: "tap" }), // finger in the air
+  F: (m) => ({ w: out(m, 232, 110), e: "d", h: "fist", a: 82, z: 0, m: "shake" }), // shaking a fist
+  V: (m) => ({ w: out(m, 128, -262), e: "o", h: "fist", a: -70, z: 0, m: "shake" }), // clenched at the side
   O: (m) => ({ w: out(m, 236, 34), e: "d", h: "open", a: 78, z: 0 }), // "stop"
-  W: (m) => ({ w: out(m, 190, 205), e: "d", h: "open", a: 80, z: 0, m: "wave" }), // waving
+  W: (m) => ({ w: out(m, 262, 160), e: "d", h: "open", a: 80, z: 0, m: "wave" }), // waving
   T: (m) => ({ w: [m.cx + m.o * 34, m.chin[1] + 172], e: "o", h: "open", a: 158, z: 1 }), // hand on the heart
   X: (m) => ({ w: [m.cx - m.o * 62, m.chin[1] + (m.o > 0 ? 168 : 200)], e: "o", h: "fist", a: m.o > 0 ? 172 : 176, z: 1 }), // arms folded
   M: (m) => ({ w: [m.cx + m.o * 30 + 30, m.chin[1] + 156], e: "o", h: "fist", a: 150, z: 1, m: "rub" }), // rubbing hands / wringing them
   C: (m) => ({ w: [m.chin[0] + m.o * 64, m.chin[1] + 34], e: "o", h: "fist", a: 112, z: 2, m: "tap" }), // hand on the chin
-  K: (m) => ({ w: [m.eye[0] + m.o * m.fw * 1.02, m.eye[1] + 186], e: "d", h: "open", a: 104, z: 2 }), // hands to the cheeks
+  K: (m) => ({ w: [m.chin[0] + m.o * m.fw * 1.02, m.chin[1] - 34], e: "d", h: "open", a: 104, z: 2 }), // hands to the cheeks
   R: (m) => ({ w: [m.cx - 46, m.chin[1] + 190], e: "o", h: "fist", a: 150, z: 1 }), // holding a paper in front of the chest
   L: (m) => ({ w: [m.cx + 104, m.chin[1] + 142], e: "o", h: "fist", a: 172, z: 1, m: "write" }), // writing on it
-  B: (m) => ({ w: [m.eye[0] + m.o * m.fw * 1.05, m.eye[1] + 30], e: "o", h: "open", a: 150, z: 2 }), // hand to the forehead
+  B: (m) => ({ w: [m.chin[0] + m.o * m.fw * 0.98, m.chin[1] - 60], e: "o", h: "open", a: 118, z: 2 }), // hand to the forehead
 };
 const D2 = 180 / Math.PI, wrap = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180;
 type J = { a1: number; a2: number; ah: number; u: number; v: number };
@@ -42,7 +45,8 @@ type J = { a1: number; a2: number; ah: number; u: number; v: number };
 const solve = (m: Mark, q: Spec): J => {
   // in front of the body the elbow is locked just outside the coat, so the forearm always comes round the edge and never starts on the cloth
   const el = q.z === 1 ? m.el : q.h === "fist" && q.z === 2 ? m.eh : undefined;
-  if (el) { const ax = (el[0] - m.s[0]) * m.o, ay = m.s[1] - el[1], bx = (q.w[0] - el[0]) * m.o, by = el[1] - q.w[1]; return { a1: Math.atan2(ay, ax) * D2, a2: Math.atan2(by, bx) * D2, ah: q.a, u: Math.hypot(ax, ay), v: Math.hypot(bx, by) }; }
+  if (el) { const ax = (el[0] - m.s[0]) * m.o, ay = m.s[1] - el[1], bx = (q.w[0] - el[0]) * m.o, by = el[1] - q.w[1]; return { a1: Math.atan2(ay, ax) * D2, a2: Math.atan2(by, bx) * D2, ah: q.a, u: Math.hypot(ax, ay), v: Math.min(reach(m) * 0.64, Math.hypot(bx, by)) }; }
+  const UP = reach(m) * UPS, FO = reach(m) - UP;
   const x = (q.w[0] - m.s[0]) * m.o, y = m.s[1] - q.w[1], d = Math.min(UP + FO - 3, Math.max(40, Math.hypot(x, y))), b = Math.atan2(y, x) * D2;
   const c = Math.acos(Math.max(-1, Math.min(1, (UP * UP + d * d - FO * FO) / (2 * UP * d)))) * D2, cand = [b + c, b - c];
   const sc = (t: number) => { const ex = Math.cos(t / D2), ey = Math.sin(t / D2); return q.e === "d" ? -ey + ex * 0.25 : q.e === "o" ? ex - ey * 0.5 : ey; };
@@ -54,13 +58,14 @@ const SW = [-0.09, 0.3, 0.8, 1.13, 1.06, 0.98, 1];
 export const swing = (n: number) => (n < 0 ? 0 : n >= SW.length ? 1 : SW[n]);
 export type Beat = [number, string];
 
+// calm by default: the sheets' own stances (arms down, one hand on the hip, one hand talking); big gestures are for directed beats only
 const TALK: Record<string, string[]> = {
-  n: ["HG", "DI", "GG", "HP", "DG"], happy: ["SS", "HI", "GS", "TS"], grin: ["SS", "UU", "HS"], angry: ["HP", "VF", "HI", "FF", "HP"], worried: ["GG", "TG", "BG", "OO"],
-  shock: ["KK", "SS", "BG"], smug: ["HG", "HI", "TG", "HP"], sad: ["DG", "TD", "GG"], laugh: ["TS", "HS"], ouch: ["BD", "KK"], side: ["HC", "XX"],
+  n: ["DG", "HG", "DI"], happy: ["DG", "HG"], grin: ["HG", "DW"], angry: ["HP", "HI", "DP"], worried: ["DG", "DC"],
+  shock: ["GG"], smug: ["HG", "HI"], sad: ["DG"], laugh: ["DT"], ouch: ["DB"], side: ["HG", "HC"],
 };
 const REST: Record<string, string[]> = {
-  n: ["HD", "NN", "DD", "XX", "HC"], happy: ["HH", "NN", "TD", "HG"], grin: ["SS", "HH", "UU"], angry: ["XX", "HH", "VV", "HF"], worried: ["DC", "MM", "BD", "TD"],
-  shock: ["KK", "SS"], smug: ["MM", "XX", "HC", "NN"], sad: ["DD", "MM", "BD"], laugh: ["TH", "TS"], ouch: ["BB", "BD"], side: ["XX", "HC"],
+  n: ["DD", "HD"], happy: ["DD", "HD"], grin: ["HD", "HH"], angry: ["HD", "VV"], worried: ["DD", "MM"],
+  shock: ["GG", "DB"], smug: ["HD", "XX"], sad: ["DD"], laugh: ["DT"], ouch: ["DB"], side: ["XX", "HD"],
 };
 /** gestures picked from the feeling and the voice: a new one on every change of feeling, on stressed words while talking, and now and then while listening */
 export const direct = (o: { f: number; at: number; seed: number; exp: (f: number) => string; changes: number[]; talking: (f: number) => boolean; hits: number[]; act?: Beat[] }): Beat[] => {
@@ -73,8 +78,8 @@ export const direct = (o: { f: number; at: number; seed: number; exp: (f: number
     if (own(f)) continue;
     if (f === o.at || (a && a[1] === "*")) put(f);
     else if (o.changes.includes(f)) put(f);
-    else if (o.talking(f) && (!o.talking(f - 1) || (f - last >= 24 && o.hits.includes(f)))) put(f);
-    else if (!o.talking(f) && f - last >= 78 + ((o.seed * 7 + i * 13) % 34)) put(f);
+    else if (o.talking(f) && (!o.talking(f - 1) || (f - last >= 54 && o.hits.includes(f)))) put(f);
+    else if (!o.talking(f) && f - last >= 170 + ((o.seed * 7 + i * 13) % 60)) put(f);
   }
   return L;
 };
@@ -100,7 +105,7 @@ export const armAt = (m: Mark, beats: Beat[], f: number, pulse: number, seed: nu
   if (on && now.m === "write") { a2 += Math.sin(f * 0.9) * 3.2 + Math.sin(f * 0.13) * 5; ah += Math.sin(f * 0.9 + 1) * 7; }
   if (on && now.m === "tap") { a2 += pulse * 9; ah += pulse * 6 + Math.sin(f / 9) * 2; }
   if (on && !now.m && now.z === 0) { a1 += pulse * 6; a2 += pulse * 11; ah += pulse * 8; }
-  return { a1, a2, ah, u: lerp(A.u, B.u), v: lerp(A.v, B.v), h: t > 0.5 ? now.h : was.h, fold: /[XTM]/.test(c1) && t > 0.5, z: (t > 0.5 ? now.z : was.z) as 0 | 1 | 2 };
+  return { a1, a2, ah, u: lerp(A.u, B.u), v: lerp(A.v, B.v), sw: m.sw, h: t > 0.5 ? now.h : was.h, fold: /[XTM]/.test(c1) && t > 0.5, z: (t > 0.5 ? now.z : was.z) as 0 | 1 | 2 };
 };
 /** drawn in two parts: "up" = shoulder to elbow, always BEHIND the coat (so the arm grows out of the shoulder), "fore" = elbow to hand, in the layer the gesture needs */
 export const Arm: React.FC<{ m: Mark; q: ReturnType<typeof armAt>; part: "up" | "fore"; children?: React.ReactNode }> = ({ m, q, part, children }) => {
@@ -108,9 +113,9 @@ export const Arm: React.FC<{ m: Mark; q: ReturnType<typeof armAt>; part: "up" | 
   const bow = (ax: number, ay: number, bx: number, by: number, d: number) => { const l = Math.hypot(bx - ax, by - ay) || 1; return `M ${ax} ${ay} Q ${(ax + bx) / 2 - ((by - ay) / l) * d} ${(ay + by) / 2 + ((bx - ax) / l) * d} ${bx} ${by}`; };
   return (
     <g transform={`translate(${m.s[0]} ${m.s[1]}) scale(${m.o} 1)`} fill="none" stroke={INKC} strokeLinecap="round" strokeLinejoin="round">
-      {part === "up" ? <path d={bow(0, 0, ex, ey, 4)} strokeWidth={20} /> : <>
-        {q.fold && <path d={bow(ex + (wx - ex) * 0.42, ey + (wy - ey) * 0.42, wx, wy, -2)} stroke="#6b645f" strokeWidth={24} />}
-        <path d={bow(ex, ey, wx, wy, -4)} strokeWidth={17.5} />
-        <g transform={`translate(${wx} ${wy}) rotate(${-q.ah})`}>{children && <g transform={`translate(26 0) rotate(${q.ah})`}>{children}</g>}{HANDS[q.h]}</g></>}
+      {part === "up" ? <path d={bow(0, 0, ex, ey, 4)} strokeWidth={q.sw + 1} /> : <>
+        {q.fold && <path d={bow(ex + (wx - ex) * 0.42, ey + (wy - ey) * 0.42, wx, wy, -2)} stroke="#6b645f" strokeWidth={q.sw + 6} />}
+        <path d={bow(ex, ey, wx, wy, -4)} strokeWidth={q.sw} />
+        <g transform={`translate(${wx} ${wy}) rotate(${-q.ah})`}>{children && <g transform={`translate(26 0) rotate(${q.ah})`}>{children}</g>}<g transform={`scale(${HS})`}>{HANDS[q.h]}</g></g></>}
     </g>);
 };
