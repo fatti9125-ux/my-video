@@ -102,6 +102,66 @@ def stroke(a, pts, w):
     b[y0:y0 + h0, x0:x0 + w0, :3] = (s * (1 - m) + np.array([10, 9, 10]) * m).clip(0, 255); return b
 
 
+def eyeblob(a, pt):
+    """a pupil that hangs off a brow or a lash: the roundest dark blob near pt, cut free of the stroke it touches"""
+    x, y = pt; w = 62; x0, y0 = max(0, x - w), max(0, y - w); sub = (a[y0:y + w, x0:x + w, :3].astype(float) @ LUM < 105) & (a[y0:y + w, x0:x + w, 3] > 120); yy, xx = np.mgrid[:sub.shape[0], :sub.shape[1]]
+    for r in range(26, 8, -1):
+        d = np.hypot(*np.mgrid[-r:r + 1, -r:r + 1]) <= r; o = nd.binary_opening(np.pad(sub, r), d)[r:-r, r:-r]; l, n = nd.label(o)
+        near = [i for i in range(1, n + 1) if np.hypot(xx[l == i].mean() - (x - x0), yy[l == i].mean() - (y - y0)) < 24]
+        if near:
+            r = max(8, r - 2); d = np.hypot(*np.mgrid[-r:r + 1, -r:r + 1]) <= r; o = nd.binary_opening(np.pad(sub, r), d)[r:-r, r:-r]; l, n = nd.label(o); i = min(range(1, n + 1), key=lambda i: np.hypot(xx[l == i].mean() - (x - x0), yy[l == i].mean() - (y - y0)))
+            m = np.zeros(a.shape[:2], bool); m[y0:y + w, x0:x + w] = nd.binary_dilation(l == i, iterations=3) & sub; return m
+    raise SystemExit(f"no pupil near {pt}")
+
+
+def layer(a, m, dst, ink=None):
+    """one drawn piece (pupil, brow) as its own transparent layer; returns its box"""
+    al = nd.gaussian_filter(nd.binary_dilation(m, iterations=1).astype(np.float32), 1.3); ys, xs = np.nonzero(al > .02); y0, y1, x0, x1 = max(0, ys.min() - 2), ys.max() + 3, max(0, xs.min() - 2), xs.max() + 3
+    o = a[y0:y1, x0:x1].astype(np.float32).copy(); mm = m[y0:y1, x0:x1]; core = nd.binary_erosion(mm, iterations=3); core = core if core.any() else mm; i = nd.distance_transform_edt(~core, return_distances=False, return_indices=True); o[..., :3] = np.where(core[..., None], o[..., :3], o[..., :3][tuple(i)]); o[..., 3] = al[y0:y1, x0:x1] * 255
+    raster(o, dst); return [int(x0), int(y0), int(x1 - x0), int(y1 - y0)]
+
+
+def eyekit(a, ids, fs, hdir, n):
+    """pupils, brows and closed lids as separate layers + the head with the skin painted clean under them"""
+    H, W = ids.shape; ey = []; h = {}; ink = (a[..., :3].astype(float) @ LUM < 95) & (a[..., 3] > 120)
+    for j, k in enumerate(("el", "er")): ey.append(eyeblob(a, fs["pt"][j]) if fs.get("pt") else pick(a, ids, fs[k]))
+    both = ey[0] | ey[1]; l, _ = nd.label(ink & ~nd.binary_dilation(both, iterations=2), np.ones((3, 3))); z = np.bincount(l.ravel()); sl = nd.find_objects(l); cl = both.copy(); br = [None, None]
+    for j, m in enumerate(ey):
+        ys, xs = np.nonzero(m); cx = (xs.min() + xs.max()) / 2; best = 0
+        for i, q in enumerate(sl, 1):
+            if q is None or z[i] < 700: continue
+            y0, y1, x0, x1 = q[0].start, q[0].stop, q[1].start, q[1].stop; w, hh = x1 - x0, y1 - y0; my = (y0 + y1) / 2
+            if 60 < w < .34 * W and hh < .2 * H and w > 1.05 * hh and x0 - 45 < cx < x1 + 45 and ys.min() - .26 * H < my < ys.min() + 14 and z[i] > best: best = z[i]; br[j] = l == i
+    if br[0] is not None and br[1] is not None and (br[0] & br[1]).any(): br = [None, None]
+    if fs.get("pt"):                       # pupil cut out of the brow it hangs from: give the stroke back its full width under it
+        for j, m in enumerate(ey):
+            if br[j] is None: continue
+            ys, xs = np.nonzero(m); near = nd.binary_dilation(m, iterations=6); b = br[j].copy()
+            for i, q in enumerate(sl, 1):       # hook of the brow on the pupil's other side
+                if q is not None and 60 < z[i] < 2500 and q[0].start < ys.min() + 12 and q[1].stop - q[1].start < 90 and ((l == i) & near).any(): b |= l == i
+            if not (nd.binary_dilation(b, iterations=5) & m).any(): continue
+            by, bx_ = np.nonzero(b); hull = np.zeros((H, W), np.uint8); cv2.fillConvexPoly(hull, cv2.convexHull(np.stack([bx_, by], 1).astype(np.int32)), 1)
+            b |= (hull > 0) & ink & nd.binary_dilation(m, iterations=3); d4 = np.hypot(*np.mgrid[-4:5, -4:5]) <= 4; b = nd.binary_opening(nd.binary_closing(b, iterations=4) & ink, d4); g_, _ = nd.label(b); zz = np.bincount(g_.ravel()); zz[0] = 0; br[j] = g_ == zz.argmax()
+    for j, m in enumerate(ey):
+        h["lr"[j]] = layer(a, m, f"{hdir}/{n}{'lr'[j]}.webp")
+        if br[j] is not None: h["pq"[j]] = layer(a, br[j], f"{hdir}/{n}{'pq'[j]}.webp"); cl |= br[j]
+    clean = wipe(a, cl, 9)
+    # how far the pupils can travel before they touch other ink (pair moves together)
+    oth = nd.binary_dilation(ink & ~nd.binary_dilation(cl, iterations=3), iterations=5); room = []
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        g = 0
+        while g < 26 and not any((np.roll(m, (dy * (g + 2), dx * (g + 2)), (0, 1)) & oth).any() for m in ey): g += 2
+        room.append(g)
+    h["room"] = room
+    if not fs.get("shape"):
+        t = np.zeros_like(a); lw = fs.get("lw", 14)
+        for m in ey:
+            ys, xs = np.nonzero(m); w = np.ptp(xs); hh = np.ptp(ys); cx = (xs.min() + xs.max()) / 2; cy = ys.min() + hh * .62; ww = max(33, w * .5 + 12); s_ = stroke(np.full_like(a, 255), ((cx - ww, cy - 5), (cx, cy + max(15, hh * .42)), (cx + ww, cy - 5)), lw)
+            t[..., 3] = np.maximum(t[..., 3], 255 - s_[..., 0])
+        ys, xs = np.nonzero(t[..., 3] > 4); t[..., :3] = 10; y0, y1, x0, x1 = ys.min() - 3, ys.max() + 4, xs.min() - 3, xs.max() + 4; raster(t[y0:y1, x0:x1], f"{hdir}/{n}k.webp"); h["k"] = [int(x0), int(y0), int(x1 - x0), int(y1 - y0)]
+    return clean, h, t if not fs.get("shape") else None
+
+
 def mouthcut(a, items):
     m = nd.binary_fill_holes(pick(a, comps(a), items)); s = nd.gaussian_filter(nd.binary_dilation(m, iterations=1).astype(np.float32), .9); ys, xs = np.nonzero(m)
     y0, y1, x0, x1 = ys.min() - 5, ys.max() + 6, xs.min() - 5, xs.max() + 6
@@ -154,20 +214,10 @@ def run(P, spec, root, rel, mdir, dbg, c):
         ids = comps(load(f"{P}/{src}/{n}.png")); a0 = a.copy(); a[..., 3] = np.where(m, a[..., 3], 0); hs[n] = (m, chin)
         if only == "poses": continue
         bx = lambda it: (lambda z: [int(z[1].min()), int(z[0].min()), int(z[1].max()) + 1, int(z[0].max()) + 1])(np.nonzero(pick(a0, ids, it)))
-        h = {"W": a.shape[1], "H": a.shape[0], "chin": chin}; svg(a, f"{hdir}/{n}.webp"); views = [a]
-        eyes = [bx(fs[k]) for k in ("el", "er") if fs.get(k)]; h["eyes"] = [[(e[0] + e[2]) / 2, (e[1] + e[3]) / 2] for e in (eyes or [fs["at"][0], fs["at"][1]])]
-        if eyes and not fs.get("noblink"):
-            v = a.copy(); rgb = a[..., :3].astype(int); white = (rgb.min(2) > 205) & (rgb.max(2) - rgb.min(2) < 40); em = np.zeros(ids.shape, bool); arcs = []
-            for k in ("el", "er"):
-                e = bx(fs[k]); q = pick(a, ids, fs[k])
-                if fs.get("blob"):
-                    r = max(12, int(min(e[2] - e[0], e[3] - e[1]) * .36)); D = np.hypot(*np.mgrid[-r:r + 1, -r:r + 1]) <= r; o_ = nd.binary_opening(np.pad(q, r), D)[r:-r, r:-r]; l_, n_ = nd.label(o_)
-                    if n_: o_ = l_ == np.bincount(l_[o_]).argmax(); q &= nd.binary_dilation(o_, iterations=4)
-                g = 46; win = np.zeros_like(q); win[e[1] - 8:e[3] + 22, e[0] - g:e[2] + g] = 1; wl, _ = nd.label((white & win) | q); q |= np.isin(wl, np.unique(wl[q])[np.unique(wl[q]) > 0]) & white & win
-                ys, xs = np.nonzero(q); em |= q; w = np.ptp(xs); hh = np.ptp(ys); cx = (xs.min() + xs.max()) / 2; cy = ys.min() + hh * .62; ww = max(27, w * .5 + 7); arcs.append(((cx - ww, cy - 5), (cx, cy + max(15, hh * .42)), (cx + ww, cy - 5)))
-            v = wipe(v, em, 8)
-            for z in arcs: v = stroke(v, z, 12)
-            h["b"] = patch(a, v, f"{hdir}/{n}b.webp"); views.append(v)
+        h = {"W": a.shape[1], "H": a.shape[0], "chin": chin}; views = [a]
+        if fs.get("pt") or fs.get("el"):
+            clean_, kit, lids = eyekit(a, ids, fs, hdir, n); h.update(kit); h["eyes"] = [[h[c_][0] + h[c_][2] / 2, h[c_][1] + h[c_][3] / 2] for c_ in "lr"]; svg(clean_, f"{hdir}/{n}.webp"); views.append(clean_)
+        else: h["eyes"] = [[fs["at"][q_][0], fs["at"][q_][1]] for q_ in (0, 1)]; svg(a, f"{hdir}/{n}.webp")
         mb = bx(fs["m"]); mm = nd.binary_fill_holes(pick(a, ids, fs["m"])); clean = wipe(a, mm, 9); cx, cy, w, hh = (mb[0] + mb[2]) / 2, (mb[1] + mb[3]) / 2, mb[2] - mb[0], mb[3] - mb[1]; smile = inv[n] == "happy" or fs.get("smile")
         if fs["open"]:
             cut = mouthcut(a0, fs["m"]); y = mb[1] + hh * .42; d = w * (.2 if smile else -.13); lw = w * .43
@@ -218,7 +268,7 @@ def run(P, spec, root, rel, mdir, dbg, c):
         if om["limbs"]:
             import re
             for L in om["limbs"]:
-                r_ = nd.binary_opening(A, np.hypot(*np.mgrid[-17:18, -17:18]) <= 17)
+                r_ = nd.binary_opening(A, np.hypot(*np.mgrid[-17:18, -17:18]) <= 17); lr_, _ = nd.label(r_); zr_ = np.bincount(lr_.ravel()); zr_[0] = 0; r_ = (zr_ > 9000)[lr_]
             nr_ = nd.binary_dilation(r_, np.hypot(*np.mgrid[-5:6, -5:6]) <= 5); thin = A & ~nr_ & ~m; l3, n3 = nd.label(thin, np.ones((3, 3)))
             for L in om["limbs"]:
                 w_ = l3[L["y"]:L["y"] + L["h"], L["x"]:L["x"] + L["w"]]; bc = np.bincount(w_.ravel()); bc[0] = 0

@@ -846,3 +846,24 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       go inside `<Hand>` (small displacement + 1 px softening; `Pop` does it itself). Put `<HandDefs />` once in the Svg.
     - A re-drawn pack usually keeps each plate's layout: put old and new plates side by side first; if they match, the
       staging, foreground cut-outs and camera keys carry over and only the art is swapped.
+69. **EYES ACT ON EVERY CHARACTER, ALL THE TIME (user: "eye blink and eye expressions are important, add that as well").** Worked
+    example `src/HATE/HC.tsx` (`acting`, `Eyes`), `src/HATE/acting.ts` (blink clock) and `src/HATE/Quill.tsx`.
+    - `sheet_heads.py` cuts the drawing's OWN pupils (`l`, `r`), brows (`p`, `q`) and a lid arc in its pen width (`k`) out of every
+      sheet head and paints them out of the head; the puppet puts them back as loose layers. Nothing is redrawn, so eyes can
+      move without the face changing hand. `room` = how far a pupil may travel before it meets the nose, brow or face edge.
+    - **Blink clock:** first blink 0.4-0.9 s after the actor appears, then about every 2 s, every third one double; 1 f half, 3 f
+      shut, 1 f half. A blink also hides every change of expression (except into shock, where the eyes pop open).
+    - **Gaze:** held, then a 2-frame jump. Neutral / happy look at the partner with side glances, worried eyes dart every 19 f,
+      sad eyes sink, angry eyes lock on, shock stares dead ahead and trembles.
+    - **Shape:** shock = pupils 1.26-1.5x and brows up; worried 1.1x; angry flat and brows down on stressed words; smug half
+      lid + one raised brow; talking = both brows lift on stressed words. Every change starts with a take (big, settles in 11 f).
+    - Quill's eyes are drawn over his pose (`G` in Quill.tsx holds pupils, lens circles and the lid line per pose): same blink
+      clock, glances, wider on stress. A new pose needs its numbers there first or he will not blink.
+    - **Pupil touching a brow (angry heads):** give both pupil centres as `pt` in `fix.json`; if the brow still shows a notch when the
+      eye moves, use `at` for that head (eyes stay in the drawing, no blink): a glare holds. Look at `eyes.py <out> <Chars>`
+      (rest / shut / right / left / wide / narrow for every head) before any render.
+    - **New plates move the foreground edges:** re-measure every `FG` polygon on a grid of the new plate (a strip of wall showed
+      above the desk; Burr sank behind the bench). No lone hand may stick in at the edge of a close-up: `Hide` the actor
+      while the camera is in, or bring the whole actor into frame.
+    - Stop a render by the pid of its `node .../remotion` process, and check it is gone before starting the next one: two at once
+      halve the speed and write the same file.

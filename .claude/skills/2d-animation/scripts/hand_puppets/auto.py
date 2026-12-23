@@ -6,7 +6,7 @@ import scipy.ndimage as nd
 from multiprocessing import Pool
 S='/tmp/claude-0/s/292015019286/scratchpad/hand'
 CS=sys.argv[1:] or sorted(os.listdir(S+'/pz'))
-HEADS={'Alexander_Hamilton':[1,3,5,7,9,10]}
+HEADS={'Hamilton':[21,23,25,27,29,30]}
 def one(a_):
     c,p=a_
     a=np.asarray(Image.open(f'{S}/pz/{c}/{p}.png').convert('RGBA'));H,W=a.shape[:2]

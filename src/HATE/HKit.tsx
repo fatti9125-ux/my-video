@@ -58,20 +58,19 @@ const angOf = (v: number) => { const i = Math.max(0, Math.min(9, Math.floor(v)))
 /** The pack's own meter with a working needle. `x,y` = middle of its feet, `w` = width. keys: [frame, value]. The needle
  * overshoots and settles on every key; `climb` = frames per move. */
 export const Meter: React.FC<{ x: number; y: number; w: number; keys?: [number, number][]; climb?: number; at?: number; drop?: boolean }> = ({ x, y, w, keys = [[0, 0]], climb = 14, at = 0, drop }) => {
-  const f = useCurrentFrame(), s = w / 1445;
+  const f = useCurrentFrame(), s = w / 1456;
   if (f < at) return null;
   let v = keys[0][1];
   for (let i = 1; i < keys.length; i++) { const [k, to] = keys[i]; if (f < k) break; const t = f - k, p = interpolate(t, [0, climb], [0, 1], { ...CL, easing: Easing.in(Easing.quad) }); v = v + (to - v) * p + (t > climb ? Math.sin((t - climb) * 0.95) * 0.75 * Math.exp(-(t - climb) / 6) : 0); }
   v += Math.sin(f * 0.8) * 0.035 + (v > 6 ? Math.sin(f * 2.3) * 0.05 : 0);
   const a = angOf(Math.min(10.15, v)), t = f - at, dy = drop ? -1100 * (1 - Math.min(1, t / 6)) ** 2 : 0, sq = drop && t >= 6 && t < 12 ? 1 - 0.05 * (1 - (t - 6) / 6) : 1;
   return (
-    <g transform={`translate(${x} ${y + dy}) scale(${s / sq} ${s * sq}) translate(-710 -1486)`}>
-      <SImg href={staticFile("hate/pr/dial.svg")} x={0} y={0} width={1445} height={1498} />
-      <g transform={`translate(718 1015) rotate(${-a})`}>
-        <path d="M 60 -34 L 425 -5 Q 438 0 425 5 L 60 34 Z" fill="#000" opacity={0.2} transform="translate(8 22)" />
-        <path d="M 60 -34 L 425 -5 Q 438 0 425 5 L 60 34 Z" fill="#d8201c" stroke={INK} strokeWidth={13} strokeLinejoin="round" /><path d="M 78 4 L 400 1 L 78 26 Z" fill="#8f0f10" /><path d="M 78 -22 L 380 -3 L 78 -12 Z" fill="#ff6a58" />
+    <g transform={`translate(${x} ${y + dy}) scale(${s / sq} ${s * sq}) translate(-717 -1494)`}>
+      <SImg href={staticFile("hate/pr/dial.webp")} x={0} y={0} width={1456} height={1499} />
+      <g transform={`translate(731 1027) rotate(${-a})`}>
+        <path d="M 60 -36 L 432 -6 Q 446 0 432 6 L 60 36 Z" fill="#ee1c14" stroke={INK} strokeWidth={21} strokeLinejoin="round" />
       </g>
-      <circle cx={718} cy={1015} r={83} fill="#b57a16" stroke={INK} strokeWidth={17} /><path d="M 660 1000 A 60 60 0 0 1 770 985" fill="none" stroke="#f0c04a" strokeWidth={13} strokeLinecap="round" /><circle cx={718} cy={1012} r={37} fill="#c98f1f" stroke={INK} strokeWidth={9} /><circle cx={707} cy={998} r={11} fill="#fff3c4" />
+      <circle cx={731} cy={1027} r={83} fill="#f0b02c" stroke={INK} strokeWidth={24} /><circle cx={731} cy={1024} r={37} fill="#f0b02c" stroke={INK} strokeWidth={13} />
     </g>
   );
 };
