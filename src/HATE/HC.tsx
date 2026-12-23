@@ -141,12 +141,14 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
   const HOP: Partial<Record<Exp, number[]>> = { shock: [12, 20, -34, -58, -46, -16, 14, 6, 0], grin: [10, 14, -22, -30, -14, 10, 4, 0], ouch: [6, 26, 30, 22, 14, 6, 0], angry: [-8, -14, 12, 16, 8, 2, 0], laugh: [8, -10, 6, -10, 5, -8, 3, 0] };
   const hop = changed ? (HOP[exp]?.[ca] ?? 0) * still * 0.5 : 0, giggle = exp === "laugh" ? Math.abs(Math.sin(f * 0.55)) * -9 : 0;
   const leanB = walking ? 0 : (mixL(0) + (talking ? 2 : 0) + sway * 1.6 + emph * 1.8) * (legs.length ? 1 : 0.5), hx = stand ? sway * 11 + leanB * 1.6 : 0, hy = stand ? mixL(1) + Math.max(0, hop) + giggle + emph * 9 + Math.abs(sway) * 3 : hop * 0.5, air = stand ? Math.min(0, hop) : 0;
-  const tilt = walking ? 0 : mixL(2) + (hash(Math.floor((f + seed) / 47), seed + 5) * 2 - 1) * 2.6 * Easing.out(Easing.cubic)(Math.min(1, ((f + seed) % 47) / 5));
+  // idle tilt eases from the LAST angle to the next one (it used to snap to 0 for one frame: a twitch every 47 frames)
+  const tn = (n: number) => hash(n, seed + 5) * 2 - 1, ti = Math.floor((f + seed) / 47), ta = tn(ti - 1), tb = tn(ti);
+  const tilt = walking ? 0 : mixL(2) + (ta + (tb - ta) * Easing.inOut(Easing.cubic)(Math.min(1, ((f + seed) % 47) / 9))) * 2.6;
   // the chin always sits in the collar: 8 px deep, deeper the more the head tilts (joints.py checks the same numbers)
   const ht = Math.max(-8, Math.min(8, (nod + tilt) * 0.7));
   const qe = [ey, ey2], fw = Math.max(110, (H.W * q.s) * 0.33), hemY = legs.length ? legs[0].pivot[1] : m.ground;
   const marks = arms.map((l): Mark => ({ s: l.sh ?? l.pivot, o: l.side === "L" ? -1 : 1, chin: cn, eye: [(qe[0][0] + qe[1][0]) / 2, (qe[0][1] + qe[1][1]) / 2], fw, cx: m.cx, hem: hemY, el: l.el, eh: l.eh, T: l.T ?? 265, hang: l.hang ?? [92, 248], sw: l.sw ?? 18 }));
-  const run = enter && lf <= frames, sg = marks.map((mk) => { const v = armAt(mk, beats, f, emph, seed); if (walking || run) { const w = (run ? Math.sin(lf * 1.3) * 40 : th * 1.25) * mk.o; return { ...v, a1: -82 + w * mk.o, a2: -58 + w * mk.o + (run ? 60 : 0), ah: -52, h: "rest" as const, fold: false, z: 0 as const }; } return v; });
+  const run = enter && lf <= frames, sg = marks.map((mk) => { const v = armAt(mk, beats, f, emph, seed); if (walking || run) { const w = (run ? Math.sin(lf * 1.3) * 40 : th * 0.7) * mk.o; return { ...v, a1: (run ? -82 : -62) + w * mk.o, a2: (run ? 2 : -46) + w * mk.o, ah: -52, h: "rest" as const, fold: false, z: 0 as const }; } return v; });
   const armsZ = (z: 0 | 1 | 2) => marks.map((mk, i) => <React.Fragment key={mk.o}>{z === 0 && <Arm m={mk} q={sg[i]} part="up" />}{sg[i].z === z && <Arm m={mk} q={sg[i]} part="fore">{mk.o > 0 ? hold?.f : hold?.b}</Arm>}</React.Fragment>);
   const legT = (l: Limb) => { const L0 = m.ground - l.pivot[1], sc = (L0 - hy) / L0; return stand ? `matrix(1 0 ${-hx / L0} ${sc} ${(hx * m.ground) / L0} ${m.ground * (1 - sc)})` : ""; };
   const kind = exp === "shock" ? "wide" : exp === "laugh" || exp === "ouch" ? "squint" : exp === "side" ? "narrow" : undefined;

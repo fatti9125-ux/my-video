@@ -43,7 +43,7 @@ export const Mv: React.FC<{ at: number; f?: number; dx?: number; dy?: number; ro
   return <g transform={`translate(${dx * p} ${dy * p}) rotate(${rot * p} ${ox} ${oy})`}>{children}</g>;
 };
 /** code-drawn graphics take the wobble of the pen, so they sit with the hand-drawn art (HandDefs once per Svg) */
-export const HandDefs: React.FC = () => <defs><filter id="hand" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves={1} seed={7} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={10} xChannelSelector="R" yChannelSelector="G" /><feGaussianBlur stdDeviation={1.1} /></filter></defs>;
+export const HandDefs: React.FC = () => <defs><filter id="hand" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves={1} seed={7} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={10} xChannelSelector="R" yChannelSelector="G" /><feGaussianBlur stdDeviation={0.62} /></filter></defs>;
 export const Hand: React.FC<{ children: React.ReactNode }> = ({ children }) => <g filter="url(#hand)">{children}</g>;
 export const On: React.FC<{ at?: number; until?: number; children: React.ReactNode }> = ({ at = 0, until = 1e9, children }) => { const f = useCurrentFrame(); return f >= at && f < until ? <>{children}</> : null; };
 export const Pop: React.FC<{ x: number; y: number; at?: number; until?: number; rot?: number; s?: number; children: React.ReactNode }> = ({ x, y, at = 0, until = 1e9, rot = 0, s = 1, children }) => {
@@ -150,7 +150,7 @@ export const BallotBox: React.FC<{ x: number; y: number; at: number; end: number
 };
 /** little stone bank; cracks and comes down at `crash` */
 /** one solid cartoon puff: outline of all lobes first, fills on top, so no see-through overlaps; it shrinks away */
-const Puffs: React.FC<{ p: number[][]; c: string }> = ({ p, c }) => <g>{p.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={Math.max(0, r + 7)} fill={INK} />)}{p.map(([x, y, r], i) => <circle key={"f" + i} cx={x} cy={y} r={Math.max(0, r)} fill={c} />)}</g>;
+const Puffs: React.FC<{ p: number[][]; c: string }> = ({ p: all, c }) => { const p = all.filter((q) => q[2] > 13); return <g>{p.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={Math.max(0, r + 7)} fill={INK} />)}{p.map(([x, y, r], i) => <circle key={"f" + i} cx={x} cy={y} r={Math.max(0, r)} fill={c} />)}</g>; };
 export const Bank: React.FC<{ x: number; y: number; s?: number; crash?: number }> = ({ x, y, s = 1, crash = 1e9 }) => {
   const f = useCurrentFrame(), t = f - crash, sh = t > -6 && t < 14 ? Math.sin(f * 3) * 8 : 0, fall = (i: number) => (t < i * 1.5 ? "" : `translate(${(i % 2 ? 1 : -1) * Math.min(130, (t - i * 1.5) * 9)} ${Math.min(150, 0.9 * (t - i * 1.5) ** 2)}) rotate(${(i % 2 ? 1 : -1) * Math.min(74, (t - i * 1.5) * 6)} ${-210 + i * 105} -200)`);
   const st = { stroke: INK, strokeWidth: 9, strokeLinejoin: "round" as const };
