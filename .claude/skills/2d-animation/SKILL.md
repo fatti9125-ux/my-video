@@ -925,7 +925,7 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - Shorter arms / lower heads move everything that was placed by eye: re-check ropes, tables, seats, trophies, close-up framing
       (one still every ~2 s of the whole film) after any body change.
     - **Idle motion eases from the previous value to the next, never from 0.** `hash(cycle) * ease(phase)` snaps the head to 0 for one frame
-      at every cycle start: a 4 px twitch every 47 frames on every character. Run `glitch_frames.py` on a finished range before
+      at every cycle start: a 4 px twitch every 47 frames on every character. Run `glitch_frames.py` (then `where_changes.py <mp4> <out.png> f1 f2 ..`) on a finished range before
       rendering the rest, and look at where each spike is (only a scripted `shiver` may alternate frame by frame).
     - Walking hands stay visible beside the coat at mid-stride; hair never touches the frame top in a close-up; code-drawn props
       (`Hand` filter) stay as sharp as the characters when the camera is close; smoke is one solid outlined puff, not see-through circles.

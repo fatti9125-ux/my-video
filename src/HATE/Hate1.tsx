@@ -224,7 +224,7 @@ const shots: Shot[] = [
   // 37 --- prosecuted under the very law
   { a: ln(37), amb: ROOM, sfx: [[Math.round((wd(37, "prosecuted") - ln(37)) * 30) + 3, "clang", 0.24], [Math.round((wd(37, "law") - ln(37)) * 30), "paper", 0.14]],
     el: (t, d) => { const p = t(wd(37, "prosecuted")), l = t(wd(37, "very")), a = t(wd(37, "attacking")), e = near(JEF, 0, 760, G, K);
-      return <Stage dur={d} keys={[C(0, 1.5, e[0], e[1] + 50, 1), C(t(wd(37, "sitting")), 1.2, 820, 520, 12), C(p, 1.0, 960, 540, 4), C(a, 1.42, e[0] + 70, e[1] + 60, 8)]} shake={[[p + 3, 12, 15]]} bg={<Cell />}>
+      return <Stage dur={d} keys={[C(0, 1.5, e[0], e[1] + 50, 1), C(t(wd(37, "sitting")), 1.2, 820, 520, 12), C(p, 1.0, 960, 540, 4), C(a, 1.45, e[0] + 20, e[1] + 60, 8)]} shake={[[p + 3, 12, 15]]} bg={<Cell />}>
         <P c={JEF} x={760} y={G} e="worried" fx={["sweat"]} /><Bars x={760} w={760} y1={1064} at={p} n={6} />
         <On at={l - 6}><P c={ADA} p={1} x={1610} y={G} flip e="smug" enter="right" at={l - 6} /></On><Pr n="Alien_and_Sedition_Acts" x={1290} y={690} w={280} r={R.doc} rot={5} at={l} /></Stage>; } },
   // 38 --- until 1814
@@ -362,7 +362,7 @@ const shots: Shot[] = [
           <Pop x={1300} y={G - 50} s={1.35}><ChairG throne /></Pop><On at={p}><HC c={MAD} x={1300} y={G - 30} k={0.62} at={p} e="grin" enter="right" /></On>
           <P c={CLI} p={1} x={500} y={G} e={[[0, "happy"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Stage>],
         [s, <Stage key="b" dur={d} keys={[C(s, 1.04, 960, 550, 1), C(t(wd(74, "inauguration")), 1.0, 960, 540, 14)]} bg={<BG n="25" />}>
-          <P c={MAD} x={1130} y={1000} e={[[0, "happy"], [s + 26, "worried"]]} fx={[[0, []], [s + 26, ["sweat"]]]} /><HC c={CLI} p={1} x={620} y={1040} k={K} flip walk={-1} at={s} e="smug" />{talkQ(1600, 1004, 480, true)}</Stage>]]} />; } },
+          <P c={MAD} x={1130} y={1000} e={[[0, "happy"], [s + 26, "worried"]]} fx={[[0, []], [s + 26, ["sweat"]]]} /><HC c={CLI} p={1} x={690} y={1040} k={K} flip walk={-1} at={s} e="smug" />{talkQ(1600, 1004, 480, true)}</Stage>]]} />; } },
   // 75 --- the bank vote is tied
   { a: ln(75), amb: CROWD, sfx: [[Math.round((wd(75, "tied") - ln(75)) * 30), "ding", 0.12], [Math.round((wd(75, "bank") - ln(75)) * 30) - 4, "thud", 0.16]],
     el: (t, d) => { const ti = t(wd(75, "tied")), b = t(wd(75, "national")) - 2, m = t(wd(75, "madison")); return <Stage dur={d} keys={[C(0, 1.06), C(b, 1.06, 960, 560, 8), C(m, 1.0, 960, 540, 10)]} bg={<><BG n="02" /><Tint o={0.22} /></>} over={<Cap text="1811" pos="top" size={96} until={ti} />}>

@@ -158,7 +158,7 @@ export const Bank: React.FC<{ x: number; y: number; s?: number; crash?: number }
     {t < 6 && <rect x={-236} y={-330} width={472} height={248} fill="#6e6a62" {...st} />}{t < 6 && <path d="M -48 -84 V -240 A 48 48 0 0 1 48 -240 V -84 Z" fill="#5b371c" {...st} />}
     {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={fall(i)}><rect x={-240 + i * 105 - 5} y={-338} width={58} height={254} fill="#efe9da" {...st} /><path d={`M ${-226 + i * 105} -320 V -100 M ${-206 + i * 105} -320 V -100`} stroke="#b9b2a2" strokeWidth={6} /></g>)}
     <g transform={t < 4 ? "" : `translate(0 ${Math.min(232, 1.5 * (t - 4) ** 2)}) rotate(${Math.min(9, (t - 4) * 1.4)})`}><rect x={-290} y={-392} width={580} height={62} fill="#e4dccb" {...st} /><text {...T} y={-344} fontSize={46} fill={INK}>NATIONAL BANK</text><path d="M -310 -392 H 310 L 0 -520 Z" fill="#efe9da" {...st} /><circle cy={-438} r={30} fill="#f2b821" {...st} /></g>
-    {t > 2 && t < 26 && <Puffs c="#d8cfbd" p={[0, 1, 2, 3, 4, 5, 6].map((i) => [-300 + i * 100 + Math.sin(i * 5) * 30, -40 - t * (2 + (i % 3) * 2), (62 + (i % 2) * 22 + t * 2) * Math.min(1, (26 - t) / 10)])} />}</g></Hand>;
+    {t > 2 && t < 26 && <Puffs c="#d8cfbd" p={[0, 1, 2, 3, 4, 5, 6].map((i) => [-300 + i * 100 + Math.sin(i * 5) * 30, -40 - t * (2 + (i % 3) * 2), (62 + (i % 2) * 22 + t * 2) * Math.min(1, (26 - t) / 10)]).filter((q) => q[2] > 34)} />}</g></Hand>;
 };
 /** two-sided election ticket; tears in half at `tear` */
 export const Ticket: React.FC<{ x: number; y: number; a: string; b: string; tear?: number; s?: number }> = ({ x, y, a, b, tear = 1e9, s = 1 }) => {
