@@ -245,7 +245,7 @@ const shots: Shot[] = [
   { a: ln(41), amb: ROOM, sfx: [[Math.round((wd(41, "hideous") - ln(41)) * 30), "pop", 0.12], [Math.round((wd(41, "hermaph") - ln(41)) * 30) + 8, "glass", 0.12]],
     el: (t, d) => { const h = t(wd(41, "hideous")), c = t(wd(41, "character")), a = near(ADA, 0, 1470, G, K), m = eyes(CAL, 1, 420, G, K);
       return <Stage dur={d} keys={[C(0, 1.05, 960, 560), C(h, 1.0, 960, 540, 6), C(c, 1.55, a[0], a[1] + 40, 7)]} bg={<BG n="04" />}><Tint o={0.12} />
-        <P c={CAL} p={1} x={420} y={G} e="angry" talk={[t(wd(41, "called")), d]} gesture={13} /><Tbl o={0.12} /><P c={ADA} x={1470} y={G} e={[[0, "n"], [h + 6, "shock"], [c, "angry"]]} fx={[[0, []], [c, ["vein"]]]} />
+        <Hide from={c + 5} to={9999}><P c={CAL} p={1} x={420} y={G + 34} e="angry" talk={[t(wd(41, "called")), d]} gesture={13} /></Hide><Tbl o={0.12} /><P c={ADA} x={1470} y={G} e={[[0, "n"], [h + 6, "shock"], [c, "angry"]]} fx={[[0, []], [c, ["vein"]]]} />
         <Bubble x={800} y={126} w={1180} lines={["A HIDEOUS", "HERMAPHRODITICAL CHARACTER!"]} tip={[m[0] + 60, m[1] - 190]} at={h} until={c + 1} fs={58} c="#a5151a" /></Stage>; } },
   // 42 --- nine months in jail
   { a: ln(42), amb: WIND, sfx: [[0, "clang", 0.22], ...Array.from({ length: 9 }, (_, i): [number, string, number] => [Math.round((wd(42, "nine") - ln(42)) * 30) + i * 6, "click", 0.1])],
