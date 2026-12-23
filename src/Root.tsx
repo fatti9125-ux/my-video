@@ -1,3 +1,4 @@
+import { ActTest, ACT_FRAMES } from "./HATE/ActTest";
 import { Hate1, HATE1_FRAMES } from "./HATE/Hate1";
 import { HateCast, CAST_FRAMES } from "./HATE/Cast";
 import { Sample40, SAMPLE40_DURATION } from "./VPD/Sample40";
@@ -89,6 +90,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="USDFxTest" component={USDFxTest} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="USDTest" component={USDTest} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ c: "elbridge_gerry" }} />
     <Composition id="VPDThumb" component={VPDThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="ActTest" component={ActTest} durationInFrames={ACT_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Hate1" component={Hate1} durationInFrames={HATE1_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="HateCast" component={HateCast} durationInFrames={CAST_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Sample40" component={Sample40} durationInFrames={SAMPLE40_DURATION} fps={30} width={1920} height={1080} />

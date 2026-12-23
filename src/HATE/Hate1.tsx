@@ -30,14 +30,18 @@ const P: React.FC<HCProps & { sh?: number }> = ({ sh, ...p }) => <>{sh !== 0 && 
 const talkQ = (x: number, y = G, h = HQ, flip = false, k = "q") => <React.Fragment key={k}><Shadow x={x} y={y - 4} r={h * 0.27} /><Q pose="speaking_facing_right" x={x} y={y} h={h} flip={flip} /></React.Fragment>;
 
 // ---- press room lectern (plate 14): actor behind it, own microphones in front
-const LECT = "888,574 1322,574 1322,612 1302,614 1302,1080 908,1080 908,614 888,612";
-const Mics: React.FC = () => <g stroke={INK} strokeWidth={6}>{[-90, 0, 90].map((d) => <g key={d}><path d={`M ${1105 + d * 0.5} 580 L ${1105 + d} 545`} strokeWidth={13} /><rect x={1105 + d - 17} y={500} width={34} height={54} rx={16} fill="#a9aeb7" /><path d={`M ${1105 + d - 15} 516 h 30 M ${1105 + d - 15} 529 h 30`} strokeWidth={4} /></g>)}</g>;
-const Press: React.FC<{ children: React.ReactNode; cheer?: [number, number]; crowd?: boolean; front?: React.ReactNode }> = ({ children, cheer, crowd = true, front }) => <><clipPath id="lect"><rect x={0} y={-400} width={1920} height={990} /></clipPath><g clipPath="url(#lect)">{children}</g><FG n="14" pts={LECT} /><Mics />{front}{crowd && <Backs y={905} n={8} r={92} seed={3} cheer={cheer} />}</>;
+const LECT = "868,604 884,592 930,587 1264,587 1330,592 1346,604 1346,636 1324,648 1324,1080 890,1080 890,648 868,636";
+const Mics: React.FC = () => <g stroke={INK} strokeWidth={6}>{[-90, 0, 90].map((d) => <g key={d}><path d={`M ${1105 + d * 0.5} 594 L ${1105 + d} 545`} strokeWidth={13} /><rect x={1105 + d - 17} y={500} width={34} height={54} rx={16} fill="#a9aeb7" /><path d={`M ${1105 + d - 15} 516 h 30 M ${1105 + d - 15} 529 h 30`} strokeWidth={4} /></g>)}</g>;
+const Press: React.FC<{ children: React.ReactNode; cheer?: [number, number]; crowd?: boolean; front?: React.ReactNode }> = ({ children, cheer, crowd = true, front }) => <><clipPath id="lect"><rect x={0} y={-400} width={1920} height={1000} /></clipPath><g clipPath="url(#lect)">{children}</g><FG n="14b" pts={LECT} /><Mics />{front}{crowd && <Backs y={905} n={8} r={92} seed={3} cheer={cheer} />}</>;
 // ---- print shop (plate 04): the work table with its paper stacks stands in front of whoever is on the left
 const TBL = "0,706 148,694 303,716 303,812 380,806 380,790 465,770 600,790 602,818 660,832 663,903 850,930 850,996 790,1012 790,1080 0,1080";
 const DESK = "0,918 130,888 250,846 400,833 1920,833 1920,1080 0,1080";
 const Tbl: React.FC<{ o?: number }> = ({ o = 0 }) => <><FG n="04" pts={TBL} />{o > 0 && <clipPath id="tbl"><polygon points={TBL} /></clipPath>}{o > 0 && <g clipPath="url(#tbl)"><Tint o={o} /></g>}</>;
-const IX = 1105, IY = 832, IK = 0.66;
+const IX = 1105, IY = 772, IK = 0.6;
+/** a sheet of handwriting and a quill pen, held in the hands (HC hold) */
+const Sheet: React.FC<{ s?: number; rot?: number; lines?: number }> = ({ s = 1, rot = -8, lines = 5 }) => <g transform={`rotate(${rot}) scale(${s})`} stroke={INK} strokeLinejoin="round" strokeLinecap="round"><path d="M -84 -104 L 86 -110 L 92 98 L -78 106 Z" fill="#f6ecd2" strokeWidth={11} />{Array.from({ length: Math.max(0, Math.min(5, Math.floor(lines))) }, (_, i) => <path key={i} d={`M -54 ${-66 + i * 34} q 14 -8 28 0 t 28 0 t 28 0 t ${i % 2 ? 10 : 26} -2`} fill="none" strokeWidth={5.5} />)}</g>;
+const Writing: React.FC<{ to: number }> = ({ to }) => { const f = useCurrentFrame(); return <g transform="translate(-62 -58)"><Sheet lines={1 + (f / to) * 4} /></g>; };
+const Pen: React.FC = () => <g stroke={INK} strokeLinejoin="round" strokeLinecap="round"><path d="M -34 40 L 16 -26" strokeWidth={9} /><path d="M 10 -18 C 6 -80 50 -150 104 -166 C 110 -110 74 -40 18 -20 Z" fill="#fbfaf4" strokeWidth={9} /><path d="M 18 -26 Q 48 -86 88 -140" fill="none" strokeWidth={4.5} /></g>;
 
 // ---- vote columns: the two men ride on their own totals
 const VCOL = { a: "#2f5fa8", b: "#b3282d" };
@@ -47,52 +51,53 @@ const shots: Shot[] = [
   { a: 0, amb: CROWD, sfx: [[2, "shutter", 0.14], [30, "shutter", 0.1], [Math.round(ln(1) * 30) + 34, "shutter", 0.1]],
     el: (t, d) => { const one = t(wd(1, "one")), e = near(IKE, 0, IX, IY, IK);
       return <Stage dur={d} keys={[C(0, 1.02, 960, 600), C(t(ln(1)), 1.26, 1080, 445, 14, "inOut"), C(one, 1.32, e[0], e[1] + 6)]} bg={<BG n="14b" />} over={<Cap text="August 24, 1960" at={4} until={t(ln(1))} />}>
-        <Press cheer={[t(wd(1, "reporter")), one + 8]}><HC c={IKE} x={IX} y={IY} k={IK}  e={[[0, "n"], [t(ln(1)), "happy"], [one, "smug"]]} /></Press></Stage>; } },
+        <Press cheer={[t(wd(1, "reporter")), one + 8]}><HC c={IKE} x={IX} y={IY} k={IK} act={[[0, "GW"], [40, "GG"], [t(ln(1)), "DC"], [t(wd(1, "president")), "TG"], [one, "GI"]]} e={[[0, "happy"], [t(ln(1)), "n"], [t(wd(1, "president")), "happy"], [one + 6, "side"]]} /></Press></Stage>; } },
   // 2 ---- Nixon wants the job; name one idea
   { a: ln(2), amb: CROWD, sfx: [[Math.round((wd(2, "running") - ln(2)) * 30), "cheer", 0.09]],
     el: (t, d) => { const so = t(wd(2, "so")) - 2, nix = t(wd(2, "nixon"));
-      return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.12, 700, 520), C(nix - 4, 1.3, 620, 420), C(t(wd(2, "running")), 1.06, 860, 540, 12)]} bg={<BG n="24" />} over={<NameC name="Richard|Nixon" side="R" at={nix - 4} until={t(wd(2, "is"))} />}>
+      return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.12, 700, 520), C(nix - 4, 1.3, 620, 420), C(t(wd(2, "is")) - 1, 1.06, 860, 540, 6)]} bg={<BG n="24" />} over={<NameC name="Richard|Nixon" side="R" at={nix - 4} until={t(wd(2, "is"))} />}>
             <On at={nix - 4} until={t(wd(2, "is"))}><Tint o={0.62} /></On>
-            <P c={NIX} p={1} x={620} y={1000} e={[[0, "n"], [nix, "grin"]]} gesture={10} />
+            <P c={NIX} p={1} x={620} y={1000} act={[[0, "HW"], [nix, "HH"], [t(wd(2, "running")), "UU"]]} e={[[0, "smug"], [nix, "happy"], [t(wd(2, "running")), "grin"]]} />
             <On until={nix - 4}>{talkQ(1430, 1004, 540, true)}</On><On at={t(wd(2, "is"))}>{talkQ(1430, 1004, 540, true)}</On></Stage>],
         [so, <Stage key="b" dur={d} keys={[C(0, 1.24, 860, 430), C(t(wd(2, "major")), 1.34, 830, 400, 10)]} bg={<BG n="14b" />}>
-            <Press crowd={false}><HC c={IKE} x={IX} y={IY} k={IK}  e={[[0, "n"], [t(wd(2, "major")), "worried"]]} fx={[[0, []], [t(wd(2, "idea")), ["sweat"]]]} /></Press>
+            <Press crowd={false}><HC c={IKE} x={IX} y={IY} k={IK} act={[[0, "GI"], [so + 14, "DC"], [t(wd(2, "idea")), "BG"], [t(wd(2, "adopted")), "KK"]]} e={[[0, "n"], [so + 14, "side"], [t(wd(2, "idea")), "worried"], [t(wd(2, "adopted")), "shock"]]} fx={[[0, []], [t(wd(2, "idea")), ["sweat"]]]} /></Press>
             <Cloud x={560} y={290} s={0.95} at={so + 3} from={[930, 330]}><g transform="translate(-10 -6)"><Bulb flick={t(wd(2, "idea"))} /></g></Cloud></Stage>]]} />; } },
   // 3-4 ---- "if you give me a week" / "I don't remember"
   { a: ln(3), amb: CROWD, sfx: [[Math.round((ln(4) - ln(3)) * 30) + 24, "glass", 0.16]],
     el: (t, d) => { const iff = t(wd(3, "if")), wk = t(wd(3, "week")), no = t(ln(4)), e = near(IKE, 0, IX, IY, IK);
       return <Stage dur={d} keys={[C(0, 1.34, 830, 400), C(iff, 1.24, 860, 430), C(no, 1.5, e[0] - 60, e[1] + 10, 6), C(no + 22, 1.24, 860, 430, 8)]} bg={<BG n="14b" />}>
-        <Press crowd={false}><HC c={IKE} x={IX} y={IY} k={IK}  talk={[iff, d]} gesture={8} e={[[0, "worried"], [iff, "n"], [wk, "happy"], [no, "n"], [no + 8, "smug"]]} /></Press>
+        <Press crowd={false}><HC c={IKE} x={IX} y={IY} k={IK}  talk={[iff, d]} act={[[0, "BC"], [iff, "OO"], [wk - 3, "GI"], [t(wd(3, "might")), "DC"], [no, "GG"], [no + 16, "SS"]]} e={[[0, "worried"], [iff, "n"], [wk, "happy"], [t(wd(3, "might")), "side"], [no, "worried"], [no + 16, "grin"]]} /></Press>
         <Cloud x={560} y={290} s={0.95} from={[930, 330]}><Swap t={wk - 2} a={<g transform="translate(-10 -6)"><Bulb /></g>} b={<Swap t={no} a={<Pr n="Calendar" x={-14} y={-10} w={250} r={R.cal} at={wk - 2} />} b={<g transform="translate(-10 -6)"><Bulb smash={no + 24} /></g>} />} /></Cloud></Stage>; } },
   // 5 ---- eight years, zero ideas
   { a: ln(5), amb: ROOM, sfx: [[Math.round((wd(5, "zero") - ln(5)) * 30), "ding", 0.1]],
-    el: (t, d) => { const z = t(wd(5, "zero")), fr = t(wd(5, "friendly")), n = near(NIX, 0, 1330, G, 0.7);
+    el: (t, d) => { const z = t(wd(5, "zero")), fr = t(wd(5, "friendly")), n = near(NIX, 0, 1400, G, 0.7, true);
       return <Stage dur={d} keys={[C(0, 1.1, 1000, 560), C(z, 1.0), C(fr - 6, 1.5, n[0] - 60, n[1] + 20)]} bg={<BG n="08" />}>
         <g transform="translate(860 640)"><path d="M -220 210 L -250 392 M 220 210 L 250 392" stroke={INK} strokeWidth={16} /><Pr n="TV" x={0} y={0} w={560} r={R.tv} />
           <clipPath id="tvs"><path d="M -164 -148 Q -10 -168 106 -150 Q 122 -20 108 100 Q -20 118 -160 104 Q -176 -20 -164 -148 Z" /></clipPath><g clipPath="url(#tvs)"><rect x={-200} y={-200} width={400} height={400} fill="#8ea08e" /><HC c={IKE} x={-30} y={215} k={0.32} e="smug" /><rect x={-200} y={-200} width={400} height={400} fill="#5d7266" opacity={0.22} /></g></g>
-        <P c={NIX} x={1370} y={G} k={0.7} e={[[0, "shock"], [z, "sad"], [fr, "angry"]]} fx={[[0, ["sweat"]], [fr, ["vein"]]]} />
-        <Swap t={z} a={talkQ(330, G, 520)} b={<><Shadow x={330} y={G - 4} /><Q pose="scoreboard_facing_left" x={330} y={G} h={560}><Board pose="scoreboard_facing_left" top="IDEAS" big="0" /></Q></>} />
+        <P c={NIX} x={1400} y={G} k={0.7} flip act={[[0, "KK"], [z - 10, "GG"], [z + 6, "BD"], [fr - 14, "HF"], [fr + 8, "FF"]]} e={[[0, "shock"], [z - 10, "worried"], [z + 6, "sad"], [fr - 14, "angry"]]} fx={[[0, ["sweat"]], [fr, ["vein"]]]} />
+        <Swap t={z} a={<><Shadow x={330} y={G - 4} /><Q pose="nervous_side_glance" x={330} y={G} h={520} /></>} b={<><Shadow x={330} y={G - 4} /><Q popAt={z} pose="scoreboard_facing_left" x={330} y={G} h={560}><Board pose="scoreboard_facing_left" top="IDEAS" big="0" /></Q></>} />
       </Stage>; } },
   // 6 ---- secret manifesto
   { a: ln(6), amb: NIGHT, sfx: [[10, "scribble", 0.12], [Math.round((wd(6, "own") - ln(6)) * 30), "paper", 0.14]],
     el: (t, d) => { const se = t(wd(6, "secretly")), ag = t(wd(6, "against")), e = near(JEF, 2, 860, 1010, 0.7);
       return <Stage dur={d} keys={[C(0, 1.08, 900, 520), C(se, 1.5, e[0], e[1] + 40, 10), C(ag, 1.0, 960, 540, 10)]} bg={<BG n="03" />}>
-        <Tint o={0.42} /><Glow x={1492} y={520} r={760} o={0.7} /><HC c={JEF} p={2} x={860} y={1010} k={0.7} e={[[0, "n"], [se, "smug"], [ag, "angry"]]} />
+        <Tint o={0.42} /><Glow x={1492} y={520} r={760} o={0.7} /><Steps s={[[0, <HC key="w" c={JEF} x={860} y={1040} k={0.7} act="RL" look={[[0, [0.2, 0.9]], [se, [1, 0]], [se + 16, [-1, 0]], [se + 30, [0.2, 0.9]]]} e={[[0, "n"], [se, "side"], [se + 34, "smug"]]} hold={{ b: <Writing to={ag} />, f: <Pen /> }} />],
+          [ag, <HC key="x" c={JEF} x={960} y={1040} k={0.7} flip at={ag} act={[[ag, "VF"], [t(wd(6, "law")), "HP"]]} e="angry" talk={[ag, d]} fx={[[0, []], [ag + 8, ["vein"]]]} hold={{ b: <Sheet s={0.8} /> }} />]]} />
         <FG n="03" pts={DESK} /><Tint o={0.12} /><Glow x={1492} y={520} r={420} o={0.5} />
-        <Pr n="Alien_and_Sedition_Acts" x={420} y={500} w={520} r={R.doc} rot={-5} at={ag} anim="drop" /></Stage>; } },
+        <Pr n="Alien_and_Sedition_Acts" x={350} y={480} w={500} r={R.doc} rot={-5} at={ag} anim="drop" /></Stage>; } },
   // 7 ---- dumped, then accused by his own boss
   { a: ln(7), amb: ROOM, sfx: [[Math.round((wd(7, "dumped") - ln(7)) * 30), "whack", 0.2], [Math.round((wd(7, "dumped") - ln(7)) * 30) + 13, "thud", 0.18], [Math.round((wd(7, "treason") - ln(7)) * 30), "boom", 0.12]],
     el: (t, d) => { const du = t(wd(7, "dumped")), ac = t(wd(7, "accused")), tr = t(wd(7, "treason")), b = near(BUR, 0, 560, G, K);
       return <Stage dur={d} keys={[C(0, 1.06), C(du, 1.12, 900, 600, 4), C(ac, 1.0, 960, 540, 10), C(tr, 1.7, b[0] + 10, b[1] + 20, 6)]} shake={[[du, 9, 14]]} bg={<BG n="10" />}>
-        <Hide from={tr + 3} to={9999}><P c={JEF} p={1} x={1420} y={G} flip e={[[0, "n"], [du - 3, "angry"]]} talk={[ac, d]} gesture={12} fx={[[0, []], [ac, ["vein"]]]} /></Hide>
-        <Steps s={[[0, <P key="a" c={BUR} x={1010} y={G} flip e={[[0, "smug"], [du - 5, "shock"]]} />], [du, <Mv key="b" at={du} f={12} dx={-215} dy={-30} rot={-86} ox={1010} oy={840}><HC c={BUR} x={1010} y={G} k={K} flip e="shock" /></Mv>], [du + 30, <P key="c" c={BUR} x={560} y={G} e={[[0, "angry"], [tr, "shock"]]} fx={[[0, []], [tr, ["sweat"]]]} />]]} />
+        <Hide from={tr + 3} to={9999}><P c={JEF} p={1} x={1420} y={G} flip act={[[0, "HV"], [du - 9, "HF"], [du, "HO"], [du + 26, "MM"], [ac, "HP"], [t(wd(7, "of")), "VI"], [tr, "FP"]]} e={[[0, "smug"], [du - 9, "angry"], [du + 26, "smug"], [ac, "angry"]]} talk={[ac, d]} fx={[[0, []], [ac, ["vein"]]]} /></Hide>
+        <Steps s={[[0, <P key="a" c={BUR} x={1010} y={G} e={[[0, "smug"], [du - 5, "shock"]]} act={[[0, "HG"], [du - 5, "OO"]]} />], [du, <React.Fragment key="b"><On at={du + 9}><Shadow x={700} y={1012} r={330} /></On><Mv at={du} f={12} dx={-215} dy={78} rot={-86} ox={1010} oy={840}><HC c={BUR} x={1010} y={G} k={K} act="UU" e="ouch" /></Mv></React.Fragment>], [du + 30, <P key="c" c={BUR} x={560} y={G} at={du + 30} act={[[du + 30, "BV"], [ac, "HT"], [tr, "KK"], [tr + 34, "OO"], [tr + 62, "KK"]]} e={[[0, "ouch"], [du + 42, "angry"], [ac, "worried"], [tr, "shock"]]} fx={[[0, []], [tr, ["sweat"]]]} />]]} />
         <Kick x={1060} y={760} at={du} s={1.5} /></Stage>; } },
   // 8 ---- he simply quit
   { a: ln(8), amb: ROOM, sfx: [[Math.round((wd(8, "quit") - ln(8)) * 30), "paper", 0.2], [Math.round((wd(8, "quit") - ln(8)) * 30), "whoosh", 0.12]],
     el: (t, d) => { const so = t(wd(8, "so")), qu = t(wd(8, "quit")), m = near(JCC, 1, 520, G, K);
       return <Stage dur={d} keys={[C(0, 1.1, 960, 560), C(so, 1.5, m[0] - 10, m[1] + 40, 8), C(qu - 4, 1.0, 960, 540, 7)]} shake={[[qu, 6, 8]]} bg={<BG n="27" />}>
-        <Papers x={960} y={640} at={qu} n={12} vx={0} /><Hide from={so + 5} to={qu - 3}><P c={AJ} p={1} x={1420} y={G} flip e={[[0, "angry"], [qu + 4, "shock"]]} talk={[0, so]} fx={[[0, ["vein"]], [qu + 4, []]]} /></Hide>
-        <Swap t={qu} a={<P c={JCC} p={1} x={520} y={G} e="angry" talk={[so, qu]} fx={[[0, []], [so, ["vein"]]]} shiver={5} />} b={<P c={JCC} x={520} y={G} e="grin" sh={170} />} /></Stage>; } },
+        <Papers x={960} y={640} at={qu} n={12} vx={0} /><Hide from={so + 5} to={qu - 3}><P c={AJ} p={1} x={1420} y={G} flip act={[[0, "HP"], [t(wd(8, "hated")), "FF"], [t(wd(8, "president")), "HI"], [qu + 4, "KK"]]} e={[[0, "angry"], [qu + 4, "shock"]]} talk={[0, so]} fx={[[0, ["vein"]], [qu + 4, []]]} /></Hide>
+        <Swap t={qu} a={<P c={JCC} p={1} x={520} y={G} act={[[0, "XX"], [t(wd(8, "hated")), "VV"], [so, "HP"], [qu - 8, "VF"]]} e={[[0, "side"], [t(wd(8, "hated")), "angry"]]} talk={[so, qu]} fx={[[0, []], [so, ["vein"]]]} shiver={5} />} b={<P c={JCC} x={520} y={G} at={qu} act={[[qu, "UU"], [qu + 16, "SS"]]} e="grin" sh={170} />} /></Stage>; } },
   // 9 ---- first ever: walks away at dawn
   { a: ln(9), amb: BIRDS, el: (t, d) => <Stage dur={d} keys={[C(0, 1.18, 900, 580), C(8, 1.05, 960, 560, 60, "inOut")]} bg={<BG n="05" />}>
         <HC c={JCC} p={1} x={740} y={1000} k={0.66} walk={1} e="smug" />{talkQ(350, 1010, 480)}</Stage> },

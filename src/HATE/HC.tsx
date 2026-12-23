@@ -3,6 +3,7 @@ import { Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { SImg, useShot } from "../Thanksgiving3/Kit";
 import { mouthAt } from "../Thanksgiving/LayerPuppet";
 import { closedAt, hash } from "./acting";
+import { Arm, armAt, type Beat, direct, type Mark, swing } from "./Body";
 import CH from "./chars.json";
 
 /**
@@ -11,21 +12,24 @@ import CH from "./chars.json";
  * and lift a brow in the drawing's own pen line. One scale `k` for the whole cast.
  */
 type L = { f: string; x: number; y: number; w: number; h: number };
-type Limb = L & { n: string; kind: "arm" | "leg"; side: "L" | "R"; pivot: [number, number]; len: number };
+type Limb = L & { n: string; kind: "arm" | "leg"; side: "L" | "R"; pivot: [number, number]; sh?: [number, number]; el?: [number, number]; eh?: [number, number]; len: number };
 type Box = [number, number, number, number];
 type Fit = { s: number; r: number; x: number; y: number };
 type Head = { W: number; H: number; chin: number; open: number; eyes: [number, number][]; mc?: Box; mm?: Box; mo?: Box; l?: Box; r?: Box; p?: Box; q?: Box; k?: Box; room?: Box };
 export type PMeta = { W: number; H: number; ground: number; top: number; cx: number; hem: number; body: L; limbs: Limb[]; fit: Record<string, Fit>; chin: number };
 const M = CH as unknown as Record<string, { poses: Record<string, PMeta>; heads: Record<string, Head>; exp: Record<string, string>; ext?: string }>;
-export type Exp = "n" | "happy" | "grin" | "angry" | "worried" | "shock" | "smug" | "sad";
+export type Exp = "n" | "happy" | "grin" | "angry" | "worried" | "shock" | "smug" | "sad" | "laugh" | "ouch" | "side";
 /** which drawn head, and what its mouth does while the character is silent: open = as drawn, beat = as drawn for the first beat, then shut */
 const E: Record<Exp, { h: string[]; mouth: "open" | "beat" | "shut" }> = {
   n: { h: ["n"], mouth: "shut" }, happy: { h: ["happy"], mouth: "beat" }, grin: { h: ["happy"], mouth: "open" }, angry: { h: ["angry"], mouth: "beat" },
   worried: { h: ["worried"], mouth: "beat" }, shock: { h: ["shock", "worried"], mouth: "open" }, smug: { h: ["happy"], mouth: "shut" }, sad: { h: ["worried"], mouth: "shut" },
+  laugh: { h: ["happy"], mouth: "open" }, ouch: { h: ["shock", "worried"], mouth: "open" }, side: { h: ["n"], mouth: "shut" },
 };
 const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const INKC = "#0c0b0c";
-export const meta = (c: string, p: string | number = 0) => { const m = M[c]?.poses[String(p)]; if (!m) throw new Error(`no puppet ${c}/${p}`); return m; };
+/** pose 1 (one arm drawn on the hip) is only a costume view now: arms are drawn by Body.tsx, so the open pose 0 is used where the sheet has it */
+const real = (c: string, p: string | number) => (String(p) === "1" && M[c]?.poses["0"] ? "0" : String(p));
+export const meta = (c: string, p: string | number = 0) => { const m = M[c]?.poses[real(c, p)]; if (!m) throw new Error(`no puppet ${c}/${p}`); return m; };
 const headOf = (c: string, e: Exp) => { const x = M[c].exp; return x[E[e].h.find((h) => x[h]) ?? "n"]; };
 const place = (q: Fit, [a, b]: [number, number]): [number, number] => { const r = (q.r * Math.PI) / 180, co = Math.cos(r) * q.s, si = Math.sin(r) * q.s; return [co * a - si * b + q.x, si * a + co * b + q.y]; };
 /** Screen point of the middle of the eyes (for camera keys, bubbles, name cards). */
@@ -43,6 +47,7 @@ export type HCProps = {
   e?: Exp | [number, Exp][]; talk?: [number, number] | boolean; gesture?: number; stress?: boolean;
   at?: number; until?: number; walk?: number; walkUntil?: number; enter?: "left" | "right"; dist?: number; frames?: number;
   lean?: number; bounce?: number; shiver?: number; fx?: ("sweat" | "vein" | "tears" | "qm")[] | [number, string[]][]; blink?: boolean; look?: [number, [number, number]][]; children?: React.ReactNode;
+  /** gestures by hand: [frame, "<back arm><front arm>"], "*" gives the choice back to the director */ act?: string | Beat[]; /** props in the hands, drawn upright around the palm: back and front hand */ hold?: { b?: React.ReactNode; f?: React.ReactNode };
 };
 type Act = { x: number; y: number; sx: number; sy: number; shut: 0 | 1 | 2; bl: number; br: number; rot: number };
 /** what the eyes and brows do on this frame: gaze (-1..1 of the free room round the pupil), pupil size, lids, brow lift (drawing px, up < 0) and brow tilt */
@@ -56,6 +61,7 @@ const acting = (o: { f: number; lf: number; at: number; seed: number; exp: Exp; 
     if (exp === "sad") return r < 0.62 ? [0.1, 0.9] : [0.7, 0.2];
     if (exp === "smug") return r < 0.6 ? [1, 0] : [-0.9, 0];
     if (exp === "shock") return [0, 0];
+    if (exp === "side") return [1, 0];
     if (talking) return r < 0.6 ? [0.6, 0] : r < 0.85 ? [-0.6, 0] : [0.2, -0.7];
     return r < 0.38 ? [0.3, 0] : r < 0.62 ? [1, 0] : r < 0.82 ? [-0.9, 0] : r < 0.91 ? [0.2, -0.8] : [0.3, 0.7]; };
   const i = Math.floor((f + seed) / L), u = Math.min(1, ((f + seed) % L) / 2), a = T(i - 1), b = T(i); let x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
@@ -65,7 +71,7 @@ const acting = (o: { f: number; lf: number; at: number; seed: number; exp: Exp; 
   if (o.blink) { const n = o.next === undefined ? 99 : o.next - f; if (n === 1 || (changed && ca === 0 && exp !== "shock")) shut = 2; else if (n === 2 || (changed && ca === 1 && exp !== "shock")) shut = 1; else if (n > 8 && (!changed || ca > 12) && (exp !== "shock" || ca > 24)) shut = closedAt(lf, seed); }
   // size and brows per expression, with a take just after the change
   const take = changed && ca < 14 ? Math.max(0, 1 - Math.max(0, ca - 2) / 11) : 0, wob = Math.sin(f / 4.5 + seed);
-  const S: Record<Exp, [number, number, number, number, number]> = { n: [1, 1, 0, 0, 0], happy: [1.04, 1.04, -9, -9, 0], grin: [1.06, 1.06, -12 + wob * 3, -12 + wob * 3, 0], angry: [1, 0.86, 5, 5, 3], worried: [1.1, 1.12, -9 + wob * 3, -9 + wob * 3, -3], shock: [1.26, 1.3, -26, -26, 0], smug: [1, 0.62, 7, -24, 0], sad: [0.98, 0.84, 3, 3, -3] };
+  const S: Record<Exp, [number, number, number, number, number]> = { n: [1, 1, 0, 0, 0], happy: [1.04, 1.04, -9, -9, 0], grin: [1.06, 1.06, -12 + wob * 3, -12 + wob * 3, 0], angry: [1, 0.86, 5, 5, 3], worried: [1.1, 1.12, -9 + wob * 3, -9 + wob * 3, -3], shock: [1.26, 1.3, -44, -44, 0], smug: [1, 0.62, 7, -24, 0], sad: [0.98, 0.84, 3, 3, -3], laugh: [1, 1, -16 + wob * 3, -16 + wob * 3, 0], ouch: [1, 1, 10, 10, 4], side: [1, 1, 8, -14, 0] };
   let [sx, sy, bl, br, rot] = S[exp];
   if (exp === "shock") { sx += 0.22 * take; sy += 0.26 * take; bl -= 14 * take; br -= 14 * take; x = f % 4 < 2 ? 0.08 : -0.08; }
   else if (exp === "angry") { sy -= 0.3 * take; bl += 5 * take + 5 * emph; br += 5 * take + 5 * emph; rot += 4 * emph; sx += 0.06 * emph; }
@@ -77,18 +83,27 @@ const acting = (o: { f: number; lf: number; at: number; seed: number; exp: Exp; 
   if (shut) { bl += 6; br += 6; }
   return { x, y, sx, sy, shut, bl, br, rot };
 };
-const Eyes: React.FC<{ H: Head; base: string; Y: Act }> = ({ H, base, Y }) => {
+const Eyes: React.FC<{ H: Head; base: string; Y: Act; kind?: "wide" | "squint" | "narrow" }> = ({ H, base, Y, kind }) => {
   const [rl, rr, ru, rd] = H.room ?? [0, 0, 0, 0], dx = Y.x > 0 ? Y.x * Math.min(20, rr * 0.8) : Y.x * Math.min(18, rl * 0.7), dy = Y.y > 0 ? Y.y * rd * 0.6 : Y.y * ru * 0.5;
   const part = (k: "l" | "r" | "p" | "q", t: string) => { const b = H[k]; return b && <g key={k} transform={t}>{img({ f: `${base}${k}.webp`, x: b[0], y: b[1], w: b[2], h: b[3] }, k)}</g>; };
   const brow = (k: "p" | "q", d: number, r: number) => { const b = H[k]; return b && part(k, `translate(0 ${d}) rotate(${r} ${b[0] + b[2] / 2} ${b[1] + b[3] / 2})`); };
   const lids = !!H.k, sy = Y.shut === 1 ? Y.sy * 0.55 : Y.shut === 2 ? 0.24 : lids ? Y.sy : 1;
   const eye = (k: "l" | "r") => { const b = H[k]!, cx = b[0] + b[2] / 2, cy = b[1] + b[3] * 0.62; return part(k, `translate(${cx + dx} ${cy + dy}) scale(${lids ? Y.sx : 1} ${sy}) translate(${-cx} ${-cy})`); };
+  if (kind && (Y.shut !== 2 || kind === "squint") && H.l && H.r) {
+    // exaggerated eyes in the drawing's pen: white saucers, "> <" squint, narrow side-eye
+    const gap = Math.abs(H.r[0] + H.r[2] / 2 - H.l[0] - H.l[2] / 2), rx = Math.min(38, gap * 0.23), at = (b: Box) => [b[0] + b[2] / 2, b[1] + b[3] / 2] as const;
+    return <>{brow("p", Y.bl, Y.rot)}{brow("q", Y.br, -Y.rot)}
+      <g fill="none" stroke={INKC} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round">{([H.l, H.r] as Box[]).map((b, i) => { const [cx, cy] = at(b), w = i ? rx * 0.86 : rx;
+        if (kind === "squint") return <path key={i} d={i ? `M ${cx + w} ${cy - 26} L ${cx - w} ${cy} L ${cx + w} ${cy + 24}` : `M ${cx - w} ${cy - 26} L ${cx + w} ${cy} L ${cx - w} ${cy + 24}`} />;
+        if (kind === "narrow") return <g key={i}><path d={`M ${cx - w - 4} ${cy - 8} Q ${cx} ${cy - 14} ${cx + w + 4} ${cy - 8} Q ${cx + w} ${cy + 22} ${cx} ${cy + 22} Q ${cx - w} ${cy + 22} ${cx - w - 4} ${cy - 8} Z`} fill="#fffdf6" strokeWidth={10} /><circle cx={cx + w * 0.55 * Y.x} cy={cy + 5} r={8} fill={INKC} stroke="none" /></g>;
+        const g = Math.min(1.12, Y.sy / 1.3); return <g key={i}><ellipse cx={cx} cy={cy - 4} rx={w * g} ry={w * 1.24 * g} fill="#fffdf6" strokeWidth={10.5} /><circle cx={cx + Y.x * 40} cy={cy - 2} r={8.5} fill={INKC} stroke="none" /></g>; })}</g></>;
+  }
   return <>
     {brow("p", Y.bl, Y.rot)}{brow("q", Y.br, -Y.rot)}
     {Y.shut === 2 && H.k ? img({ f: `${base}k.webp`, x: H.k[0], y: H.k[1], w: H.k[2], h: H.k[3] }, "k") : <>{eye("l")}{eye("r")}</>}
   </>;
 };
-export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", talk, gesture = 0, stress = !!talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 7, lean = 0, bounce = 0, shiver = 0, fx, blink = true, look, children }) => {
+export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", talk, gesture = 0, stress = !!talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 7, lean = 0, bounce = 0, shiver = 0, fx, blink = true, look, act, hold, children }) => {
   const f = useCurrentFrame(), { offset, env, stress: st } = useShot(), m = meta(c, p);
   if (f < at || (until !== undefined && f >= until)) return null;
   const lf = f - at, seed = Math.abs(Math.round(x * 7 + c.length * 31 + Number(p) * 13)) % 83;
@@ -104,7 +119,6 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
   let dx = travel; if (enter) dx += (enter === "left" ? -1 : 1) * dist * (1 - interpolate(lf, [0, frames], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }));
   if (shiver && f % 2) dx += shiver;
   const br = Math.sin((f + seed) / 11) * 0.007, dy = bounce ? -Math.abs(Math.sin((f / 7) * Math.PI)) * bounce : 0;
-  const armRot = (l: Limb) => { const o = l.side === "L" ? 1 : -1; return walking ? -o * th * 0.7 : gesture ? o * (pulse * gesture + Math.sin(f * 0.21 + (o > 0 ? 0 : 1.7)) * gesture * 0.25) : Math.sin((f + seed) / 21 + (o > 0 ? 0 : 2)) * 2.4; };
   const hk = headOf(c, exp), H = M[c].heads[hk], q = m.fit[hk], [ey, ey2] = H.eyes.map((v) => place(q, v)), ext = "webp", base = `hate/hc/${c}/h/${hk}`;
   const ct = since(e, f, at), ca = f - ct, changed = ct > at;
   const Y = acting({ f, lf, at, seed, exp, next: Array.isArray(e) ? e.find(([t, x]) => t > f && t > at && x !== exp)?.[0] : undefined, ca, changed, talking, emph, blink, look });
@@ -115,20 +129,43 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
   const pop = ct > at && ca < 8 ? [0.955, 0.985, 1.045, 1.03, 1.012, 0.996, 0.998, 1][ca] : 1, nod = (walking ? 0 : Math.sin((f + seed) / 23) * 0.7) + emph * (seed % 2 ? 1.6 : -1.6);
   const cn = place(q, [H.W / 2, H.chin]);
   const fxs = fx ? (typeof fx[0] === "string" ? (fx as string[]) : pick(fx as [number, string[]][], f)) : [];
+  // ---- body acting: gestures, lean about the hips, weight on one foot, hops; the feet stay planted
+  const list = Array.isArray(e) ? (e as [number, Exp][]) : null, prevE = list ? (list.filter(([t]) => t < ct).pop()?.[1] ?? exp) : exp, isTalk = (n: number) => (Array.isArray(talk) ? n >= talk[0] && n < talk[1] : !!talk);
+  const beats = arms.length ? direct({ f, at, seed, exp: (n) => pick<Exp>(e as Exp | [number, Exp][], n), changes: list ? list.filter(([t], i) => t > at && (i === 0 || list[i - 1][1] !== list[i][1])).map(([t]) => Math.round(t)) : [], talking: isTalk, hits: (st ?? []).map((q0) => Math.round((q0 - offset) * 30)), act: typeof act === "string" ? [[at, act]] : act?.map(([t, a]) => [Math.round(t), a] as Beat) }) : [];
+  const LEAN: Record<Exp, [number, number, number]> = { n: [0, 0, 0], happy: [-2, -4, -2], grin: [-4, -6, -4], angry: [5, 4, 3], worried: [-4, 12, 4], shock: [-8, -6, -5], smug: [-4, 0, -4], sad: [4, 20, 8], laugh: [-7, 0, -8], ouch: [6, 22, 8], side: [-3, 0, 3] };
+  const tw7 = changed ? swing(ca) : 1, mixL = (i: number) => LEAN[prevE][i] + (LEAN[exp][i] - LEAN[prevE][i]) * tw7;
+  const SL = 58 + (seed % 21), si = Math.floor((f + seed) / SL), su = Easing.inOut(Easing.cubic)(Math.min(1, ((f + seed) % SL) / 12)), side = (n: number) => (hash(n, seed + 11) * 2 - 1), sway = side(si - 1) + (side(si) - side(si - 1)) * su;
+  const stand = !walking && legs.length > 0, still = legs.length ? 1 : 0.35;
+  const HOP: Partial<Record<Exp, number[]>> = { shock: [12, 20, -34, -58, -46, -16, 14, 6, 0], grin: [10, 14, -22, -30, -14, 10, 4, 0], ouch: [6, 26, 30, 22, 14, 6, 0], angry: [-8, -14, 12, 16, 8, 2, 0], laugh: [8, -10, 6, -10, 5, -8, 3, 0] };
+  const hop = changed ? (HOP[exp]?.[ca] ?? 0) * still : 0, giggle = exp === "laugh" ? Math.abs(Math.sin(f * 0.55)) * -9 : 0;
+  const leanB = walking ? 0 : (mixL(0) + (talking ? 2 : 0) + sway * 1.6 + emph * 1.8) * (legs.length ? 1 : 0.5), hx = stand ? sway * 11 + leanB * 1.6 : 0, hy = stand ? mixL(1) + Math.max(0, hop) + giggle + emph * 9 + Math.abs(sway) * 3 : hop * 0.5, air = stand ? Math.min(0, hop) : 0;
+  const tilt = walking ? 0 : mixL(2) + (hash(Math.floor((f + seed) / 47), seed + 5) * 2 - 1) * 2.6 * Easing.out(Easing.cubic)(Math.min(1, ((f + seed) % 47) / 5));
+  // the chin always sits in the collar: 8 px deep, deeper the more the head tilts (joints.py checks the same numbers)
+  const ht = Math.max(-14, Math.min(14, nod + tilt));
+  const qe = [ey, ey2], fw = Math.max(110, (H.W * q.s) * 0.33), hemY = legs.length ? legs[0].pivot[1] : m.ground;
+  const marks = arms.map((l): Mark => ({ s: l.sh ?? l.pivot, o: l.side === "L" ? -1 : 1, chin: cn, eye: [(qe[0][0] + qe[1][0]) / 2, (qe[0][1] + qe[1][1]) / 2], fw, cx: m.cx, hem: hemY, el: l.el, eh: l.eh }));
+  const run = enter && lf <= frames, sg = marks.map((mk) => { const v = armAt(mk, beats, f, emph, seed); if (walking || run) { const w = (run ? Math.sin(lf * 1.3) * 40 : th * 1.25) * mk.o; return { ...v, a1: -82 + w * mk.o, a2: -58 + w * mk.o + (run ? 60 : 0), ah: -52, h: "rest" as const, fold: false, z: 0 as const }; } return v; });
+  const armsZ = (z: 0 | 1 | 2) => marks.map((mk, i) => <React.Fragment key={mk.o}>{z === 0 && <Arm m={mk} q={sg[i]} part="up" />}{sg[i].z === z && <Arm m={mk} q={sg[i]} part="fore">{mk.o > 0 ? hold?.f : hold?.b}</Arm>}</React.Fragment>);
+  const legT = (l: Limb) => { const L0 = m.ground - l.pivot[1], sc = (L0 - hy) / L0; return stand ? `matrix(1 0 ${-hx / L0} ${sc} ${(hx * m.ground) / L0} ${m.ground * (1 - sc)})` : ""; };
+  const kind = exp === "shock" ? "wide" : exp === "laugh" || exp === "ouch" ? "squint" : exp === "side" ? "narrow" : undefined;
   const g = (
-    <g transform={`translate(${x + dx} ${y + dy}) rotate(${lean + (walking ? 2 * Math.sign(walk) : 0)}) scale(${flip ? -k : k} ${k * (1 + br + emph * 0.012)}) translate(${-m.cx} ${-m.ground + drop})`}>
-      {legs.map((l) => <g key={l.n} transform={`rotate(${walking ? (l.side === "L" ? 1 : -1) * th : 0} ${l.pivot[0]} ${l.pivot[1]})`}><circle cx={l.pivot[0]} cy={l.pivot[1]} r={11} fill={INKC} />{img(l)}</g>)}
-      {arms.map((l) => <g key={l.n} transform={`rotate(${armRot(l)} ${l.pivot[0]} ${l.pivot[1]})`}><circle cx={l.pivot[0]} cy={l.pivot[1]} r={11} fill={INKC} />{img(l)}</g>)}
+    <g transform={`translate(${x + dx} ${y + dy}) rotate(${lean + (walking ? 2 * Math.sign(walk) : 0)}) scale(${flip ? -k : k} ${k * (1 + br + emph * 0.012)}) translate(${-m.cx} ${-m.ground + drop + air})`}>
+      {legs.map((l) => { const o = l.side === "L" ? 1 : -1, r = walking ? o * th : run ? o * Math.sin(lf * 1.3) * 34 : 0; return <g key={l.n} transform={`${legT(l)} rotate(${r} ${l.pivot[0]} ${l.pivot[1]})`}><path d={`M ${l.pivot[0]} ${l.pivot[1] + 6} L ${l.pivot[0]} ${l.pivot[1] - 46}`} stroke={INKC} strokeWidth={21} strokeLinecap="round" />{img(l)}</g>; })}
+      <g transform={`translate(${hx} ${hy}) rotate(${leanB} ${m.cx} ${hemY})`}>
+      {armsZ(0)}
       {img(m.body)}
-      <g transform={`translate(${cn[0]} ${cn[1]}) rotate(${nod}) scale(${2 - pop} ${pop}) translate(${-cn[0]} ${-cn[1]}) translate(${q.x} ${q.y}) rotate(${q.r}) scale(${q.s})`}>
+      {armsZ(1)}
+      <g transform={`translate(${cn[0]} ${cn[1] + 8 + Math.abs(ht) * 0.9}) rotate(${ht}) scale(${2 - pop} ${pop}) translate(${-cn[0]} ${-cn[1]}) translate(${q.x} ${q.y}) rotate(${q.r}) scale(${q.s})`}>
         {img({ f: `${base}.${ext}`, x: 0, y: 0, w: H.W, h: H.H }, "head")}
         {mouth?.[1] && img({ f: `${base}${mouth[0]}.${ext}`, x: mouth[1][0], y: mouth[1][1], w: mouth[1][2], h: mouth[1][3] }, "mo")}
-        {H.l && <Eyes H={H} base={base} Y={Y} />}
+        {H.l && <Eyes H={H} base={base} Y={Y} kind={kind} />}
       </g>
+      {armsZ(2)}
       {fxs.includes("sweat") && [0, 1].map((i) => { const u = ((f + i * 17) % 34) / 34; return <path key={i} transform={`translate(${i ? ey2[0] + 105 : ey[0] - 95} ${ey[1] - 90 + u * 120}) scale(${1.5 - u * 0.3})`} opacity={u > 0.8 ? (1 - u) * 5 : 1} d="M 0 -22 C 12 -4 14 4 14 10 A 14 14 0 0 1 -14 10 C -14 4 -12 -4 0 -22 Z" fill="#8fd3f4" stroke={INKC} strokeWidth={5} />; })}
       {fxs.includes("tears") && [ey, ey2].map((q0, i) => { const u = ((f + i * 13) % 26) / 26; return <path key={i} transform={`translate(${q0[0]} ${q0[1] + 34 + u * 110}) scale(1.2)`} opacity={1 - u * u} d="M 0 -18 C 10 -4 12 4 12 8 A 12 12 0 0 1 -12 8 C -12 4 -10 -4 0 -18 Z" fill="#8fd3f4" stroke={INKC} strokeWidth={4} />; })}
       {fxs.includes("vein") && <g transform={`translate(${(ey[0] + ey2[0]) / 2 + 26} ${(ey[1] + ey2[1]) / 2 - 112}) scale(${1.02 + Math.sin(f / 3) * 0.12})`} fill="none" stroke="#d62828" strokeWidth={9} strokeLinecap="round"><path d="M -24 -8 Q -8 -8 -8 -24 M 8 -24 Q 8 -8 24 -8 M 24 8 Q 8 8 8 24 M -8 24 Q -8 8 -24 8" /></g>}
       {children}
+      </g>
     </g>);
   return <>{enter && lf <= frames + 3 && <g fill="#fff" stroke={INKC} strokeWidth={3} opacity={1 - lf / (frames + 4)}>{[0.25, 0.45, 0.65].map((q, i) => { const d = enter === "right" ? 1 : -1; return <path key={i} d={`M ${x + dx + d * 60} ${y - 1100 * k * q} l ${d * (240 + i * 60)} -9 l 0 18 Z`} />; })}</g>}{g}</>;
 };

@@ -75,3 +75,12 @@ One strong action per beat; hold the pose when the narration is dense. The swaps
 2. An **8-15 s act/hold test**: speaker, listener reaction, one arm gesture or prop contact. It must work with the camera locked.
 3. Cue sheet per shot: line/time | who speaks, who listens | expression change + word | hands, feet, prop | framing start -> end |
    graphics, text, map purpose or none | VO/SFX | checked.
+
+## Gesture craft (added from the user's third skill package; how to do it here: SKILL.md rule 71)
+- Eyes and brows lead the gesture by a few frames; the listener answers a beat later, with his own gesture, not a copy.
+- One arm leads, the other rests or supports. Both arms at once only for a big beat (joy, surrender, shock).
+- Upper arm and forearm keep their length; elbows point down when a hand is raised, outwards on the hip.
+- Hand by state: loose rest, open palm, point, fist, paper grip, pen grip. Never one hand drawing for everything.
+- The scene must work with the camera locked. If only the camera moves, it is not animated yet.
+- Vary framing: low seated view, elevated crowd, Quill in the foreground, a wide with small figures. Not every shot is a waist-up.
+- Restrained type (name 54-78 px, date 32-45 px), at most 2-3 real maps in a film.

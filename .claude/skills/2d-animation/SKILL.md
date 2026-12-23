@@ -874,3 +874,34 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       hull that can swell out beside a three-quarter chin (Clinton pose 1: a white scrap on the shoulder). Cut it with `paint`
       in `fix.json` (ink band first, then `null` outside it), and list ALL poses of that character there.
     - Repair by re-rendering only the changed shots (`--frames=a-b --muted`) and splicing them in one ffmpeg `concat` filter.
+71. **THE BODY ACTS, AND EVERY PART STAYS ON (user: "animation is not up to the mark", "body parts must be attached to body,
+    properly").** v3 of the VP film had living eyes on dead bodies: two arm drawings per man, no elbow, props floating beside people.
+    Frame strips of the reference beside ours showed it at once; do that comparison BEFORE calling a film finished. Worked example
+    `src/HATE/Body.tsx` + `HC.tsx`, frames 0-1259 of `Hate1`; gesture sheet = composition `ActTest`.
+    - **Arms are jointed:** the sheets draw limbs as plain pen strokes, so `Body.tsx` draws them in the same pen: shoulder, elbow,
+      wrist, fixed bone lengths, a hand per gesture (rest / open / point / fist). They never stretch.
+    - **Gestures are two letters, back arm + front arm:** D down, H hip, N behind the back, S spread, U thrown up, G palm up, P point
+      at partner, I finger up, F shake fist, V clenched, O stop, W wave, T heart, X folded, M rub hands, C chin, K cheeks, B forehead,
+      R hold paper, L write. `act={[[frame, "HP"], ...]}`; with no `act` the director picks from feeling + voice. **Hand-direct
+      every speaking shot, a new gesture on the motivating word, 2-4 per shot**; the director is only for bit parts.
+    - **Timing:** wind-up 1 f, travel 3 f, past the mark, settled by 7 f, then HOLD with small life. Never keep one pose > ~2 s in a
+      close-up; give the last pose a second beat.
+    - **The whole figure moves:** lean from the hips per feeling, weight from foot to foot, a hop on shock / joy, head tilt. The feet
+      stay planted (the legs shear to follow the hips).
+    - **More faces:** `shock` = white saucer eyes, `ouch` / `laugh` = "> <", `side` = narrow side-eye. Use `side` for doubt and spite.
+    - **Props live in the hand:** `hold={{ b, f }}`, drawn under the fingers and upright. Nothing hovers beside a person. People face
+      what they react to (Nixon faces the television).
+    - **Behind a lectern or desk** raise the actor until the shoulders and both hands show, else the acting is lost.
+    - **Attachment is measured, not eyeballed:** `python3 .claude/skills/2d-animation/scripts/hand_puppets/joints.py --write` after any
+      new or re-cut character: shoulders rooted >= 14 px inside the coat (`limb.sh`), hips inside the hem, chin resting in the collar
+      at every head and tilt (the puppet seats the head 8 px deep plus 0.9 px per degree; tilt capped at 14). Must print `0 FAIL`;
+      then look at `ActTest` for every character.
+    - **How an arm crosses the body:** upper arm BEHIND the coat (it grows out of the shoulder), elbow locked just OUTSIDE the coat edge
+      (`limb.el` / `eh`, measured by joints.py), only the forearm in front. An arm that starts on top of the cloth, or a forearm whose
+      elbow lies inside a wide coat, looks stuck on (seen on Adams and Jefferson at full size, invisible on a contact sheet).
+    - Forearms folded over a dark coat get a thin grey edge on their inner part (`fold`, X / T / M only); a full edge reads as a pale rim.
+    - **Bodies touch their furniture:** the foreground polygon starts exactly at the wood's top edge (a strip of curtain showed between
+      suit and lectern), and a knocked-down man lies ON the floor with a shadow, not at waist height.
+    - Quill acts with his body too (`Quill.tsx`): leans into stressed words, rocks, hops on a new pose (`popAt`). Change his pose with
+      the line (side glance on bad news, scoreboard on the number).
+    - Before a long render: a 15-45 s test with speaker, listener, a held prop and a physical action, approved by the user.

@@ -32,5 +32,10 @@ const Eyes: React.FC<{ pose: string; seed: number }> = ({ pose, seed }) => {
       </g>
     </g>);
 };
-/** Quill: narrates (lip-sync) unless talk={false}; blinks, glances and widens his eyes on stressed words */
-export const Q: React.FC<Omit<React.ComponentProps<typeof Q0>, "talk"> & { talk?: boolean }> = ({ talk = true, ...p }) => <Q0 talk={talk} {...p}><Eyes pose={p.pose} seed={Math.abs(Math.round(p.x)) % 47} />{p.children}</Q0>;
+/** Quill: narrates (lip-sync) unless talk={false}; blinks, glances, widens his eyes and works with his whole body: leans into a stressed word, rocks from foot to foot, hops when a new pose lands (popAt) */
+export const Q: React.FC<Omit<React.ComponentProps<typeof Q0>, "talk"> & { talk?: boolean; popAt?: number }> = ({ talk = true, popAt, ...p }) => {
+  const f = useCurrentFrame(), { stress, offset } = useShot(), seed = Math.abs(Math.round(p.x)) % 47; let e = 0; if (talk) for (const s of stress ?? []) { const d = (f / 30 + offset - s) * 30; if (d > -3 && d < 12) e = Math.max(e, d < 1 ? (d + 3) / 4 : 1 - (d - 1) / 11); }
+  const L = 52, i = Math.floor((f + seed) / L), h = (n: number) => hash(n, seed) * 2 - 1, u = Math.min(1, ((f + seed) % L) / 9), v = u * u * (3 - 2 * u), rock = h(i - 1) + (h(i) - h(i - 1)) * v;
+  const n = popAt === undefined ? 99 : f - popAt, sq = n >= 0 && n < 7 ? [0.93, 0.98, 1.06, 1.05, 1.02, 0.99, 1][n] : 1, hop = n >= 0 && n < 7 ? [0, -10, -30, -22, -6, 3, 0][n] : 0, s = p.flip ? -1 : 1;
+  return <g transform={`translate(0 ${hop}) rotate(${(rock * 1.8 + e * 2.6) * s} ${p.x} ${p.y}) translate(${p.x} ${p.y}) scale(${(2 - sq) * (1 + e * 0.012)} ${sq * (1 - e * 0.018)}) translate(${-p.x} ${-p.y})`}><Q0 talk={talk} {...p}><Eyes pose={p.pose} seed={seed} />{p.children}</Q0></g>;
+};
