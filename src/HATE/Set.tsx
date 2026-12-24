@@ -62,14 +62,14 @@ export const PTS = {
 };
 
 /** name card: the named person lit in close-up on the half opposite his name */
-export const Named: React.FC<{ d: number; c: string; name: string; side?: "L" | "R"; n: string; until?: number; e?: HCProps["e"]; act?: HCProps["act"]; p?: number; hold?: HCProps["hold"]; back?: React.ReactNode }> = ({ d, c, name, side = "L", n, until, e = [[0, "n"], [12, "smug"]], act = "DD", p = 0, hold, back }) =>
-  <Stage dur={d} keys={[C(0, 1.25, side === "L" ? 1150 : 770, 495, 1)]} bg={<BG n={n} />} over={<NameC name={name} side={side} until={until} />}>{back}<Tint o={0.64} /><P c={c} p={p} x={side === "L" ? 1370 : 550} e={e} act={act} hold={hold} /></Stage>;
+export const Named: React.FC<{ d: number; c: string; name: string; side?: "L" | "R"; n: string; until?: number; e?: HCProps["e"]; act?: HCProps["act"]; p?: number; x?: number; hold?: HCProps["hold"]; back?: React.ReactNode }> = ({ d, c, name, side = "L", n, until, e = [[0, "n"], [12, "smug"]], act = "DD", p = 0, x, hold, back }) =>
+  <Stage dur={d} keys={[C(0, 1.25, side === "L" ? 1150 : 770, 495, 1)]} bg={<BG n={n} />} over={<NameC name={name} side={side} until={until} />}>{back}<Tint o={0.64} /><P c={c} p={p} x={x ?? (side === "L" ? 1370 : 550)} e={e} act={act} hold={hold} /></Stage>;
 
 /** the verdict: needle climbs, brass plate flips to the kind of hate */
 export const Score: React.FC<{ d: number; v: number; at: number; plate: [string, number][]; l: string; r: string; le?: [Exp, Exp]; re?: [Exp, Exp]; n?: string; ice?: number; snap?: number; vein?: boolean; la?: [string, string]; ra?: [string, string] }> = ({ d, v, at, plate, l, r, le = ["n", "angry"], re = ["smug", "angry"], n = "10", ice, snap, vein, la = ["DD", "HP"], ra = ["HD", "HX"] }) => {
   const a = Math.max(2, at), e = plate[0][1], f = useCurrentFrame(), fr = ice === undefined ? 0 : interpolate(f, [ice, ice + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <Stage dur={d} keys={[C(0, 1.0), C(a, 2.05, 960, 640, 9), C(snap ? snap + 7 : e - 6, 1.0, 960, 540, 7)]} shake={[[a + 14, 8, 8], ...(snap ? [[snap, 12, 16] as [number, number, number]] : [])]} bg={<><BG n={n} /><Tint o={0.55} />{fr > 0 && <rect width={1920} height={1080} fill="#9fd6f5" opacity={0.28 * fr} />}</>}>
-    <Hide from={a + 1} to={snap ? snap + 11 : e - 2}><P c={l} x={270} k={0.64} e={[[0, le[0]], [a + 12, le[1]]]} act={[[0, la[0]], [e, la[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /><P c={r} x={1650} k={0.64} flip e={[[0, re[0]], [a + 16, re[1]]]} act={[[0, ra[0]], [e + 6, ra[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /></Hide>
+    <Hide from={a + 1} to={snap ? snap + 11 : e - 2}><P c={l} x={288} k={0.64} e={[[0, le[0]], [a + 12, le[1]]]} act={[[0, la[0]], [e, la[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /><P c={r} x={1632} k={0.64} flip e={[[0, re[0]], [a + 16, re[1]]]} act={[[0, ra[0]], [e + 6, ra[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /></Hide>
     <Meter x={960} y={1046} w={760} keys={[[0, 0], [a, v]]} snap={snap} over={fr > 0 && <g opacity={fr}><path d="M 330 560 A 560 560 0 0 1 1130 560 L 1080 700 L 1030 590 L 960 720 L 900 585 L 830 690 L 760 580 L 690 730 L 620 590 L 540 690 L 480 600 L 400 690 Z" fill="#dff4ff" stroke={INK} strokeWidth={14} strokeLinejoin="round" opacity={0.92} /></g>} />
     {plate.map(([t, k], i) => <On key={t} until={plate[i + 1]?.[1]}><TypePlate x={960} y={132} text={t} at={k} w={Math.max(640, t.length * 62 + 150)} fs={t.length > 18 ? 66 : t.length > 10 ? 78 : 88} /></On>)}</Stage>;
 };
