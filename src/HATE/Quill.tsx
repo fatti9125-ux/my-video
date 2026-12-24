@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { Quill as Q0 } from "../Thanksgiving3/Kit";
 import { useShot } from "../Thanksgiving3/Kit";
-import { closedAt, hash } from "./acting";
+import { closedAt, hash, whoIs } from "./acting";
 
 /** Quill's own eyes, measured on each pose in its 512-unit space: e = pupils [x, y, rx, ry, tilt], l = lens circles that stay in front, flat = lid line (half-shut pose) */
 const G: Record<string, { e: [number, number, number, number, number][]; l: [number, number, number][]; flat?: number; still?: boolean }> = {
@@ -16,7 +16,7 @@ const CREAM = "#fde4d4";
 const Eyes: React.FC<{ pose: string; seed: number }> = ({ pose, seed }) => {
   const f = useCurrentFrame(), { stress, offset } = useShot(), g = G[pose];
   if (!g) return null;
-  const c = closedAt(f, seed); let pulse = 0; for (const s of stress ?? []) { const d = (f / 30 + offset - s) * 30; if (d > -1 && d < 9) pulse = Math.max(pulse, d < 2 ? (d + 1) / 3 : 1 - (d - 2) / 7); }
+  const c = closedAt(f + Math.round(offset * 30), whoIs("Quill")); let pulse = 0; for (const s of stress ?? []) { const d = (f / 30 + offset - s) * 30; if (d > -1 && d < 9) pulse = Math.max(pulse, d < 2 ? (d + 1) / 3 : 1 - (d - 2) / 7); }
   // glances: mostly at the scene, now and then to the viewer or down over the glasses
   const L = 41, i = Math.floor((f + seed) / L), T = (n: number): [number, number] => { const r = hash(n, seed); return r < 0.4 ? [0, 0] : r < 0.65 ? [5, 0] : r < 0.88 ? [-5.5, 0] : [1, -3.5]; }, a = T(i - 1), b = T(i), u = Math.min(1, ((f + seed) % L) / 2);
   const dx = a[0] + (b[0] - a[0]) * u, dy = g.flat ? 0 : a[1] + (b[1] - a[1]) * u, s = 1 + 0.16 * pulse;

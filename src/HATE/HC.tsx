@@ -2,7 +2,7 @@ import React from "react";
 import { Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { SImg, useShot } from "../Thanksgiving3/Kit";
 import { mouthAt } from "../Thanksgiving/LayerPuppet";
-import { closedAt, hash } from "./acting";
+import { closedAt, hash, whoIs } from "./acting";
 import { Arm, armAt, type Beat, direct, type Mark, swing } from "./Body";
 import CH from "./chars.json";
 
@@ -49,12 +49,12 @@ export type HCProps = {
   e?: Exp | [number, Exp][]; talk?: [number, number] | boolean; gesture?: number; stress?: boolean;
   at?: number; until?: number; walk?: number; walkUntil?: number; enter?: "left" | "right"; dist?: number; frames?: number;
   lean?: number; bounce?: number; shiver?: number; fx?: ("sweat" | "vein" | "tears" | "qm")[] | [number, string[]][]; blink?: boolean; look?: [number, [number, number]][]; children?: React.ReactNode;
-  /** gestures by hand: [frame, "<back arm><front arm>"], "*" gives the choice back to the director */ act?: string | Beat[]; /** props in the hands, drawn upright around the palm: back and front hand */ hold?: { b?: React.ReactNode; f?: React.ReactNode };
+  /** gestures by hand: [frame, "<back arm><front arm>"], "*" gives the choice back to the director */ act?: string | Beat[]; /** props in the hands, drawn upright around the palm: back and front hand */ hold?: { b?: React.ReactNode; f?: React.ReactNode }; /** something worn on the head, in the coordinates of the drawn head: it tilts with it */ hat?: React.ReactNode;
 };
 type Act = { x: number; y: number; sx: number; sy: number; shut: 0 | 1 | 2; bl: number; br: number; rot: number };
 /** what the eyes and brows do on this frame: gaze (-1..1 of the free room round the pupil), pupil size, lids, brow lift (drawing px, up < 0) and brow tilt */
-const acting = (o: { f: number; lf: number; at: number; seed: number; exp: Exp; next?: number; ca: number; changed: boolean; talking: boolean; emph: number; blink: boolean; look?: [number, [number, number]][] }): Act => {
-  const { f, lf, seed, exp, ca, changed, talking, emph } = o;
+const acting = (o: { f: number; seed: number; exp: Exp; clock: number; who: number; ca: number; changed: boolean; talking: boolean; emph: number; blink: boolean; look?: [number, [number, number]][] }): Act => {
+  const { f, seed, exp, ca, changed, talking, emph } = o;
   // gaze: held, then a 2-frame jump. Worried eyes dart, sad eyes sink, angry eyes lock on
   const L = exp === "worried" ? 19 : exp === "angry" ? 52 : exp === "smug" ? 40 : 37 + (seed % 9);
   const T = (i: number): [number, number] => { const r = hash(i, seed);
@@ -68,9 +68,9 @@ const acting = (o: { f: number; lf: number; at: number; seed: number; exp: Exp; 
     return r < 0.38 ? [0.3, 0] : r < 0.62 ? [1, 0] : r < 0.82 ? [-0.9, 0] : r < 0.91 ? [0.2, -0.8] : [0.3, 0.7]; };
   const i = Math.floor((f + seed) / L), u = Math.min(1, ((f + seed) % L) / 2), a = T(i - 1), b = T(i); let x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
   if (o.look) for (const [t, v] of o.look) if (f >= t) [x, y] = v;
-  // lids: regular blinks, and a blink that hides every change of expression
+  // lids: one blink every 6-8 s, nothing else (a change of expression does not blink)
   let shut: 0 | 1 | 2 = 0;
-  if (o.blink) { const n = o.next === undefined ? 99 : o.next - f; if (n === 1 || (changed && ca === 0 && exp !== "shock")) shut = 2; else if (n === 2 || (changed && ca === 1 && exp !== "shock")) shut = 1; else if (n > 8 && (!changed || ca > 12) && (exp !== "shock" || ca > 24)) shut = closedAt(lf, seed); }
+  if (o.blink && (exp !== "shock" || ca > 24)) shut = closedAt(o.clock, o.who);
   // size and brows per expression, with a take just after the change
   const take = changed && ca < 14 ? Math.max(0, 1 - Math.max(0, ca - 2) / 11) : 0, wob = Math.sin(f / 4.5 + seed);
   const S: Record<Exp, [number, number, number, number, number]> = { n: [1, 1, 0, 0, 0], happy: [1.04, 1.04, -9, -9, 0], grin: [1.06, 1.06, -12 + wob * 3, -12 + wob * 3, 0], angry: [1, 0.86, 5, 5, 3], worried: [1.1, 1.12, -9 + wob * 3, -9 + wob * 3, -3], shock: [1.26, 1.3, -44, -44, 0], smug: [1, 0.62, 7, -24, 0], sad: [0.98, 0.84, 3, 3, -3], laugh: [1, 1, -16 + wob * 3, -16 + wob * 3, 0], ouch: [1, 1, 10, 10, 4], side: [1, 1, 8, -14, 0] };
@@ -105,7 +105,7 @@ const Eyes: React.FC<{ H: Head; base: string; Y: Act; kind?: "wide" | "squint" |
     {Y.shut === 2 && H.k ? img({ f: `${base}k.webp`, x: H.k[0], y: H.k[1], w: H.k[2], h: H.k[3] }, "k") : <>{eye("l")}{eye("r")}</>}
   </>;
 };
-export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", talk, gesture = 0, stress = !!talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 7, lean = 0, bounce = 0, shiver = 0, fx, blink = true, look, act, hold, children }) => {
+export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", talk, gesture = 0, stress = !!talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 7, lean = 0, bounce = 0, shiver = 0, fx, blink = true, look, act, hold, hat, children }) => {
   const f = useCurrentFrame(), { offset, env, stress: st } = useShot(), m = meta(c, p);
   if (f < at || (until !== undefined && f >= until)) return null;
   const lf = f - at, seed = Math.abs(Math.round(x * 7 + c.length * 31 + Number(p) * 13)) % 83;
@@ -123,7 +123,7 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
   const br = Math.sin((f + seed) / 11) * 0.007, dy = bounce ? -Math.abs(Math.sin((f / 7) * Math.PI)) * bounce : 0;
   const hk = headOf(c, exp), H = M[c].heads[hk], q = m.fit[hk], [ey, ey2] = H.eyes.map((v) => place(q, v)), ext = "webp", base = `hate/hc/${c}/h/${hk}`;
   const ct = since(e, f, at), ca = f - ct, changed = ct > at;
-  const Y = acting({ f, lf, at, seed, exp, next: Array.isArray(e) ? e.find(([t, x]) => t > f && t > at && x !== exp)?.[0] : undefined, ca, changed, talking, emph, blink, look });
+  const Y = acting({ f, seed, exp, clock: f + Math.round(offset * 30), who: whoIs(c), ca, changed, talking, emph, blink, look });
   // mouth: the drawing's own, or one of its patches
   const want = talking ? (open <= 0 ? "c" : open < 0.45 ? "m" : "o") : X.mouth === "open" || (X.mouth === "beat" && ca < 26) ? "own" : "c";
   const mouth = want === "own" ? null : want === "m" ? (["m", H.mm] as const) : want === "o" ? (H.open ? null : (["o", H.mo] as const)) : H.open ? (["c", H.mc] as const) : null;
@@ -163,6 +163,7 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
         {img({ f: `${base}.${ext}`, x: 0, y: 0, w: H.W, h: H.H }, "head")}
         {mouth?.[1] && img({ f: `${base}${mouth[0]}.${ext}`, x: mouth[1][0], y: mouth[1][1], w: mouth[1][2], h: mouth[1][3] }, "mo")}
         {H.l && <Eyes H={H} base={base} Y={Y} kind={kind} />}
+        {hat}
       </g>
       {armsZ(2)}
       {fxs.includes("sweat") && [0, 1].map((i) => { const u = ((f + i * 17) % 34) / 34; return <path key={i} transform={`translate(${i ? ey2[0] + 105 : ey[0] - 95} ${ey[1] - 90 + u * 120}) scale(${1.5 - u * 0.3})`} opacity={u > 0.8 ? (1 - u) * 5 : 1} d="M 0 -22 C 12 -4 14 4 14 10 A 14 14 0 0 1 -14 10 C -14 4 -12 -4 0 -22 Z" fill="#8fd3f4" stroke={INKC} strokeWidth={5} />; })}

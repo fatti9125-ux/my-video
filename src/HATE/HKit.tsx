@@ -21,7 +21,7 @@ export const FG: React.FC<{ n: string; pts: string; z?: number; ox?: number; oy?
   const id = `fg-${n}-${pts.length}-${pts.slice(0, 7).replace(/\W/g, "_")}`;
   return <g transform={`translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}><clipPath id={id}><polygon points={pts} /></clipPath><g clipPath={`url(#${id})`}><SImg href={staticFile(`hate/bg/${n}.jpg`)} x={0} y={0} width={1920} height={1080} /></g></g>;
 };
-export const Pr: React.FC<{ n: string; x: number; y: number; w: number; r?: number; rot?: number; at?: number; until?: number; anim?: "pop" | "drop" | "none"; flip?: boolean }> = ({ n, x, y, w, r = 1, rot = 0, at = 0, until, anim = "pop", flip }) => {
+export const Pr: React.FC<{ n: string; x: number; y: number; w: number; r?: number; rot?: number; at?: number; until?: number; anim?: "pop" | "drop" | "none"; flip?: boolean }> = ({ n, x, y, w, r = (PR as Record<string, number>)[n] ?? 1, rot = 0, at = 0, until, anim = "pop", flip }) => {
   const nr = (PR as Record<string, number>)[n], f = useCurrentFrame(), t = f - at, h = w * (nr ?? r);
   if (t < 0 || (until !== undefined && f >= until)) return null;
   const dy = anim === "drop" ? -700 * (1 - Math.min(1, t / 6)) ** 2 : 0;
@@ -57,7 +57,7 @@ const ANG = [180, 156.7, 140.2, 123.6, 107.6, 90, 72.4, 56.4, 39.8, 23.3, 1];
 const angOf = (v: number) => { const i = Math.max(0, Math.min(9, Math.floor(v))), q = Math.max(0, Math.min(10, v)) - i; return ANG[i] + (ANG[i + 1] - ANG[i]) * q; };
 /** The pack's own meter with a working needle. `x,y` = middle of its feet, `w` = width. keys: [frame, value]. The needle
  * overshoots and settles on every key; `climb` = frames per move. */
-export const Meter: React.FC<{ x: number; y: number; w: number; keys?: [number, number][]; climb?: number; at?: number; drop?: boolean }> = ({ x, y, w, keys = [[0, 0]], climb = 14, at = 0, drop }) => {
+export const Meter: React.FC<{ x: number; y: number; w: number; keys?: [number, number][]; climb?: number; at?: number; drop?: boolean; /** the needle breaks off and falls */ snap?: number; /** drawn on the glass, over the dial (ice, cracks) */ over?: React.ReactNode }> = ({ x, y, w, keys = [[0, 0]], climb = 14, at = 0, drop, snap = 1e9, over }) => {
   const f = useCurrentFrame(), s = w / 1456;
   if (f < at) return null;
   let v = keys[0][1];
@@ -67,9 +67,11 @@ export const Meter: React.FC<{ x: number; y: number; w: number; keys?: [number, 
   return (
     <g transform={`translate(${x} ${y + dy}) scale(${s / sq} ${s * sq}) translate(-717 -1494)`}>
       <SImg href={staticFile("hate/pr/dial.webp")} x={0} y={0} width={1456} height={1499} />
-      <g transform={`translate(731 1027) rotate(${-a})`}>
+      {f >= snap && <path transform={`translate(731 1027) rotate(${-a})`} d="M 60 -36 L 118 -31 L 104 -12 L 126 4 L 106 33 L 60 36 Z" fill="#ee1c14" stroke={INK} strokeWidth={21} strokeLinejoin="round" />}
+      <g transform={f < snap ? `translate(731 1027) rotate(${-a})` : (() => { const q = f - snap, r = (a * Math.PI) / 180; return `translate(${731 + Math.cos(r) * 200 + q * 26} ${1027 - Math.sin(r) * 200 - q * 46 + q * q * 3.1}) rotate(${-a + q * 27}) translate(-200 0)`; })()}>
         <path d="M 60 -36 L 432 -6 Q 446 0 432 6 L 60 36 Z" fill="#ee1c14" stroke={INK} strokeWidth={21} strokeLinejoin="round" />
       </g>
+      {over}
       <circle cx={731} cy={1027} r={83} fill="#f0b02c" stroke={INK} strokeWidth={24} /><circle cx={731} cy={1024} r={37} fill="#f0b02c" stroke={INK} strokeWidth={13} />
     </g>
   );

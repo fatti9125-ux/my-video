@@ -35,6 +35,9 @@ const G: Record<string, (m: Mark) => Spec> = {
   M: (m) => ({ w: [m.cx + m.o * 30 + 30, m.chin[1] + 156], e: "o", h: "fist", a: 150, z: 1, m: "rub" }), // rubbing hands / wringing them
   C: (m) => ({ w: [m.chin[0] + m.o * 64, m.chin[1] + 34], e: "o", h: "fist", a: 112, z: 2, m: "tap" }), // hand on the chin
   K: (m) => ({ w: [m.chin[0] + m.o * m.fw * 1.02, m.chin[1] - 34], e: "d", h: "open", a: 104, z: 2 }), // hands to the cheeks
+  A: (m) => ({ w: out(m, 226, 118), e: "d", h: "fist", a: 82, z: 0 }), // raising a glass, a hand for the oath
+  E: (m) => ({ w: out(m, 244, 26), e: "d", h: "fist", a: 20, z: 0 }), // holding something out
+  Z: (m) => ({ w: [m.eye[0] + m.o * 58, m.eye[1] + 84], e: "o", h: "fist", a: 140, z: 2 }), // pinching the nose
   R: (m) => ({ w: [m.cx - 46, m.chin[1] + 190], e: "o", h: "fist", a: 150, z: 1 }), // holding a paper in front of the chest
   L: (m) => ({ w: [m.cx + 104, m.chin[1] + 142], e: "o", h: "fist", a: 172, z: 1, m: "write" }), // writing on it
   B: (m) => ({ w: [m.chin[0] + m.o * m.fw * 0.98, m.chin[1] - 60], e: "o", h: "open", a: 118, z: 2 }), // hand to the forehead
