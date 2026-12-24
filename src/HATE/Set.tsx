@@ -52,7 +52,7 @@ export const IX = 1105, IY = 772, IK = 0.6;
 export const PTS = {
   brief: "400,1080 400,975 545,836 1900,836 1900,1080",
   lunch: "240,1080 240,850 330,790 480,752 700,730 960,722 1230,732 1400,760 1540,800 1640,870 1680,960 1680,1080",
-  hotel: "700,1080 700,930 715,890 760,862 880,845 1100,838 1130,860 1150,845 1190,835 1205,760 1390,757 1395,842 1500,868 1528,905 1518,960 1490,985 1490,1080",
+  hotel: "739,1080 737,1040 735,985 706,966 699,945 696,918 700,900 718,883 760,868 800,858 880,846 1082,846 1149,847 1166,824 1172,806 1181,795 1191,793 1195,780 1204,771 1218,766 1240,762 1262,759 1295,758 1325,760 1352,764 1378,770 1391,777 1399,788 1401,805 1399,820 1392,829 1381,831 1385,846 1420,853 1500,868 1528,905 1518,960 1500,984 1590,1000 1590,1080",
   tape: "310,1080 285,875 330,846 880,797 1370,775 1390,758 1545,756 1738,785 1745,822 1920,812 1920,1080",
   slc: "868,560 1040,560 1038,590 1030,727 893,727 885,590",
   podL: "285,590 300,545 375,508 650,502 655,545 625,590 625,880 645,890 640,942 300,952 305,900 330,890 322,600",
@@ -66,10 +66,10 @@ export const Named: React.FC<{ d: number; c: string; name: string; side?: "L" | 
   <Stage dur={d} keys={[C(0, 1.25, side === "L" ? 1150 : 770, 495, 1)]} bg={<BG n={n} />} over={<NameC name={name} side={side} until={until} />}>{back}<Tint o={0.64} /><P c={c} p={p} x={x ?? (side === "L" ? 1370 : 550)} e={e} act={act} hold={hold} /></Stage>;
 
 /** the verdict: needle climbs, brass plate flips to the kind of hate */
-export const Score: React.FC<{ d: number; v: number; at: number; plate: [string, number][]; l: string; r: string; le?: [Exp, Exp]; re?: [Exp, Exp]; n?: string; ice?: number; snap?: number; vein?: boolean; la?: [string, string]; ra?: [string, string] }> = ({ d, v, at, plate, l, r, le = ["n", "angry"], re = ["smug", "angry"], n = "10", ice, snap, vein, la = ["DD", "HP"], ra = ["HD", "HX"] }) => {
+export const Score: React.FC<{ d: number; v: number; at: number; plate: [string, number][]; l: string; r: string; le?: [Exp, Exp]; re?: [Exp, Exp]; n?: string; ice?: number; snap?: number; vein?: boolean; la?: [string, string]; ra?: [string, string] }> = ({ d, v, at, plate, l, r, le = ["n", "angry"], re = ["smug", "angry"], n = "17", ice, snap, vein, la = ["DD", "HP"], ra = ["HD", "HX"] }) => {
   const a = Math.max(2, at), e = plate[0][1], f = useCurrentFrame(), fr = ice === undefined ? 0 : interpolate(f, [ice, ice + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <Stage dur={d} keys={[C(0, 1.0), C(a, 2.05, 960, 640, 9), C(snap ? snap + 7 : e - 6, 1.0, 960, 540, 7)]} shake={[[a + 14, 8, 8], ...(snap ? [[snap, 12, 16] as [number, number, number]] : [])]} bg={<><BG n={n} /><Tint o={0.55} />{fr > 0 && <rect width={1920} height={1080} fill="#9fd6f5" opacity={0.28 * fr} />}</>}>
-    <Hide from={a + 1} to={snap ? snap + 11 : e - 2}><P c={l} x={288} k={0.64} e={[[0, le[0]], [a + 12, le[1]]]} act={[[0, la[0]], [e, la[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /><P c={r} x={1632} k={0.64} flip e={[[0, re[0]], [a + 16, re[1]]]} act={[[0, ra[0]], [e + 6, ra[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /></Hide>
+    <Hide from={a + 1} to={snap ? snap + 11 : e - 2}><P c={l} x={330} k={0.64} e={[[0, le[0]], [a + 12, le[1]]]} act={[[0, la[0]], [e, la[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /><P c={r} x={1590} k={0.64} flip e={[[0, re[0]], [a + 16, re[1]]]} act={[[0, ra[0]], [e + 6, ra[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /></Hide>
     <Meter x={960} y={1046} w={760} keys={[[0, 0], [a, v]]} snap={snap} over={fr > 0 && <g opacity={fr}><path d="M 330 560 A 560 560 0 0 1 1130 560 L 1080 700 L 1030 590 L 960 720 L 900 585 L 830 690 L 760 580 L 690 730 L 620 590 L 540 690 L 480 600 L 400 690 Z" fill="#dff4ff" stroke={INK} strokeWidth={14} strokeLinejoin="round" opacity={0.92} /></g>} />
     {plate.map(([t, k], i) => <On key={t} until={plate[i + 1]?.[1]}><TypePlate x={960} y={132} text={t} at={k} w={Math.max(640, t.length * 62 + 150)} fs={t.length > 18 ? 66 : t.length > 10 ? 78 : 88} /></On>)}</Stage>;
 };
@@ -81,7 +81,8 @@ export const Door: React.FC<{ x: number; sign?: string; open?: React.ReactNode; 
   {sign && <g><rect x={-228} y={70} width={456} height={96} rx={12} fill="#c18a22" /><rect x={-214} y={84} width={428} height={68} rx={6} fill="#fbe0bb" strokeWidth={5} /><text {...T8} y={134} fontSize={Math.min(46, 610 / sign.length)} fill={INK} stroke="none">{sign}</text></g>}</g></Hand>; };
 
 /** committee chair */
-export const Chair: React.FC<{ c?: string }> = ({ c = "#8b2730" }) => <g stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d="M -130 40 V -30 M 130 40 V -30 M -96 6 V -40 M 96 6 V -40" strokeWidth={22} /><path d="M -120 -140 V -470 Q 0 -540 120 -470 V -140 Z" fill="#6d3a1c" /><path d="M -86 -150 V -440 Q 0 -490 86 -440 V -150 Z" fill={c} /><path d="M -150 -150 H 150 V -86 H -150 Z" fill="#b5303a" /><path d="M -156 -88 H 156 V -40 H -156 Z" fill="#6d3a1c" /></g>;
+/** wooden chair standing on its four legs: y = 0 is the floor line */
+export const Chair: React.FC<{ c?: string }> = ({ c = "#8b2730" }) => <g stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d="M -104 -60 V -14 H -72 V -60 Z M 72 -60 V -14 H 104 V -60 Z" fill="#4f2912" /><path d="M -120 -190 V -500 Q 0 -570 120 -500 V -190 Z" fill="#6d3a1c" /><path d="M -86 -200 V -470 Q 0 -520 86 -470 V -200 Z" fill={c} /><path d="M -150 -200 H 150 V -146 H -150 Z" fill="#b5303a" /><path d="M -156 -148 H 156 V -104 H -156 Z" fill="#6d3a1c" /><path d="M -150 -108 H -112 V 0 H -146 Z M 112 -108 H 150 L 146 0 H 112 Z" fill="#6d3a1c" /></g>;
 /** the big card with a number, as in the bank vote */
 export const VoteCard: React.FC<{ n: number | string; l: string; c: string }> = ({ n, l, c }) => <g {...T8}><rect x={-190} y={-150} width={380} height={300} rx={20} fill="#fbf6ea" stroke={INK} strokeWidth={11} /><rect x={-190} y={-150} width={380} height={84} rx={20} fill={c} stroke={INK} strokeWidth={11} /><text y={-90} fontSize={54} fill="#fff">{l}</text><text y={106} fontSize={176} fill={INK}>{n}</text></g>;
 /** a sheet of paper with a title and lines; `red` = lines struck out one after the other from that frame */

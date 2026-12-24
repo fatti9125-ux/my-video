@@ -10,7 +10,7 @@ import { Beam, Clock } from "../VPD/Sample40";
 import { Backs } from "../VPD/Sample40Bg";
 import { eyes, HC, type HCProps } from "./HC";
 import { Q } from "./Quill";
-import { BallotBox, Bank, Bars, BG, Blast, BreakMap, Broom, Bubble, Bulb, Cell, Cloud, Coins, Column, Fall, FG, Fireworks, Glow, Hand, HandDefs, INK, Kick, Meter, Mv, NameC, NightSky, Notice, On, Panel, Paper, Papers, Pop, Pr, R, Rope, Shadow, Slam, Sun, Tally, Ticket, Tint, Trap, Trophy, TypePlate, Word } from "./HKit";
+import { BallotBox, Bank, Bars, BG, Blast, BreakMap, Broom, Bubble, Bulb, Cell, Cloud, Coins, Column, Crown, Fall, FG, Fireworks, Glow, Hand, HandDefs, INK, Kick, Meter, Mv, NameC, NightSky, Notice, On, Panel, Paper, Papers, Pop, Pr, R, Rope, Shadow, Slam, Sun, Tally, Ticket, Tint, Trap, Trophy, TypePlate, Word } from "./HKit";
 import DATA from "./ep/hate1.json";
 
 /** "Vice Presidents Who Secretly Hated Their President", first five minutes (VO 0 - 298.8 s): cold open, the rules of
@@ -181,10 +181,10 @@ const shots: Shot[] = [
   // 29-30 - second place becomes vice president
   { a: ln(29), amb: CROWD, sfx: [[Math.round((wd(29, "second") - ln(29)) * 30), "ding", 0.1], [Math.round((wd(30, "wins") - ln(29)) * 30), "cheer", 0.12]],
     el: (t, d) => { const s = t(wd(29, "second")), v = t(wd(29, "vice")), w = t(wd(30, "wins")), r = t(wd(30, "jefferson")), nx = t(wd(30, "gets"));
-      const ka: [number, number][] = [[0, 20], [6, 71]], kj: [number, number][] = [[0, 20], [10, 68]], je = near(JEF, 0, 1290, 620, 0.5);
+      const ka: [number, number][] = [[0, 20], [6, 71]], kj: [number, number][] = [[0, 20], [10, 68]], je = near(JEF, 0, 1290, G, 0.6);
       return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(s, 1.1, 880, 440, 9), C(w - 3, 1.0, 960, 540, 7), C(r, 2.0, je[0] + 110, je[1] + 40, 9)]} bg={<><BG n="02" /><Tint o={0.35} /></>}>
-          <Column x={760} keys={ka} c={VCOL.a} unit={6.0} label="PRESIDENT" labelAt={w}><HC c={ADA} x={760} y={1080} k={0.5} e={[[0, "worried"], [w, "grin"]]} bounce={0} /></Column>
-          <Column x={1290} keys={kj} c={VCOL.b} unit={5.8} label="VICE PRESIDENT" labelAt={v}><HC c={JEF} x={1290} y={1080} k={0.5} e={[[0, "worried"], [w, "sad"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Column>
+          <Column x={760} keys={ka} c={VCOL.a} unit={6.0} label="PRESIDENT" labelAt={w}><HC c={ADA} x={760} y={G} k={0.6} e={[[0, "worried"], [w, "grin"]]} bounce={0} /></Column>
+          <Column x={1290} keys={kj} c={VCOL.b} unit={5.8} label="VICE PRESIDENT" labelAt={v}><HC c={JEF} x={1290} y={G} k={0.6} e={[[0, "worried"], [w, "sad"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Column>
           {talkQ(280, G, 480)}</Stage>],
         [nx, <Stage key="b" dur={d} keys={[C(nx, 1.0, 960, 540, 1)]} bg={<BG n="17" />}>
           <Hand>{[[470, "PRESIDENT"], [1450, "VICE PRESIDENT"]].map(([x, l], i) => <g key={i} stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d={`M ${Number(x) - 240} 130 h 480 v 850 h -480 Z`} fill="#efe6d3" /><path d={`M ${Number(x) - 200} 210 h 400 v 770 h -400 Z`} fill="#8a4a24" /><path d={`M ${Number(x) - 160} 260 h 140 v 280 h -140 Z m 180 0 h 140 v 280 h -140 Z m -180 340 h 140 v 330 h -140 Z m 180 0 h 140 v 330 h -140 Z`} fill="#743b1a" strokeWidth={7} /><rect x={Number(x) - 215} y={52} width={430} height={84} rx={10} fill="#f2b821" /><text x={Number(x)} y={110} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={i ? 42 : 52} fill={INK} stroke="none">{l}</text></g>)}</Hand>
@@ -229,8 +229,8 @@ const shots: Shot[] = [
         <On at={l - 6}><P c={ADA} p={1} x={1610} y={G} flip e="smug" enter="right" at={l - 6} /></On><Pr n="Alien_and_Sedition_Acts" x={1290} y={690} w={280} r={R.doc} rot={5} at={l} /></Stage>; } },
   // 38 --- until 1814
   { a: ln(38), amb: ROOM, sfx: [[Math.round((wd(38, "until") - ln(38)) * 30), "rattle", 0.12], [Math.round((wd(38, "until") - ln(38)) * 30) + 34, "ding", 0.1]],
-    el: (t, d) => { const u = t(wd(38, "until")) - 16; return <Stage dur={d} keys={[C(0, 1.06), C(u, 1.14, 1080, 540, 12)]} bg={<><BG n="03" /><Tint o={0.4} /></>}><YearFlip x={1240} y={380} s={1.35} from={1798} to={1814} at={u} end={u + 44} />
-        <Swap t={u} a={talkQ(480, G, 640)} b={<><Shadow x={480} y={G - 4} r={170} /><Q pose="deadpan_wings_folded" x={480} y={G} h={640} /></>} /></Stage>; } },
+    el: (t, d) => { const u = t(wd(38, "until")) - 16; return <Stage dur={d} keys={[C(0, 1.06), C(u, 1.14, 1080, 540, 12)]} bg={<><BG n="03" /><Tint o={0.4} /></>}>
+        <Swap t={u} a={talkQ(480, G, 640)} b={<><Shadow x={480} y={G - 4} r={170} /><Q pose="deadpan_wings_folded" x={480} y={G} h={640} /></>} /><FG n="03" pts={DESK} /><polygon points={DESK} fill="#070b1c" opacity={0.4} /><YearFlip x={1240} y={380} s={1.35} from={1798} to={1814} at={u} end={u + 44} /></Stage>; } },
   // 39 --- the reign of witches
   { a: ln(39), amb: NIGHT, sfx: [[8, "scribble", 0.12], [Math.round((wd(39, "witches") - ln(39)) * 30) - 18, "gust", 0.16]],
     el: (t, d) => { const w = t(wd(39, "reign")) - 4; return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.1, 860, 500), C(20, 1.32, 880, 480, 30, "inOut")]} bg={<BG n="03" />}><Tint o={0.4} /><Glow x={1492} y={520} r={760} o={0.7} /><HC c={JEF} p={2} x={860} y={1010} k={0.7} e={[[0, "n"], [w - 24, "smug"]]} /><FG n="03" pts={DESK} /><Glow x={1492} y={520} r={420} o={0.5} /></Stage>],
@@ -260,15 +260,15 @@ const shots: Shot[] = [
   // 44 --- 1800: Jefferson beats Adams
   { a: ln(44), amb: CROWD, sfx: [[Math.round((wd(44, "beats") - ln(44)) * 30), "cheer", 0.12]],
     el: (t, d) => { const b = t(wd(44, "beats")); return <Stage dur={d} keys={[C(0, 1.0), C(b, 1.07, 880, 440, 8)]} bg={<><BG n="02" /><Tint o={0.35} /></>} over={b > 6 ? <On until={b - 4}><svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}><Word x={1290} y={150} t="1800" fs={104} /></svg></On> : undefined}>
-          <Column x={760} keys={[[0, 71], [b, 65]]} c={VCOL.a} unit={5.7}><HC c={ADA} x={760} y={1080} k={0.5} e={[[0, "smug"], [b + 4, "shock"]]} fx={[[0, []], [b + 4, ["sweat"]]]} /></Column>
-          <Column x={1290} keys={[[0, 40], [b - 4, 73]]} c={VCOL.b} unit={5.7}><HC c={JEF} x={1290} y={1080} k={0.5} e={[[0, "worried"], [b, "grin"]]} /></Column>{talkQ(280, G, 480)}</Stage>; } },
+          <Column x={760} keys={[[0, 71], [b, 65]]} c={VCOL.a} unit={5.7}><HC c={ADA} x={760} y={G} k={0.6} e={[[0, "smug"], [b + 4, "shock"]]} fx={[[0, []], [b + 4, ["sweat"]]]} /></Column>
+          <Column x={1290} keys={[[0, 40], [b - 4, 73]]} c={VCOL.b} unit={5.7}><HC c={JEF} x={1290} y={G} k={0.6} e={[[0, "worried"], [b, "grin"]]} /></Column>{talkQ(280, G, 480)}</Stage>; } },
   // 45 --- the 4 am coach
   { a: ln(45), amb: NIGHT, sfx: [[6, "gallop", 0.16]],
     el: (t, d) => { const f = t(wd(45, "4")); return <Stage dur={d} keys={[C(0, 1.04, 1000, 600), C(t(wd(45, "stagecoach")), 1.0, 960, 560, 20, "inOut")]} bg={<BG n="05" flip />} over={<Cap text="4 A.M." at={f - 2} pos="top" size={96} />}>
         <Tint c="#070c2c" o={0.62} /><Coach /></Stage>; } },
   // 46 --- skips the whole thing
   { a: ln(46), amb: CROWD, el: (t, d) => { const w = t(wd(46, "whole")), j = near(JEF, 0, 1180, G, K); return <Stage dur={d} keys={[C(0, 1.0), C(w, 1.35, 1235, j[1] + 100, 8)]} bg={<BG n="02" />}>
-        <P c={JEF} x={1180} y={G} e={[[0, "happy"], [w, "sad"]]} /><Pop x={700} y={G - 40}><ChairG /></Pop><Q pose="nervous_side_glance" x={250} y={G} h={480} /></Stage>; } },
+        <P c={JEF} x={1180} y={G} e={[[0, "happy"], [w, "sad"]]} /><g opacity={0.9}><path d="M 640 0 L 760 0 L 905 1010 L 495 1010 Z" fill="#fff3c4" opacity={0.3} /><ellipse cx={700} cy={1010} rx={205} ry={34} fill="#fff3c4" opacity={0.6} /></g><Q pose="nervous_side_glance" x={250} y={G} h={480} /></Stage>; } },
   // 47-48 - seven, rivalry
   { a: ln(47), amb: ROOM, sfx: [[Math.round((wd(47, "seven") - ln(47)) * 30), "rattle", 0.12], [Math.round((wd(48, "rivalry") - ln(47)) * 30), "sub_thump", 0.25]],
     el: (t, d) => <Score d={d} v={7} at={t(wd(47, "seven")) - 10} plate={[["RIVALRY", t(wd(48, "rivalry"))]]} l={[ADA, 1]} r={[JEF, 1]} /> },
@@ -298,7 +298,7 @@ const shots: Shot[] = [
   // 57-58 - the tie and 36 ballots
   { a: ln(57), amb: CROWD, sfx: [[Math.round((wd(57, "tie") - ln(57)) * 30), "ding", 0.12], ...[0, 1, 2, 3].map((i): [number, string, number] => [Math.round((wd(58, "needs") - ln(57)) * 30) + i * 14, "paper", 0.08]), [Math.round((wd(58, "pick") - ln(57)) * 30), "cheer", 0.1]],
     el: (t, d) => { const ti = t(wd(57, "tie")), h = t(ln(58)) - 2, p = t(wd(58, "pick")); return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(ti, 1.08, 880, 440, 7)]} bg={<><BG n="02" /><Tint o={0.35} /></>}>
-          <Column x={760} keys={[[0, 30], [4, 73]]} c={VCOL.b} unit={5.6}><HC c={JEF} x={760} y={1080} k={0.5} e={[[0, "happy"], [ti, "shock"]]} /></Column><Column x={1290} keys={[[0, 30], [8, 73]]} c="#4b3f72" unit={5.6}><HC c={BUR} x={1290} y={1080} k={0.5} e={[[0, "smug"], [ti, "grin"]]} /></Column>{talkQ(280, G, 480)}</Stage>],
+          <Column x={760} keys={[[0, 30], [4, 73]]} c={VCOL.b} unit={5.6}><HC c={JEF} x={760} y={G} k={0.6} e={[[0, "happy"], [ti, "shock"]]} /></Column><Column x={1290} keys={[[0, 30], [8, 73]]} c="#4b3f72" unit={5.6}><HC c={BUR} x={1290} y={G} k={0.6} e={[[0, "smug"], [ti, "grin"]]} /></Column>{talkQ(280, G, 480)}</Stage>],
         [h, <Stage key="b" dur={d} keys={[C(h, 1.06, 960, 560, 1), C(p, 1.0, 960, 540, 6)]} bg={<BG n="02" />}><P c={JEF} x={420} y={G} e={[[0, "worried"], [p, "grin"]]} fx={[[0, ["sweat"]], [p, []]]} /><P c={BUR} x={1500} y={G} e={[[0, "smug"], [p + 4, "angry"]]} fx={[[0, []], [p + 4, ["vein"]]]} /><BallotBox x={960} y={1030} at={h + 2} end={p - 2} n={36} s={1.3} /></Stage>]]} />; } },
   // 59 --- private notes: distrust
   { a: ln(59), amb: NIGHT, sfx: [[6, "scribble", 0.13], [Math.round((wd(59, "distrust") - ln(59)) * 30), "sub_thump", 0.22]],
@@ -359,7 +359,7 @@ const shots: Shot[] = [
   // 74 --- wanted the top job; skipped the inauguration
   { a: ln(74), amb: CROWD, sfx: [[Math.round((wd(74, "passed") - ln(74)) * 30) - 4, "whoosh", 0.12], [Math.round((wd(74, "skipped") - ln(74)) * 30) + 8, "swish", 0.1]],
     el: (t, d) => { const r = t(wd(74, "resented")), p = t(wd(74, "passed")) - 6, s = t(wd(74, "skipped")), c = near(CLI, 1, 500, G, K); return <Steps s={[[0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(t(wd(74, "top")), 1.12, 1040, 520, 9), C(r, 1.42, c[0] + 60, c[1] + 30, 8), C(p, 1.0, 960, 540, 6)]} bg={<BG n="02" />}>
-          <Pop x={1300} y={G - 50} s={1.35}><ChairG throne /></Pop><On at={p}><HC c={MAD} x={1300} y={G - 30} k={0.62} at={p} e="grin" enter="right" /></On>
+          <Cloud x={1130} y={290} s={1.15} at={3} until={r} from={[700, 420]}><g transform="translate(0 8)"><Crown s={0.86} /></g></Cloud><On at={p}><P c={MAD} x={1400} y={G} at={p} e="grin" flip enter="right" /></On>
           <P c={CLI} p={1} x={500} y={G} e={[[0, "happy"], [r, "angry"]]} fx={[[0, []], [r, ["vein"]]]} /></Stage>],
         [s, <Stage key="b" dur={d} keys={[C(s, 1.04, 960, 550, 1), C(t(wd(74, "inauguration")), 1.0, 960, 540, 14)]} bg={<BG n="25" />}>
           <P c={MAD} x={1130} y={1000} e={[[0, "happy"], [s + 26, "worried"]]} fx={[[0, []], [s + 26, ["sweat"]]]} /><HC c={CLI} p={1} x={690} y={1040} k={K} flip walk={-1} at={s} e="smug" />{talkQ(1600, 1004, 480, true)}</Stage>]]} />; } },
@@ -384,12 +384,11 @@ function Hide({ from, to, children }: { from: number; to: number; children: Reac
 /** the verdict: needle climbs, brass plate flips to the kind of hate; the pair glare across the meter */
 function Score({ d, v, at, plate, l, r }: { d: number; v: number; at: number; plate: [string, number][]; l: [string, number]; r: [string, number]; quill?: boolean }) {
   const a = Math.max(2, at), e = plate[0][1];
-  return <Stage dur={d} keys={[C(0, 1.0), C(a, 2.05, 960, 640, 9), C(e - 6, 1.0, 960, 540, 7)]} shake={[[a + 14, 8, 8]]} bg={<><BG n="10" /><Tint o={0.55} /></>}>
-    <Hide from={a + 9} to={e - 6}><P c={l[0]} p={l[1]} x={270} y={G} k={0.64} e={[[0, "n"], [a + 12, "angry"]]} fx={[[0, []], [e, ["vein"]]]} /><P c={r[0]} p={r[1]} x={1650} y={G} k={0.64} flip e={[[0, "smug"], [a + 16, "angry"]]} fx={[[0, []], [e, ["vein"]]]} /></Hide>
+  return <Stage dur={d} keys={[C(0, 1.0), C(a, 2.05, 960, 640, 9), C(e - 6, 1.0, 960, 540, 7)]} shake={[[a + 14, 8, 8]]} bg={<><BG n="17" /><Tint o={0.55} /></>}>
+    <Hide from={a + 9} to={e - 6}><P c={l[0]} p={l[1]} x={330} y={G} k={0.64} e={[[0, "n"], [a + 12, "angry"]]} fx={[[0, []], [e, ["vein"]]]} /><P c={r[0]} p={r[1]} x={1590} y={G} k={0.64} flip e={[[0, "smug"], [a + 16, "angry"]]} fx={[[0, []], [e, ["vein"]]]} /></Hide>
     <Meter x={960} y={1046} w={760} keys={[[0, 0], [a, v]]} />
     {plate.map(([t, k], i) => <On key={t} until={plate[i + 1]?.[1]}><TypePlate x={960} y={132} text={t} at={k} w={t.length > 10 ? 900 : 700} fs={t.length > 10 ? 78 : 88} /></On>)}</Stage>;
 }
-const ChairG: React.FC<{ throne?: boolean }> = ({ throne }) => <g stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d="M -130 40 V -30 M 130 40 V -30 M -96 6 V -40 M 96 6 V -40" strokeWidth={22} /><path d="M -120 -140 V -470 Q 0 -540 120 -470 V -140 Z" fill="#6d3a1c" /><path d="M -86 -150 V -440 Q 0 -490 86 -440 V -150 Z" fill={throne ? "#a3222c" : "#8b2730"} /><path d="M -150 -150 H 150 V -86 H -150 Z" fill="#b5303a" /><path d="M -156 -88 H 156 V -40 H -156 Z" fill="#6d3a1c" /><path d="M -150 -260 H -110 V -140 H -150 Z M 110 -260 H 150 V -140 H 110 Z" fill="#83471f" />{throne && <path d="M -52 -508 L -60 -590 L -24 -552 L 0 -606 L 24 -552 L 60 -590 L 52 -508 Z" fill="#f2b821" />}</g>;
 const VoteCard: React.FC<{ n: number; l: string; c: string }> = ({ n, l, c }) => <g fontFamily="Montserrat" fontWeight={800} textAnchor="middle"><rect x={-190} y={-150} width={380} height={300} rx={20} fill="#fbf6ea" stroke={INK} strokeWidth={11} /><rect x={-190} y={-150} width={380} height={84} rx={20} fill={c} stroke={INK} strokeWidth={11} /><text y={-90} fontSize={54} fill="#fff">{l}</text><text y={106} fontSize={176} fill={INK}>{n}</text></g>;
 /** the coach at 4 am: pack stagecoach with turning wheels, Adams at the window, two horses in front */
 const Coach: React.FC = () => <CoachIn />;

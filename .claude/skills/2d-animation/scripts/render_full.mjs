@@ -13,7 +13,7 @@ try {
     for (const [a, b] of rs) {
       const x = AU ? "wav" : "mp4", f = `${out}/${id}_${String(a).padStart(5, "0")}.${x}`; if (fs.existsSync(f)) continue;
       for (let t = 0; t < 3; t++) try {
-        await renderMedia({ serveUrl, composition, inputProps, codec: AU ? "wav" : "h264", ...(AU ? {} : { crf: 13, muted: true }), frameRange: [a, b], concurrency: Number(process.env.CONC || 4), outputLocation: `${out}/tmp.${id}.${x}`, browserExecutable: B, logLevel: "error", timeoutInMilliseconds: 120000 });
+        await renderMedia({ serveUrl, composition, inputProps, codec: AU ? "wav" : "h264", ...(AU ? {} : { crf: 13, muted: true, x264Preset: process.env.PRESET || "medium", scale: Number(process.env.SCALE || 1) }), frameRange: [a, b], concurrency: Number(process.env.CONC || 4), outputLocation: `${out}/tmp.${id}.${x}`, browserExecutable: B, logLevel: "error", timeoutInMilliseconds: 120000 });
         fs.renameSync(`${out}/tmp.${id}.${x}`, f); log(`DONE ${id} ${a}-${b}`); break;
       } catch (e) { log(`ERR ${id} ${a} try${t}: ${String(e).slice(0, 200)}`); }
     }

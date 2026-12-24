@@ -13,13 +13,16 @@ const out = Easing.out(Easing.cubic);
 const T = { fontFamily: MONTSERRAT, fontWeight: 800, textAnchor: "middle" as const };
 export const pop = (t: number, over = 1.1) => interpolate(t, [0, 4, 7], [0.2, over, 1], CL);
 
+/** plates with a clear floor (open_floor.py): actors stand on boards and carpet, never on desks, tables or plinths */
+const OPEN = new Set(["01", "02", "04", "07", "08", "10", "11", "17", "18", "20", "24", "27"]);
+const plate = (n: string) => staticFile(`hate/bg/${n}${OPEN.has(n) ? "f" : ""}.jpg`);
 export const BG: React.FC<{ n: string; flip?: boolean; z?: number; ox?: number; oy?: number }> = ({ n, flip, z = 1, ox = 960, oy = 540 }) => (
-  <g transform={`${flip ? "translate(1920 0) scale(-1 1) " : ""}translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}><SImg href={staticFile(`hate/bg/${n}.jpg`)} x={0} y={0} width={1920} height={1080} /></g>
+  <g transform={`${flip ? "translate(1920 0) scale(-1 1) " : ""}translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}><SImg href={plate(n)} x={0} y={0} width={1920} height={1080} /></g>
 );
 /** the part of a plate that stands in front of the actors (desk, lectern, seats) */
 export const FG: React.FC<{ n: string; pts: string; z?: number; ox?: number; oy?: number }> = ({ n, pts, z = 1, ox = 960, oy = 540 }) => {
   const id = `fg-${n}-${pts.length}-${pts.slice(0, 7).replace(/\W/g, "_")}`;
-  return <g transform={`translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}><clipPath id={id}><polygon points={pts} /></clipPath><g clipPath={`url(#${id})`}><SImg href={staticFile(`hate/bg/${n}.jpg`)} x={0} y={0} width={1920} height={1080} /></g></g>;
+  return <g transform={`translate(${ox} ${oy}) scale(${z}) translate(${-ox} ${-oy})`}><clipPath id={id}><polygon points={pts} /></clipPath><g clipPath={`url(#${id})`}><SImg href={plate(n)} x={0} y={0} width={1920} height={1080} /></g></g>;
 };
 export const Pr: React.FC<{ n: string; x: number; y: number; w: number; r?: number; rot?: number; at?: number; until?: number; anim?: "pop" | "drop" | "none"; flip?: boolean }> = ({ n, x, y, w, r = (PR as Record<string, number>)[n] ?? 1, rot = 0, at = 0, until, anim = "pop", flip }) => {
   const nr = (PR as Record<string, number>)[n], f = useCurrentFrame(), t = f - at, h = w * (nr ?? r);
@@ -120,11 +123,16 @@ export const Tally: React.FC<{ x: number; y: number; at: number; every: number; 
 /** vote column a character stands on: returns the y of its top through `colTop` so the actor can ride it */
 export type Col = { x: number; keys: [number, number][]; c: string; w?: number };
 const lerpK = (keys: [number, number][], f: number) => { let v = keys[0][1]; for (let i = 1; i < keys.length; i++) if (f >= keys[i][0]) v = v + (keys[i][1] - v) * interpolate(f - keys[i][0], [0, 16], [0, 1], { ...CL, easing: out }); return v; };
-export const Column: React.FC<Col & { base?: number; unit: number; label?: string; labelAt?: number; children?: React.ReactNode }> = ({ x, keys, c, w = 380, base = 1080, unit, label, labelAt = 0, children }) => {
-  const f = useCurrentFrame(), v = lerpK(keys, f), h = v * unit, y = base - h;
-  return <g><Hand><rect x={x - w / 2} y={y} width={w} height={h + 60} fill={c} stroke={INK} strokeWidth={9} /><rect x={x - w / 2 + 14} y={y + 12} width={26} height={h + 40} fill="#fff" opacity={0.22} /><path d={`M ${x - w / 2 - 22} ${y} h ${w + 44} v 34 h ${-w - 44} Z`} fill={c} stroke={INK} strokeWidth={9} /><text {...T} x={x} y={y + 165} fontSize={130} fill="#fff" stroke={INK} strokeWidth={10} paintOrder="stroke">{Math.round(v)}</text>
-    {label && f >= labelAt && <text {...T} x={x} y={y + 232} fontSize={40} fill="#fff" stroke={INK} strokeWidth={7} paintOrder="stroke">{label}</text>}</Hand><g transform={`translate(0 ${y - base})`}>{children}</g></g>;
+export const Column: React.FC<Col & { base?: number; unit: number; label?: string; labelAt?: number; children?: React.ReactNode }> = ({ x, keys, c, w = 380, base = 1044, unit, label, labelAt = 0, children }) => {
+  // the man stands on the FLOOR behind his vote box (never on top of it); the colour rises inside the box with the count
+  const f = useCurrentFrame(), v = lerpK(keys, f), H = 262, y = base - H, fill = Math.min(1, (v * unit) / 440) * (H - 34), id = `vb${x}`;
+  return <g><Shadow x={x} y={base - 2} r={w * 0.62} />{children}<Hand><rect x={x - w / 2} y={y} width={w} height={H} fill="#efe3c8" stroke={INK} strokeWidth={9} /><clipPath id={id}><rect x={x - w / 2 + 5} y={y} width={w - 10} height={H - 5} /></clipPath><g clipPath={`url(#${id})`}><rect x={x - w / 2} y={base - fill} width={w} height={fill} fill={c} /><rect x={x - w / 2 + 16} y={y} width={22} height={H} fill="#fff" opacity={0.22} /></g><rect x={x - w / 2 - 22} y={y - 8} width={w + 44} height={42} fill={c} stroke={INK} strokeWidth={9} /><text {...T} x={x} y={y + (label ? 156 : 178)} fontSize={122} fill="#fff" stroke={INK} strokeWidth={13} strokeLinejoin="round" paintOrder="stroke">{Math.round(v)}</text>
+    {label && f >= labelAt && <text {...T} x={x} y={y + 222} fontSize={label.length > 10 ? 38 : 46} fill="#fff" stroke={INK} strokeWidth={10} strokeLinejoin="round" paintOrder="stroke">{label}</text>}</Hand></g>;
 };
+/** vote count as a rosette on a painted lectern */
+export const Rosette: React.FC<Col & { y: number; r?: number }> = ({ x, y, keys, c, r = 104 }) => { const f = useCurrentFrame(), v = lerpK(keys, f); return <Hand><path d={`M ${x - 62} ${y + 60} l -26 130 l 48 -26 l 34 34 l 8 -120 l 8 120 l 34 -34 l 48 26 l -26 -130 Z`} fill={c} stroke={INK} strokeWidth={8} strokeLinejoin="round" /><circle cx={x} cy={y} r={r} fill={c} stroke={INK} strokeWidth={10} /><circle cx={x} cy={y} r={r - 20} fill="#fbf6ea" stroke={INK} strokeWidth={6} /><text {...T} x={x} y={y + 36} fontSize={100} fill={INK}>{Math.round(v)}</text></Hand>; };
+/** a gold crown (ambition), for thought clouds */
+export const Crown: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale(${s})`} stroke={INK} strokeWidth={10} strokeLinejoin="round"><path d="M -120 80 L -140 -60 L -70 0 L 0 -110 L 70 0 L 140 -60 L 120 80 Z" fill="#f2b821" /><path d="M -122 56 H 122 V 96 H -122 Z" fill="#d99a16" />{[-140, 0, 140].map((x) => <circle key={x} cx={x} cy={x ? -72 : -124} r={17} fill="#c9232c" strokeWidth={7} />)}</g>;
 /** rope wound round two people */
 export const Rope: React.FC<{ x: number; y: number; w: number; at: number; n?: number; gap?: number }> = ({ x, y, w, at, n = 4, gap = 34 }) => {
   const f = useCurrentFrame();

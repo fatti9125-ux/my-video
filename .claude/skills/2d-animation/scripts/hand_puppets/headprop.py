@@ -2,7 +2,7 @@
 Gives the prop back from the sheet drawing: every pixel inside a capsule (x0,y0 -> x1,y1, radius) comes from the source again. Run after sheet_heads.py."""
 import sys, numpy as np
 from PIL import Image
-CAP = {"John_Nance_Garner": {"3": (550, 565, 683, 650, 40), "4": (645, 575, 775, 628, 40), "5": (595, 585, 735, 658, 42), "6": (605, 575, 740, 655, 42)}}
+CAP = {}  # e.g. {"Name": {"3": (x0, y0, x1, y1, r)}}. Garner's cigar is OUT on the user's request: see no_cigar.py
 for c, hs in CAP.items():
     for n, (x0, y0, x1, y1, r) in hs.items():
         s = np.asarray(Image.open(f"{sys.argv[1]}/{c}/{n}.png").convert("RGBA")).copy(); f = f"{sys.argv[2]}/{c}/h/{n}.webp"

@@ -950,5 +950,14 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **Lettered prop in a flipped actor's hand**: counter-flip it (`scale(-1 1)`), else PARDON / BRITAIN print backwards.
    - **Names**: `NameC` and `Ticket` shrink long words (EISENHOWER, ROCKEFELLER). Year captions stay clear of the hair: lower or shrink the actor.
    - **Cloud / sheet pictures** clip their people to the shape: no legs hanging out.
-   - **A prop held in the mouth** (Garner's cigar) is chopped by the face-outline cut: `hand_puppets/headprop.py <pz> public/hate/hc` puts it back from the sheet. Run it after every `sheet_heads.py`.
+   - **Nothing in a mouth.** Garner's sheet draws a cigar in his mouth on every head; on screen it read as "a brown stick attached to his mouth throughout" and the user rejected it. `hand_puppets/no_cigar.py <pristine h dir> <out h dir>` paints it out (skin + the head's own mouth line). Check every sheet for things in mouths and remove them; no fist or prop resting on lips or chin either.
    - Render with `scripts/render_full.mjs` (copy to the root as `_rfull.mjs`): one bundle, resumable 1500-frame ranges; `AUDIO=1` gives the sfx-only wavs that are laid under the ONE master voiceover.
+
+75. **FEET ON THE REAL FLOOR, NO LOOSE FURNITURE (user, 16 screenshots of the finished film: "characters are standing on furniture, in senate on desks, chairs appear in senate and character is placed"). Always apply.**
+   - The user's plates are full rooms: desks, benches, sofas and plinths fill the bottom third, exactly where a full-figure actor's feet land (y ~ 1000). Never place an actor before looking at what is painted under the feet. Either stand them BEHIND the piece (redraw it in front with `FG` + a polygon) or open the floor.
+   - `hand_puppets/open_floor.py <bg dir> <out dir> [plates]` repaints 01 02 04 07 08 10 11 17 18 20 24 27 with open floor as `<n>f.jpg` (same colours, line and grain, the user's originals untouched); `plate(n)` in HKit uses them. A new plate gets the same treatment before its first shot. On plate 10 keep people at x >= 440 (column base).
+   - **No chairs or other loose props dropped into a painted room**: use what the room has, a light beam, a drawn sheet, or a thought `Cloud` (`Crown`). Vote columns: the man stands on the floor BEHIND a low vote box (`Column`), never on top; votes on a painted podium are `Rosette`s.
+   - **Foreground polygons follow the object's own outline** (a loose polygon round the hotel telephone cut a patch of sofa out of the coat). View the object at 4x with a grid and trace it.
+   - No seams in repainted floors: one fill from wall to wall, ink line on every edge; look at the plate at 150 %.
+   - **Every sweep is read three times: faces, then FEET, then PROPS / MOUTHS.** The faulty film passed every face check because nobody looked at the feet.
+   - 4K: `SCALE=2 PRESET=veryfast STEP=300 CONC=3 node _rfull.mjs <dir> ...`, two jobs with their own folders on 4 cores; the delivery encode is separate (High@5.1, 2-pass).
