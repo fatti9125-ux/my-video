@@ -6,5 +6,22 @@
 "Hate_O_Meter": 1.0295,
 "Sealed_Letter": 0.7777,
 "Stagecoach": 0.757,
-"TV": 0.9361
+"TV": 0.9361,
+"Bucket": 1.0848,
+"Envelope": 0.6638,
+"Executive_Jet": 0.5452,
+"Golf_Club": 1.0579,
+"Helicopter": 0.565,
+"Memo_Envelope": 0.6661,
+"Podium": 1.4512,
+"Rejected_Stamp": 1.0065,
+"Rotary_Phone": 0.6966,
+"Rotary_Phone_2": 0.6965,
+"Sandwich_Tray": 0.6543,
+"Tape_Recorder": 0.7829,
+"Wine_Glass": 1.6166,
+"Briefing_Folders": 0.9971,
+"Cigar": 0.6095,
+"Flintlock": 0.5261,
+"Quill_Inkwell": 1.0958
 }

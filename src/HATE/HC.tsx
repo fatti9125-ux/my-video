@@ -39,6 +39,8 @@ export const eyes = (c: string, p: string | number, x: number, y: number, k: num
   const m = meta(c, p), n = headOf(c, "n"), [a, b] = M[c].heads[n].eyes.map((q) => place(m.fit[n], q));
   return [x + (flip ? -1 : 1) * ((a[0] + b[0]) / 2 - m.cx) * k, y - (m.ground - (a[1] + b[1]) / 2) * k];
 };
+/** Screen y of the top of the hair, the tallest of this figure's heads. */
+export const crown = (c: string, p: string | number, y: number, k: number) => { const m = meta(c, p); return y - (m.ground - Math.min(...Object.entries(m.fit).map(([h, q]) => place(q, [(M[c].heads[h]?.W ?? 0) / 2, 0])[1]))) * k; };
 const img = (l: L, key?: string) => <SImg key={key ?? l.f} href={staticFile(l.f)} x={l.x} y={l.y} width={l.w} height={l.h} />;
 const pick = <T,>(v: T | [number, T][], f: number): T => { if (!Array.isArray(v)) return v; let c = (v as [number, T][])[0][1]; for (const [t, x] of v as [number, T][]) if (f >= t) c = x; return c; };
 /** frame of the last change of expression */

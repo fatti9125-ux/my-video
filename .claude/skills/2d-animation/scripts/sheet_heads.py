@@ -41,7 +41,7 @@ def biggest(a):
     return a
 
 
-def headmask(a, add=(), drop=(), top=.62, full=False, grow=17):
+def headmask(a, add=(), drop=(), top=.62, full=False, grow=17, at=None):
     """silhouette of the head: every colour region that belongs to it plus its outline"""
     H, W = a.shape[:2]; A = a[..., 3] > 120; rgb = a[..., :3].astype(np.float32); lum = rgb @ LUM
     reg = A & (lum >= 29); lab, n = nd.label(reg); sl = nd.find_objects(lab); cnt = np.bincount(lab.ravel())
@@ -49,7 +49,8 @@ def headmask(a, add=(), drop=(), top=.62, full=False, grow=17):
     sk = np.bincount(lab.ravel(), (skin & (np.arange(H)[:, None] < H * top)).ravel()); sk[0] = 0; f = int(sk.argmax())
     if top == 1:                                  # glasses / brows can cut a face in two: take the half with the mouth
         y_ = np.arange(H)[:, None]; s2 = np.bincount(lab.ravel(), (skin & (y_ > H * .55) & (y_ < H * .8)).ravel()); s2[0] = 0; f = int(s2.argmax())
-    fy = np.nonzero(((lab == f) & skin).sum(1) > 25)[0]; chin = int(fy.max()); fh = np.ptp(fy) if top != 1 else chin - np.nonzero(A.any(1))[0].min(); fx = np.nonzero((lab == f).any(0))[0]; w = np.ptp(fx)
+    if at: f = int(lab[at[1], at[0]])              # glasses cut the face of a pose in two: a point on the half with the chin
+    fy = np.nonzero(((lab == f) & skin).sum(1) > 25)[0]; chin = int(fy.max()); fh = np.ptp(fy) if top != 1 and not at else chin - np.nonzero(A.any(1))[0].min(); fx = np.nonzero((lab == f).any(0))[0]; w = np.ptp(fx)
     if full: return A, chin, lab == f
     com = nd.center_of_mass(reg, lab, range(1, n + 1)); keep = np.zeros(n + 1, bool); keep[f] = 1
     for i in range(1, n + 1):
@@ -73,6 +74,7 @@ def pick(a, lab, items, thr=120):
     m = np.zeros(lab.shape, bool); lum = a[..., :3].astype(float) @ LUM
     for it in items:
         if isinstance(it, int): m |= lab == it
+        elif isinstance(it, dict): q = np.zeros(lab.shape, np.uint8); cv2.fillPoly(q, [np.int32(it["poly"])], 1); m |= q > 0   # mouth that hangs from a moustache
         else: x0, y0, x1, y1 = it; m[y0:y1, x0:x1] |= lum[y0:y1, x0:x1] < thr
     return m
 
@@ -162,8 +164,8 @@ def eyekit(a, ids, fs, hdir, n):
     return clean, h, t if not fs.get("shape") else None
 
 
-def mouthcut(a, items):
-    m = nd.binary_fill_holes(pick(a, comps(a), items)); s = nd.gaussian_filter(nd.binary_dilation(m, iterations=1).astype(np.float32), .9); ys, xs = np.nonzero(m)
+def mouthcut(a, items, ids=None):
+    m = nd.binary_fill_holes(pick(a, comps(a) if ids is None else ids, items)); s = nd.gaussian_filter(nd.binary_dilation(m, iterations=1).astype(np.float32), .9); ys, xs = np.nonzero(m)
     y0, y1, x0, x1 = ys.min() - 5, ys.max() + 6, xs.min() - 5, xs.max() + 6
     c = a[y0:y1, x0:x1, :3].astype(np.float32); al = s[y0:y1, x0:x1]; mm = m[y0:y1, x0:x1]; c = np.where(mm[..., None], c, np.minimum(c, 40)); return c, al
 
@@ -218,10 +220,12 @@ def run(P, spec, root, rel, mdir, dbg, c):
         if fs.get("pt") or fs.get("el"):
             clean_, kit, lids = eyekit(a, ids, fs, hdir, n); h.update(kit); h["eyes"] = [[h[c_][0] + h[c_][2] / 2, h[c_][1] + h[c_][3] / 2] for c_ in "lr"]; svg(clean_, f"{hdir}/{n}.webp"); views.append(clean_)
         else: h["eyes"] = [[fs["at"][q_][0], fs["at"][q_][1]] for q_ in (0, 1)]; svg(a, f"{hdir}/{n}.webp")
-        mb = bx(fs["m"]); mm = nd.binary_fill_holes(pick(a, ids, fs["m"])); clean = wipe(a, mm, 9); cx, cy, w, hh = (mb[0] + mb[2]) / 2, (mb[1] + mb[3]) / 2, mb[2] - mb[0], mb[3] - mb[1]; smile = inv[n] == "happy" or fs.get("smile")
+        if fs.get("nom"): cx_, cy_, w_m, h_m = fs["nom"]; mb = [cx_ - w_m // 2, cy_ - h_m // 2, cx_ + w_m // 2, cy_ + h_m // 2]; clean = a      # no mouth drawn (under a moustache): only the open ones are added
+        else: mb = bx(fs["m"]); mm = nd.binary_fill_holes(pick(a, ids, fs["m"])); clean = wipe(a, mm, 9)
+        cx, cy, w, hh = (mb[0] + mb[2]) / 2, (mb[1] + mb[3]) / 2, mb[2] - mb[0], mb[3] - mb[1]; smile = inv[n] == "happy" or fs.get("smile")
         if fs["open"]:
-            cut = mouthcut(a0, fs["m"]); y = mb[1] + hh * .42; d = w * (.2 if smile else -.13); lw = w * .43
-            closed = stroke(clean, ((cx - lw, y - d * .5), (cx, y + d * 1.3), (cx + lw, y - d * .5)), 12.5); h["mc"] = patch(a, closed, f"{hdir}/{n}c.webp")
+            cut = mouthcut(a0, fs["m"], ids); y = mb[1] + hh * .42; d = w * (.2 if smile else -.13); lw = w * .43
+            closed = clean if fs.get("noline") else stroke(clean, ((cx - lw, y - d * .5), (cx, y + d * 1.3), (cx + lw, y - d * .5)), 12.5); h["mc"] = patch(a, closed, f"{hdir}/{n}c.webp")
             mid = paste(clean, cut, cx, mb[1] + hh * .45, .86, .55); h["mm"] = patch(a, mid, f"{hdir}/{n}m.webp"); views += [closed, mid]
         else:
             dc, dn = sp.get("donor", {}).get(n, [src, None]); ds = spec[dc]; dsrc = ds.get("src", dc); dn = dn or sp["heads"]["worried"]; D = load(f"{P}/{dsrc}/{dn}.png"); cut = mouthcut(D, ds["face"][str(dn)]["m"]); cw = cut[1].shape[1]; tw = min(max(w * .82, 95), 175); s = tw / cw; y = cy + (cut[1].shape[0] * s * .22 if smile else cut[1].shape[0] * s * .12)
@@ -232,7 +236,7 @@ def run(P, spec, root, rel, mdir, dbg, c):
     old = json.load(open(sp["old"])) if "old" in sp else {}
     pt = []
     for p, ps in sp["poses"].items():
-        a = load(f"{P}/{ps.get('src', src)}/{ps.get('n', p)}.png"); m, chin, face = headmask(a, ps.get("add", ()), ps.get("drop", ()), ps.get("top", .62)); A = a[..., 3] > 100
+        a = load(f"{P}/{ps.get('src', src)}/{ps.get('n', p)}.png"); m, chin, face = headmask(a, ps.get("add", ()), ps.get("drop", ()), ps.get("top", .62), at=ps.get("at")); A = a[..., 3] > 100
         t = a.copy(); H, W = A.shape; body = A & ~m; l, _ = nd.label(body, np.ones((3, 3))); sz = np.bincount(l.ravel()); sz[0] = 0
         for i in np.nonzero(sz)[0]:                    # crumbs of the old head's outline
             if sz[i] < 1500 and nd.distance_transform_edt(~m)[l == i].min() < 4 and "keep" not in ps: body[l == i] = 0

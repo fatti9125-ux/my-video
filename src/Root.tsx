@@ -1,6 +1,8 @@
 import { ActTest, ACT_FRAMES } from "./HATE/ActTest";
 import { Hate1, HATE1_FRAMES } from "./HATE/Hate1";
 import { Hate2, HATE2_FRAMES } from "./HATE/Hate2";
+import { Hate3, HATE3_FRAMES } from "./HATE/Hate3";
+import { Hate4, HATE4_FRAMES } from "./HATE/Hate4";
 import { HateCast, CAST_FRAMES } from "./HATE/Cast";
 import { Sample40, SAMPLE40_DURATION } from "./VPD/Sample40";
 import { Composition } from "remotion";
@@ -94,6 +96,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ActTest" component={ActTest} durationInFrames={ACT_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Hate1" component={Hate1} durationInFrames={HATE1_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Hate2" component={Hate2} durationInFrames={HATE2_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="Hate3" component={Hate3} durationInFrames={HATE3_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="Hate4" component={Hate4} durationInFrames={HATE4_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="HateCast" component={HateCast} durationInFrames={CAST_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Sample40" component={Sample40} durationInFrames={SAMPLE40_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VPDeathsFull" component={VPDeathsFull} durationInFrames={VPD_FULL_DURATION} fps={30} width={1920} height={1080} />

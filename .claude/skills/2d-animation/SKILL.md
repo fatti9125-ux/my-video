@@ -773,7 +773,7 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       stamp), `PanX` (line-up pan, plate slower than the people), `Tied` (head-and-number board), `Backs` + `Placard` (audience from behind).
     - **A set must already hold the furniture a later pose brings with it** (the collapse pose sits on a chair: the chair stands on stage from the first gym shot).
     - **While a character lip-syncs use `e` 0, 1 or 5 only.** The open mouth uses the neutral talk head, so 2 / 4 flicker between a frown and a neutral face.
-    - **Quill blinks**: `Lids` in that file (3 frames every ~2.5 s, drawn from measured eye and lens geometry; add a pose by measuring its eyes).
+    - **Quill blinks**: `Lids` in that file (3 frames, once every 6-8 s: rule 69, drawn from measured eye and lens geometry; add a pose by measuring its eyes).
     - `scripts/limb_gaps.py list|clear` finds and clears the paper-white between limbs. Re-check poses 4 of `vd_nixon`, `vd_lbj` and
       `vd_humphrey` before use: they still have it. `vd_humphrey` and `vd_mondale` (all expressions) still show an old jaw curl and a neck gap: fix before any Act.
     - A mask that ramps from frame 0 needs `at={-1}`, or the shot's first frame is fully lit.
@@ -851,8 +851,9 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - `sheet_heads.py` cuts the drawing's OWN pupils (`l`, `r`), brows (`p`, `q`) and a lid arc in its pen width (`k`) out of every
       sheet head and paints them out of the head; the puppet puts them back as loose layers. Nothing is redrawn, so eyes can
       move without the face changing hand. `room` = how far a pupil may travel before it meets the nose, brow or face edge.
-    - **Blink clock:** first blink 0.4-0.9 s after the actor appears, then about every 2 s, every third one double; 1 f half, 3 f
-      shut, 1 f half. A blink also hides every change of expression (except into shock, where the eyes pop open).
+    - **Blink clock: ONE blink per character every 6-8 s (user: "don't make eye blink too often, keep them once in 6 to 8 sec").**
+      The clock runs over the whole film (not per shot), single blinks only, never two people on the same frame: 1 f half, 3 f
+      shut, 1 f half. The same clock drives Quill. Never go back to the old 2 s clock. A blink may also hide every change of expression (except into shock, where the eyes pop open).
     - **Gaze:** held, then a 2-frame jump. Neutral / happy look at the partner with side glances, worried eyes dart every 19 f,
       sad eyes sink, angry eyes lock on, shock stares dead ahead and trembles.
     - **Shape:** shock = pupils 1.26-1.5x and brows up; worried 1.1x; angry flat and brows down on stressed words; smug half
@@ -929,3 +930,25 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       rendering the rest, and look at where each spike is (only a scripted `shiver` may alternate frame by frame).
     - Walking hands stay visible beside the coat at mid-stride; hair never touches the frame top in a close-up; code-drawn props
       (`Hand` filter) stay as sharp as the characters when the camera is close; smoke is one solid outlined puff, not see-through circles.
+73. **ADDING MANY CHARACTERS AND MANY MINUTES TO A HAND-DRAWN FILM (HATE parts 2-4).**
+    - Cutting order: `parts.py` -> `split.py` (two heads drawn touching: smooth cut, the cut edge inked) -> `auto.py` (eye / mouth guesses)
+      -> `fix.json` by hand -> `spec.py` -> `build.sh` -> `merge.py` -> `joints.py --write` -> `seat.py --write` -> `joints.py --write`
+      (0 FAIL; the first joints run gives new arms their shoulder, which seat needs).
+    - READ every `<Char>.p.png` check sheet. Seen there: a second head behind the new one = a pose whose face is cut in two by its
+      glasses (give the pose `"at": [x, y]`, a point on the half with the chin) or a bonnet in several pieces (`"add"` a point on each);
+      a mouth hidden by a moustache = `nom` / `{"poly": ..}`; a head drawn facing left among right-facing ones = mirror the cut PNG.
+    - Scenes: `mk(D).sh(line | [line, "word"], amb, sfx, (w, d) => ..)` and the shared pieces in `src/HATE/Set.tsx`; every cue is a spoken word.
+      Check all words, sfx, amb, props and plates by script before the first still.
+    - `COMP=<id> N=45 node sweep.mjs <dir>` (copy to the repo root as `_rsweep.mjs`) renders one small frame every 1.5 s of a whole part in about a
+      minute; `sweep_sheet.py` puts them on contact sheets with the words being spoken. Look at ALL of them before the full render.
+
+74. **Finishing a long hand-drawn film (VPs who hated, parts 2-4): what the contact sheets caught.**
+   - **Blinks: one per 6-8 s for every character and Quill** (user), never two people at once (`acting.ts closedAt`).
+   - **Close-ups go through `cn()` / `cu()`** (Set.tsx): they never let the camera sit so low that the hair (`crown()`, the tallest head) leaves the frame.
+   - **People at the sides of a push** (Hate-O-Meter, toasts, map shots) are hidden from the FIRST frame of the push to the end of the pull-back, or the push is dropped to 1.0-1.05: no half faces at the edge.
+   - **Podiums**: actor y = 795, k = 0.62 behind plate 24 (shoulders and tie visible). At the rostrum the FG polygon must reach the frame bottom, or coat and legs show under the desk.
+   - **Lettered prop in a flipped actor's hand**: counter-flip it (`scale(-1 1)`), else PARDON / BRITAIN print backwards.
+   - **Names**: `NameC` and `Ticket` shrink long words (EISENHOWER, ROCKEFELLER). Year captions stay clear of the hair: lower or shrink the actor.
+   - **Cloud / sheet pictures** clip their people to the shape: no legs hanging out.
+   - **A prop held in the mouth** (Garner's cigar) is chopped by the face-outline cut: `hand_puppets/headprop.py <pz> public/hate/hc` puts it back from the sheet. Run it after every `sheet_heads.py`.
+   - Render with `scripts/render_full.mjs` (copy to the root as `_rfull.mjs`): one bundle, resumable 1500-frame ranges; `AUDIO=1` gives the sfx-only wavs that are laid under the ONE master voiceover.

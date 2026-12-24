@@ -3,9 +3,9 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Board, makeAlign, type EpData, type Shot, Svg } from "../Thanksgiving3/Episode";
 import { CamK, type CK } from "../WHD/WKit";
 import { Backs } from "../VPD/Sample40Bg";
-import { eyes, HC, type Exp, type HCProps } from "./HC";
+import { crown, eyes, HC, type Exp, type HCProps } from "./HC";
 import { Q } from "./Quill";
-import { BG, FG, HandDefs, Hand, INK, Meter, NameC, On, Shadow, Tint, TypePlate } from "./HKit";
+import { BG, FG, HandDefs, Hand, INK, Meter, NameC, On, Pr, Shadow, Tint, TypePlate } from "./HKit";
 
 /** Shared staging for parts 2-4 of "Vice Presidents Who Secretly Hated Their President" (same values as Hate1). */
 export const C = (at: number, z: number, x = 960, y = 540, f = 9, ease?: "out" | "inOut"): CK => ({ at, z, x, y, f, ease });
@@ -25,9 +25,11 @@ export const mk = (D: EpData) => {
   return { ln, wd, sh };
 };
 
-export const near = (c: string, p: number | string, x: number, y: number, k: number, flip = false, dy = 60): [number, number] => { const e = eyes(c, p, x, y, k, flip); return [e[0], e[1] + dy]; };
+export const near = (c: string, p: number | string, x: number, y: number, k: number, flip = false, dy = 60): [number, number, number] => { const e = eyes(c, p, x, y, k, flip); return [e[0], e[1] + dy, crown(c, p, y, k)]; };
+/** camera on a point from near(): never lower than what keeps the hair inside the frame */
+export const cn = (at: number, z: number, e: [number, number, number], dx = 0, dy = 0, f = 9): CK => C(at, z, e[0] + dx, Math.min(e[1] + dy, e[2] + 490 / (z * 1.04)), f);
 /** close-up on a face */
-export const cu = (at: number, c: string, x: number, z = 1.65, o: { dx?: number; dy?: number; f?: number; flip?: boolean; k?: number; y?: number; p?: number | string } = {}): CK => { const e = near(c, o.p ?? 0, x, o.y ?? G, o.k ?? K, o.flip); return C(at, z, e[0] + (o.dx ?? 0), e[1] + (o.dy ?? 0), o.f ?? 8); };
+export const cu = (at: number, c: string, x: number, z = 1.65, o: { dx?: number; dy?: number; f?: number; flip?: boolean; k?: number; y?: number; p?: number | string } = {}): CK => { const e = near(c, o.p ?? 0, x, o.y ?? G, o.k ?? K, o.flip); return cn(at, z, e, o.dx, o.dy, o.f ?? 8); };
 
 export const Stage: React.FC<{ dur: number; bg: React.ReactNode; keys?: CK[]; shake?: [number, number, number][]; drift?: number; over?: React.ReactNode; children?: React.ReactNode }> = ({ dur, bg, keys = [C(0, 1)], shake, drift, over, children }) => (
   <AbsoluteFill><CamK dur={dur} keys={keys} shake={shake} drift={drift}><Svg bg={bg}><HandDefs />{children}</Svg></CamK>{over}</AbsoluteFill>);
@@ -56,7 +58,7 @@ export const PTS = {
   podL: "285,590 300,545 375,508 650,502 655,545 625,590 625,880 645,890 640,942 300,952 305,900 330,890 322,600",
   podR: "1243,520 1545,506 1612,560 1606,606 1585,602 1580,890 1604,900 1600,952 1255,962 1250,905 1275,900 1275,580 1245,570",
   bench: "0,1080 0,858 890,858 896,1040 1080,1040 1075,858 1920,858 1920,1080",
-  rost: "766,516 1150,516 1150,540 1142,642 772,642 766,540",
+  rost: "766,516 1150,516 1150,540 1142,642 1142,1080 772,1080 772,642 766,540",
 };
 
 /** name card: the named person lit in close-up on the half opposite his name */
@@ -67,7 +69,7 @@ export const Named: React.FC<{ d: number; c: string; name: string; side?: "L" | 
 export const Score: React.FC<{ d: number; v: number; at: number; plate: [string, number][]; l: string; r: string; le?: [Exp, Exp]; re?: [Exp, Exp]; n?: string; ice?: number; snap?: number; vein?: boolean; la?: [string, string]; ra?: [string, string] }> = ({ d, v, at, plate, l, r, le = ["n", "angry"], re = ["smug", "angry"], n = "10", ice, snap, vein, la = ["DD", "HP"], ra = ["HD", "HX"] }) => {
   const a = Math.max(2, at), e = plate[0][1], f = useCurrentFrame(), fr = ice === undefined ? 0 : interpolate(f, [ice, ice + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <Stage dur={d} keys={[C(0, 1.0), C(a, 2.05, 960, 640, 9), C(snap ? snap + 7 : e - 6, 1.0, 960, 540, 7)]} shake={[[a + 14, 8, 8], ...(snap ? [[snap, 12, 16] as [number, number, number]] : [])]} bg={<><BG n={n} /><Tint o={0.55} />{fr > 0 && <rect width={1920} height={1080} fill="#9fd6f5" opacity={0.28 * fr} />}</>}>
-    <Hide from={a + 9} to={(snap ? snap + 8 : e) - 6}><P c={l} x={270} k={0.64} e={[[0, le[0]], [a + 12, le[1]]]} act={[[0, la[0]], [e, la[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /><P c={r} x={1650} k={0.64} flip e={[[0, re[0]], [a + 16, re[1]]]} act={[[0, ra[0]], [e + 6, ra[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /></Hide>
+    <Hide from={a + 1} to={snap ? snap + 11 : e - 2}><P c={l} x={270} k={0.64} e={[[0, le[0]], [a + 12, le[1]]]} act={[[0, la[0]], [e, la[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /><P c={r} x={1650} k={0.64} flip e={[[0, re[0]], [a + 16, re[1]]]} act={[[0, ra[0]], [e + 6, ra[1]]]} fx={vein ? [[0, []], [e, ["vein"]]] : undefined} /></Hide>
     <Meter x={960} y={1046} w={760} keys={[[0, 0], [a, v]]} snap={snap} over={fr > 0 && <g opacity={fr}><path d="M 330 560 A 560 560 0 0 1 1130 560 L 1080 700 L 1030 590 L 960 720 L 900 585 L 830 690 L 760 580 L 690 730 L 620 590 L 540 690 L 480 600 L 400 690 Z" fill="#dff4ff" stroke={INK} strokeWidth={14} strokeLinejoin="round" opacity={0.92} /></g>} />
     {plate.map(([t, k], i) => <On key={t} until={plate[i + 1]?.[1]}><TypePlate x={960} y={132} text={t} at={k} w={Math.max(640, t.length * 62 + 150)} fs={t.length > 18 ? 66 : t.length > 10 ? 78 : 88} /></On>)}</Stage>;
 };
@@ -99,3 +101,16 @@ export const Ex: React.FC<{ x: number; y: number; at: number; s?: number }> = ({
 export const Cash: React.FC<{ x: number; y: number; at: number; n?: number; s?: number }> = ({ x, y, at, n = 5, s = 1 }) => { const f = useCurrentFrame(); return <g transform={`translate(${x} ${y}) scale(${s})`}>{Array.from({ length: n }, (_, i) => { const t = f - at - i * 3; if (t < 0) return null; const dy = -700 * (1 - Math.min(1, t / 6)) ** 2; return <g key={i} transform={`translate(${((i * 37) % 24) - 12} ${-i * 46 + dy})`} stroke={INK} strokeWidth={8} strokeLinejoin="round"><path d="M -130 0 L 100 0 L 140 -34 L -86 -34 Z" fill="#a8d49a" /><path d="M -130 0 V 40 H 100 V 0 Z" fill="#6fae62" /><path d="M 100 0 L 140 -34 V 6 L 100 40 Z" fill="#5a9450" /><path d="M -40 0 V 40 M 14 0 V 40" stroke="#f4ead0" strokeWidth={20} /></g>; })}</g>; };
 /** helicopter hovering, rotor turning */
 export const Hover: React.FC<{ x: number; y: number; children: React.ReactNode }> = ({ x, y, children }) => { const f = useCurrentFrame(); return <g transform={`translate(${x + Math.sin(f / 17) * 8} ${y + Math.sin(f / 11) * 12}) rotate(${Math.sin(f / 19) * 1.6})`}>{children}</g>; };
+
+// ---- shared by parts 3 and 4
+/** television on a stand, with the picture inside */
+export const TvSet: React.FC<{ x: number; y: number; s?: number; children: React.ReactNode }> = ({ x, y, s = 1, children }) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M -220 210 L -250 392 M 220 210 L 250 392" stroke={INK} strokeWidth={16} /><Pr n="TV" x={0} y={0} w={560} /><clipPath id="tvset"><path d="M -164 -148 Q -10 -168 106 -150 Q 122 -20 108 100 Q -20 118 -160 104 Q -176 -20 -164 -148 Z" /></clipPath><g clipPath="url(#tvset)"><rect x={-200} y={-200} width={400} height={400} fill="#8ea08e" />{children}<rect x={-200} y={-200} width={400} height={400} fill="#5d7266" opacity={0.18} /></g></g>;
+/** gold picture frame on the wall */
+export const Framed: React.FC<{ x: number; y: number; w?: number; h?: number; id: string; bg?: string; children: React.ReactNode }> = ({ x, y, w = 420, h = 520, id, bg = "#7d9a86", children }) => <g transform={`translate(${x} ${y})`}><Hand><rect x={-w / 2 - 34} y={-h / 2 - 34} width={w + 68} height={h + 68} rx={10} fill="#f0ae2b" stroke={INK} strokeWidth={12} /></Hand><clipPath id={id}><rect x={-w / 2} y={-h / 2} width={w} height={h} /></clipPath><rect x={-w / 2} y={-h / 2} width={w} height={h} fill={bg} /><g clipPath={`url(#${id})`}>{children}</g><rect x={-w / 2} y={-h / 2} width={w} height={h} fill="none" stroke={INK} strokeWidth={10} /></g>;
+/** petals or confetti drifting down */
+export const Petals: React.FC<{ at?: number; c?: string[]; n?: number }> = ({ at = 0, c = ["#fff", "#ffd3dc", "#fff4d6"], n = 34 }) => { const f = useCurrentFrame() - at; if (f < 0) return null; return <g stroke={INK} strokeWidth={3}>{Array.from({ length: n }, (_, i) => { const y = ((i * 211) % 1300) - 1200 + f * (6 + (i % 4)); return y > 1100 || y < -60 ? null : <ellipse key={i} transform={`translate(${((i * 337) % 1900) + Math.sin(f / 14 + i) * 34} ${y}) rotate(${i * 50 + f * 4})`} rx={13} ry={8} fill={c[i % c.length]} />; })}</g>; };
+/** red and blue police light sweeping a dark street */
+export const SirenLight: React.FC = () => { const f = useCurrentFrame(), a = Math.max(0, Math.sin(f / 5)), b = Math.max(0, -Math.sin(f / 5)); return <><rect x={-100} y={-100} width={2120} height={1280} fill="#c81420" opacity={0.3 * a} /><rect x={-100} y={-100} width={2120} height={1280} fill="#1c46d0" opacity={0.3 * b} /></>; };
+/** a desk telephone placed by its foot */
+export const PhoneP: React.FC<{ w?: number }> = ({ w = 300 }) => <Pr n="Rotary_Phone" x={0} y={0} w={w} />;
+export const Folder: React.FC<{ w?: number }> = ({ w = 210 }) => <Pr n="Briefing_Folders" x={0} y={-10} w={w} />;

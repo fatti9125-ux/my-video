@@ -8,6 +8,7 @@ from PIL import Image
 from scipy import ndimage as nd
 from concurrent.futures import ProcessPoolExecutor
 P = 'src/HATE/chars.json'; C = json.load(open(P)); PAD = 120; TILT = (-8, 0, 8)
+SEAT2 = {'Floride_Calhoun': 56}   # the fan hides her chin on the sheet
 def disk(r): y, x = np.mgrid[-r:r + 1, -r:r + 1]; return x * x + y * y <= r * r
 def one(c):
     d, bodies, seats, log = C[c], {}, {}, []
@@ -42,7 +43,7 @@ def one(c):
                         cost += np.minimum(np.maximum(0, top[xl:xr + 1] + 5 - hb), 50).sum()
                     cost += dy * 13 + abs(dx) * 3.0
                     if best is None or cost < best[0]: best = (cost, dx, dy, cost - dy * 13 - abs(dx) * 3)
-            seats[(p, h)] = best[1:3] if p != '2' else (0, 16)  # pose 2 (own prop drawn in) keeps the sheet's own head place
+            seats[(p, h)] = best[1:3] if p != '2' else (0, SEAT2.get(c, 16))  # pose 2 (own prop drawn in) keeps the sheet's own head place
             log.append(f'{c}/{p}/{h} dx {best[1]} dy {best[2]} gap {best[3]:.0f}')
     # ---- arm length from the standing drawing
     arm = {}
