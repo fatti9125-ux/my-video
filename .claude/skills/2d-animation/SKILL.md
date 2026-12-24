@@ -960,4 +960,5 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **Foreground polygons follow the object's own outline** (a loose polygon round the hotel telephone cut a patch of sofa out of the coat). View the object at 4x with a grid and trace it.
    - No seams in repainted floors: one fill from wall to wall, ink line on every edge; look at the plate at 150 %.
    - **Every sweep is read three times: faces, then FEET, then PROPS / MOUTHS.** The faulty film passed every face check because nobody looked at the feet.
+   - **Nothing in the plate may touch a head like a prop.** On ranch plate 12 the porch-roof tip ended just behind Garner's ear at x = 620 and read as a stick stuck to his head: keep him at x <= 560 (the roof reads as a roof) or >= 1040. Check roof tips, poles and lamps beside every head.
    - 4K: `SCALE=2 PRESET=veryfast STEP=300 CONC=3 node _rfull.mjs <dir> ...`, two jobs with their own folders on 4 cores; the delivery encode is separate (High@5.1, 2-pass).
