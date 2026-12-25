@@ -14,3 +14,4 @@ const loadLocalFont = (family: string, file: string, weight: string) => {
 
 export const MONTSERRAT = loadLocalFont("Montserrat", "montserrat-latin-800-normal.woff2", "800");
 export const OSWALD = loadLocalFont("Oswald", "oswald-latin-700-normal.woff2", "700");
+export const LUCKIEST = loadLocalFont("Luckiest Guy", "luckiest-guy-latin-400-normal.woff2", "400");

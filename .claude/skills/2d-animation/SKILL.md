@@ -962,3 +962,13 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **Every sweep is read three times: faces, then FEET, then PROPS / MOUTHS.** The faulty film passed every face check because nobody looked at the feet.
    - **Nothing in the plate may touch a head like a prop.** On ranch plate 12 the porch-roof tip ended just behind Garner's ear at x = 620 and read as a stick stuck to his head: keep him at x <= 560 (the roof reads as a roof) or >= 1040. Check roof tips, poles and lamps beside every head.
    - 4K: `SCALE=2 PRESET=veryfast STEP=300 CONC=3 node _rfull.mjs <dir> ...`, two jobs with their own folders on 4 cores; the delivery encode is separate (High@5.1, 2-pass).
+
+76. **YouTube thumbnail = three comic panels (user's reference, worked example `src/HATE/Thumb3.tsx`, comp `HateThumb3`).**
+    - Three framed vertical scenes with thick black dividers. Each has ONE big figure (face about half the panel), a real
+      set behind it, one telling prop at the front (wanted poster + pistol, rope, TV) and a caption of 3-4 words in
+      Luckiest Guy, pure white with a thick black outline, on two lines at the top. The third caption sits on a tilted black card.
+    - Pick the three strangest TRUE beats of the film and check each caption against the script lines. Never show a
+      false score or a claim the film contradicts (the film says JFK told his staff to respect LBJ).
+    - `Cel` (hard shadow down the right side) gives the figures comic depth. Draw thin props outside it: their offset
+      alpha leaves nicks on the face. Lettering goes above `Svg`'s vignette or the white turns grey.
+    - Feet on the floor and no covered faces here too. Check at 320 px wide and at 100 % in 4K; export 1280x720 JPG + 4K PNG.
