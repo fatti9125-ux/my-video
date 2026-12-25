@@ -21,7 +21,7 @@ export const HateThumb4: React.FC<Thumb4Props> = ({ panels }) => (
     {panels.map((p, i) => <Panel key={i} i={i} {...p} />)}
     {[1, 2].map((i) => <path key={i} d={`M ${i * PW} 0 V 1080`} stroke={INK} strokeWidth={16} />)}<rect x={5} y={5} width={1910} height={1070} fill="none" stroke={INK} strokeWidth={10} />
     <Cap i={0} a="WANTED FOR" b="MURDER" fs={102} />
-    <Cap i={1} a="HANG" b="THE VP!" fs={116} />
+    <Cap i={1} a="HANG" b="THE VP!" fs={112} />
     <g transform="translate(1280 0) rotate(-4 320 130)"><rect x={48} y={34} width={544} height={214} fill={INK} /><g fontFamily={LUCKIEST} fontSize={94} textAnchor="middle" fill="#fff"><text x={320} y={130}>8 YEARS,</text><text x={320} y={226}>ZERO IDEAS</text></g></g>
   </svg></AbsoluteFill>
 );

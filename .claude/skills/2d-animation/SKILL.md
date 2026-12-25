@@ -972,3 +972,15 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - `Cel` (hard shadow down the right side) gives the figures comic depth. Draw thin props outside it: their offset
       alpha leaves nicks on the face. Lettering goes above `Svg`'s vignette or the white turns grey.
     - Feet on the floor and no covered faces here too. Check at 320 px wide and at 100 % in 4K; export 1280x720 JPG + 4K PNG.
+
+77. **Thumbnail round 2 (user: "looking too crowded, make it good, like the image i showed"): supersedes the staging and art of
+    the rule above. Worked example `src/HATE/Thumb4.tsx`, comp `HateThumb4`.**
+    - ONE person + ONE prop per panel (Burr + smoking pistol, Jackson + rope loop, Nixon + dead bulb), a plain two-colour
+      background, and an EMPTY top quarter that holds the caption. No second character, poster, TV, veins or sweat.
+    - The art is detailed comic drawing, not the film's puppets: FLUX.1-schnell on this machine (`scripts/flux/run.sh`, free,
+      Apache-2.0, ~4 min per 640x1088 picture; needs 11 GB of disk). Prompt opener that gives the look: "Bold comic book
+      illustration with thick clean black ink outlines, flat cel shading with crisp dark shadows, fine ink wrinkle lines on
+      the face, vivid saturated colors, editorial cartoon style". Describe the likeness, one prop, a plain background.
+    - Draw 2-4 seeds per panel and choose. Usual faults: hair too high (open the top by repeating the first row,
+      `example_cleanup.py`), scribbled fake signatures, background lines running into a prop, blobs at line ends, wrong-era guns.
+    - Enlarge 4x with `sr_cartoon.x4`, then check faces at 100 % in 4K and the whole at 320 px.
