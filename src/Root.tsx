@@ -44,6 +44,7 @@ import { VPD5_DURATION, VPDeaths5 } from "./VPD/VPD5";
 import { VPD_REST_DURATION, VPDeathsRest } from "./VPD/VPDRest";
 import { VPD_FULL_DURATION, VPDeathsFull } from "./VPD/VPDFull";
 import { VPDThumb } from "./VPD/Thumb";
+import { HATE_THUMB, HateThumb } from "./HATE/Thumb";
 import { USDTest, USDCast, USDFxTest } from "./USD/Test";
 import { USD1_DURATION, USDPart1 } from "./USD/USD1";
 import { USD2_DURATION, USDPart2 } from "./USD/USD2";
@@ -92,6 +93,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="USDCast" component={USDCast} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ cs: ["elbridge_gerry"] }} />
       <Composition id="USDFxTest" component={USDFxTest} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="USDTest" component={USDTest} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ c: "elbridge_gerry" }} />
+    <Composition id="HateThumb" component={HateThumb} defaultProps={HATE_THUMB} durationInFrames={30} fps={30} width={1920} height={1080} />
     <Composition id="VPDThumb" component={VPDThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="ActTest" component={ActTest} durationInFrames={ACT_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Hate1" component={Hate1} durationInFrames={HATE1_FRAMES} fps={30} width={1920} height={1080} />
