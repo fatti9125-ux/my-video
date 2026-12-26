@@ -1010,3 +1010,16 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       `hairfix.py <pz_dir>` puts the real hairline back when a hair strand was cut as the "eyebrow" layer: suspect any `p`/`q`
       box in chars.json wider than 230 px, taller than 115 px, or more than 150 px above the eye.
     - `ffmpeg` inside a `while read` loop eats the list: always `-nostdin`, or the crops come from the wrong frames.
+
+79. **Corrected character sheets ("V2": compact torso, thin black line arms and legs, twig fingers) for a film that already exists.**
+    - Same cut pipeline, but NO `sleeves.py`, `neckfix.py` or `hairfix.py`: the arms on the sheet are plain black lines. Touching
+      figures on a sheet are parted first with `v2_gapsplit.py` / `v2_prep.py`. Last step `keep_old.py <re-cut names>`.
+    - `fix.json` keys: `"hold": [polygon..]` keeps a thin arm or prop beside the head exactly as drawn in an action pose (the head
+      cleaner ate Braddock's pointing arm and the officer's sword arm); a `paint` colour with 4 numbers `[r,g,b,255]` is a solid patch
+      (closes a neck gap), 3 numbers only tints, `null` erases.
+    - **Raw collar edges:** the torso is patched where the old jaw was, and the end of that patch can stick out beside the chin (a pale
+      wedge, a black spike). `collar_compare.py out.png <Char>:0:x0:y0:x1:y1` puts sheet and torso side by side on a grid; paint the
+      spike `null` and redraw the line in black. Look at the collar of EVERY character at 4K.
+    - **Everything measured on the old drawing is wrong after a sheet change:** holes and red rings on the coat, portrait crops on
+      cards, sweat drops, foreground cut-outs of a plate (LOG). Re-measure each with `grid.py`, then a full-size still of every shot.
+    - Muted new plates keep the old floors within a few px: measure the shift old -> new before moving anybody.

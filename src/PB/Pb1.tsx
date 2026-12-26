@@ -11,12 +11,12 @@ import DATA from "./ep/pb1.json";
 const D = DATA as unknown as EpData;
 const { sh } = mk(D);
 const ROAD = "Monongahela_Forest_Road", RIVER = "Monongahela_River_Clearing", TREN = "Trenton_Street_1776", DELA = "Delaware_River_Winter", FARM = "Riker_Farmhouse_Exterior", CAMP = "British_Prison_Camp_1781", FORT = "Fort_Stevens_Parapet_1864", SEA = "Pacific_Open_Sea_Rescue", ROYAL = "Colonial_Royal_Study", QTR = "Continental_Quarters", WOODS = "Shiloh_Woods", FIELD = "Bladensburg_1814", MAP1 = "Braddock_March_Map", MAP2 = "Trenton_Crossing_Map", WH = "White_House_Exterior";
-const LOG = "1334,1080 1332,960 1345,941 1365,934 1430,935 1550,920 1560,905 1572,902 1600,914 1715,897 1724,885 1730,838 1760,834 1800,832 1860,837 1873,850 1873,900 1887,940 1916,958 1920,1080";
+const LOG = "1334,1082 1332,962 1345,943 1365,936 1430,937 1550,922 1561,907 1573,904 1600,916 1716,899 1725,887 1731,840 1761,836 1801,834 1861,840 1874,852 1874,902 1887,942 1916,960 1920,1082";
 const SMOKE = <Tint c="#4a4038" o={0.24} />, DUSK = <Tint c="#2a1440" o={0.34} />;
 const BATTLE: Amb = [["wind", 0.05]];
 /** the four holes, on the cloth of his coat (drawing coordinates of pose 0) */
-const H4: [number, number][] = [[262, 800], [462, 770], [286, 930], [452, 930]];
-const Holes: React.FC<{ at?: number[] }> = ({ at = [0, 0, 0, 0] }) => <>{H4.map(([x, y], i) => <Hole key={i} x={x} y={y} at={at[i]} />)}</>;
+const H4: [number, number][] = [[270, 772], [450, 776], [258, 872], [463, 880]];
+const Holes: React.FC<{ at?: number[] }> = ({ at = [0, 0, 0, 0] }) => <>{H4.map(([x, y], i) => <Hole key={i} x={x} y={y} at={at[i]} r={11} />)}</>;
 const letter = <Pr n="pbletter" x={6} y={-18} w={150} />;
 const kit = <Pr n="medkit" x={14} y={-46} w={350} />;
 const gun = <Pr n="musketc" x={30} y={-60} w={430} rot={-58} />;
@@ -99,7 +99,7 @@ const shots: Shot[] = [
     {[14, 34, m + 12, m + 36].map((q, i) => <Shot1 key={q} x={i % 2 ? 1760 : 150} y={520 + i * 40} at={q} flip={i % 2 === 1} />)}</Stage>; }),
   // 22-25 --- the letter: four holes, two horses, not a scratch
   sh(22, ROOM, [[22, "writes", "scribble", 0.14], [23, "bullets", "click", 0.12], [24, "two", "scribble", 0.14], [24, "horses", "scribble", 0.14], [25, "", "ding", 0.1]], (w, d) => { const b = w(23) - 2, h = w(24) - 3, n = w(25) - 2, x2 = sameEyes(GW, 0, 2, 640), c0 = w(23, "bullets") - 4; return <Stage dur={d} keys={[C(0, 1.18, 720, 560, 1), C(b, 1.32, 760, 600, 9), C(h, 1.0, 960, 540, 9), cu(n, GW, x2, 1.6, { p: 2, dy: 60 })]} bg={<BG n={QTR} />}>
-    <Swap t={b} a={<P c={GW} x={640} act="RL" hold={{ b: letter }} e="n" />} b={<P c={GW} p={2} x={x2} at={b} e={[[0, "n"], [n + 2, "smug"]]}>{[[631, 686], [698, 770], [556, 810], [667, 908]].map(([x, y], i) => <Ring2 key={i} x={x} y={y} at={c0 + i * 7} r={58} />)}</P>} />
+    <Swap t={b} a={<P c={GW} x={640} act="RL" hold={{ b: letter }} e="n" />} b={<P c={GW} p={2} x={x2} at={b} e={[[0, "n"], [n + 2, "smug"]]}>{[[611, 665], [677, 748], [543, 778], [650, 877]].map(([x, y], i) => <Ring2 key={i} x={x} y={y} at={c0 + i * 7} r={58} />)}</P>} />
     <Hide from={n + 2}><HTally x={1450} y={560} w={720} at={h} strokes={[w(24) + 2, w(24, "horses") + 3]} /></Hide></Stage>; }),
   // 26-27 --- the count
   sh(26, ROOM, [[26, "four", "clang", 0.12, 2], [26, "four", "ding", 0.1, 5]], (w, d) => { const n = w(26, "four"), t = w(27) - 2; return <Stage dur={d} keys={[C(0, 1.0), C(n - 3, 1.03, 960, 540, 7), C(t, 1.55, 400, 640, 8)]} bg={<><BG n={QTR} /><Tint c="#1a0f08" o={0.42} /></>}>
@@ -118,11 +118,11 @@ const shots: Shot[] = [
   // ================================================================================ MONROE
   sh(31, WIND, [[31, "", "whoosh", 0.12]], (w, d) => <Named d={d} c={MON} name="James|Monroe" n={TREN} e="n" act="HD" />),
   sh(32, NIGHT, [[32, "", "pop", 0.1], [33, "crosses", "paper", 0.14, -12]], (w, d) => { const m = w(33) + 8, B: [number, number][] = [[1443, 766], [1375, 654], [1154, 648], [963, 598], [727, 598], [565, 530], [530, 440]]; return <Steps s={[
-      [0, <Stage key="a" dur={d} keys={[C(0, 1.0)]} drift={0.03} bg={<BG n={DELA} />}><DateTag x={1250} y={230} w={1000} t="DECEMBER 26, 1776" at={3} /><P c={MON} x={470} act="XX" e="n" shiver={2} /><Qu x={1440} flip h={540} /></Stage>],
+      [0, <Stage key="a" dur={d} keys={[C(0, 1.0)]} drift={0.03} bg={<BG n={DELA} />}><DateTag x={1250} y={262} w={1000} t="DECEMBER 26, 1776" at={3} /><P c={MON} x={470} act="XX" e="n" shiver={2} /><Qu x={1440} flip h={540} /></Stage>],
       [m, <Stage key="b" dur={d} keys={[C(m, 1.0, 960, 540, 1), C(m + 10, 1.25, 860, 560, 50, "inOut")]} bg={<BG n={MAP2} />}>{[2, 1, 0].map((i) => <Along key={i} pts={B} at={m + 2} f={62} lag={i * 120}><Shadow x={0} y={4} r={46} /><HC c={i ? MON : GW} x={0} y={6} k={0.17} flip act="DP" e="n" /></Along>)}</Stage>]]} />; }),
   // 34 --- the charge
   sh(34, WIND, [[34, "charges", "whoosh", 0.12], [34, "cannon", "clang", 0.08], [34, "streets", "boom", 0.16]], (w, d) => { const c = w(34, "charges") - 2, n = w(34, "cannon"), s = w(34, "streets"); return <Stage dur={d} keys={[cu(0, MON, 330, 1.4, { f: 1, dx: 130, dy: 90 }), C(c - 6, 1.0, 960, 540, 9)]} shake={[[s, 9, 14]]} bg={<BG n={TREN} />}>
-    <Hide from={0} to={c - 5}><HC c={HES} x={1700} y={940} k={0.56} flip act={[[0, "DD"], [c, "HP"]]} e={[[0, "n"], [c, "angry"], [s + 8, "worried"]]} /><Shadow x={1460} y={G} r={320} /><PrB n="cannonh" x={1450} y={G + 8} w={640} flip /><Shot1 x={1150} y={745} at={s} s={1.7} flip /></Hide>
+    <Hide from={0} to={c - 5}><HC c={HES} x={1670} y={1012} k={0.6} flip act={[[0, "DD"], [c, "HP"]]} e={[[0, "n"], [c, "angry"], [s + 8, "worried"]]} /><Shadow x={1460} y={G} r={320} /><PrB n="cannonh" x={1450} y={G + 8} w={640} flip /><Shot1 x={1150} y={745} at={s} s={1.7} flip /></Hide>
     <P c={MON} x={330} act={[[0, "HD"]]} e="n" until={c} hold={{ f: gun }} /><HC c={MON} x={330} y={G} k={K} at={c} walk={1} walkUntil={s - 2} e="angry" act="EE" hold={{ f: gun }} /></Stage>; }),
   // 35 --- the shoulder
   sh(35, WIND, [[35, "hits", "pistol", 0.22], [35, "artery", "sub_thump", 0.12]], (w, d) => { const h = w(35, "hits"), a = w(35, "artery"), x2 = sameEyes(MON, 0, 2, 900); return <Stage dur={d} keys={[C(0, 1.12, 960, 560, 1), cu(a - 8, MON, x2, 1.42, { p: 2, dy: 130, f: 14 })]} shake={[[h, 9, 14]]} bg={<><BG n={TREN} /><Tint c="#1a0a10" o={0.4} at={h} f={20} /></>}>
@@ -146,7 +146,7 @@ const shots: Shot[] = [
     <Qu x={360} h={580} until={w(43)} /><Qu x={360} h={580} pose="d" at={w(43)} /><Score2 x={1210} y={440} w={1080} n={[[0, 4]]} /><Slide at={n} f={5} from={[1210, 860]} to={[1210, 860]} s0={2.1} s1={1}><rect x={-312} y={-112} width={624} height={224} rx={18} transform="rotate(-10)" fill="#fbf0d6" stroke="#0c0b0c" strokeWidth={9} /><Pr n="notmiss" x={0} y={0} w={640} /></Slide></Stage>; }),
   // 44 --- a fifth president
   sh(44, BIRDS, [[44, "fifth", "ding", 0.1], [44, "stay", "swish", 0.08]], (w, d) => { const g = w(44, "we") - 3, f5 = w(44, "fifth"); return <Steps s={[
-      [0, <Stage key="a" dur={d} keys={[C(0, 1.06, 900, 560, 1)]} bg={<BG n={FARM} />}><Qu x={420} h={560} /><HC c={RIK} x={1640} y={G} k={K} flip walk={-1} e="n" act="HD" hold={{ f: kit }} /></Stage>],
+      [0, <Stage key="a" dur={d} keys={[C(0, 1.06, 900, 560, 1)]} bg={<BG n={FARM} />}><Qu x={420} h={560} /><HC c={RIK} x={1640} y={982} k={K} flip walk={-1} e="n" act="HD" hold={{ f: kit }} /></Stage>],
       [g, <Stage key="b" dur={d} keys={[C(g, 1.0, 960, 540, 1), C(f5, 1.04, 960, 540, 8)]} bg={<BG n={WH} />}><Qu x={380} h={560} /><P c={RIK} x={840} act={[[0, "DD"], [f5, "HG"]]} e={[[0, "n"], [f5, "happy"]]} /><P c={MONP} x={1390} flip at={g} act="HT" e={[[0, "n"], [f5, "smug"]]} /></Stage>]]} />; }),
   // ================================================================================ JACKSON (no jokes, no counter)
   sh(45, WIND, [[45, "", "whoosh", 0.12]], (w, d) => <Named d={d} c={BOY} name="Andrew|Jackson" n={FIELD} e="n" act="DD" />),

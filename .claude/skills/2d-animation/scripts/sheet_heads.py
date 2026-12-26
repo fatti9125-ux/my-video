@@ -244,6 +244,10 @@ def run(P, spec, root, rel, mdir, dbg, c):
         arc = body & ~fat & (edt < 70) & ((np.arange(H)[:, None] < chin + 10) | (bool(ps.get('add')) & (np.arange(H)[:, None] < chin + 150) & (edt < 34) & (np.arange(W)[None] < np.nonzero(face.any(0))[0].min() + 40)))            # what is left of the old outline and hair tips
         body &= ~arc
         r5 = np.hypot(*np.mgrid[-5:6, -5:6]) <= 5; body &= ~(~nd.binary_dilation(nd.binary_opening(body, r5), iterations=2) & (edt < 130) & (np.arange(H)[:, None] < chin + 150))     # whiskers of the old outline
+        held = np.zeros((H, W), bool)
+        for poly in ps.get("hold", ()):                # thin arm / prop beside the head that the outline filters above would eat: kept as drawn
+            q_ = np.zeros((H, W), np.uint8); cv2.fillPoly(q_, [np.int32(poly)], 1); held |= (q_ > 0) & A
+        body |= held
         l, _ = nd.label(body, np.ones((3, 3))); sz = np.bincount(l.ravel()); sz[0] = 0; body &= l == sz.argmax() if ps.get("one", 1) else True
         # collar under the chin: hull of the torso near the neck, filled with the nearest torso colour
         tk = 21; D2 = np.hypot(*np.mgrid[-tk:tk + 1, -tk:tk + 1]) <= tk; trunk = nd.binary_opening(body, D2)
@@ -256,13 +260,16 @@ def run(P, spec, root, rel, mdir, dbg, c):
             ty += (chin + 14 + ps.get("dy", 4)) - (sr * hm.shape[1] / 2 + cr * (hc + 14) + ty); tx += ps.get("dx", 0); F[n] = (v, s, r, tx, ty)
             allh &= cv2.warpAffine(hm.astype(np.uint8), np.float32([[cr, -sr, tx], [sr, cr, ty]]), (W, H)) > 0
         hole = (hull > 0) & m & (np.arange(H)[:, None] > chin - ps.get("neck", 60)) & ps.get("hull", True); hole |= (hull > 0) & m & (np.arange(H)[:, None] > chin - ps.get("up", 110)) & (np.arange(H)[:, None] < chin + 60); hole = nd.binary_opening(hole, iterations=3); lm_ = a[..., :3].astype(np.float32) @ LUM; lo_ = nd.minimum_filter(lm_, 11); solid = nd.binary_erosion(body, iterations=5) & (lo_ > 38) & (nd.maximum_filter(lm_, 11) - lo_ < 34); _, (iy, ix) = nd.distance_transform_edt(~solid, return_indices=True)
+        hole &= ~held
         t[..., 3] = np.where(body, a[..., 3], np.where(hole, 255, 0)); t[..., :3] = np.where((hole | (m & ~body))[..., None], a[iy, ix, :3], a[..., :3])
         solid_ = nd.binary_closing(np.pad(body | hole, 9), iterations=6)[9:-9, 9:-9]; edge = hole & (nd.distance_transform_edt(np.pad(solid_ , 1))[1:-1, 1:-1] < 14); t[..., :3] = np.where(edge[..., None], 10, t[..., :3])
         gap = solid_ & ~(body | hole) & nd.binary_dilation(hole, iterations=12); t[..., 3] = np.where(gap, 255, t[..., 3]); t[..., :3] = np.where(gap[..., None], 10, t[..., :3])
         for poly, col in ps.get("paint", ()):          # hand touch-up in pose pixels: colour, or null = cut away
             q_ = np.zeros((H, W), np.uint8); cv2.fillPoly(q_, [np.int32(poly)], 1); q_ = q_ > 0
             if col is None: t[..., 3] = np.where(q_, 0, t[..., 3])
-            else: t[..., :3] = np.where(q_[..., None], col, t[..., :3])
+            else:
+                t[..., :3] = np.where(q_[..., None], col[:3], t[..., :3])
+                if len(col) > 3: t[..., 3] = np.where(q_, 255, t[..., 3])      # 4 numbers = solid patch (neck behind the jaw)
         fits = {}; row = []
         for n, (v, s, r, tx, ty) in F.items(): fits[n] = {"s": round(s, 4), "r": round(r, 2), "x": round(tx, 1), "y": round(ty, 1)}; row.append((n, v))
         meta["poses"][p] = {"fit": fits, "chin": chin}
