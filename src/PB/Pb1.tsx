@@ -161,7 +161,7 @@ const shots: Shot[] = [
       [0, <Stage key="a" dur={d} keys={[C(0, 1.0), C(s - 4, 1.12, 960, 520, 5)]} shake={[[s + 3, 10, 14]]} bg={<><BG n={CAMP} /><Tint c="#2a0c14" o={0.4} /></>}><P c={OFF} x={700} act={[[0, "HU"], [s + 2, "HE"]]} e="angry" hold={{ f: <><On until={s + 1}><Pr n="sabre" x={80} y={-159} w={230} rot={180} /></On><On at={s + 1}><Pr n="sabre" x={166} y={63} w={230} rot={-96} /></On></> }} blink={false} /><P c={BOY} x={1330} flip act={[[0, "XX"], [s - 3, "OO"]]} e={[[0, "angry"], [s - 3, "worried"]]} blink={false} /><Sweep2 x={1080} y={560} at={s} s={1.15} /><White at={s + 4} /></Stage>],
       [c, <Stage key="b" dur={d} keys={[C(c, 1.05, 960, 540, 1), cu(h - 4, AJ81, 860, 1.5, { p: 2, dy: 60, f: 16 })]} bg={<><BG n={CAMP} /><Tint c="#1a0810" o={0.58} /></>}><P c={AJ81} p={2} x={860} e="worried" blink={false} /></Stage>]]} />; }),
   // 53 --- the scar
-  sh(53, WIND, [], (w, d) => { const r = w(53, "rest") - 2; return <Steps s={[[0, <Stage key="a" dur={d} keys={[cu(0, AJ81, 960, 1.55, { f: 1, dy: 30 })]} drift={0.03} bg={<><BG n={CAMP} /><Tint c="#1a0810" o={0.5} /></>}><P c={AJ81} x={960} act="DD" e="n" /></Stage>],
+  sh(53, WIND, [], (w, d) => { const r = w(53, "rest") - 2; return <Steps s={[[0, <Stage key="a" dur={d} keys={[cu(0, AJ81, 690, 1.55, { f: 1, dy: 30 })]} drift={0.03} bg={<><BG n={CAMP} /><Tint c="#1a0810" o={0.5} /></>}><P c={AJ81} x={690} act="DD" e="n" /></Stage>],
       [r, <Stage key="b" dur={d} keys={[cu(r, AJ15, 960, 1.55, { f: 1, dy: 30 })]} drift={0.03} bg={<><BG n={FIELD} /><Tint c="#2a1440" o={0.3} /></>}><P c={AJ15} x={960} at={r} act="DD" e="n" /><FadeOut at={d - 14} /></Stage>]]} />; }),
 ];
 export const PB1_FRAMES = epDuration(D);

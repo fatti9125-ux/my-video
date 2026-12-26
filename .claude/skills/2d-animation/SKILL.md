@@ -1023,3 +1023,6 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - **Everything measured on the old drawing is wrong after a sheet change:** holes and red rings on the coat, portrait crops on
       cards, sweat drops, foreground cut-outs of a plate (LOG). Re-measure each with `grid.py`, then a full-size still of every shot.
     - Muted new plates keep the old floors within a few px: measure the shift old -> new before moving anybody.
+    - After every re-cut list the `p`/`q` brow boxes again: V2 Jackson had a hair strand cut as the brow in heads 4 and 6 (pale line in
+      the hair, seen only at 100 % in the FINISHED file). `hairfix.py <pz_dir> Char:head ..` repairs named heads. Run it last.
+    - A pole, spire or branch of the background may not rise out of a head in a close-up: move the person sideways.

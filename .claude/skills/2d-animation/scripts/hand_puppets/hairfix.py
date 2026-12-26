@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""hairfix.py <pz_dir>  When eyes.py took a hairline strand for the left eyebrow (layer "p" far above the eye, wider than ~230 px or
+"""hairfix.py <pz_dir> [Char:head ..]  When eyes.py took a hairline strand for the left eyebrow (layer "p" far above the eye, wider than ~230 px or
 taller than ~115 px), the head shows a pale gap and the hair moves like a brow. Puts the untouched sheet pixels back and drops the
 false layer from chars.json. SPOT = stray ticks to paint out with the skin around them (x, y, w, h)."""
 import json, os, sys, numpy as np, cv2
 from PIL import Image
 P = 'src/HATE/chars.json'; M = json.load(open(P)); Z = sys.argv[1]
-BAD = [('Andrew_Jackson_1781', '3'), ('Andrew_Jackson_1781', '4'), ('Andrew_Jackson_Boy', '3'), ('Andrew_Jackson_Boy', '4')]
+BAD = [tuple(q.split(':')) for q in sys.argv[2:]] or [('Andrew_Jackson_1781', '3'), ('Andrew_Jackson_1781', '4'), ('Andrew_Jackson_Boy', '3'), ('Andrew_Jackson_Boy', '4')]
 SPOT = {('Andrew_Jackson_1781', '6'): (556, 390, 26, 44), ('Andrew_Jackson_Boy', '6'): (556, 390, 26, 44)}
 for c, h in BAD:
     H = M[c]['heads'][h]
@@ -24,7 +24,7 @@ for c, h in BAD:
     x, y, w, hh = H['p']; m = np.zeros(a.shape[:2], np.float32); m[y - 14:y + hh + 14, x - 14:x + w + 14] = 1; m = cv2.GaussianBlur(m, (0, 0), 3)[..., None] * (W[..., 3:] > 250)
     a[..., :3] = a[..., :3] * (1 - m) + W[..., :3] * m
     Image.fromarray(a).save(f, quality=95, method=5, exact=True); os.remove(f'public/hate/hc/{c}/h/{h}p.webp'); del H['p']
-for (c, h), (x, y, w, hh) in SPOT.items():
+for (c, h), (x, y, w, hh) in ({} if sys.argv[2:] else SPOT).items():
     f = f'public/hate/hc/{c}/h/{h}.webp'; a = np.asarray(Image.open(f).convert('RGBA')).copy(); m = np.zeros(a.shape[:2], np.uint8); q = a[y:y + hh, x:x + w, :3].astype(int)
     m[y:y + hh, x:x + w] = (q.sum(2) < np.median(q.sum(2)) - 14) * 255; m = cv2.dilate(m, np.ones((7, 7))); print(c, h, 'spot', int((m > 0).sum()))
     a[..., :3] = cv2.inpaint(a[..., :3].copy(), m, 5, cv2.INPAINT_TELEA); Image.fromarray(a).save(f, quality=95, method=5, exact=True)
