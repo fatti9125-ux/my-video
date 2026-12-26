@@ -10,7 +10,8 @@ export type Pt = [number, number];
 export type Hand = "rest" | "open" | "point" | "fist";
 type Spec = { w: Pt; e: "d" | "o" | "u"; h: Hand; a: number; z: 0 | 1 | 2; m?: "rub" | "wave" | "shake" | "tap" | "write" };
 /** landmarks in the drawing: shoulder of this arm, side (-1 back, 1 front), chin, middle of the eyes, half face width, middle of the chest */
-export type Mark = { s: Pt; o: 1 | -1; chin: Pt; eye: Pt; fw: number; cx: number; hem: number; /** elbow points just outside the coat (joints.py): low, high */ el?: Pt; eh?: Pt; /** as drawn on the sheet: shoulder to finger tip, direction of the hanging arm, pen width */ T: number; hang: Pt; sw: number };
+export type Mark = { s: Pt; o: 1 | -1; chin: Pt; eye: Pt; fw: number; cx: number; hem: number; /** elbow points just outside the coat (joints.py): low, high */ el?: Pt; eh?: Pt; /** as drawn on the sheet: shoulder to finger tip, direction of the hanging arm, pen width */ T: number; hang: Pt; sw: number; /** cloth sleeve (sleeves.py): width, colour, cuff, cuff stripe */ sl?: Sleeve };
+export type Sleeve = { w: number; c: string; u?: string; s?: string };
 const HS = 0.78, HL = 46;
 const reach = (m: Mark) => m.T - HL, UPS = 0.47;
 /** offsets are written for a 330 px arm and scaled to the arm this man has on his sheet */
@@ -110,15 +111,25 @@ export const armAt = (m: Mark, beats: Beat[], f: number, pulse: number, seed: nu
   if (on && !now.m && now.z === 0) { a1 += pulse * 6; a2 += pulse * 11; ah += pulse * 8; }
   return { a1, a2, ah, u: lerp(A.u, B.u), v: lerp(A.v, B.v), sw: m.sw, h: t > 0.5 ? now.h : was.h, fold: /[XTM]/.test(c1) && t > 0.5, z: (t > 0.5 ? now.z : was.z) as 0 | 1 | 2 };
 };
+/** forearm in a cloth sleeve with its cuff; behind the body both halves share one fill, so no crease line crosses the elbow */
+const SleeveFore: React.FC<{ sl: Sleeve; up?: string; d: string; x: number; y: number; a: number }> = ({ sl, up, d, x, y, a }) => {
+  const w = sl.w, h = w * 0.72; return (
+    <>
+      <path d={d} strokeWidth={w + 27} strokeLinecap="butt" />
+      {up && <path d={up} stroke={sl.c} strokeWidth={w} />}<path d={d} stroke={sl.c} strokeWidth={w} strokeLinecap={sl.u ? "round" : "butt"} />
+      <g transform={`translate(${x} ${y}) rotate(${a})`}>{sl.u ? <><path d={`M ${-w * 1.18} ${-h} L 2 ${-h * 1.12} L 4 ${h * 1.08} L ${-w * 1.14} ${h * 0.98} Z`} fill={sl.u} strokeWidth={13.5} />{sl.s && <path d={`M ${-w * 0.98} ${-h * 0.72} L ${-w * 0.96} ${h * 0.7}`} stroke={sl.s} strokeWidth={9} strokeLinecap="butt" />}</> : <path d={`M 0 ${-w / 2 - 4} L 0 ${w / 2 + 4}`} strokeWidth={14} />}</g>
+    </>);
+};
 /** drawn in two parts: "up" = shoulder to elbow, always BEHIND the coat (so the arm grows out of the shoulder), "fore" = elbow to hand, in the layer the gesture needs */
 export const Arm: React.FC<{ m: Mark; q: ReturnType<typeof armAt>; part: "up" | "fore"; children?: React.ReactNode }> = ({ m, q, part, children }) => {
   const r = (a: number) => a / D2, ex = q.u * Math.cos(r(q.a1)), ey = -q.u * Math.sin(r(q.a1)), wx = ex + q.v * Math.cos(r(q.a2)), wy = ey - q.v * Math.sin(r(q.a2));
   const bow = (ax: number, ay: number, bx: number, by: number, d: number) => { const l = Math.hypot(bx - ax, by - ay) || 1; return `M ${ax} ${ay} Q ${(ax + bx) / 2 - ((by - ay) / l) * d} ${(ay + by) / 2 + ((bx - ax) / l) * d} ${bx} ${by}`; };
   return (
     <g transform={`translate(${m.s[0]} ${m.s[1]}) scale(${m.o} 1)`} fill="none" stroke={INKC} strokeLinecap="round" strokeLinejoin="round">
-      {part === "up" ? <path d={bow(0, 0, ex, ey, 4)} strokeWidth={q.sw + 1} /> : <>
+      {part === "up" ? <><path d={bow(0, 0, ex, ey, 4)} strokeWidth={m.sl ? m.sl.w + 27 : q.sw + 1} />{m.sl && <path d={bow(0, 0, ex, ey, 4)} stroke={m.sl.c} strokeWidth={m.sl.w} />}</> : <>
+        {m.sl ? <SleeveFore sl={m.sl} up={q.z === 0 ? bow(0, 0, ex, ey, 4) : undefined} d={bow(ex, ey, wx, wy, -4)} x={wx} y={wy} a={-q.a2} /> : <>
         {q.fold && <path d={bow(ex + (wx - ex) * 0.42, ey + (wy - ey) * 0.42, wx, wy, -2)} stroke="#6b645f" strokeWidth={q.sw + 6} />}
-        <path d={bow(ex, ey, wx, wy, -4)} strokeWidth={q.sw} />
-        <g transform={`translate(${wx} ${wy}) rotate(${-q.ah})`}>{children && <g transform={`translate(26 0) rotate(${q.ah})`}>{children}</g>}<g transform={`scale(${HS})`}>{HANDS[q.h]}</g></g></>}
+        <path d={bow(ex, ey, wx, wy, -4)} strokeWidth={q.sw} /></>}
+        <g transform={`translate(${wx} ${wy}) rotate(${-q.ah})`}>{children && <g transform={`translate(26 0) rotate(${q.ah})`}>{children}</g>}<g transform={`scale(${m.sl ? 1.06 : HS})`}>{HANDS[q.h]}</g></g></>}
     </g>);
 };

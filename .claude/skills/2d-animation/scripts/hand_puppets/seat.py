@@ -8,7 +8,7 @@ from PIL import Image
 from scipy import ndimage as nd
 from concurrent.futures import ProcessPoolExecutor
 P = 'src/HATE/chars.json'; C = json.load(open(P)); PAD = 120; TILT = (-8, 0, 8)
-SEAT2 = {'Floride_Calhoun': 56}   # the fan hides her chin on the sheet
+SEAT2 = {'Andrew_Jackson_1781': 34, 'Andrew_Jackson_Boy': 34, 'Floride_Calhoun': 56}   # the fan hides her chin on the sheet
 def disk(r): y, x = np.mgrid[-r:r + 1, -r:r + 1]; return x * x + y * y <= r * r
 def one(c):
     d, bodies, seats, log = C[c], {}, {}, []
@@ -58,7 +58,7 @@ def one(c):
         g = np.asarray(Image.open('public/' + l['f']).convert('RGBA'))[..., 3] > 128; e = nd.distance_transform_edt(g); mid = e[int(g.shape[0] * .35):int(g.shape[0] * .6)]; th.append(float(np.median(mid.max(1)) * 2 * l['w'] / g.shape[1]))
     return c, bodies, seats, arm, log, th
 if __name__ == '__main__':
-    with ProcessPoolExecutor(4) as ex: R = list(ex.map(one, C))
+    with ProcessPoolExecutor(4) as ex: R = list(ex.map(one, [a for a in sys.argv[1:] if a[0] != '-'] or C))
     for c, bodies, seats, arm, log, th in R:
         print(c, 'arm', {k: round(v[0]) for k, v in arm.items()}, arm.get('R', arm.get('L', (0, 0)))[1], 'stroke', [round(x, 1) for x in th], '|', ' ; '.join(x.split('/', 1)[1] for x in log))
         for p, (f, _) in bodies.items(): C[c]['poses'][p]['body']['f'] = f

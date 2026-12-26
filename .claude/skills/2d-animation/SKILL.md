@@ -984,3 +984,23 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - Draw 2-4 seeds per panel and choose. Usual faults: hair too high (open the top by repeating the first row,
       `example_cleanup.py`), scribbled fake signatures, background lines running into a prop, blobs at line ends, wrong-era guns.
     - Enlarge 4x with `sr_cartoon.x4`, then check faces at 100 % in 4K and the whole at 320 px.
+
+78. **"Presidents Who Almost Died in Battle" (`src/PB/`, comp `Pb1`, 0:00-3:04): new pack on the hand-drawn puppet kit.**
+    - Kit: `src/PB/PKit.tsx` (riders, soldier columns, bullets, holes, muzzle flashes, score board, date tag, measure marks) on top
+      of `HATE/HC`, `Set`, `HKit`. Shots end where the next line begins; the ep JSON is `src/PB/ep/pb1.json`. Next part starts at
+      "Robert gets sick" (after line 53).
+    - Cloth sleeves: `sleeves.py <Char..>` after merge.py. Then joints, seat, joints, `keep_old.py` (puts back every older character that
+      the joint pass changed), and LAST `NF=<dir> neckfix.py --write`: erases left-over bits of the old head (a second ponytail),
+      paints a real neck where a head tilts away, and closes raw cut edges at the collar with the sheet's black line.
+      `neck_check.sh <n..>` (comp CastTest) shows every neck at 4K size: LOOK at it before building shots; small sheets hide this.
+    - Horses and marching redcoats are rigs cut by `pb_props.py`: a round "ball joint" at each hip + the body cut 9 px wider, keep
+      only the largest component, so legs never leave flecks or gaps. A rider is HC `legs={false}` on the saddle.
+    - Bullets pass ABOVE the hair or at chest height BEHIND the people. A streak at face height reads as something in the mouth or nose.
+    - A general marches IN FRONT of his column: rows drawn first, the lead person last, no soldier under him (extra legs) and no
+      musket across his face.
+    - `w(line, "word")` finds the FIRST match, and "different" matches "differently": pass the occurrence `w(6, "different", 1)`.
+    - Hide Quill (`Hide from/to`) before any push-in that would crop him; hide the date tag before a close-up.
+    - Counter rule from the script: Washington 04, stays 04 for Monroe ("DID NOT MISS"), no counter and no jokes for Jackson.
+    - Scars belong to a moment: `Andrew_Jackson_Boy` (no scar) before the sword, `Andrew_Jackson_1781` after it.
+    - Check with a sweep every 20 frames (`COMP=Pb1 N=20 SCALE=0.35 node _rsweep.mjs <dir>`, about 4 min for 3 min of film), then
+      `sweep_sheet.py <dir> 20` (30 per sheet, time labels).

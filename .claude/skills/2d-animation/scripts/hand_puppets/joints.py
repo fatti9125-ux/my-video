@@ -42,7 +42,7 @@ def one(c):
                 if ov < 1500 or touch < 70: bad.append(f'{c}/{p}/head {h} tilt {tilt}: overlap {ov}, only {touch} px of the chin on the collar')
     return c, out, bad
 if __name__ == '__main__':
-    with ProcessPoolExecutor(3) as ex: R = list(ex.map(one, C))
+    with ProcessPoolExecutor(3) as ex: R = list(ex.map(one, [a for a in sys.argv[1:] if a[0] != '-'] or C))
     n = 0
     for c, out, bad in R:
         for (p, l), s in out.items():
