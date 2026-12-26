@@ -4,7 +4,7 @@ import { Episode, epDuration, type EpData, type Shot, Steps, Swap } from "../Tha
 import { crown, HC } from "../HATE/HC";
 import { BG, FG, Glow, On, Pop, Pr, Shadow, Sun, Tint, Word } from "../HATE/HKit";
 import { BIRDS, C, cu, Ex, G, Hide, K, mk, Named, NIGHT, P, Qu, ROOM, Stage, WIND, type Amb } from "../HATE/Set";
-import { AJ15, AJ81, Along, Ball, Bob, BOY, BRA, BUSH, Card2, Column2, DateTag, Dust, GW, HES, Hole, HTally, KG2, LIN, MON, MONP, Mound, Note2, OFF, Parapet, PrB, Red, Rider, RIK, ROB, sameEyes, Score2, SHA, Shot1, Slide, Span2, SunDisc, SUR, Sweep2, White } from "./PKit";
+import { AJ15, AJ81, Along, Ball, Bob, BOY, BRA, BUSH, Card2, Column2, DateTag, Dust, GW, HES, Hole, HTally, KG2, LIN, MON, MONP, Mound, Note2, OFF, Parapet, PrB, Red, Rider, RIK, ROB, sameEyes, Score2, SHA, Shot1, Slide, Span2, SunDisc, SUR, Sweep2, White, Whole } from "./PKit";
 import DATA from "./ep/pb1.json";
 
 /** "Presidents Who Almost Died in Battle", the first three minutes (VO 0 - 183.35 s): cold open, Washington, Monroe, Jackson's wound. */
@@ -139,7 +139,7 @@ const shots: Shot[] = [
     <Swap t={g + 4} a={<P c={MON} p={2} x={760} e="worried" />} b={<g><Shadow x={560} y={G - 14} r={420} /><HC c={MON} p={2} x={900} y={G - 110} k={K} lean={-84} at={g + 4} e="worried" /></g>} />
     <On at={r}><P c={RIK} x={1330} at={r} flip act={[[r, "HD"], [r + 16, "WD"]]} e="n" hold={{ f: kit }} /></On></Stage>; }),
   // 40-41 --- clamped; he lived
-  sh(40, WIND, [[40, "clamped", "click", 0.12]], (w, d) => <Stage dur={d} keys={[C(0, 1.0), C(w(40, "clamped"), 1.0, 960, 540, 4)]} shake={[[w(40, "clamped"), 3, 5]]} bg={<><BG n={TREN} z={1.35} oy={700} /><Tint c="#1a0a10" o={0.3} /></>}><HC c={RIK} p={2} x={1716} y={1086} k={0.98} e="n" /></Stage>),
+  sh(40, WIND, [[40, "clamped", "click", 0.12]], (w, d) => <Stage dur={d} keys={[C(0, 1.0), C(w(40, "clamped"), 1.0, 960, 540, 4)]} shake={[[w(40, "clamped"), 3, 5]]} bg={<><BG n={TREN} z={1.35} oy={700} /><Tint c="#1a0a10" o={0.3} /></>}><Whole f="hate/hc/Doctor_John_Riker/2/body.webp" w={936} h={1016} x={1006} y={1098} k={0.98} /></Stage>),
   sh(41, WIND, [], (w, d) => <Stage dur={d} keys={[cu(0, MON, 900, 1.3, { p: 2, f: 1, dy: 120 })]} bg={<BG n={TREN} />}><P c={MON} p={2} x={900} e={[[0, "n"], [w(41, "lived"), "smug"]]} /></Stage>),
   // 42-43 --- the count stays
   sh(42, ROOM, [[43, "not", "sub_thump", 0.24]], (w, d) => { const n = w(43, "not"); return <Stage dur={d} keys={[C(0, 1.0), C(n - 2, 1.03, 960, 540, 6)]} shake={[[n + 4, 6, 9]]} bg={<><BG n={QTR} /><Tint c="#1a0f08" o={0.42} /></>}>

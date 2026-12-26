@@ -1004,3 +1004,9 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - Scars belong to a moment: `Andrew_Jackson_Boy` (no scar) before the sword, `Andrew_Jackson_1781` after it.
     - Check with a sweep every 20 frames (`COMP=Pb1 N=20 SCALE=0.35 node _rsweep.mjs <dir>`, about 4 min for 3 min of film), then
       `sweep_sheet.py <dir> 20` (30 per sheet, time labels).
+    - **Look at every face of the FINAL file at 100 %, not only the contact sheets.** Two faults passed every small sheet here:
+      a second jaw behind Riker's bent head (the torso layer still had the old face) and pale gaps in young Jackson's hair.
+      Bent action poses (kneeling, lying, head far down) use the sheet drawing exactly as it is: `PKit.Whole f=".../body.webp"`.
+      `hairfix.py <pz_dir>` puts the real hairline back when a hair strand was cut as the "eyebrow" layer: suspect any `p`/`q`
+      box in chars.json wider than 230 px, taller than 115 px, or more than 150 px above the eye.
+    - `ffmpeg` inside a `while read` loop eats the list: always `-nostdin`, or the crops come from the wrong frames.

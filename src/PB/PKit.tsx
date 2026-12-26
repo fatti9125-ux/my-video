@@ -99,3 +99,6 @@ export const White: React.FC<{ at: number }> = ({ at }) => <On at={at} until={at
 /** x that puts the eyes of pose b where pose a (standing at x) has them */
 export const sameEyes = (c: string, a: number, b: number, x: number, k = K, flip = false) => x + eyes(c, a, x, G, k, flip)[0] - eyes(c, b, x, G, k, flip)[0];
 void Blast;
+
+/** a sheet drawing used exactly as drawn (head included): for bent poses where a separate head would show the old jaw behind it. x = left edge, y = bottom */
+export const Whole: React.FC<{ f: string; w: number; h: number; x: number; y: number; k: number }> = ({ f, w, h, x, y, k }) => { const t = useCurrentFrame(); return <g transform={`translate(${x} ${y}) scale(${k} ${k * (1 + Math.sin(t / 11) * 0.006)}) translate(0 ${-h})`}><SImg href={staticFile(f)} x={0} y={0} width={w} height={h} /></g>; };
