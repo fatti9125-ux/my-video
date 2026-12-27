@@ -21,7 +21,7 @@ export const marchV = (c: string, k: number) => (2 * Ln(c) * Math.sin((24 * Math
 export const jogV = (c: string, k: number) => (2 * Ln(c) * Math.sin((36 * Math.PI) / 180) * k) / 7.5;
 export const runV = (c: string, k: number) => { const p = A[c]?.[1]; if (!p) return jogV(c, k); return (2 * Math.max(...p.legs!.map((l) => l.len)) * Math.sin((36 * Math.PI) / 180) * k * p.s) / 7; };
 
-export const Sol: React.FC<{ c: string; x: number; y?: number; k?: number; flip?: boolean; acts?: Acts; ph?: number; e?: HCProps["e"]; act?: HCProps["act"]; gun?: boolean; at?: number; until?: number; shadow?: boolean; blink?: boolean; /** fallen men keep the near arm on the body (someone stands right behind) */ low?: boolean }> = ({ c, x, y = G, k = 0.5, flip, acts = [[0, "stand"]], ph = 0, e = "n", act = "DE", gun = true, at = -1e9, until = 1e9, shadow = true, blink = false, low }) => {
+export const Sol: React.FC<{ c: string; x: number; y?: number; k?: number; flip?: boolean; acts?: Acts; ph?: number; e?: HCProps["e"]; act?: HCProps["act"]; gun?: boolean; at?: number; until?: number; shadow?: boolean; blink?: boolean; /** fallen men keep the near arm on the body (someone stands right behind) */ low?: boolean; /** px the lying body rises so the big head stays inside the frame */ lift?: number }> = ({ c, x, y = G, k = 0.5, flip, acts = [[0, "stand"]], ph = 0, e = "n", act = "DE", gun = true, at = -1e9, until = 1e9, shadow = true, blink = false, low, lift = 0 }) => {
   const f = useCurrentFrame(); if (f < at || f >= until) return null;
   const d = flip ? -1 : 1; let i = 0, X = x;
   for (let j = 1; j < acts.length && f >= acts[j][0]; j++) { const n = acts[j][0] - acts[j - 1][0], w = acts[j - 1][1]; X += w === "march" ? d * marchV(c, k) * n : w === "run" ? d * runV(c, k) * n : 0; i = j; }
@@ -29,8 +29,8 @@ export const Sol: React.FC<{ c: string; x: number; y?: number; k?: number; flip?
   if (w === "stand" || w === "march") return <g>{shadow && <Shadow x={X + (w === "march" ? d * marchV(c, k) * t : 0)} y={y} r={230 * k} />}<HC c={c} x={X} y={y} k={k} flip={flip} at={t0} walk={w === "march" ? d : 0} carry={!!mus} ph={ph} e={e} act={act} hold={{ f: mus }} blink={blink} /></g>;
   if (w === "fall") {
     const q = Easing.in(Easing.quad)(Math.min(1, t / 9)), b = t > 9 && t < 14 ? Math.sin(((t - 9) / 5) * Math.PI) * 4 : 0;
-    return <g>{shadow && <Shadow x={X - d * 330 * k * q} y={y} r={(230 + 250 * q) * k} />}{mus && <g transform={`translate(${X + d * (60 + 130 * Math.min(1, t / 8)) * k} ${y - (420 * (1 - Math.min(1, t / 8) ** 2) + 26) * k}) rotate(${d * (-58 + 62 * Math.min(1, t / 8))}) scale(${d * k} ${k})`}><Pr n={g!} x={0} y={0} w={545} /></g>}
-      <HC c={c} x={X} y={y - 104 * k * q} k={k} flip={flip} at={t0} lean={-d * (84 * q - b)} act={t < 7 ? "UU" : low ? "SD" : "SS"} e="ouch" blink={false} /><Dust x={X - d * 420 * k} y={y + 10} at={t0 + 9} s={k * 0.9} n={4} life={20} /></g>;
+    return <g>{shadow && <Shadow x={X - d * 330 * k * q} y={y - lift * q} r={(230 + 250 * q) * k} />}{mus && <g transform={`translate(${X + d * (60 + 130 * Math.min(1, t / 8)) * k} ${y - (420 * (1 - Math.min(1, t / 8) ** 2) + 26) * k}) rotate(${d * (-58 + 62 * Math.min(1, t / 8))}) scale(${d * k} ${k})`}><Pr n={g!} x={0} y={0} w={545} /></g>}
+      <HC c={c} x={X} y={y - (104 * k + lift) * q} k={k} flip={flip} at={t0} lean={-d * (84 * q - b)} act={t < 7 ? "UU" : low ? "SD" : "SS"} e="ouch" blink={false} /><Dust x={X - d * 420 * k} y={y + 10} at={t0 + 9} s={k * 0.9} n={4} life={20} /></g>;
   }
   if (w === "run" && !A[c]?.[1]) return <g>{shadow && <Shadow x={X + d * jogV(c, k) * t} y={y} r={230 * k} />}<HC c={c} x={X} y={y - Math.abs(Math.sin(((t / 15) * 2 + ph / Math.PI) * Math.PI)) * 14 * k} k={k} flip={flip} at={t0} walk={d} jog carry={!!mus} ph={ph} e={e} act={act} hold={{ f: mus }} blink={false} /></g>;
   if (w === "run") {
