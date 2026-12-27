@@ -1041,4 +1041,4 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - A bearded sheet head without a talking mouth needs the mouth window cut in the beard; Monroe has no angry head (use `n`).
     - Big number + small word below it: leave 0.7 x the number's font size between the two baselines, or they touch.
     - Check order: whole-film sweep every 20 frames -> fix list -> stills of ONLY the touched moments -> 4K face crops
-      (`tools/faces_png` style: skin blobs, 1:1) -> full render -> every face of the finished file at 100 %.
+      (`scripts/faces_png.py <stills dir> <out dir>`: every skin blob near 1:1) -> full render -> every face of the finished file at 100 %.
