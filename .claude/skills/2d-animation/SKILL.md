@@ -1070,3 +1070,6 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       starts at the hand and leads AWAY from the beard; a horse close-up shows the hooves or is cut clearly at the body.
     - Never delete a finished piece while a render runs: the running job would redo it with its OLD bundle. Wait for its `ALL`
       line, then delete the piece and start the next pass.
+    - **Never cut anyone at the ankles.** A medium close-up has two legal framings only: the whole figure (hair to feet, picture bottom kept:
+      `lo(at, z, x)`, z <= ~1.2) or a tight one that ends inside the coat (z >= 1.5). `cu()` in `src/PB/PKit.tsx` enforces both; use it (not
+      `Set.tsx`'s) in new films. Check with one still every 45 frames of the whole film, looking only at the bottom edge.

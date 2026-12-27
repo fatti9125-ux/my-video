@@ -62,8 +62,8 @@ export const PTS = {
 };
 
 /** name card: the named person lit in close-up on the half opposite his name */
-export const Named: React.FC<{ d: number; c: string; name: string; side?: "L" | "R"; n: string; until?: number; e?: HCProps["e"]; act?: HCProps["act"]; p?: number; x?: number; hold?: HCProps["hold"]; back?: React.ReactNode }> = ({ d, c, name, side = "L", n, until, e = [[0, "n"], [12, "smug"]], act = "DD", p = 0, x, hold, back }) =>
-  <Stage dur={d} keys={[C(0, 1.25, side === "L" ? 1150 : 770, 495, 1)]} bg={<BG n={n} />} over={<NameC name={name} side={side} until={until} />}>{back}<Tint o={0.64} /><P c={c} p={p} x={x ?? (side === "L" ? 1370 : 550)} e={e} act={act} hold={hold} /></Stage>;
+export const Named: React.FC<{ d: number; c: string; name: string; side?: "L" | "R"; n: string; until?: number; e?: HCProps["e"]; act?: HCProps["act"]; p?: number; x?: number; hold?: HCProps["hold"]; back?: React.ReactNode; /** keep the feet in the picture */ low?: boolean }> = ({ low, d, c, name, side = "L", n, until, e = [[0, "n"], [12, "smug"]], act = "DD", p = 0, x, hold, back }) =>
+  <Stage dur={d} keys={[low ? C(0, 1.18, side === "L" ? 1150 : 770, 1080 - 540 / (1.18 * 1.035), 1) : C(0, 1.25, side === "L" ? 1150 : 770, 495, 1)]} bg={<BG n={n} />} over={<NameC name={name} side={side} until={until} />}>{back}<Tint o={0.64} /><P c={c} p={p} x={x ?? (side === "L" ? 1370 : 550)} e={e} act={act} hold={hold} /></Stage>;
 
 /** the verdict: needle climbs, brass plate flips to the kind of hate */
 export const Score: React.FC<{ d: number; v: number; at: number; plate: [string, number][]; l: string; r: string; le?: [Exp, Exp]; re?: [Exp, Exp]; n?: string; ice?: number; snap?: number; vein?: boolean; la?: [string, string]; ra?: [string, string] }> = ({ d, v, at, plate, l, r, le = ["n", "angry"], re = ["smug", "angry"], n = "17", ice, snap, vein, la = ["DD", "HP"], ra = ["HD", "HX"] }) => {

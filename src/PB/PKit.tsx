@@ -4,7 +4,7 @@ import { SImg } from "../Thanksgiving3/Kit";
 import { MONTSERRAT } from "../fonts";
 import { eyes, HC, type HCProps, meta } from "../HATE/HC";
 import { Blast, Hand, INK, On, pop, Pr, Shadow } from "../HATE/HKit";
-import { G, K } from "../HATE/Set";
+import { C, G, K, near } from "../HATE/Set";
 import PR from "../HATE/props.json";
 import RIGS from "./rigs.json";
 import SADDLES from "./saddles.json";
@@ -105,3 +105,15 @@ void Blast;
 
 /** a sheet drawing used exactly as drawn (head included): for bent poses where a separate head would show the old jaw behind it. x = left edge, y = bottom */
 export const Whole: React.FC<{ f: string; w: number; h: number; x: number; y: number; k: number }> = ({ f, w, h, x, y, k }) => { const t = useCurrentFrame(); return <g transform={`translate(${x} ${y}) scale(${k} ${k * (1 + Math.sin(t / 11) * 0.006)}) translate(0 ${-h})`}><SImg href={staticFile(f)} x={0} y={0} width={w} height={h} /></g>; };
+
+// ---- camera keys that never cut anyone off at the ankles
+const DR = 1.035;
+/** push-in with the floor kept in the picture: feet always in, zoom taken from the empty top */
+export const lo = (at: number, z: number, x = 960, f = 9, ease?: "out" | "inOut") => C(at, z, x, 1080 - 540 / (z * DR), f, ease);
+/** close-up on a face, in one of two framings: the whole figure (z < 1.5: hair to feet) or a tight one that ends inside the coat (z >= 1.5) */
+export const cu = (at: number, c: string, x: number, z = 1.65, o: { dx?: number; dy?: number; f?: number; flip?: boolean; k?: number; y?: number; p?: number | string } = {}) => {
+  const y = o.y ?? G, k = o.k ?? K, p = o.p ?? 0, e = near(c, p, x, y, k, o.flip), top = e[2], f = o.f ?? 8, X = e[0] + (o.dx ?? 0);
+  if (z < 1.5) return lo(at, Math.min(z, 1040 / (1076 - top) / DR), X, f);
+  const m = meta(c, p), b = y - (m.ground - m.hem) * k - 16, zz = Math.max(z, 1080 / (b - top + 40));
+  return C(at, zz, X, b - 540 / zz, f);
+};
