@@ -51,7 +51,7 @@ export type HCProps = {
   e?: Exp | [number, Exp][]; talk?: [number, number] | boolean; gesture?: number; stress?: boolean;
   at?: number; until?: number; walk?: number; walkUntil?: number; enter?: "left" | "right"; dist?: number; frames?: number;
   lean?: number; bounce?: number; shiver?: number; fx?: ("sweat" | "sweat1" | "vein" | "tears" | "qm")[] | [number, string[]][]; blink?: boolean; look?: [number, [number, number]][]; children?: React.ReactNode;
-  /** gestures by hand: [frame, "<back arm><front arm>"], "*" gives the choice back to the director */ act?: string | Beat[]; /** props in the hands, drawn upright around the palm: back and front hand */ hold?: { b?: React.ReactNode; f?: React.ReactNode }; /** something worn on the head, in the coordinates of the drawn head: it tilts with it */ hat?: React.ReactNode; /** false = in the saddle: the legs are not drawn (the rider's own leg hangs over the horse) */ legs?: boolean;
+  /** gestures by hand: [frame, "<back arm><front arm>"], "*" gives the choice back to the director */ act?: string | Beat[]; /** props in the hands, drawn upright around the palm: back and front hand */ hold?: { b?: React.ReactNode; f?: React.ReactNode }; /** something worn on the head, in the coordinates of the drawn head: it tilts with it */ hat?: React.ReactNode; /** false = in the saddle: the legs are not drawn (the rider's own leg hangs over the horse) */ legs?: boolean; /** walking with something in the front hand: that arm keeps its gesture, the other swings */ carry?: boolean; /** phase of the stride, for men who are not all in step */ ph?: number; /** running: longer, quicker strides (jogV in PB/Army is its speed) */ jog?: boolean; /** walking on the spot, for a figure that something else carries along (map routes) */ tread?: boolean;
 };
 type Act = { x: number; y: number; sx: number; sy: number; shut: 0 | 1 | 2; bl: number; br: number; rot: number };
 /** what the eyes and brows do on this frame: gaze (-1..1 of the free room round the pupil), pupil size, lids, brow lift (drawing px, up < 0) and brow tilt */
@@ -107,7 +107,7 @@ const Eyes: React.FC<{ H: Head; base: string; Y: Act; kind?: "wide" | "squint" |
     {Y.shut === 2 && H.k ? img({ f: `${base}k.webp`, x: H.k[0], y: H.k[1], w: H.k[2], h: H.k[3] }, "k") : <>{eye("l")}{eye("r")}</>}
   </>;
 };
-export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", talk, gesture = 0, stress = !!talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 7, lean = 0, bounce = 0, shiver = 0, fx, blink = true, look, act, hold, hat, legs: showLegs = true, children }) => {
+export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", talk, gesture = 0, stress = !!talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 7, lean = 0, bounce = 0, shiver = 0, fx, blink = true, look, act, hold, hat, legs: showLegs = true, carry, ph = 0, jog, tread, children }) => {
   const f = useCurrentFrame(), { offset, env, stress: st } = useShot(), m = meta(c, p);
   if (f < at || (until !== undefined && f >= until)) return null;
   const lf = f - at, seed = Math.abs(Math.round(x * 7 + c.length * 31 + Number(p) * 13)) % 83;
@@ -118,8 +118,8 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
   // walk: legs swing about the hip, body dips so the planted foot stays on the ground, travel = stride
   const legs = m.limbs.filter((l) => l.kind === "leg"), arms = m.limbs.filter((l) => l.kind === "arm"), Ln = legs.length ? Math.max(...legs.map((l) => m.ground - l.pivot[1])) : 0;
   const walking = walk !== 0 && (walkUntil === undefined || f < walkUntil), tw = walking ? lf : walkUntil !== undefined && walk ? walkUntil - at : 0;
-  const AMP = 24, per = 26, th = walking ? AMP * Math.sin((2 * Math.PI * lf) / per) : 0, drop = Ln * (1 - Math.cos((th * Math.PI) / 180));
-  const travel = walk * ((2 * Ln * Math.sin((AMP * Math.PI) / 180) * k) / (per / 2)) * tw;
+  const AMP = jog ? 36 : 24, per = jog ? 15 : 26, th = walking ? AMP * Math.sin((2 * Math.PI * lf) / per + ph) : 0, drop = Ln * (1 - Math.cos((th * Math.PI) / 180));
+  const travel = tread ? 0 : walk * ((2 * Ln * Math.sin((AMP * Math.PI) / 180) * k) / (per / 2)) * tw;
   let dx = travel; if (enter) dx += (enter === "left" ? -1 : 1) * dist * (1 - interpolate(lf, [0, frames], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }));
   if (shiver && f % 2) dx += shiver;
   const br = Math.sin((f + seed) / 11) * 0.007, dy = bounce ? -Math.abs(Math.sin((f / 7) * Math.PI)) * bounce : 0;
@@ -150,12 +150,12 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
   const ht = Math.max(-8, Math.min(8, (nod + tilt) * 0.7));
   const qe = [ey, ey2], fw = Math.max(110, (H.W * q.s) * 0.33), hemY = legs.length ? legs[0].pivot[1] : m.ground;
   const marks = arms.map((l): Mark => ({ s: l.sh ?? l.pivot, o: l.side === "L" ? -1 : 1, chin: cn, eye: [(qe[0][0] + qe[1][0]) / 2, (qe[0][1] + qe[1][1]) / 2], fw, cx: m.cx, hem: hemY, el: l.el, eh: l.eh, T: l.T ?? 265, hang: l.hang ?? [92, 248], sw: l.sw ?? 18, sl: l.sl }));
-  const run = enter && lf <= frames, sg = marks.map((mk) => { const v = armAt(mk, beats, f, emph, seed); if (walking || run) { const w = (run ? Math.sin(lf * 1.3) * 40 : th * 0.7) * mk.o; return { ...v, a1: (run ? -82 : -62) + w * mk.o, a2: (run ? 2 : -46) + w * mk.o, ah: -52, h: "rest" as const, fold: false, z: 0 as const }; } return v; });
+  const run = enter && lf <= frames, sg = marks.map((mk) => { const v = armAt(mk, beats, f, emph, seed); if ((walking || run) && !(carry && mk.o > 0)) { const w = (run ? Math.sin(lf * 1.3) * 40 : th * 0.7) * mk.o; return { ...v, a1: (run ? -82 : -62) + w * mk.o, a2: (run ? 2 : -46) + w * mk.o, ah: -52, h: "rest" as const, fold: false, z: 0 as const }; } return v; });
   const armsZ = (z: 0 | 1 | 2) => marks.map((mk, i) => <React.Fragment key={mk.o}>{z === 0 && <Arm m={mk} q={sg[i]} part="up" />}{sg[i].z === z && <Arm m={mk} q={sg[i]} part="fore">{mk.o > 0 ? hold?.f : hold?.b}</Arm>}</React.Fragment>);
   const legT = (l: Limb) => { const L0 = m.ground - l.pivot[1], sc = (L0 - hy) / L0; return stand ? `matrix(1 0 ${-hx / L0} ${sc} ${(hx * m.ground) / L0} ${m.ground * (1 - sc)})` : ""; };
   const kind = exp === "shock" ? "wide" : exp === "laugh" || exp === "ouch" ? "squint" : exp === "side" ? "narrow" : undefined;
   const g = (
-    <g transform={`translate(${x + dx} ${y + dy}) rotate(${lean + (walking ? 2 * Math.sign(walk) : 0)}) scale(${flip ? -k : k} ${k * (1 + br + emph * 0.012)}) translate(${-m.cx} ${-m.ground + drop + air})`}>
+    <g transform={`translate(${x + dx} ${y + dy}) rotate(${lean + (walking ? (jog ? 7 : 2) * Math.sign(walk) : 0)}) scale(${flip ? -k : k} ${k * (1 + br + emph * 0.012)}) translate(${-m.cx} ${-m.ground + drop + air})`}>
       {showLegs && legs.map((l) => { const o = l.side === "L" ? 1 : -1, r = walking ? o * th : run ? o * Math.sin(lf * 1.3) * 34 : 0; return <g key={l.n} transform={`${legT(l)} rotate(${r} ${l.pivot[0]} ${l.pivot[1]})`}><path d={`M ${l.pivot[0]} ${l.pivot[1] + 6} L ${l.pivot[0]} ${l.pivot[1] - 46}`} stroke={INKC} strokeWidth={21} strokeLinecap="round" />{img(l)}</g>; })}
       <g transform={`translate(${hx} ${hy}) rotate(${leanB} ${m.cx} ${hemY})`}>
       {armsZ(0)}

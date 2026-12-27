@@ -175,6 +175,12 @@ def paste(a, cut, cx, cy, sx, sy):
     x0, y0 = round(cx - nw / 2), round(cy - nh / 2); b = a.copy(); s = b[y0:y0 + nh, x0:x0 + nw, :3].astype(np.float32); b[y0:y0 + nh, x0:x0 + nw, :3] = (s * (1 - al) + c * al).clip(0, 255); return b
 
 
+def window(a, at, b, c, w, h):
+    """mouth inside a beard: the mouth of another head of the same man (b, mouth centre c) with the beard around it, laid soft-edged over a's mouth (centre at)"""
+    o = a.copy(); W, H_ = w // 2, h // 2; yy, xx = np.mgrid[-H_:H_, -W:W]; m = np.clip((1 - (np.abs(xx / W) ** 4 + np.abs(yy / H_) ** 4)) * 3.2, 0, 1).astype(np.float32)[..., None]
+    p = b[c[1] - H_:c[1] + H_, c[0] - W:c[0] + W, :3].astype(np.float32); q = o[at[1] - H_:at[1] + H_, at[0] - W:at[0] + W, :3]; q[...] = (q * (1 - m) + p * m).clip(0, 255); return o
+
+
 def patch(base, var, dst, M=30):
     d = np.abs(base[..., :3].astype(int) - var[..., :3]).max(2) > 3; ys, xs = np.nonzero(d); H, W = d.shape; q = 14
     x0, y0, x1, y1 = max(0, xs.min() - q), max(0, ys.min() - q), min(W, xs.max() + q), min(H, ys.max() + q)
@@ -220,6 +226,9 @@ def run(P, spec, root, rel, mdir, dbg, c):
         if fs.get("pt") or fs.get("el"):
             clean_, kit, lids = eyekit(a, ids, fs, hdir, n); h.update(kit); h["eyes"] = [[h[c_][0] + h[c_][2] / 2, h[c_][1] + h[c_][3] / 2] for c_ in "lr"]; svg(clean_, f"{hdir}/{n}.webp"); views.append(clean_)
         else: h["eyes"] = [[fs["at"][q_][0], fs["at"][q_][1]] for q_ in (0, 1)]; svg(a, f"{hdir}/{n}.webp")
+        if fs.get("win"):                       # bearded man: whole mouth areas are exchanged, nothing is painted out with skin
+            o_ = fs["win"]; other = sp["face"][str(o_["from"])]["win"]; B = load(f"{P}/{src}/{o_['from']}.png"); big = o_ if fs["open"] else other
+            v_ = window(a, o_["c"], B, other["c"], big["w"], big["h"]); h["mc" if fs["open"] else "mo"] = patch(a, v_, f"{hdir}/{n}{'c' if fs['open'] else 'o'}.webp"); h["open"] = fs["open"]; meta["heads"][n] = h; tiles += [*views, v_]; continue
         if fs.get("nom"): cx_, cy_, w_m, h_m = fs["nom"]; mb = [cx_ - w_m // 2, cy_ - h_m // 2, cx_ + w_m // 2, cy_ + h_m // 2]; clean = a      # no mouth drawn (under a moustache): only the open ones are added
         else: mb = bx(fs["m"]); mm = nd.binary_fill_holes(pick(a, ids, fs["m"])); clean = wipe(a, mm, 9)
         cx, cy, w, hh = (mb[0] + mb[2]) / 2, (mb[1] + mb[3]) / 2, mb[2] - mb[0], mb[3] - mb[1]; smile = inv[n] == "happy" or fs.get("smile")

@@ -40,7 +40,7 @@ def one(a_):
     d.text((90,30),f'{c} {p}',fill=(255,255,0),font=ImageFont.load_default(34),stroke_width=2,stroke_fill=(0,0,0))
     o=Image.new('RGB',(900,1000),(40,40,40));o.paste(im,(0,0));return c,p,sp,o
 if __name__=='__main__':
-    jobs=[(c,p) for c in CS for p in HEADS.get(c,[3,4,5,6])]
+    jobs=[(c,p) for c in CS for p in HEADS.get(c,[n for n in (3,4,5,6) if os.path.exists(f'{S}/pz/{c}/{n}.png')])]
     with Pool(2) as P: R=P.map(one,jobs)
     au={}
     for c,p,sp,_ in R: au.setdefault(c,{})[str(p)]=sp

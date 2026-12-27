@@ -4,7 +4,7 @@ FIX=json.load(open(S+'fix.json'))
 o={}
 for c,h in au.items():
     f={}; fx=FIX.get(c,{})
-    for n in h:
+    for n in [q for q in h if not fx.get("face") or q in fx["face"]]:
         q=dict(h[n]); q.update(fx.get('face',{}).get(n,{})); q={k:v for k,v in q.items() if v is not None}
         if 'open' not in q: q['open']=0
         f[n]=q

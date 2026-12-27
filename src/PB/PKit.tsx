@@ -7,6 +7,7 @@ import { Blast, Hand, INK, On, pop, Pr, Shadow } from "../HATE/HKit";
 import { G, K } from "../HATE/Set";
 import PR from "../HATE/props.json";
 import RIGS from "./rigs.json";
+import SADDLES from "./saddles.json";
 
 /** Set pieces of "Presidents Who Almost Died in Battle": riders, marching redcoats, scoreboard, horse tally, date tag, musket balls, dust, parapet. */
 export const GW = "George_Washington_1755", MON = "James_Monroe_1776", BOY = "Andrew_Jackson_Boy", AJ81 = "Andrew_Jackson_1781", AJ15 = "Andrew_Jackson_1815", BRA = "Edward_Braddock", KG2 = "King_George_II", RIK = "Doctor_John_Riker", HES = "Hessian_Artilleryman", ROB = "Robert_Jackson", OFF = "British_Officer_1781", LIN = "Abraham_Lincoln_1864", SUR = "Union_Surgeon", BUSH = "George_HW_Bush_1944", SHA = "Shawnee_Warrior", MONP = "James_Monroe";
@@ -16,40 +17,34 @@ type Rig = { W: number; H: number; legs: { k: string; x: number; y: number; w: n
 const R = RIGS as unknown as Record<string, Rig>, ratio = PR as Record<string, number>;
 /** prop standing on the floor line y */
 export const PrB: React.FC<Omit<React.ComponentProps<typeof Pr>, "y"> & { y?: number }> = ({ y = G, ...p }) => <Pr {...p} y={y - (p.w * ratio[p.n]) / 2} />;
-const Puppet: React.FC<{ n: string; t: number; amp: number }> = ({ n, t, amp }) => { const o = R[n]; return <>{o.legs.map((l) => <g key={l.k} transform={`rotate(${l.a * amp * Math.sin(t + l.ph)} ${l.px} ${l.py})`}><SImg href={staticFile(`hate/pr/${n}_${l.k}.webp`)} x={l.x} y={l.y} width={l.w} height={l.h} /></g>)}<SImg href={staticFile(`hate/pr/${n}_o.webp`)} x={0} y={0} width={o.W} height={o.H} /></>; };
+const Puppet: React.FC<{ n: string; t: number; amp: number }> = ({ n, t, amp }) => { const o = R[n]; return <>{(o as { p?: number }).p && <SImg href={staticFile(`hate/pr/${n}_p.webp`)} x={0} y={0} width={o.W} height={o.H} />}{o.legs.map((l) => <g key={l.k} transform={`rotate(${l.a * amp * Math.sin(t + l.ph)} ${l.px} ${l.py})`}><SImg href={staticFile(`hate/pr/${n}_${l.k}.webp`)} x={l.x} y={l.y} width={l.w} height={l.h} /></g>)}<SImg href={staticFile(`hate/pr/${n}_o.webp`)} x={0} y={0} width={o.W} height={o.H} /></>; };
 
 /** horse with a rider in the saddle; keys = [frame, x]; down = frame the horse is shot from under him (dust hides the fall) */
-const SAD: Record<string, { s: [number, number]; r: [number, number]; W: number; H: number }> = { gbrown: { s: [790, 372], r: [872, 655], W: 1576, H: 1100 }, ggrey: { s: [780, 382], r: [835, 668], W: 1518, H: 1084 }, hbrown: { s: [596, 392], r: [632, 700], W: 1311, H: 1186 }, hgrey: { s: [585, 402], r: [630, 706], W: 1313, H: 1184 } };
-export const Rider: React.FC<{ n: keyof typeof SAD; keys: [number, number][]; y?: number; s?: number; k?: number; flip?: boolean; at?: number; down?: number; c?: string; e?: HCProps["e"]; act?: HCProps["act"]; hold?: HCProps["hold"]; children?: React.ReactNode }> = ({ n, keys, y = G, s = 0.55, k = 0.5, flip, at = 0, down = 1e9, c = GW, e = "n", act = "HE", hold, children }) => {
+const SAD: Record<string, { s: [number, number]; r: [number, number]; W: number; H: number }> = { gbrown: { s: [790, 372], r: [872, 655], W: 1576, H: 1100 }, ggrey: { s: [780, 382], r: [835, 668], W: 1518, H: 1084 }, hbrown: { s: [596, 392], r: [632, 700], W: 1311, H: 1186 }, hgrey: { s: [585, 402], r: [630, 706], W: 1313, H: 1184 }, ...(SADDLES as unknown as Record<string, { s: [number, number]; r: [number, number]; W: number; H: number }>) };
+const hy = (o?: [number, number], f = 0) => (o ? interpolate(f, [o[0], o[0] + 5, o[1], o[1] + 6], [0, 1, 1, 0], CL) : 0);
+export const Rider: React.FC<{ n: string; /** [from, until]: stands up in the stirrups */ rise?: [number, number]; /** gait: 1 = gallop, lower = trot */ gait?: number; talk?: HCProps["talk"]; blink?: boolean; look?: HCProps["look"]; keys: [number, number][]; y?: number; s?: number; k?: number; flip?: boolean; at?: number; down?: number; c?: string; e?: HCProps["e"]; act?: HCProps["act"]; hold?: HCProps["hold"]; children?: React.ReactNode }> = ({ n, keys, y = G, s = 0.55, k = 0.5, flip, at = 0, down = 1e9, c = GW, e = "n", act = "HE", hold, rise, gait = 1, talk, blink, look, children }) => {
   const f = useCurrentFrame(); if (f < at || f > down + 9) return null;
-  const h = SAD[n], x = keys.length > 1 ? interpolate(f, keys.map((q) => q[0]), keys.map((q) => q[1]), CL) : keys[0][1], run = n[0] === "g", t = (f - at) * 0.78, up = run ? -Math.abs(Math.sin(t * 0.5 + 0.6)) * 20 : 0, d = Math.max(0, f - down), q = Math.min(1, d / 8);
+  const h = SAD[n], x = keys.length > 1 ? interpolate(f, keys.map((q) => q[0]), keys.map((q) => q[1]), CL) : keys[0][1], run = n in R, moving = run && keys.length > 1 && f >= keys[0][0] && f <= keys[keys.length - 1][0], t = moving ? (f - at) * 0.78 * gait : 0.6, up = moving ? -Math.abs(Math.sin(t * 0.5 + 0.6)) * 20 * gait : 0, rs = hy(rise, f) * 230, d = Math.max(0, f - down), q = Math.min(1, d / 8);
   const m = meta(c, 0), hip = m.limbs.find((l) => l.kind === "leg")!.pivot[1], W = h.W, sx = h.s[0] - W / 2, sy = h.s[1] - h.H, lw = (21 * k) / s;
   return <g>{d === 0 && <Shadow x={x} y={y} r={W * s * 0.36} />}<g transform={`translate(${x} ${y + up + q * 120}) scale(${flip ? -1 : 1} 1) rotate(${run ? Math.sin(t) * 1.6 : 0}) rotate(${q * 30} ${W * s * 0.3} 0)`}>
-    <g transform={`scale(${s}) translate(${-W / 2} ${-h.H})`}>{run ? <Puppet n={n} t={t} amp={1} /> : <SImg href={staticFile(`hate/pr/${n}.webp`)} x={0} y={0} width={W} height={h.H} />}
-      <path d={`M ${h.s[0] + 26} ${h.s[1] + 8} Q ${h.s[0] + 176} ${h.s[1] + 96} ${h.r[0] + 34} ${h.r[1] - 118} L ${h.r[0]} ${h.r[1] + 24} L ${h.r[0] + 70} ${h.r[1] + 30}`} fill="none" stroke={INK} strokeWidth={lw} strokeLinecap="round" strokeLinejoin="round" /></g>
-    <HC c={c} x={sx * s + 6} y={sy * s + 6 + (m.ground - hip) * k} k={k} legs={false} e={e} act={act} hold={hold} lean={run ? 4 : 0}>{children}</HC></g></g>;
+    <g transform={`scale(${s}) translate(${-W / 2} ${-h.H})`}>{rs > 4 && <path d={`M ${h.s[0] - 44} ${h.s[1] + 8 - rs} L ${h.s[0] - 66} ${h.s[1] + 90 - rs * 0.4} L ${h.s[0] - 40} ${h.s[1] + 150}`} fill="none" stroke={INK} strokeWidth={lw} strokeLinecap="round" strokeLinejoin="round" />}{run ? <Puppet n={n} t={t} amp={moving ? 0.6 + gait * 0.4 : 0.15} /> : <SImg href={staticFile(`hate/pr/${n}.webp`)} x={0} y={0} width={W} height={h.H} />}
+      <path d={`M ${h.s[0] + 26} ${h.s[1] + 8 - rs} Q ${h.s[0] + 176 - rs * 0.7} ${h.s[1] + 96 - rs * 0.4} ${h.r[0] + 34} ${h.r[1] - 118} L ${h.r[0]} ${h.r[1] + 24} L ${h.r[0] + 70} ${h.r[1] + 30}`} fill="none" stroke={INK} strokeWidth={lw} strokeLinecap="round" strokeLinejoin="round" /></g>
+    <HC c={c} x={sx * s + 6} y={(sy - rs) * s + 6 + (m.ground - hip) * k} k={k} legs={false} e={e} act={act} hold={hold} lean={moving ? 4 : 0} talk={talk} blink={blink} look={look}>{children}</HC></g></g>;
 };
+/** a horse on its own, on the move: keys = [frame, x] */
+export const Gal: React.FC<{ n: string; keys: [number, number][]; y?: number; s?: number; flip?: boolean; at?: number; gait?: number }> = ({ n, keys, y = G, s = 0.55, flip, at = 0, gait = 1 }) => { const f = useCurrentFrame(); if (f < at) return null; const o = R[n], x = interpolate(f, keys.map((q) => q[0]), keys.map((q) => q[1]), CL), mv = f >= keys[0][0] && f <= keys[keys.length - 1][0], t = mv ? (f - at) * 0.78 * gait : 0.6; return <g><Shadow x={x} y={y} r={o.W * s * 0.36} /><g transform={`translate(${x} ${y - (mv ? Math.abs(Math.sin(t * 0.5 + 0.6)) * 20 * gait : 0)}) scale(${flip ? -s : s} ${s}) rotate(${mv ? Math.sin(t) * 1.4 * gait : 0}) translate(${-o.W / 2} ${-o.H})`}><Puppet n={n} t={t} amp={mv ? 0.6 + gait * 0.4 : 0.15} /></g></g>; };
 export const Horse: React.FC<{ n: string; x: number; y?: number; w: number; flip?: boolean }> = ({ n, x, y = G, w, flip }) => <><Shadow x={x} y={y} r={w * 0.36} /><PrB n={n} x={x} y={y} w={w} flip={flip} /></>;
 
-/** one redcoat of the column: legs swing about the hip, v = px per frame keeps the feet planted */
-const RH = R.redcoat.H, RW = R.redcoat.W;
-export const redV = (h: number) => (2 * 190 * 0.2588 * (h / RH)) / 12;
-export const Red: React.FC<{ x: number; y: number; h: number; ph?: number; walk?: boolean; flip?: boolean; fall?: number; from?: number; stop?: number }> = ({ x, y, h, ph = 0, walk, flip, fall = 1e9, from = 0, stop = 1e9 }) => {
-  const f = useCurrentFrame(), s = h / RH, on = walk && f < Math.min(fall, stop), t = ((f - from) * 2 * Math.PI) / 24 + ph, q = Math.min(1, Math.max(0, f - fall) / 6), a = q * q * -86, X = x + (walk ? (flip ? -1 : 1) * redV(h) * (Math.min(f, fall, stop) - from) : 0);
-  return <g><Shadow x={X} y={y} r={h * (0.2 + q * 0.2)} /><g transform={`translate(${X} ${y - (on ? Math.abs(Math.cos(t)) * 5 * s * 1.6 : 0)}) scale(${flip ? -s : s} ${s}) rotate(${a}) translate(${-RW * 0.55} ${-RH + 6 - q * 40})`}><Puppet n="redcoat" t={t} amp={on ? 1 : 0.12} /></g></g>;
-};
-/** rows of redcoats: rows = [y, height, first x, gap, n] back to front; fall = {"row-i": frame} */
-export const Column2: React.FC<{ rows: [number, number, number, number, number][]; walk?: boolean; flip?: boolean; fall?: Record<string, number>; from?: number; stop?: number }> = ({ rows, walk, flip, fall = {}, from, stop }) => <>{rows.map(([y, h, x0, gap, n], r) => Array.from({ length: n }, (_, i) => <Red key={`${r}-${i}`} x={x0 + i * gap} y={y} h={h} ph={(r * 1.7 + i * Math.PI) % 6.28} walk={walk} flip={flip} fall={fall[`${r}-${i}`]} from={from} stop={stop} />))}</>;
 
 /** the running score, on the pack's own wooden board; n = [frame, number][] */
-export const Score2: React.FC<{ x: number; y: number; w: number; n: [number, number][]; drop?: number }> = ({ x, y, w, n, drop }) => {
+export const Score2: React.FC<{ x: number; y: number; w: number; n: [number, number][]; drop?: number; /** cannonball strip taped on */ add?: number; star?: number }> = ({ x, y, w, n, drop, add, star = 1e9 }) => {
   const f = useCurrentFrame(), s = w / 1961, H = 1961 * ratio.scoreb; if (drop !== undefined && f < drop) return null;
   const t0 = drop === undefined ? 99 : f - drop, dy = -900 * (1 - Math.min(1, t0 / 6)) ** 2 + (t0 > 6 && t0 < 14 ? -Math.abs(Math.sin((t0 - 6) * 0.8)) * 14 : 0);
   let i = 0; for (let j = 0; j < n.length; j++) if (f >= n[j][0]) i = j;
   const t = i > 0 ? f - n[i][0] : 99, sy = t < 3 ? 1 - t / 3 : Math.min(1, (t - 3) / 3), v = String(t < 3 ? n[i - 1][1] : n[i][1]).padStart(2, "0");
   return <g transform={`translate(${x} ${y + dy}) scale(${s}) translate(${-1961 / 2} ${-H / 2})`}><SImg href={staticFile("hate/pr/scoreb.webp")} x={0} y={0} width={1961} height={H} />
     <text {...T} x={980} y={296} fontSize={98} fill={INK}>BULLETS THAT MISSED</text><text {...T} x={980} y={414} fontSize={98} fill="#a5151a">A FUTURE PRESIDENT</text>
-    {[640, 1348].map((cx, j) => <g key={cx} transform={`translate(${cx} 890) scale(1 ${Math.max(0.03, sy)})`}><text {...T} y={150} fontSize={430} fill={INK}>{v[j]}</text><path d="M -212 0 H 212" stroke={INK} strokeWidth={9} /></g>)}</g>;
+    {[640, 1348].map((cx, j) => <g key={cx} transform={`translate(${cx} 890) scale(1 ${Math.max(0.03, sy)})`}><text {...T} y={150} fontSize={430} fill={INK}>{v[j]}</text><path d="M -212 0 H 212" stroke={INK} strokeWidth={9} /></g>)}{add !== undefined && f >= add && <g transform={`translate(980 1560) rotate(${-2.5 + Math.max(0, 5 - (f - add)) * 1.4}) scale(${pop(f - add)})`}><path d="M -860 -122 L 852 -134 L 864 128 L -848 136 Z" fill="#f7efda" stroke={INK} strokeWidth={14} strokeLinejoin="round" /><path d="M -930 -150 l 130 -34 l 26 84 l -130 36 Z M 800 -178 l 132 22 l -14 88 l -134 -22 Z" fill="#e9d38a" stroke={INK} strokeWidth={9} strokeLinejoin="round" /><text {...T} x={-60} y={46} fontSize={122} fill={INK}>(AND CANNONBALLS)</text>{f >= star && <text {...T} x={764} y={100} fontSize={200 * pop(f - star)} fill="#d11f1f" stroke={INK} strokeWidth={6}>*</text>}</g>}</g>;
 };
 /** the pack's chalkboard: horses shot under Washington */
 export const HTally: React.FC<{ x: number; y: number; w: number; at?: number; strokes: number[] }> = ({ x, y, w, at = 0, strokes }) => {
@@ -59,7 +54,7 @@ export const HTally: React.FC<{ x: number; y: number; w: number; at?: number; st
 /** parchment tag with a date */
 export const DateTag: React.FC<{ x: number; y: number; t: string; at?: number; until?: number; w?: number; rot?: number }> = ({ x, y, t, at = 0, until = 1e9, w = 760, rot = -3 }) => {
   const f = useCurrentFrame(); if (f < at || f >= until) return null; const s = w / 1871, q = f - at;
-  return <g transform={`translate(${x} ${y}) rotate(${rot + Math.sin(q / 5) * 5 * Math.exp(-q / 12)} ${-w * 0.45} 0) scale(${s * (at > 0 ? pop(q) : 1)}) translate(-935 -388)`}><SImg href={staticFile("hate/pr/datetag.webp")} x={0} y={0} width={1871} height={777} /><text {...T} x={1090} y={440} fontSize={Math.min(168, 1330 / (t.length * 0.69))} fill={INK}>{t}</text></g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot + Math.sin(q / 5) * 5 * Math.exp(-q / 12)} ${-w * 0.45} 0) scale(${s * (at > 0 ? pop(q) : 1)}) translate(-935 -388)`}><SImg href={staticFile("hate/pr/datetag.webp")} x={0} y={0} width={1871} height={777} /><text {...T} x={1090} y={440} fontSize={Math.min(160, 1200 / (t.length * 0.69))} fill={INK}>{t}</text></g>;
 };
 /** musket ball crossing the picture: streak and ball */
 export const Ball: React.FC<{ y: number; at: number; x0?: number; x1?: number; y1?: number; f?: number; r?: number; len?: number }> = ({ y, at, x0 = -200, x1 = 2120, y1 = y, f: n = 5, r = 11, len = 330 }) => {

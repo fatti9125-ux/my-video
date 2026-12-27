@@ -1026,3 +1026,19 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - After every re-cut list the `p`/`q` brow boxes again: V2 Jackson had a hair strand cut as the brow in heads 4 and 6 (pale line in
       the hair, seen only at 100 % in the FINISHED file). `hairfix.py <pz_dir> Char:head ..` repairs named heads. Run it last.
     - A pole, spire or branch of the background may not rise out of a head in a close-up: move the person sideways.
+
+80. **ARMIES ARE CHARACTERS (user: "do proper animation of army men and all others"). "Battle", first 7 min, comp `Pb7`.**
+    - Every soldier comes from the pack's own soldier sheet and is a puppet: `src/PB/Army.tsx` `Sol` with
+      `acts={[[0,"march"],[h,"aim"],[h+8,"fire"],[h+34,"aim"],[t,"fall"]]}`; whole lines with `Ranks`. March = legs swing and the ground
+      covered equals the stride; run = jogging or sheet run pose; aim = sheet kneeling pose; fire = flash 2-3 f, recoil, smoke puff; fall =
+      tips over, dust, arms loose. Never a whole sheet drawing with several men on it (Braddock + two redcoats looked frozen).
+    - **Muzzle reach:** the barrel ends 290-376 px ahead of the man's x at k 0.4, 470 px at k 0.5. Keep the next man, horse or face outside
+      that, or the flash lands on him. Fallen men tip backwards over the man behind: `low` keeps the loose arm off his face.
+    - Stagger a line: different start frames, step phases and fall frames; never everybody in the same frame.
+    - **Horses:** gallop rig only while moving; the frame the horse stops, swap to the standing drawing (no horse frozen in mid-stride).
+      A rider standing in the stirrups shows both legs. A ball that passes under a rider is drawn behind him.
+    - A letter or paper held against the chest vanishes behind a long beard: hold it out in front (`HE`).
+    - A bearded sheet head without a talking mouth needs the mouth window cut in the beard; Monroe has no angry head (use `n`).
+    - Big number + small word below it: leave 0.7 x the number's font size between the two baselines, or they touch.
+    - Check order: whole-film sweep every 20 frames -> fix list -> stills of ONLY the touched moments -> 4K face crops
+      (`tools/faces_png` style: skin blobs, 1:1) -> full render -> every face of the finished file at 100 %.
