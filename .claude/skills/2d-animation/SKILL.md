@@ -1063,3 +1063,10 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       touch the front hand, checked on a 4K crop. A raised fist next to a levelled musket looks like a mistake.
     - `asleep` on `HC` keeps the eyes closed (ill, sleeping). A sad face lying on its side reads as angry; closed eyes do not.
     - A scar or wound stays in every later scene (young Jackson after the sword cut = `AJ81`, not `BOY`).
+    - **Battle staging, found only on the every-10th-frame sheets (check these on stills before a full render):**
+      a cannon always has a gunner; bullets (`Ball`) are drawn BEFORE the men, so they pass behind faces; mixed rows are drawn in one
+      list sorted by floor line, or a back man's hand lands on a front man's face; an army enters from off-screen inside `<On at>`, or
+      its shadows lie on the ground before it comes; a man who falls keeps head and body in the frame (`Sol lift`, larger x); a prop held in the hand
+      starts at the hand and leads AWAY from the beard; a horse close-up shows the hooves or is cut clearly at the body.
+    - Never delete a finished piece while a render runs: the running job would redo it with its OLD bundle. Wait for its `ALL`
+      line, then delete the piece and start the next pass.
