@@ -1042,3 +1042,7 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - Big number + small word below it: leave 0.7 x the number's font size between the two baselines, or they touch.
     - Check order: whole-film sweep every 20 frames -> fix list -> stills of ONLY the touched moments -> 4K face crops
       (`scripts/faces_png.py <stills dir> <out dir>`: every skin blob near 1:1) -> full render -> every face of the finished file at 100 %.
+    - Frozen-horse check on the finished contact sheets (every 11th frame): the same mid-stride legs in 3+ neighbouring pictures = bug
+      (Owen, Grant on the boat). Swap to the standing drawing of the SAME horse colour; a stumbling drawing rocks with `Totter`.
+    - Impact on metal or a head = `blast` (yellow spark). The `hit` prop is a brown dirt splat, only for the ground.
+    - Make the small copies and contact sheets from the 300-frame chunks BEFORE the long encode; redo only the chunks that change.
