@@ -1046,3 +1046,6 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       (Owen, Grant on the boat). Swap to the standing drawing of the SAME horse colour; a stumbling drawing rocks with `Totter`.
     - Impact on metal or a head = `blast` (yellow spark). The `hit` prop is a brown dirt splat, only for the ground.
     - Make the small copies and contact sheets from the 300-frame chunks BEFORE the long encode; redo only the chunks that change.
+    - A row marching BEHIND a big foreground character passes its ribbon over soldiers' eyes and its fist over their chins
+      (Washington + Braddock). March the row in, halt it at x positions with clear space around each foreground figure
+      (Sol acts march -> stand, x = target - n * marchV), and check a 100 % crop of the soldiers' faces, not only the leads'.

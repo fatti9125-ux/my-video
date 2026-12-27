@@ -5,7 +5,7 @@ import { crown, HC } from "../HATE/HC";
 import { BG, FG, Glow, On, Pop, Pr, Shadow, Sun, Tint, Word } from "../HATE/HKit";
 import { BIRDS, C, cu, Ex, G, Hide, K, mk, Named, NIGHT, P, Qu, ROOM, Stage, WIND, type Amb } from "../HATE/Set";
 import { AJ15, AJ81, Along, Ball, Bob, BOY, BRA, BUSH, Card2, DateTag, Dust, GW, Hole, HTally, KG2, LIN, MON, MONP, Mound, Note2, OFF, Parapet, PrB, Rider, RIK, ROB, sameEyes, Score2, SHA, Shot1, Slide, Span2, SunDisc, SUR, Sweep2, White, Whole } from "./PKit";
-import { BG5, BR, CA, CM, CR, EW, FR, HA, HF, HG, jogV, type Rank, Ranks, runV, Sol, VC, VP } from "./Army";
+import { BG5, BR, CA, CM, CR, EW, FR, HA, HF, HG, jogV, marchV, type Rank, Ranks, runV, Sol, VC, VP } from "./Army";
 import DATA from "./ep/pb7.json";
 
 /** "Presidents Who Almost Died in Battle", lines 0-53: cold open, Washington, Monroe, Jackson's wound (lines 54-123 are in Pb2). */
@@ -71,7 +71,7 @@ export const shotsA: Shot[] = [
       [b - 2, <Pop key="b" x={1150} y={560} at={b - 2}><rect x={-230} y={-300} width={460} height={600} rx={18} fill="#fbf6ea" stroke="#0c0b0c" strokeWidth={12} /><Sol c={BR} x={-14} y={268} k={0.46} shadow={false} /><Ex x={0} y={0} at={w(13, "british")} s={1.7} /></Pop>]]} /></Stage>; }),
   // 14 --- aide to Braddock, the march, the map
   sh(14, BIRDS, [[14, "marching", "drums", 0.14], [14, "toward", "paper", 0.14], [14, "french", "pop", 0.1], [14, "pittsburgh", "ding", 0.1]], (w, d) => { const m = w(14, "marching") - 4, t = w(14, "toward") - 3, fr = w(14, "french"), pi = w(14, "pittsburgh"), b = w(14, "general"); const R0: [number, number][] = [[1490, 862], [1355, 772], [1134, 716], [1045, 633], [942, 604], [825, 545], [789, 442], [692, 398], [590, 392]]; return <Steps s={[
-      [0, <Stage key="a" dur={d} keys={[C(0, 1.0)]} bg={<BG n={ROAD} />}><Ranks r={[{ c: [BR, BG5, BR, VP], y: 862, k: 0.37, x: -330, gap: 262, n: 7, acts: [[0, "march"]] }]} /><P c={GW} x={440} act={[[0, "HA"], [30, "HD"]]} e="n" /><P c={BRA} x={1400} k={0.66} flip act={[[0, "HD"], [b, "HF"]]} e={[[0, "n"], [b + 4, "angry"]]} /></Stage>],
+      [0, <Stage key="a" dur={d} keys={[C(0, 1.0)]} bg={<BG n={ROAD} />}>{([[VP, 700], [BR, 945], [BG5, 1745]] as [string, number][]).map(([c, x], i) => <Sol key={x} c={c} x={x - 44 * marchV(c, 0.37)} y={862 + (i % 2) * 5} k={0.37} acts={[[0, "march"], [44, "stand"]]} ph={i * 0.35} />)}<P c={GW} x={440} act={[[0, "HA"], [30, "HD"]]} e="n" /><P c={BRA} x={1400} k={0.66} flip act={[[0, "HD"], [b, "HF"]]} e={[[0, "n"], [b + 4, "angry"]]} /></Stage>],
       [m, <Stage key="b" dur={d} keys={[C(m, 1.0, 960, 540, 1)]} drift={0.03} bg={<BG n={ROAD} />}><Ranks from={m} r={COL(-60).slice(0, 2)} /><Ranks from={m} r={[{ ...COL(-420)[2], n: 4 }]} /><HC c={BRA} x={1180} y={G + 22} k={0.62} walk={1} at={m} e="n" act="DP" /></Stage>],
       [t, <Stage key="c" dur={d} keys={[C(t, 1.0, 960, 540, 1), C(pi - 6, 1.32, 700, 420, 18)]} bg={<BG n={MAP1} />}>{[3, 2, 1, 0].map((i) => <Along key={i} pts={R0} at={t + 2} f={pi - t + 6} lag={i * 92}><Shadow x={0} y={24} r={40} /><HC c={[BR, VP, BG5, BR][i]} x={0} y={26} k={0.15} flip walk={-1} tread ph={i * 1.3} carry act="DE" blink={false} hold={{ f: <Pr n="musketb" x={34} y={-84} w={545} rot={-58} /> }} /></Along>)}
         <On at={fr}><Word x={430} y={196} t="FRENCH FORT" at={fr} fs={62} /></On><On at={pi}><Word x={420} y={540} t="PITTSBURGH" at={pi} fs={74} c="#ffd23a" /></On></Stage>]]} />; }),
