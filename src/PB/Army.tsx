@@ -14,7 +14,7 @@ type AP = { W: number; H: number; ground: number; s: number; cx: number; body: L
 const A = ARMY as unknown as Record<string, Record<"1" | "2", AP>>;
 export type Do = "stand" | "march" | "run" | "aim" | "fire" | "fall";
 export type Acts = [number, Do][];
-const GUN: Record<string, string | undefined> = { [CR]: "musketc", [VC]: "musketc", [CA]: undefined, [HA]: undefined };
+const GUN: Record<string, string | undefined> = { [CR]: "musketc", [VC]: "musketc", [CA]: undefined, [HA]: undefined, [UN]: "riflea", [CF]: "rifleb" };
 const im = (l: L) => <SImg href={staticFile(l.f)} x={l.x} y={l.y} width={l.w} height={l.h} />;
 const Ln = (c: string) => { const m = meta(c, 0); return Math.max(...m.limbs.filter((l) => l.kind === "leg").map((l) => m.ground - l.pivot[1])); };
 export const marchV = (c: string, k: number) => (2 * Ln(c) * Math.sin((24 * Math.PI) / 180) * k) / 13;
@@ -38,6 +38,10 @@ export const Sol: React.FC<{ c: string; x: number; y?: number; k?: number; flip?
     return <g>{shadow && <Shadow x={Y} y={y} r={240 * k} />}<g transform={`translate(${Y} ${y - up * s}) scale(${d * s} ${s}) translate(${-p.cx} ${-p.ground})`}>
       {p.legs!.map((l, j) => <g key={l.f} transform={`rotate(${(j ? 58 : -62) * u} ${l.pivot[0]} ${l.pivot[1]})`}><path d={`M ${l.pivot[0]} ${l.pivot[1] + 4} L ${p.cx + (l.pivot[0] - p.cx) * 0.8} ${l.pivot[1] - 40}`} stroke="#0c0b0c" strokeWidth={20} strokeLinecap="round" />{im(l)}</g>)}{p.rest?.map((l) => <React.Fragment key={l.f}>{im(l)}</React.Fragment>)}
       <g transform={`rotate(${Math.sin(a) * 1.6} ${p.cx} ${p.legs![0].pivot[1]})`}>{im(p.body)}</g></g></g>;
+  }
+  if (!A[c]?.[2]) { // no kneeling drawing on the sheet: stands behind the sights, both hands on the musket
+    const kick = w === "fire" ? interpolate(t, [0, 1, 10], [0, 1, 0], { extrapolateRight: "clamp" }) : 0;
+    return <g>{shadow && <Shadow x={X} y={y} r={230 * k} />}<g transform={`rotate(${-d * kick * 5} ${X} ${y})`}><HC c={c} x={X - d * kick * 22 * k} y={y} k={k} flip={flip} at={t0 - 30} e={e} act="JQ" lean={d * 2} blink={false} hold={{ f: <><Pr n={g ?? "musketb"} x={-10} y={6} w={600} />{w === "fire" && <Shot1 x={295} y={-16} at={t0} s={1.75} />}</> }} /></g></g>;
   }
   // aim, fire: kneeling behind the sights exactly as drawn; the shot kicks the whole man back
   const p = A[c][2], s = k * p.s, kick = w === "fire" ? interpolate(t, [0, 1, 10], [0, 1, 0], { extrapolateRight: "clamp" }) : 0, [mx, my] = p.muz!, wx = X + d * (mx - p.cx) * s, wy = y - (p.ground - my) * s;

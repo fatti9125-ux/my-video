@@ -102,7 +102,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HateThumb" component={HateThumb} defaultProps={HATE_THUMB} durationInFrames={30} fps={30} width={1920} height={1080} />
     <Composition id="VPDThumb" component={VPDThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="Pb7" component={Pb7} durationInFrames={PB7_FRAMES} fps={30} width={1920} height={1080} />
-    <Composition id="CastTest" component={CastTest} durationInFrames={13} fps={30} width={1920} height={1080} />
+    <Composition id="CastTest" component={CastTest} durationInFrames={28} fps={30} width={1920} height={1080} />
     <Composition id="ArmyTest" component={ArmyTest} durationInFrames={15} fps={30} width={1920} height={1080} />
     <Composition id="ActTest" component={ActTest} durationInFrames={ACT_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Hate1" component={Hate1} durationInFrames={HATE1_FRAMES} fps={30} width={1920} height={1080} />

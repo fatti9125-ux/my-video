@@ -1049,3 +1049,17 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - A row marching BEHIND a big foreground character passes its ribbon over soldiers' eyes and its fist over their chins
       (Washington + Braddock). March the row in, halt it at x positions with clear space around each foreground figure
       (Sol acts march -> stand, x = target - n * marchV), and check a 100 % crop of the soldiers' faces, not only the leads'.
+
+81. **DIFFERENT PEOPLE MUST HAVE DIFFERENT FACES ("the characters still looking same"): the V4 pack, whole-head puppets.**
+    - Before building with ANY pack put the leads side by side at the same height and look honestly at face outline, nose, eyes, hair
+      colour and hair line. Three presidents from one template = tell the user at once, before the render, not after it.
+    - V4 heads (long face, ear, own eye drawing) are NOT cut into loose pupils and brows. `scripts/hand_puppets/v4_heads.py` +
+      `v4_build.sh <char>` keep each expression head WHOLE and add small patches of the same sheet drawing (closed `k`, half `h`,
+      gaze `r`/`l`, brows up `u`, mouths `c/m/o`); `HC` shows one patch at a time (`H.v4`). Nothing of the face is redrawn.
+    - `v4_build.sh` deletes the old one-off pose folders: grep the film for `p={n}`, `Sheet n=`, `Pr n=` of the old pack and restage those
+      shots with pose 0 + a prop (raft + man = `RaftMan`, scabbard, plank, blanket), or an old face comes back for one shot.
+    - Things drawn ON a coat (holes, rings) are placed with `coat(char, u, v)` (fractions of the coat), never by fixed coordinates.
+    - Soldiers without a kneeling drawing aim standing: `act="JQ"` (J = hand at the trigger, Q = hand under the barrel); the barrel must
+      touch the front hand, checked on a 4K crop. A raised fist next to a levelled musket looks like a mistake.
+    - `asleep` on `HC` keeps the eyes closed (ill, sleeping). A sad face lying on its side reads as angry; closed eyes do not.
+    - A scar or wound stays in every later scene (young Jackson after the sword cut = `AJ81`, not `BOY`).

@@ -3,9 +3,9 @@ import { AbsoluteFill, Freeze, useCurrentFrame } from "remotion";
 import { HC, type Exp, meta } from "../HATE/HC";
 import { BR, BG5, VP, FR, CM, EW, CR, VC, CA, HA, HF, HG, MX, UN, CF, Sol } from "./Army";
 /** check sheet of the cast: frame = character index; two rows of gestures and the sheet's own story poses */
-export const CAST = ["George_Washington_1755", "George_Washington_1776", "James_Monroe_1776", "William_Henry_Harrison_1811", "Abraham_Owen", "Tecumseh", "Zachary_Taylor_1847", "Franklin_Pierce_1847", "Ulysses_S_Grant_1861", "Steamboat_Captain", "Major_Hawkins", "James_McPherson", "Rutherford_B_Hayes_1862"];
+export const CAST = ["Abraham_Lincoln_1864", "Abraham_Owen", "Andrew_Jackson_1781", "Andrew_Jackson_1815", "Andrew_Jackson_Boy", "British_Officer_1781", "Confederate_Infantryman", "Doctor_John_Riker", "Edward_Braddock", "Franklin_Pierce_1847", "George_HW_Bush_1944", "George_Washington_1755", "George_Washington_1776", "James_McPherson", "James_Monroe_1776", "King_George_II", "Major_Hawkins", "Mexican_Infantryman_1847", "Robert_Jackson", "Rutherford_B_Hayes_1862", "Shawnee_Warrior", "Steamboat_Captain", "Tecumseh", "Ulysses_S_Grant_1861", "Union_Infantryman", "Union_Surgeon", "William_Henry_Harrison_1811", "Zachary_Taylor_1847"];
 export const TROOPS = [BR, BG5, VP, FR, CM, EW, CR, VC, CA, HA, HF, HG, MX, UN, CF];
-const CELLS: [string, Exp][] = [["DD", "n"], ["HP", "happy"], ["XX", "angry"], ["DT", "worried"], ["HI", "n"], ["GG", "happy"], ["DC", "worried"], ["DO", "angry"]];
+const CELLS: [string, Exp][] = [["DD", "n"], ["HP", "happy"], ["XX", "angry"], ["DT", "worried"], ["HI", "side"], ["GG", "happy"], ["DC", "worried"], ["DO", "angry"]];
 export const CastTest: React.FC = () => {
   const c = CAST[useCurrentFrame()], q = [2, 7].filter((p) => { try { meta(c, p); return true; } catch { return false; } });
   return <AbsoluteFill style={{ background: "#5bc87a" }}><Freeze frame={40}><svg viewBox="0 0 1920 1080" width={1920} height={1080}>

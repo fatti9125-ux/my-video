@@ -40,6 +40,8 @@ const G: Record<string, (m: Mark) => Spec> = {
   E: (m) => ({ w: out(m, 244, 26), e: "d", h: "fist", a: 20, z: 0 }), // holding something out
   Z: (m) => ({ w: [m.eye[0] + m.o * 58, m.eye[1] + 84], e: "o", h: "fist", a: 140, z: 2 }), // pinching the nose
   R: (m) => ({ w: [m.cx - 46, m.chin[1] + 190], e: "o", h: "fist", a: 150, z: 1 }), // holding a paper in front of the chest
+  Q: (m) => ({ w: out(m, 214, 58), e: "d", h: "fist", a: 12, z: 1 }), // front hand under the barrel of a levelled musket
+  J: (m) => ({ w: [m.cx + 34, m.s[1] - 22], e: "o", h: "fist", a: 172, z: 1 }), // the other hand at its trigger
   L: (m) => ({ w: [m.cx + 104, m.chin[1] + 142], e: "o", h: "fist", a: 172, z: 1, m: "write" }), // writing on it
   B: (m) => ({ w: [m.chin[0] + m.o * m.fw * 0.98, m.chin[1] - 60], e: "o", h: "open", a: 118, z: 2 }), // hand to the forehead
 };
