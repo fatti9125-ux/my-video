@@ -1088,3 +1088,13 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - A helper never stands in front of the face of the person he helps; a gun never crosses a letter someone is reading.
     - Check order that finds everything in ~10 minutes: half-size draft of the whole film in two processes
       (`SCALE=0.5 CONC=2 node _rfull.mjs`), `v6/pair.sh` (every 9th frame, film frame numbers on each picture), fix, stills, then 4K.
+
+83. **Moving features must come off the face WHOLE (V6 full-size check).** On three-quarter heads the far eye is drawn touching the
+    nose line or a brow. The cutter took a bite of that line along with the eye, so each glance tore the nose (both Washingtons,
+    Jackson 1815, Braddock, King George). Before any 4K render of a new pack:
+    - `hand_puppets/v6/eyechk.py <dir>` (every head at 4 gazes) and `browchk.py <prefix>` (brows raised / lowered): look at every
+      sheet. The nose, the brow and the outline must stay complete when the eye or brow moves, and no leftover arc may stay behind.
+    - Fix with `eyefix.py`: give the line its ink back in the base head, make the eye its own full oval, wipe leftovers to skin,
+      update `E` and `eyes` in chars.json. Measure with `eyegrid.py`. Never fix it by freezing the gaze.
+    - A hair lock can be mistaken for a brow (Virginia_Provincial head 5): bake it back into the head and drop its `B` entry.
+    - Stop a render with `kill` and then CHECK it is gone (`pgrep`): `_rfull.mjs` ignores SIGTERM and restarts its browser.
