@@ -64,7 +64,7 @@ export const HTally: React.FC<{ x: number; y: number; w: number; at?: number; st
 /** parchment tag with a date */
 export const DateTag: React.FC<{ x: number; y: number; t: string; at?: number; until?: number; w?: number; rot?: number }> = ({ x, y, t, at = 0, until = 1e9, w = 760, rot = -3 }) => {
   const f = useCurrentFrame(); if (f < at || f >= until) return null; const s = w / 1871, q = f - at;
-  return <g transform={`translate(${x} ${y}) rotate(${rot + Math.sin(q / 5) * 5 * Math.exp(-q / 12)} ${-w * 0.45} 0) scale(${s * (at > 0 ? pop(q) : 1)}) translate(-935 -388)`}><SImg href={staticFile("hate/pr/datetag.webp")} x={0} y={0} width={1871} height={777} /><text {...T} x={1090} y={440} fontSize={Math.min(160, 1200 / (t.length * 0.69))} fill={INK}>{t}</text></g>;
+  return <g transform={`translate(${x} ${y}) rotate(${rot + Math.sin(q / 5) * 5 * Math.exp(-q / 12)} ${-w * 0.45} 0) scale(${s * (at > 0 ? pop(q) : 1)}) translate(-935 -388)`}><SImg href={staticFile("hate/pr/datetag.webp")} x={0} y={0} width={1871} height={777} /><text {...T} x={t.length === 17 && t[0] === "W" ? 1120 : 1090} y={440} fontSize={Math.min(160, (t.length === 17 && t[0] === "W" ? 905 : 1200) / (t.length * 0.69))} fill={INK}>{t}</text></g>;
 };
 /** musket ball crossing the picture: streak and ball */
 export const Ball: React.FC<{ y: number; at: number; x0?: number; x1?: number; y1?: number; f?: number; r?: number; len?: number }> = ({ y, at, x0 = -200, x1 = 2120, y1 = y, f: n = 5, r = 11, len = 330 }) => {

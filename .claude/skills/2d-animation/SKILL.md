@@ -1153,3 +1153,6 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      outline (Madison, Holmes, the sailors). `scripts/neck_finish.py` (working copies in tb/ and ras/) flattens that strip to the coat's
      own colours and inks its two sides. Check with `Cast5`: one still per character, cropped at the neck, BEFORE the full render.
    - **Four people in a row:** a raised hand must not land on the neighbour's face; give the crowded one a hand-on-chest pose (`HT`).
+   - **One-second preview of the whole rest BEFORE the 4K pass** (`_rq.mjs`, quarter size, 1 still per second, ~5 min for 400 s): it showed a
+     broken-image icon (prop name that did not exist: grep every `n="…"` against `public/hate/pr`), bullets drawn over a face (draw them
+     BEHIND the person), bodies whose cut waist showed above the water line, signs and cards pushed out of the top by a zoom.
