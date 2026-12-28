@@ -71,7 +71,7 @@ const Scar: React.FC<{ c: string; a: Pt; b: Pt }> = ({ c, a, b }) => { const dx 
 export const HC5: React.FC<HCProps & { M: C5 }> = ({ M, c, p = 0, x, y, k = 0.6, flip, e = "n", talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 12, lean = 0, bounce = 0, shiver = 0, fx, blink = true, asleep, look, act, hold, hat, legs: showLegs = true, carry, ph = 0, jog, tread, stance, stanceAt, limp, ride, children }) => {
   const f = useCurrentFrame(), { offset, env, stress: st } = useShot(), m = M.poses["0"]; void p;
   if (f < at || (until !== undefined && f >= until)) return null;
-  const lf = f - at, seed = Math.abs(Math.round(x * 7 + c.length * 31 + c.charCodeAt(3) * 13)) % 83, eAt = (n: number) => pick<Exp>(e as Exp | [number, Exp][], n), exp = eAt(f);
+  const lf = f - at, seed = Math.abs(Math.round((ride?.[2] ?? x) * 7 + c.length * 31 + c.charCodeAt(3) * 13)) % 83, eAt = (n: number) => pick<Exp>(e as Exp | [number, Exp][], n), exp = eAt(f);
   // ---- voice
   const isTalk = (n: number) => (Array.isArray(talk) ? n >= talk[0] && n < talk[1] : !!talk), talking = isTalk(f), mo = mouthAt(f, env ?? [], offset);
   const open = talking && mo.open ? clamp((mo.level - 2) / 6, 0.3, 1) : 0;
