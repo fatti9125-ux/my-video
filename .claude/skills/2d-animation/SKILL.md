@@ -1114,3 +1114,14 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      drawing by its own ink lines and turns every leg by a TWIST about the hip (0 inside the joint, full one thigh further
      down), baked per 2 degrees into `public/hate/pr/run`. Lines run unbroken from belly to hoof.
    - Before a full render, crop necks, shoulders, hips and animal legs at 100 % from a 4K still, on moving frames too.
+
+86. **Flicker check on every render PIECE before the encode, and what it caught (battle film, V6).**
+   - Run `scripts/glitch_frames.py` on each piece as it lands, not only on the finished film (it saves a whole encode). Any
+     spike inside a shot must be explained: diff two neighbouring frames and look at WHAT moved.
+   - **A random seed must never come from an animated value.** `HC5` seeded its idle, glance and arm offsets from `x`; a
+     rider on a standing horse has an `x` that breathes, so the whole rider trembled by a few pixels on every frame. The
+     rider now passes a fixed seed position (`ride[2]`).
+   - **Look at arms at 100 % in every shot**: a hand over the forehead ("B") on a tall-headed character ends behind the
+     neck; a hanging arm of a lying body sticks up through the blanket; an arm behind a raft tube shows only as pieces; a
+     raised arm of a fallen man must not cross the face of someone behind him; a sword grip sits IN the hand, not past the
+     fingertips.
