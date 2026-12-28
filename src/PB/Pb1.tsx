@@ -49,7 +49,7 @@ export const shotsA: Shot[] = [
       [0, <Stage key="a" dur={d} keys={[C(0, 1.0)]} bg={<BG n={SEA} />}><Slide at={0} f={33} from={[-60, 120]} to={[1330, 690]} s0={1.15} s1={0.62} rot={[14, 24]} until={33}><Pr n="avenger" x={0} y={0} w={820} /></Slide><Slide at={32} f={8} from={[1390, 700]} to={[1390, 650]} s0={0.5} s1={1.15}><Pr n="splash" x={0} y={0} w={520} /></Slide></Stage>],
       [h, <Stage key="b" dur={d} keys={[C(h, 1.8, 960, 620, 1), C(al - 2, 1.0, 960, 540, 26)]} bg={<><BG n={SEA} /><SunDisc at={fo - 4} f={en - fo - 8} /></>}>
         {[[1, 260, 640, 330, 690], [-1, 1660, 620, 1590, 690]].map(([q, x0, y0, x1, y1], i) => <Slide key={i} at={en - 6 + i * 12} f={96} from={[x0 - q * 300, y0]} to={[x1, y1]} s0={0.5} s1={0.86}><Bob ox={0} oy={0} a={5} r={1}><Pr n="patrol" x={0} y={-100} w={640} flip={q < 0} /></Bob></Slide>)}
-        <Bob ox={960} oy={860} a={8}><RaftMan c={BUSH} x={960} y={880} w={500} k={0.46} act={[[0, "XL"], [en + 4, "UL"]]} e={[[0, "n"], [al, "sad"], [en + 6, "worried"]]} /></Bob></Stage>]]} />; }),
+        <Bob ox={960} oy={860} a={8}><RaftMan c={BUSH} x={960} y={880} w={500} k={0.46} act={[[0, "XL"], [en + 4, "UL"]]} e={[[0, "sad"], [en + 6, "worried"]]} /></Bob></Stage>]]} />; }),
   sh(5, undefined, [[5, "", "whoosh", 0.12], [5, "almost", "pop", 0.1], [5, "battle", "sub_thump", 0.16]], (w, d) => <Stage dur={d} drift={0.02} bg={<Sun />}>
     <P c={GW} x={215} k={0.5} act="HX" e="n" /><P c={AJ15} x={520} k={0.5} act="NH" e="n" /><P c={LIN} x={1400} k={0.5} flip act="DN" e="n" /><P c={MON} x={1710} k={0.5} flip act="HD" e="n" />
     <Qu x={960} h={600} /><Word x={960} y={118} t="THESE ARE THE PRESIDENTS" fs={104} /><Word x={960} y={268} t="WHO ALMOST DIED IN BATTLE" at={w(5, "almost") - 3} fs={104} c="#ff4a34" /></Stage>),
@@ -60,7 +60,7 @@ export const shotsA: Shot[] = [
         <rect x={70} y={56} width={1780} height={620} rx={14} fill="#8a5527" stroke="#0c0b0c" strokeWidth={12} /><rect x={108} y={94} width={1704} height={544} rx={8} fill="#2f5a45" stroke="#0c0b0c" strokeWidth={8} />
         {cs.map(([n, c], j) => <Card2 key={n} n={n} c={c} x={290 + j * 335} y={365} flipAt={df + j * 5} />)}<Qu x={960} y={1052} h={400} pose="s" /></Stage>]]} />; }),
   // 7-8 --- the score, the coat
-  sh(7, ROOM, [[7, "keeping", "thud", 0.16], [8, "coat", "pop", 0.12]], (w, d) => { const k = w(7, "keeping") - 6, c = w(8, "coat") - 3; return <Stage dur={d} keys={[C(0, 1.0), C(c, 1.04, 1000, 540, 8)]} bg={<><BG n={QTR} /><Tint c="#1a0f08" o={0.42} /></>}>
+  sh(7, ROOM, [[7, "keeping", "thud", 0.16], [8, "coat", "pop", 0.12]], (w, d) => { const k = w(7, "keeping") - 6, c = w(8, "coat") - 3; return <Stage dur={d} keys={[C(0, 1.0), C(c, 1.02, 900, 540, 8)]} bg={<><BG n={QTR} /><Tint c="#1a0f08" o={0.42} /></>}>
     <Qu x={340} h={580} /><On until={c}><Score2 x={1230} y={500} w={1080} n={[[0, 0]]} drop={k} /></On><Pop x={1230} y={540} at={c} s={1}><Pr n="pbcoat" x={0} y={0} w={880} /></Pop></Stage>; }),
   // ================================================================================ WASHINGTON
   sh(9, BIRDS, [[9, "", "whoosh", 0.12]], (w, d) => <Named low d={d} c={GW} name="George|Washington" n={ROAD} e="n" act="HD" />),
