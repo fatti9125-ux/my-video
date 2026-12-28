@@ -11,4 +11,5 @@ import { shotsF } from "./Pb6";
 const D = DATA as unknown as EpData;
 export const PBFULL_FRAMES = epDuration(D);
 export const PBSHOTS = [...shotsA, ...shotsB, ...shotsC, ...shotsD, ...shotsE, ...shotsF];
-export const PbFull: React.FC<{ noAudio?: boolean }> = ({ noAudio }) => <Episode data={D} shots={PBSHOTS} noAudio={noAudio} />;
+/** soundOnly: the sound pass never needs the picture, so nothing is painted (many times faster) */
+export const PbFull: React.FC<{ noAudio?: boolean; soundOnly?: boolean }> = ({ noAudio, soundOnly }) => <div style={soundOnly ? { visibility: "hidden", width: 1920, height: 1080, contain: "strict" } : { width: 1920, height: 1080 }}><Episode data={D} shots={PBSHOTS} noAudio={noAudio} /></div>;

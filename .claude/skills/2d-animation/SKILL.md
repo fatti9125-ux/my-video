@@ -1130,3 +1130,17 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      `Slide` carries them from the rider's last position to the next one (no jump, no cut-off waist).
    - **Top-edge check on the finished film:** scan the first pixel rows for near-black runs (character ink). It finds every
      close-up where hair, a hat or a wig touches the frame top.
+87. **Battle film, full 18:42 (user: "use svg for characters, heads are not set perfectly, walking is like limping, add horse riding sound, complete video").**
+   - **All character parts are SVG** (`public/hate/hc/<char>/0/t.svg`, `h/*.svg`): torso and every expression head are traced from the
+     user's own sheet and stay on the sheet's own chin-to-collar offset. Never re-seat a head by eye.
+   - **Walk without a limp:** both legs run the SAME curve half a cycle apart, the body dips twice per cycle by the same amount, travel
+     per step = stride. Check with a strip of every 4th frame (`Strip5`, `Army5`); left and right steps must mirror each other.
+   - **Hoof sound is automatic** on every `Rider`/`Gal` that moves (walk / trot / gallop by `gait`; `scripts/hoof_sfx.py`). It is
+     played as plain 210-frame clips end to end: a looping `<Audio>` has to load its length first and hangs stills.
+   - **Fast stills:** `COMP=<id> SCALE=.5 N=3 node _rq.mjs <absdir> f1 f2 ...` (`scripts/fast_stills.mjs`; one bundle, 3 browsers,
+     ~60 frames in 50 s). View every line at .3 and .72 of its length, not only one point per line.
+   - **A page error leaves a stale or missing still:** a wrong anchor word in `w(i, "word")` throws for the WHOLE film. Before any still,
+     check every `[line, "word"]` and `w(line, "word")` against `ep/<k>.json` words ("anti-aircraft" starts with "anti").
+   - **Board with many taped notes:** `PKit2.Board3` (board on top, one strip per item below it), never tags laid over the tape.
+   - **Things held must touch the holder:** paddle shafts reach the hands, a towing strap ends in the teeth with its last piece drawn
+     OVER the jaw, a fire never sits where a hand hangs, a hit star sits beside the head, never on the face.
