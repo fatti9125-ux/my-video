@@ -1125,3 +1125,8 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      neck; a hanging arm of a lying body sticks up through the blanket; an arm behind a raft tube shows only as pieces; a
      raised arm of a fallen man must not cross the face of someone behind him; a sword grip sits IN the hand, not past the
      fingertips.
+   - **Swapping a rider for the same person on foot:** `Rider down={d}` stays visible until frame d + 9, so the next drawing
+     starts at d + 10, or the person appears twice for one frame. The dust cloud is drawn AFTER the person, and a short
+     `Slide` carries them from the rider's last position to the next one (no jump, no cut-off waist).
+   - **Top-edge check on the finished film:** scan the first pixel rows for near-black runs (character ink). It finds every
+     close-up where hair, a hat or a wig touches the frame top.
