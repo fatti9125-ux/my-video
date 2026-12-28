@@ -16,7 +16,7 @@ const NO = "Battle_of_New_Orleans_1815", HOSP = "Revolutionary_Hospital_Room", T
 const WHH = "William_Henry_Harrison_1811", OWEN = "Abraham_Owen", TEC = "Tecumseh", ZT = "Zachary_Taylor_1847", FP = "Franklin_Pierce_1847", USG = "Ulysses_S_Grant_1861", CAPT = "Steamboat_Captain", MCP = "James_B_McPherson", RBH = "Rutherford_B_Hayes_1862", HAW = "Major_Hawkins";
 const DUSK = <Tint c="#2a1440" o={0.34} />, SMOKE = <Tint c="#4a4038" o={0.24} />, DESK = <><BG n={QTR} /><Tint c="#1a0f08" o={0.42} /></>;
 const T8 = { fontFamily: "Montserrat", fontWeight: 800, textAnchor: "middle" as const };
-const letter = <Pr n="pbletter" x={6} y={-18} w={150} />, saber = <Pr n="csword" x={118} y={-150} w={330} rot={-56} />;
+const letter = <Pr n="pbletter" x={6} y={-18} w={150} />, saber = <Pr n="csword" x={94} y={-121} w={330} rot={-56} />;
 type A2 = [number, "stand" | "march" | "run" | "aim" | "fire" | "fall"][];
 /** a man who keeps loading and firing: shots at the given frames */
 const vol = (...t: number[]): A2 => [[0, "aim"], ...t.flatMap((q): A2 => [[q, "fire"], [q + 26, "aim"]])];
@@ -161,7 +161,7 @@ const shotsB: Shot[] = [
     <Ball y={560} at={h - 3} x0={2150} x1={X + 20} f={3} />{[20, 48, 84, w(116, "musket")].map((q, i) => <Ball key={q} y={[180, 640, 220, 700][i]} at={q} x0={2100} x1={-200} f={7} r={8} />)}</Stage>; }),
   sh(117, WIND, [[117, "lines", "gunburst", 0.16], [117, "20", "pistol", 0.14], [117, "yelling", "pistol", 0.12], [117, "drag", "swish", 0.1]], (w, d) => { const y0 = w(117, "yelling") - 6, dr = w(117, "drag") - 4, v = marchV(UN, 0.5) ; return <Stage dur={d} keys={[C(0, 1.0), C(y0, 1.08, 960, 590, 10), C(dr - 8, 1.0, 960, 540, 10)]} bg={<><BG n={SOUTH} />{SMOKE}</>}>
     {[12, 44, 74, 104, 138, 170].map((q, i) => <Ball key={q} y={i % 2 ? 640 : 560} at={q} x0={i % 2 ? 380 : 1560} x1={i % 2 ? 1700 : -200} f={6} r={8} />)}<Sol c={CF} x={1750} y={810} k={0.33} flip acts={vol(6, 50, 96, 150)} /><Sol c={CF} x={1460} y={840} k={0.36} flip acts={vol(20, 66, 118, 166)} /><Sol c={CF} x={1690} y={1035} k={0.46} flip acts={vol(34, 82, 134)} />
-    {[[690, 815], [850, 838]].map(([x, y], i) => <Sol key={x} c={UN} x={x} y={y} k={0.36} e="angry" acts={[[0, "stand"]]} ph={i} />)}
+    {[[650, 815], [1005, 838]].map(([x, y], i) => <Sol key={x} c={UN} x={x} y={y} k={0.36} e="angry" acts={[[0, "stand"]]} ph={i} />)}
     <On at={dr - 26}><HC c={UN} x={470} y={G + 4} k={0.52} at={dr - 26} walk={0} until={dr} act="EE" e="worried" /><HC c={UN} x={470} y={G + 4} k={0.52} at={dr} walk={-1} carry act="EE" e="worried" /></On>
         <DragL at={dr} v={v}><Shadow x={920} y={G - 14} r={400} /><HC c={RBH} x={1180} y={G - 78} k={0.6} lean={-80} talk={[y0, dr]} act={[[0, "MS"], [y0, "MU"], [dr, "MU"]]} e={[[0, "ouch"], [y0, "angry"], [dr, "ouch"]]} blink={false} /></DragL>
     </Stage>; }),
