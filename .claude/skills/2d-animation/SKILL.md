@@ -1163,3 +1163,7 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **A camera or position edit can cross a piece border.** If the shot starts in the piece before, re-render that piece too, or the picture
      jumps at the join.
    - **Standing props pop from their feet** (`Pop y={floor}` with the art above it), never from their middle: they hang in the air for 5 frames.
+   - **Encoding a long film (> 12 min) for delivery:** 2-pass at 4K took over an hour; `scripts/encode_long_4k.sh` (edit the paths and the
+     piece count) does one CRF pass in 4 segments at preset fast, corrects the CRF after each, and joins them with the audio: 18:42 in 43 min,
+     372 MB, High@5.1. Compare one 100 % face crop against a CRF 21 encode before the full run (CRF 31 looked the same, only the paper grain
+     is a little softer).
