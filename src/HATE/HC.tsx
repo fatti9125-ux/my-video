@@ -5,6 +5,7 @@ import { mouthAt } from "../Thanksgiving/LayerPuppet";
 import { closedAt, hash, whoIs } from "./acting";
 import { Arm, armAt, type Beat, direct, type Mark, type Sleeve, swing } from "./Body";
 import CH from "./chars.json";
+import { type C5, HC5, type Stance } from "./V5";
 
 /**
  * Puppets of the user's own hand-drawn sheets (scripts/sheet_heads.py). The face is ALWAYS one of the heads drawn on the
@@ -52,6 +53,7 @@ export type HCProps = {
   at?: number; until?: number; walk?: number; walkUntil?: number; enter?: "left" | "right"; dist?: number; frames?: number;
   lean?: number; bounce?: number; shiver?: number; fx?: ("sweat" | "sweat1" | "vein" | "tears" | "qm")[] | [number, string[]][]; blink?: boolean; /** eyes closed for good: ill, asleep */ asleep?: boolean; look?: [number, [number, number]][]; children?: React.ReactNode;
   /** gestures by hand: [frame, "<back arm><front arm>"], "*" gives the choice back to the director */ act?: string | Beat[]; /** props in the hands, drawn upright around the palm: back and front hand */ hold?: { b?: React.ReactNode; f?: React.ReactNode }; /** something worn on the head, in the coordinates of the drawn head: it tilts with it */ hat?: React.ReactNode; /** false = in the saddle: the legs are not drawn (the rider's own leg hangs over the horse) */ legs?: boolean; /** walking with something in the front hand: that arm keeps its gesture, the other swings */ carry?: boolean; /** phase of the stride, for men who are not all in step */ ph?: number; /** running: longer, quicker strides (jogV in PB/Army is its speed) */ jog?: boolean; /** walking on the spot, for a figure that something else carries along (map routes) */ tread?: boolean;
+  /** V5 bodies: down on one knee from frame stanceAt on */ stance?: Stance; stanceAt?: number; /** 0..1 a body that has given way: legs loose */ limp?: number; /** in the saddle: phase and strength of the horse's gait */ ride?: [number, number];
 };
 type Act = { x: number; y: number; sx: number; sy: number; shut: 0 | 1 | 2; bl: number; br: number; rot: number };
 /** what the eyes and brows do on this frame: gaze (-1..1 of the free room round the pupil), pupil size, lids, brow lift (drawing px, up < 0) and brow tilt */
@@ -108,7 +110,7 @@ const Eyes: React.FC<{ H: Head; base: string; Y: Act; kind?: "wide" | "squint" |
     {Y.shut === 2 && H.k ? img({ f: `${base}k.webp`, x: H.k[0], y: H.k[1], w: H.k[2], h: H.k[3] }, "k") : <>{eye("l")}{eye("r")}</>}
   </>;
 };
-export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", talk, gesture = 0, stress = !!talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 7, lean = 0, bounce = 0, shiver = 0, fx, blink = true, asleep, look, act, hold, hat, legs: showLegs = true, carry, ph = 0, jog, tread, children }) => {
+const HC4: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", talk, gesture = 0, stress = !!talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 7, lean = 0, bounce = 0, shiver = 0, fx, blink = true, asleep, look, act, hold, hat, legs: showLegs = true, carry, ph = 0, jog, tread, children }) => {
   const f = useCurrentFrame(), { offset, env, stress: st } = useShot(), m = meta(c, p);
   if (f < at || (until !== undefined && f >= until)) return null;
   const lf = f - at, seed = Math.abs(Math.round(x * 7 + c.length * 31 + Number(p) * 13)) % 83;
@@ -178,3 +180,4 @@ export const HC: React.FC<HCProps> = ({ c, p = 0, x, y, k = 0.6, flip, e = "n", 
     </g>);
   return <>{enter && lf <= frames + 3 && <g fill="#fff" stroke={INKC} strokeWidth={3} opacity={1 - lf / (frames + 4)}>{[0.25, 0.45, 0.65].map((q, i) => { const d = enter === "right" ? 1 : -1; return <path key={i} d={`M ${x + dx + d * 60} ${y - 1100 * k * q} l ${d * (240 + i * 60)} -9 l 0 18 Z`} />; })}</g>}{g}</>;
 };
+export const HC: React.FC<HCProps> = (o) => { const m = M[o.c]; if (!m) throw new Error(`no puppet ${o.c}`); return (m as unknown as C5).v5 ? <HC5 {...o} M={m as unknown as C5} /> : <HC4 {...o} />; };

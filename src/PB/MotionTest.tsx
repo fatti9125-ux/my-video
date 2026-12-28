@@ -1,0 +1,15 @@
+import React from "react";
+import { AbsoluteFill, Freeze, useCurrentFrame } from "remotion";
+import { type Exp, HC, type HCProps } from "../HATE/HC";
+import { BR, BG5, VP, FR, CM, EW, CR, VC, CA, HA, HF, HG, MX, UN, CF, Sol, type Acts } from "./Army";
+/** check sheets of the living bodies. Cast5: frame = character: every feeling and gesture. Strip5: one performance, 16 moments, 4 frames apart. */
+export const CAST5 = ["George_Washington_1755", "George_Washington_1776", "James_Monroe_1776", "Andrew_Jackson_Boy", "Andrew_Jackson_1781", "Andrew_Jackson_1815", "Robert_Jackson", "British_Officer_1781", "Edward_Braddock", "King_George_II", "Doctor_John_Riker", "William_Henry_Harrison_1811", "Abraham_Owen", "Tecumseh", "Zachary_Taylor_1847", "Franklin_Pierce_1847", "Ulysses_S_Grant_1861", "Steamboat_Captain", "James_B_McPherson", "Major_Hawkins", "Rutherford_B_Hayes_1862", "Abraham_Lincoln_1864", "Union_Surgeon", "George_HW_Bush_1944", "Hessian_Artilleryman_1776", "British_Camp_Guard_1781", "Continental_Messenger_1776", "Shawnee_Warrior", BR, BG5, VP, FR, CM, EW, CR, VC, CA, HA, HF, HG, MX, UN, CF];
+const CELLS: [string, Exp][] = [["DD", "n"], ["HP", "angry"], ["XX", "side"], ["DT", "worried"], ["GG", "happy"], ["UU", "shock"], ["DC", "sad"], ["DO", "ouch"], ["HI", "laugh"], ["MM", "smug"]];
+export const Cast5: React.FC = () => { const c = CAST5[useCurrentFrame() % CAST5.length]; return <AbsoluteFill style={{ background: "#5bc87a" }}><Freeze frame={40}><svg viewBox="0 0 1920 1080" width={1920} height={1080}>{CELLS.map(([a, e], i) => <HC key={i} c={c} x={190 + (i % 5) * 385} y={i < 5 ? 525 : 1060} k={0.42} act={a} e={e} blink={false} />)}</svg></Freeze></AbsoluteFill>; };
+const PERF: ((c: string) => { o: Partial<HCProps>; f0: number; st: number })[] = [
+  () => ({ o: { act: [[0, "DD"], [10, "HP"], [34, "XX"], [58, "UU"]], e: [[0, "n"], [10, "angry"], [34, "side"], [58, "shock"]] }, f0: 6, st: 5 }),
+  () => ({ o: { walk: 1, tread: true }, f0: 0, st: 2 }), () => ({ o: { walk: 1, tread: true, jog: true }, f0: 0, st: 1 }), () => ({ o: { enter: "left", frames: 14, act: "HG", e: "happy" }, f0: 8, st: 2 }),
+];
+export const Strip5: React.FC<{ c?: string }> = ({ c = "George_Washington_1755" }) => { const n = useCurrentFrame(), q = PERF[n % PERF.length](c); return <AbsoluteFill style={{ background: "#5bc87a" }}>{Array.from({ length: 16 }, (_, i) => <AbsoluteFill key={i}><Freeze frame={q.f0 + i * q.st}><svg viewBox="0 0 1920 1080" width={1920} height={1080}><HC c={c} x={125 + (i % 8) * 238} y={i < 8 ? 520 : 1060} k={0.4} {...q.o} /></svg></Freeze></AbsoluteFill>)}</AbsoluteFill>; };
+const ACTS: Acts = [[0, "march"], [26, "aim"], [44, "fire"], [62, "fall"]];
+export const Army5: React.FC<{ c?: string }> = ({ c = VC }) => { const F = [6, 14, 22, 27, 30, 34, 40, 45, 49, 63, 67, 71, 74, 78, 90]; useCurrentFrame(); return <AbsoluteFill style={{ background: "#5bc87a" }}>{F.map((f, i) => <AbsoluteFill key={f}><Freeze frame={f}><svg viewBox="0 0 1920 1080" width={1920} height={1080}><Sol c={c} x={(i % 5) * 370 + 60} y={345 + Math.floor(i / 5) * 355} k={0.27} acts={ACTS} /></svg></Freeze></AbsoluteFill>)}</AbsoluteFill>; };

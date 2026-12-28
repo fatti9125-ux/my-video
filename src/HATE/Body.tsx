@@ -18,7 +18,7 @@ const reach = (m: Mark) => m.T - HL, UPS = 0.47;
 const out = (m: Mark, u: number, v: number): Pt => { const k = reach(m) / 330; return [m.s[0] + m.o * u * k, m.s[1] - v * k]; };
 const hang = (m: Mark): Pt => { const k = (reach(m) - 2) / Math.hypot(...m.hang); return [m.s[0] + m.o * m.hang[0] * k, m.s[1] + m.hang[1] * k]; };
 /** gesture letters. angle of the hand is in the arm's own frame: 0 = outwards, 90 = up, 180 = across the body */
-const G: Record<string, (m: Mark) => Spec> = {
+export const G: Record<string, (m: Mark) => Spec> = {
   D: (m) => ({ w: hang(m), e: "o", h: "rest", a: -Math.atan2(m.hang[1], m.hang[0]) * D2, z: 0 }), // hanging
   H: (m) => ({ w: out(m, 34, -205), e: "o", h: "fist", a: -165, z: 0 }), // on the hip
   N: (m) => ({ w: out(m, -74, -150), e: "o", h: "rest", a: -140, z: 0 }), // behind the back
@@ -34,21 +34,22 @@ const G: Record<string, (m: Mark) => Spec> = {
   T: (m) => ({ w: [m.cx + m.o * 34, m.chin[1] + 172], e: "o", h: "open", a: 158, z: 1 }), // hand on the heart
   X: (m) => ({ w: [m.cx - m.o * 62, m.chin[1] + (m.o > 0 ? 168 : 200)], e: "o", h: "fist", a: m.o > 0 ? 172 : 176, z: 1 }), // arms folded
   M: (m) => ({ w: [m.cx + m.o * 30 + 30, m.chin[1] + 156], e: "o", h: "fist", a: 150, z: 1, m: "rub" }), // rubbing hands / wringing them
-  C: (m) => ({ w: [m.chin[0] + m.o * 64, m.chin[1] + 34], e: "o", h: "fist", a: 112, z: 2, m: "tap" }), // hand on the chin
+  C: (m) => ({ w: [m.chin[0] + m.o * 70, m.chin[1] + 46], e: "o", h: "fist", a: 112, z: 2, m: "tap" }), // hand on the chin
   K: (m) => ({ w: [m.chin[0] + m.o * m.fw * 1.02, m.chin[1] - 34], e: "d", h: "open", a: 104, z: 2 }), // hands to the cheeks
   A: (m) => ({ w: out(m, 226, 118), e: "d", h: "fist", a: 82, z: 0 }), // raising a glass, a hand for the oath
   E: (m) => ({ w: out(m, 244, 26), e: "d", h: "fist", a: 20, z: 0 }), // holding something out
   Z: (m) => ({ w: [m.eye[0] + m.o * 58, m.eye[1] + 84], e: "o", h: "fist", a: 140, z: 2 }), // pinching the nose
   R: (m) => ({ w: [m.cx - 46, m.chin[1] + 190], e: "o", h: "fist", a: 150, z: 1 }), // holding a paper in front of the chest
-  Q: (m) => ({ w: out(m, 214, 58), e: "d", h: "fist", a: 12, z: 1 }), // front hand under the barrel of a levelled musket
+  Q: (m) => ({ w: out(m, 196, 112), e: "d", h: "fist", a: 12, z: 1 }), // front hand under the barrel of a levelled musket
   J: (m) => ({ w: [m.cx + 34, m.s[1] - 22], e: "o", h: "fist", a: 172, z: 1 }), // the other hand at its trigger
   L: (m) => ({ w: [m.cx + 104, m.chin[1] + 142], e: "o", h: "fist", a: 172, z: 1, m: "write" }), // writing on it
+  Y: (m) => ({ w: m.o > 0 ? out(m, 250, -40) : out(m, -318, -60), e: "d", h: "fist", a: m.o > 0 ? 24 : 160, z: 0 }), // both hands forward, pushing something along
   B: (m) => ({ w: [m.chin[0] + m.o * m.fw * 0.98, m.chin[1] - 60], e: "o", h: "open", a: 118, z: 2 }), // hand to the forehead
 };
 const D2 = 180 / Math.PI, wrap = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180;
 type J = { a1: number; a2: number; ah: number; u: number; v: number };
 /** joint angles (arm frame) that bring the wrist to its mark; the arm never gets longer */
-const solve = (m: Mark, q: Spec): J => {
+export const solve = (m: Mark, q: Spec): J => {
   // in front of the body the elbow is locked just outside the coat, so the forearm always comes round the edge and never starts on the cloth
   const el = q.z === 1 ? m.el : q.h === "fist" && q.z === 2 ? m.eh : undefined;
   if (el) { const ax = (el[0] - m.s[0]) * m.o, ay = m.s[1] - el[1], bx = (q.w[0] - el[0]) * m.o, by = el[1] - q.w[1]; return { a1: Math.atan2(ay, ax) * D2, a2: Math.atan2(by, bx) * D2, ah: q.a, u: Math.hypot(ax, ay), v: Math.min(reach(m) * 0.64, Math.hypot(bx, by)) }; }
@@ -73,15 +74,22 @@ const REST: Record<string, string[]> = {
   n: ["DD", "HD"], happy: ["DD", "HD"], grin: ["HD", "HH"], angry: ["HD", "VV"], worried: ["DD", "MM"],
   shock: ["GG", "DB"], smug: ["HD", "XX"], sad: ["DD"], laugh: ["DT"], ouch: ["DB"], side: ["XX", "HD"],
 };
+/** nobody stands in one stance for long: what a calm directed stance turns into after two or three seconds (and back again) */
+const NEXT: Record<string, string[]> = { DD: ["HD", "DG", "DH"], HD: ["DD", "HG", "DH"], DH: ["DD", "HD", "GD"], HH: ["HD", "HG", "DH"], NN: ["ND", "DD"], DN: ["DD", "NN"], ND: ["NN", "DD"], XX: ["XX", "HX", "XX"], HX: ["XX", "HD"], NH: ["DH", "HD"] };
 /** gestures picked from the feeling and the voice: a new one on every change of feeling, on stressed words while talking, and now and then while listening */
-export const direct = (o: { f: number; at: number; seed: number; exp: (f: number) => string; changes: number[]; talking: (f: number) => boolean; hits: number[]; act?: Beat[] }): Beat[] => {
+export const direct = (o: { f: number; at: number; seed: number; exp: (f: number) => string; changes: number[]; talking: (f: number) => boolean; hits: number[]; act?: Beat[]; /** may shift stance on his own */ live?: boolean }): Beat[] => {
   const L: Beat[] = []; let last = -99, i = 0;
   const own = (f: number) => o.act?.some(([t], k) => f >= t && (k + 1 < o.act!.length ? f < o.act![k + 1][0] : true) && o.act![k][1] !== "*");
   const put = (f: number, c?: string) => { if (c) { L.push([f, c]); last = f; return; } const s = (o.talking(f) ? TALK : REST)[o.exp(f)] ?? REST.n; let k = Math.floor(hash(i++, o.seed) * s.length); if (L.length && s[k] === L[L.length - 1][1]) k = (k + 1) % s.length; L.push([f, s[k]]); last = f; };
   for (let f = o.at; f <= o.f; f++) {
     const a = o.act?.find(([t]) => Math.max(t, o.at) === f);
     if (a && a[1] !== "*") { put(f, a[1]); continue; }
-    if (own(f)) continue;
+    if (own(f)) {
+      if (!o.live) continue;
+      const cur = [...o.act!].reverse().find(([t]) => t <= f)?.[1] ?? "", alt = NEXT[cur], nx = o.act!.find(([t]) => t > f)?.[0] ?? 1e9;
+      if (alt && nx - f > 20 && f - last >= 46 + Math.floor(hash(i + 3, o.seed) * 34)) { const now = L[L.length - 1]?.[1]; i++; put(f, now === cur || !now ? alt[Math.floor(hash(i, o.seed + 1) * alt.length)] : cur); }
+      continue;
+    }
     if (f === o.at || (a && a[1] === "*")) put(f);
     else if (o.changes.includes(f)) put(f);
     else if (o.talking(f) && (!o.talking(f - 1) || (f - last >= 54 && o.hits.includes(f)))) put(f);
@@ -92,7 +100,7 @@ export const direct = (o: { f: number; at: number; seed: number; exp: (f: number
 
 const INKC = "#0c0b0c";
 const line = (a: number, l: number, w = 14, x = 0, y = 0) => { const r = a / D2, c = Math.cos(r), s = Math.sin(r); return <path key={`${a}${l}`} d={`M ${x} ${y} Q ${x + c * l * 0.5 - s * 3} ${y + s * l * 0.5 + c * 3} ${x + c * l} ${y + s * l}`} strokeWidth={w} />; };
-const HANDS: Record<Hand, React.ReactNode> = {
+export const HANDS: Record<Hand, React.ReactNode> = {
   rest: <>{line(-38, 50)}{line(-4, 56)}{line(30, 50)}</>,
   open: <>{line(-56, 50)}{line(-20, 62)}{line(10, 62)}{line(42, 52)}</>,
   point: <>{line(-3, 88, 15)}<path d="M 6 4 C 10 -14 40 -14 42 4 C 44 24 14 28 6 4 Z" fill={INKC} strokeWidth={9} />{line(-52, 34, 13, 10, -4)}<path d="M 24 8 q 8 2 14 -2" stroke="#5a5450" strokeWidth={3.5} /></>,

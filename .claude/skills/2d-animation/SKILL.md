@@ -1073,3 +1073,18 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - **Never cut anyone at the ankles.** A medium close-up has two legal framings only: the whole figure (hair to feet, picture bottom kept:
       `lo(at, z, x)`, z <= ~1.2) or a tight one that ends inside the coat (z >= 1.5). `cu()` in `src/PB/PKit.tsx` enforces both; use it (not
       `Set.tsx`'s) in new films. Check with one still every 45 frames of the whole film, looking only at the bottom edge.
+82. **"CHARACTERS WERE TOO STIFF, AND NOT LOOKING GOOD": V5/V6 hand-drawn sheets and the living body (`src/HATE/V5.tsx`, `HC5`).**
+    - A new sheet is cut with `scripts/hand_puppets/v6/`: `build.py` (parts from the 1:1 sheet, never from a traced SVG or an `8K`
+      enlargement), `gaps.py` (paper left between limbs), `elbow.py`, then `put.py` (installs in `public/hate/hc` + `chars.json`).
+      Soft edge, line wobble and paint grain stay exactly as drawn; the face is always the sheet's own head.
+    - **What made people look stiff:** one act string for a whole shot froze both arms, the knees never bent, and nothing followed
+      through. Now every gesture letter also moves the body (`BODY`: lean, drop, hip, shoulders, knees), weight shifts from leg to leg, and
+      `direct({live})` changes a calm stance to a sibling stance every 1.5-3 s (`NEXT` in `Body.tsx`), never within 20 frames of a
+      directed act. Riders shift too, and a standing horse breathes (`breathe` in `PKit.tsx`).
+    - **Life goes into body and arms, not the face:** expressions still change only on the motivating line, a blink every 6-8 s.
+    - A close-up of a rider or a two-shot: look for elbows that show behind a head with the hand hidden (T, B with a beard): use E, H or S.
+    - A person who "lost his hat" while his drawing still wears it = cut to the hat alone. Never two hats.
+    - A raised single finger (`I`) reads as a rude sign at film size: use G (open palm) or F (fist).
+    - A helper never stands in front of the face of the person he helps; a gun never crosses a letter someone is reading.
+    - Check order that finds everything in ~10 minutes: half-size draft of the whole film in two processes
+      (`SCALE=0.5 CONC=2 node _rfull.mjs`), `v6/pair.sh` (every 9th frame, film frame numbers on each picture), fix, stills, then 4K.
