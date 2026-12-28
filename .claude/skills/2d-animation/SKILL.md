@@ -1105,3 +1105,12 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
     - `Ranks` with `flip` draws right to left, so each musket passes BEHIND the next man's head.
     - Whoever drags or tends a lying person is drawn before them, with the hands hidden behind the head, never over the face.
     - A slide or jump lifts the rider: go back to zoom 1.0 before it starts, or the head leaves the frame.
+
+85. **Collars and joints, checked at 100 % (battle film V6).**
+   - The strip of cloth behind the chin continues each column of the drawing exactly as it is just below the seam
+     (`hand_puppets/v6/build.py`; `nd` = how deep below the seam the colour is taken, `fy` = no gold stripe above a shoulder
+     board). A flat "median colour" filler left stepped yellow/white fragments under every beard and chin.
+   - Never rotate a limb that was cut out of a body along a polygon: the cut opens into shards. `horse_twist.py` splits the
+     drawing by its own ink lines and turns every leg by a TWIST about the hip (0 inside the joint, full one thigh further
+     down), baked per 2 degrees into `public/hate/pr/run`. Lines run unbroken from belly to hoof.
+   - Before a full render, crop necks, shoulders, hips and animal legs at 100 % from a 4K still, on moving frames too.
