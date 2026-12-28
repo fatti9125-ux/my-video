@@ -218,11 +218,19 @@ def one(U,sp,out,mdir,dbg,src,dst):
     cols=[x for x in range(P.shape[1]) if body[:,x].any() and near[np.nonzero(body[:,x])[0].min(),x]]
     if cols:
         c0,c1=min(cols)+10,max(cols)-10; cx_=[x for x in cols]; cy_=[np.nonzero(body[:,x])[0].min() for x in cols]
+        # the strip behind the chin continues each column exactly as it is just below the seam (pen lines stay lines, cloth stays cloth), so a
+        # tilting head never uncovers a seam; its free sides get a pen line like every other edge of the drawing
+        hdz=s0.get("nd",9); pw=max(5,int(round(pen*.8))); ys0=np.array([np.interp(x,cx_,cy_) for x in range(c0,c1+1)]); ys0=nd.median_filter(ys0,9); fz=np.zeros(P.shape[:2],bool)
         for x in range(c0,c1+1):
-            col=np.nonzero(body[:,x])[0]
-            yb=int(round(np.interp(x,cx_,cy_)))
-            cl=t[yb+3:yb+90,x,:3].astype(np.float32); ok_=np.nonzero((cl@LUM)>60)[0]; src=np.median(cl[ok_[:12]],0) if len(ok_) else np.array([70,60,60]); n_=min(up,yb); lim=min(x-c0,c1-x)*2.2+4; n_=int(min(n_,lim)); t2[yb-n_:yb+5,x,:3]=src; t2[yb-n_:yb+5,x,3]=255
-        seg=t2[:seat_y(seat)+30]; bl=cv2.GaussianBlur(seg[...,:3],(61,1),0); msk=(t[:seg.shape[0],:,3]<200)&(seg[...,3]>200); seg[...,:3]=np.where(msk[...,None],bl,seg[...,:3])
+            yb=int(round(max(ys0[x-c0],np.interp(x,cx_,cy_))))+hdz; n_=min(up,yb-hdz-1); n_=int(min(n_,min(x-c0,c1-x)*2.2+4)); src=np.median(t[yb:yb+4,x,:3].astype(np.float32),0)
+            t2[yb-hdz-n_:yb,x,:3]=src; t2[yb-hdz-n_:yb,x,3]=255; fz[yb-hdz-n_:yb-hdz-1,x]=1
+        if s0.get('fy'): c_=t2[...,:3].astype(int); t2[fz&(c_[...,0]-c_[...,2]>45),:3]=(10,9,9)  # gold of a shoulder board never runs up as a stripe
+        solid=t2[...,3]>200; seg=t2[...,:3].astype(np.float32); bl=cv2.GaussianBlur(seg,(5,1),0); t2[...,:3]=np.where(fz[...,None],bl,seg).astype(np.uint8)
+        side=np.zeros_like(fz)
+        for y in np.nonzero(fz.any(1))[0]:
+            r_=np.nonzero(solid[y])[0]
+            if len(r_): side[y,r_[0]:r_[0]+pw]=1; side[y,r_[-1]-pw+1:r_[-1]+1]=1
+        side&=fz; t2[side,:3]=(10,9,9); g_=nd.gaussian_filter(solid.astype(np.float32),1.0)*255; e_=fz&(g_<250); t2[...,3]=np.where(e_,np.minimum(t2[...,3],g_),t2[...,3]).astype(np.uint8)
     tc,(ox,oy)=crop(t2,4); Image.fromarray(tc).save(f"{out}/{dst}/0/t.webp",quality=93,method=5)
     m=dict(W=P.shape[1]*u,H=P.shape[0]*u,ground=float(bot*u),top=float(top*u),cx=cx*u,hem=hem*u,chin=seat[1]*u,body=dict(f=f"hate/hc/{dst}/0/t.webp",x=ox*u,y=oy*u,w=tc.shape[1]*u,h=tc.shape[0]*u),limbs=limbs,fit=fit)
     exp=s0.get("exp",{"n":"4","happy":"4","angry":"6","worried":"5","shock":"5"}); json.dump(dict(v5=1,poses={"0":m},heads=heads,exp=exp),open(f"{mdir}/{dst}.json","w"),default=float)

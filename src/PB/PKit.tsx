@@ -13,11 +13,15 @@ import SADDLES from "./saddles.json";
 export const GW = "George_Washington_1755", MON = "James_Monroe_1776", BOY = "Andrew_Jackson_Boy", AJ81 = "Andrew_Jackson_1781", AJ15 = "Andrew_Jackson_1815", BRA = "Edward_Braddock", KG2 = "King_George_II", RIK = "Doctor_John_Riker", HES = "Hessian_Artilleryman_1776", ROB = "Robert_Jackson", OFF = "British_Officer_1781", LIN = "Abraham_Lincoln_1864", SUR = "Union_Surgeon", BUSH = "George_HW_Bush_1944", SHA = "Shawnee_Warrior", MONP = "James_Monroe_1776";
 const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const T = { fontFamily: MONTSERRAT, fontWeight: 800, textAnchor: "middle" as const };
-type Rig = { W: number; H: number; legs: { k: string; x: number; y: number; w: number; h: number; px: number; py: number; a: number; ph: number }[] };
+type Tw = { k: string; x: number; y: number; w: number; h: number; a: number; ph: number; n: number; far: number };
+type Rig = { W: number; H: number; tw?: Tw[]; legs: { k: string; x: number; y: number; w: number; h: number; px: number; py: number; a: number; ph: number }[] };
 const R = RIGS as unknown as Record<string, Rig>, ratio = PR as Record<string, number>;
 /** prop standing on the floor line y */
 export const PrB: React.FC<Omit<React.ComponentProps<typeof Pr>, "y"> & { y?: number }> = ({ y = G, ...p }) => <Pr {...p} y={y - (p.w * ratio[p.n]) / 2} />;
-const Puppet: React.FC<{ n: string; t: number; amp: number }> = ({ n, t, amp }) => { const o = R[n]; return <>{(o as { p?: number }).p && <SImg href={staticFile(`hate/pr/${n}_p.webp`)} x={0} y={0} width={o.W} height={o.H} />}{o.legs.map((l) => <g key={l.k} transform={`rotate(${l.a * amp * Math.sin(t + l.ph)} ${l.px} ${l.py})`}><SImg href={staticFile(`hate/pr/${n}_${l.k}.webp`)} x={l.x} y={l.y} width={l.w} height={l.h} /></g>)}<SImg href={staticFile(`hate/pr/${n}_o.webp`)} x={0} y={0} width={o.W} height={o.H} /></>; };
+const Puppet: React.FC<{ n: string; t: number; amp: number }> = ({ n, t, amp }) => { const o = R[n], tw = o.tw;
+  // running horses: every leg is baked per 2 degrees of swing and bends out of the body (hand_puppets/v6/horse_twist.py), no joint is ever cut
+  if (tw) { const leg = (l: Tw) => <SImg key={l.k} href={staticFile(`hate/pr/run/${n}_${l.k}${l.n + Math.max(-l.n, Math.min(l.n, Math.round((l.a * amp * Math.sin(t + l.ph)) / 2)))}.webp`)} x={l.x} y={l.y} width={l.w} height={l.h} />; return <>{tw.filter((l) => l.far).map(leg)}<SImg href={staticFile(`hate/pr/run/${n}_o.webp`)} x={0} y={0} width={o.W} height={o.H} />{tw.filter((l) => !l.far).map(leg)}</>; }
+  return <>{(o as { p?: number }).p && <SImg href={staticFile(`hate/pr/${n}_p.webp`)} x={0} y={0} width={o.W} height={o.H} />}{o.legs.map((l) => <g key={l.k} transform={`rotate(${l.a * amp * Math.sin(t + l.ph)} ${l.px} ${l.py})`}><SImg href={staticFile(`hate/pr/${n}_${l.k}.webp`)} x={l.x} y={l.y} width={l.w} height={l.h} /></g>)}<SImg href={staticFile(`hate/pr/${n}_o.webp`)} x={0} y={0} width={o.W} height={o.H} /></>; };
 
 /** a standing horse is never a photograph: the ribs fill, the weight rocks from hoof to hoof (in the drawing's own coordinates, hooves fixed) */
 const breathe = (f: number, W: number, H: number) => ` translate(${W / 2} ${H}) skewX(${Math.sin(f / 31) * 0.75 + Math.sin(f / 13) * 0.25}) scale(1 ${1 + Math.sin(f / 15) * 0.008}) translate(${-W / 2} ${-H})`;

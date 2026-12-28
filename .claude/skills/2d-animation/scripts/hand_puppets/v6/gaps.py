@@ -1,7 +1,7 @@
 # close see-through gaps between the collar and the cloth that runs on behind the chin
 import sys,numpy as np; from PIL import Image
 for c in sys.argv[1:]:
-    f=f'out/{c}/0/t.webp'; a=np.array(Image.open(f).convert('RGBA')); H=a.shape[0]; n=0
+    f=f'out2/{c}/0/t.webp'; a=np.array(Image.open(f).convert('RGBA')); H=a.shape[0]; n=0
     for x in range(a.shape[1]):
         o=a[:,x,3]>140; y=np.nonzero(o[:int(H*.62)])[0]
         if len(y)<2 : continue
