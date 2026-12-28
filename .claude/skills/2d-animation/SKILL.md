@@ -1144,3 +1144,8 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **Board with many taped notes:** `PKit2.Board3` (board on top, one strip per item below it), never tags laid over the tape.
    - **Things held must touch the holder:** paddle shafts reach the hands, a towing strap ends in the teeth with its last piece drawn
      OVER the jaw, a fire never sits where a hand hangs, a hit star sits beside the head, never on the face.
+   - **Bearded characters: look at the coat under the beard.** The torso behind the head is filled in by smearing colours upward; under a
+     beard that smear can show (yellow streaks at the collar of Thomas and Garfield). View every torso SVG on its own and paint the visible
+     band in the plain coat colour, closing the shoulder boards with an ink line.
+   - **A rider who stops:** swap the galloping horse for a standing one (`hwhite`, `hbrown`...) on the stop frame, never freeze a mid-stride leg.
+   - **Smoke at a battle line** goes BEHIND the ranks (draw it first), never over the front soldiers' faces or a horse's head.
