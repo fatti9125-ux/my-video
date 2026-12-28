@@ -1149,3 +1149,7 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      band in the plain coat colour, closing the shoulder boards with an ink line.
    - **A rider who stops:** swap the galloping horse for a standing one (`hwhite`, `hbrown`...) on the stop frame, never freeze a mid-stride leg.
    - **Smoke at a battle line** goes BEHIND the ranks (draw it first), never over the front soldiers' faces or a horse's head.
+   - **Necks must be inked and flat.** The cloth under the chin was grown behind the head and blurred, so some collars faded out with no
+     outline (Madison, Holmes, the sailors). `scripts/neck_finish.py` (working copies in tb/ and ras/) flattens that strip to the coat's
+     own colours and inks its two sides. Check with `Cast5`: one still per character, cropped at the neck, BEFORE the full render.
+   - **Four people in a row:** a raised hand must not land on the neighbour's face; give the crowded one a hand-on-chest pose (`HT`).
