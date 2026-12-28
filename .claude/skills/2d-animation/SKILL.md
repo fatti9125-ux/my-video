@@ -1156,3 +1156,10 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **One-second preview of the whole rest BEFORE the 4K pass** (`_rq.mjs`, quarter size, 1 still per second, ~5 min for 400 s): it showed a
      broken-image icon (prop name that did not exist: grep every `n="…"` against `public/hate/pr`), bullets drawn over a face (draw them
      BEHIND the person), bodies whose cut waist showed above the water line, signs and cards pushed out of the top by a zoom.
+   - **Read the finished 4K pieces every 12 frames, then list EVERY faulty piece and render them in one last pass** (`redo.txt`). What that
+     pass found, so check it at still stage: a bubble, stamp or card cut by the camera push (test its corners at the LAST zoom key); a flame,
+     prop or neighbour's hand right behind or on a head (sailor "on fire"); bombs that appear in front of the plane (draw them before it and
+     start them at the belly); hair on the top edge in a close-up; a faller whose first position is above the frame (start with the head in view).
+   - **A camera or position edit can cross a piece border.** If the shot starts in the piece before, re-render that piece too, or the picture
+     jumps at the join.
+   - **Standing props pop from their feet** (`Pop y={floor}` with the art above it), never from their middle: they hang in the air for 5 frames.
