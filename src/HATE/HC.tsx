@@ -13,11 +13,11 @@ import { type C5, HC5, type Stance } from "./V5";
  * and lift a brow in the drawing's own pen line. One scale `k` for the whole cast.
  */
 type L = { f: string; x: number; y: number; w: number; h: number };
-type Limb = L & { n: string; kind: "arm" | "leg"; side: "L" | "R"; pivot: [number, number]; sh?: [number, number]; el?: [number, number]; eh?: [number, number]; T?: number; hang?: [number, number]; sw?: number; sl?: Sleeve; len: number };
+type Limb = L & { n: string; kind: "arm" | "leg"; side: "L" | "R"; pivot: [number, number]; sh?: [number, number]; el?: [number, number]; eh?: [number, number]; hip?: [number, number]; T?: number; hang?: [number, number]; sw?: number; sl?: Sleeve; len: number };
 type Box = [number, number, number, number];
 type Fit = { s: number; r: number; x: number; y: number; dx?: number; dy?: number };
 type Head = { W: number; H: number; chin: number; open: number; eyes: [number, number][]; mc?: Box; mm?: Box; mo?: Box; l?: Box; r?: Box; p?: Box; q?: Box; k?: Box; room?: Box; /** eyes drawn with a coloured iris under a lid line: nothing is cut loose, every state (k closed, h half, r / l glance, u brows up) is a patch of the drawing */ v4?: number; h?: Box; u?: Box };
-export type PMeta = { W: number; H: number; ground: number; top: number; cx: number; hem: number; body: L; limbs: Limb[]; fit: Record<string, Fit>; chin: number };
+export type PMeta = { W: number; H: number; ground: number; top: number; cx: number; hem: number; body: L; limbs: Limb[]; fit: Record<string, Fit>; chin: number; /** where the head turns: middle of the collar, just inside the jaw */ neck?: [number, number] };
 const M = CH as unknown as Record<string, { poses: Record<string, PMeta>; heads: Record<string, Head>; exp: Record<string, string>; ext?: string }>;
 // the measured seat of each head in its collar (hand_puppets/seat.py) goes straight into its place, so eyes, chin and camera all follow
 for (const c of Object.values(M)) for (const m of Object.values(c.poses)) for (const q of Object.values(m.fit)) { q.x += q.dx ?? 0; q.y += q.dy ?? 0; q.dx = 0; q.dy = 0; }
@@ -53,7 +53,7 @@ export type HCProps = {
   at?: number; until?: number; walk?: number; walkUntil?: number; enter?: "left" | "right"; dist?: number; frames?: number;
   lean?: number; bounce?: number; shiver?: number; fx?: ("sweat" | "sweat1" | "vein" | "tears" | "qm")[] | [number, string[]][]; blink?: boolean; /** eyes closed for good: ill, asleep */ asleep?: boolean; look?: [number, [number, number]][]; children?: React.ReactNode;
   /** gestures by hand: [frame, "<back arm><front arm>"], "*" gives the choice back to the director */ act?: string | Beat[]; /** props in the hands, drawn upright around the palm: back and front hand */ hold?: { b?: React.ReactNode; f?: React.ReactNode }; /** something worn on the head, in the coordinates of the drawn head: it tilts with it */ hat?: React.ReactNode; /** false = in the saddle: the legs are not drawn (the rider's own leg hangs over the horse) */ legs?: boolean; /** walking with something in the front hand: that arm keeps its gesture, the other swings */ carry?: boolean; /** phase of the stride, for men who are not all in step */ ph?: number; /** running: longer, quicker strides (jogV in PB/Army is its speed) */ jog?: boolean; /** walking on the spot, for a figure that something else carries along (map routes) */ tread?: boolean;
-  /** V5 bodies: down on one knee from frame stanceAt on */ stance?: Stance; stanceAt?: number; /** 0..1 a body that has given way: legs loose */ limp?: number; /** in the saddle: phase and strength of the horse's gait */ ride?: [number, number, number?];
+  /** V5 bodies: down on one knee from frame stanceAt on */ stance?: Stance; stanceAt?: number; /** 0..1 a body that has given way: legs loose */ limp?: number; /** in the saddle: phase and strength of the horse's gait */ /** has just come to a stop: [frame he stopped, frame he started, was he running]; the last stride eases into the stand */ after?: [number, number, boolean?]; ride?: [number, number, number?];
 };
 type Act = { x: number; y: number; sx: number; sy: number; shut: 0 | 1 | 2; bl: number; br: number; rot: number };
 /** what the eyes and brows do on this frame: gaze (-1..1 of the free room round the pupil), pupil size, lids, brow lift (drawing px, up < 0) and brow tilt */

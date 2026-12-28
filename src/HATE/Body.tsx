@@ -10,7 +10,7 @@ export type Pt = [number, number];
 export type Hand = "rest" | "open" | "point" | "fist";
 type Spec = { w: Pt; e: "d" | "o" | "u"; h: Hand; a: number; z: 0 | 1 | 2; m?: "rub" | "wave" | "shake" | "tap" | "write" };
 /** landmarks in the drawing: shoulder of this arm, side (-1 back, 1 front), chin, middle of the eyes, half face width, middle of the chest */
-export type Mark = { s: Pt; o: 1 | -1; chin: Pt; eye: Pt; fw: number; cx: number; hem: number; /** elbow points just outside the coat (joints.py): low, high */ el?: Pt; eh?: Pt; /** as drawn on the sheet: shoulder to finger tip, direction of the hanging arm, pen width */ T: number; hang: Pt; sw: number; /** cloth sleeve (sleeves.py): width, colour, cuff, cuff stripe */ sl?: Sleeve };
+export type Mark = { s: Pt; o: 1 | -1; chin: Pt; eye: Pt; fw: number; cx: number; hem: number; /** elbow points just outside the coat (joints.py): low, high */ el?: Pt; eh?: Pt; /** edge of the coat at hip height */ hip?: Pt; /** as drawn on the sheet: shoulder to finger tip, direction of the hanging arm, pen width */ T: number; hang: Pt; sw: number; /** cloth sleeve (sleeves.py): width, colour, cuff, cuff stripe */ sl?: Sleeve };
 export type Sleeve = { w: number; c: string; u?: string; s?: string };
 const HS = 0.78, HL = 46;
 const reach = (m: Mark) => m.T - HL, UPS = 0.47;
@@ -20,7 +20,7 @@ const hang = (m: Mark): Pt => { const k = (reach(m) - 2) / Math.hypot(...m.hang)
 /** gesture letters. angle of the hand is in the arm's own frame: 0 = outwards, 90 = up, 180 = across the body */
 export const G: Record<string, (m: Mark) => Spec> = {
   D: (m) => ({ w: hang(m), e: "o", h: "rest", a: -Math.atan2(m.hang[1], m.hang[0]) * D2, z: 0 }), // hanging
-  H: (m) => ({ w: out(m, 34, -205), e: "o", h: "fist", a: -165, z: 0 }), // on the hip
+  H: (m) => ({ w: m.hip ? [m.hip[0] - m.o * 14, m.hip[1]] : out(m, 34, -205), e: "o", h: "fist", a: -165, z: 0 }), // on the hip
   N: (m) => ({ w: out(m, -74, -150), e: "o", h: "rest", a: -140, z: 0 }), // behind the back
   S: (m) => ({ w: out(m, 268, 120), e: "d", h: "open", a: 42, z: 0 }), // spread wide
   U: (m) => ({ w: out(m, 262, 190), e: "o", h: "open", a: 60, z: 0 }), // thrown up
@@ -44,7 +44,7 @@ export const G: Record<string, (m: Mark) => Spec> = {
   J: (m) => ({ w: [m.cx + 34, m.s[1] - 22], e: "o", h: "fist", a: 172, z: 1 }), // the other hand at its trigger
   L: (m) => ({ w: [m.cx + 104, m.chin[1] + 142], e: "o", h: "fist", a: 172, z: 1, m: "write" }), // writing on it
   Y: (m) => ({ w: m.o > 0 ? out(m, 250, -40) : out(m, -318, -60), e: "d", h: "fist", a: m.o > 0 ? 24 : 160, z: 0 }), // both hands forward, pushing something along
-  B: (m) => ({ w: [m.chin[0] + m.o * m.fw * 0.98, m.chin[1] - 60], e: "o", h: "open", a: 118, z: 2 }), // hand to the forehead
+  B: (m) => ({ w: [m.chin[0] + m.o * m.fw * 1.3, m.chin[1] - 20], e: "d", h: "open", a: 100, z: 0 }), // hand to the forehead
 };
 const D2 = 180 / Math.PI, wrap = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180;
 type J = { a1: number; a2: number; ah: number; u: number; v: number };

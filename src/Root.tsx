@@ -1,4 +1,5 @@
 import { Pb7, PB7_FRAMES } from "./PB/Pb2";
+import { PbFull, PBFULL_FRAMES } from "./PB/PbFull";
 import { Army5, Cast5, CAST5, Strip5 } from "./PB/MotionTest";
 import { ActTest, ACT_FRAMES } from "./HATE/ActTest";
 import { Hate1, HATE1_FRAMES } from "./HATE/Hate1";
@@ -101,6 +102,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HateThumb3" component={HateThumb3} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="HateThumb" component={HateThumb} defaultProps={HATE_THUMB} durationInFrames={30} fps={30} width={1920} height={1080} />
     <Composition id="VPDThumb" component={VPDThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+    <Composition id="PbFull" component={PbFull} durationInFrames={PBFULL_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Pb7" component={Pb7} durationInFrames={PB7_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Cast5" component={Cast5} durationInFrames={400} fps={30} width={1920} height={1080} />
     <Composition id="Strip5" component={Strip5} durationInFrames={400} fps={30} width={1920} height={1080} defaultProps={{ c: "George_Washington_1755" }} />
