@@ -1098,3 +1098,10 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
       update `E` and `eyes` in chars.json. Measure with `eyegrid.py`. Never fix it by freezing the gaze.
     - A hair lock can be mistaken for a brow (Virginia_Provincial head 5): bake it back into the head and drop its `B` entry.
     - Stop a render with `kill` and then CHECK it is gone (`pgrep`): `_rfull.mjs` ignores SIGTERM and restarts its browser.
+84. **Nothing crosses a face: look at the WHOLE film every 2 s at 640 px or larger, before the 4K render.** Small contact sheets hid
+    a pointing hand on a soldier's cheek, a raised finger over a man marching past, a bayonet over Monroe's cheek, a hand over a lying
+    man's eyes, a letter behind a rifle barrel, and lettering over an arm.
+    - `P` (point) reaches 312 units forward: never use it when somebody stands within ~400 px in front; use `V`, `H` or `T`.
+    - `Ranks` with `flip` draws right to left, so each musket passes BEHIND the next man's head.
+    - Whoever drags or tends a lying person is drawn before them, with the hands hidden behind the head, never over the face.
+    - A slide or jump lifts the rider: go back to zoom 1.0 before it starts, or the head leaves the frame.
