@@ -103,8 +103,8 @@ export const White: React.FC<{ at: number }> = ({ at }) => <On at={at} until={at
 export const coat = (c: string, u: number, v: number): [number, number] => { const m = meta(c, 0), a = m.limbs.filter((l) => l.kind === "leg").map((l) => l.pivot[0]); return [m.cx + u * Math.abs(a[0] - a[1]), m.chin + (m.hem! - m.chin) * v]; };
 /** the pilot sitting in the pack's rubber raft: back of the raft, man, front tube and paddle over his lap. y = waterline */
 export const RaftMan: React.FC<{ x: number; y: number; w: number; c: string; k: number; e?: HCProps["e"]; act?: HCProps["act"] }> = ({ x, y, w, c, k, e, act }) => { const m = meta(c, 0), s = w / 1170; return <g transform={`translate(${x} ${y})`}>
-  <Pr n="raft" x={0} y={0} w={w} /><HC c={c} x={-10} y={(320 - 374) * s + 40 * s + (m.ground - m.hem!) * k} k={k} legs={false} e={e} act={act} />
-  <clipPath id="raftf"><path d="M 0 334 L 205 350 C 330 432 480 432 640 425 L 790 150 L 830 0 L 980 60 L 760 418 C 860 405 920 380 965 340 L 1170 334 V 748 H 0 Z" /></clipPath><g transform={`scale(${s}) translate(-585 -374)`}><g clipPath="url(#raftf)"><SImg href={staticFile("hate/pr/raft.webp")} x={0} y={0} width={1170} height={748} /></g></g></g>; };
+  <Pr n="raft" x={0} y={0} w={w} /><HC c={c} x={-10} y={(320 - 374) * s + 84 * s + (m.ground - m.hem!) * k} k={k} legs={false} e={e} act={act} />
+  <clipPath id="raftf"><path d="M 0 290 L 192 294 L 240 324 C 330 353 440 376 560 381 L 620 381 L 800 100 L 812 66 L 798 14 L 830 -6 L 925 42 L 908 96 L 866 100 L 690 377 C 790 366 880 346 945 310 L 985 292 L 1170 250 V 748 H 0 Z" /></clipPath><g transform={`scale(${s}) translate(-585 -374)`}><g clipPath="url(#raftf)"><SImg href={staticFile("hate/pr/raft.webp")} x={0} y={0} width={1170} height={748} /></g></g></g>; };
 /** floor line for a close-up on somebody who is down on one knee */
 export const kneelY = (c: string, k = K) => { const m = meta(c, 0), h = m.limbs.find((l) => l.kind === "leg")!.pivot[1]; return G + (m.ground - h) * 0.5 * k; };
 /** x that puts the eyes of pose b where pose a (standing at x) has them */
