@@ -7,7 +7,7 @@ import { HC } from "../HATE/HC";
 import { BG, Tint, On, Pop, Pr, Word, Bubble, Shadow, INK, Coins, Hand } from "../HATE/HKit";
 import { Ball, cu, lo, Dust, Note2, PrB, Shot1 } from "../PB/PKit";
 import { marchV, Sol } from "../PB/Army";
-import { ADA, ARN, Axe, Bales, Bill, COT, COURT, FLD, Flag, HALL, HARB, JEF, JEF1, KG, KID, Left, Page, MAN, MAP, Medal, NaMap, OFF, PAL, PARL, Pole, Poles, RED, SAI, SCH, SHIP, Sig, SOL, SQ, STAT, Statue, Stp, STR, STU, TPAL, UsMap, Vane, WarTag, WASH, WOM, WOR, YUS } from "./WKit";
+import { Say, ADA, ARN, Axe, Bales, Bill, COT, COURT, FLD, Flag, HALL, HARB, JEF, JEF1, KG, KID, Left, Page, MAN, MAP, Medal, NaMap, OFF, PAL, PARL, Pole, Poles, RED, SAI, SCH, SHIP, Sig, SOL, SQ, STAT, Statue, Stp, STR, STU, TPAL, UsMap, Vane, WarTag, WASH, WOM, WOR, YUS } from "./WKit";
 /** "What If America Had Lost Every War It Won", first 3:16 (cold open, the Revolution, the Barbary War) */
 const D = DATA as unknown as EpData;
 export const WW1_FRAMES = epDuration(D);
@@ -74,7 +74,7 @@ export const wwShots = [
   // ------------------------------------------------------------------------------------------ the Barbary War
   sh(60, SEA, [[60, "barbary", "drums", 0.1], [61, "", "pop", 0.08]], (w, d) => <Stage dur={d} keys={[C(0, 1.0)]} drift={0.05} bg={<BG n={HARB} />}><P c={YUS} x={560} y={1010} k={0.62} e="smug" act="HD" /><WarTag x={1240} y={210} t="THE BARBARY WAR" d="1801 – 1805" dAt={w(61) - 2} w={820} /></Stage>),
   sh(62, ROOM, [[63, "two", "ding", 0.12], [63, "war", "thud", 0.14]], (w, d) => { const t = w(62, "tribute") - 4, g = w(63) - 2, r = w(63, "war") - 4; return <Stage dur={d} keys={[C(0, 1.0), cu(6, YUS, 660, 1.18, { dx: 150, f: 14 }), C(g - 2, 1.0, 960, 540, 9), cu(r, YUS, 660, 1.2, { dx: 190, f: 6 })]} bg={<BG n={TPAL} />}><P c={YUS} x={660} e={[[0, "n"], [t, "smug"], [r, "angry"]]} act={[[0, "HD"], [t, "HG"], [r, "HF"]]} /><Hide from={r + 3}><Gold x={1320} at={g} w={620} /><Word x={1320} y={560} t="$225,000" at={g + 5} fs={132} c="#ffd34d" /></Hide></Stage>; }),
-  sh(64, ROOM, [[64, "no", "thud", 0.1]], (w, d) => { const n = w(64, "no"); return <Stage dur={d} keys={[C(0, 1.0), cu(n - 4, JEF1, 900, 1.2, { k: 0.62, f: 7 })]} bg={<BG n={OFF} />}><P c={JEF1} x={900} k={0.62} talk={[n - 2, n + 12]} e={[[0, "n"], [n - 2, "angry"]]} act={[[0, "HD"], [n - 2, "XX"]]} /><Bubble x={1380} y={345} w={300} lines={["NO."]} tip={[1075, 455]} at={n} fs={96} /></Stage>; }),
+  sh(64, ROOM, [[64, "no", "thud", 0.1]], (w, d) => { const n = w(64, "no"); return <Stage dur={d} keys={[C(0, 1.0), cu(n - 4, JEF1, 900, 1.2, { k: 0.62, f: 7 })]} bg={<BG n={OFF} />}><P c={JEF1} x={900} k={0.62} talk={[n - 2, n + 12]} e={[[0, "n"], [n - 2, "angry"]]} act={[[0, "HD"], [n - 2, "XX"]]} /><Say x={1380} y={345} t="NO." tip={[1066, 566]} at={n} /></Stage>; }),
   sh(65, ROOM, [], (w, d) => { const a = w(65, "traditional") - 4; return <Stage dur={d} keys={[C(0, 1.0)]} drift={0.05} bg={<BG n={TPAL} />}><P c={YUS} x={560} e={[[0, "angry"], [a, "smug"]]} act={[[0, "HF"], [a, "HG"]]} /><P c={WOR} x={1340} flip e="n" act={[[0, "HD"], [a, "HE"]]} hold={{ f: <On at={a}><Axe w={300} /></On> }} /></Stage>; }),
   sh(66, SEA, [[66, "chop", "whack", 0.2], [66, "chop", "wood_crack", 0.12], [66, "american", "whack", 0.2]], (w, d) => <Court w={w} d={d} c={[w(66, "chop") + 3, w(66, "american") + 3]} keys={[C(0, 1.0)]} walk={w(66, "chop") - 10} />),
   sh(67, SEA, [[68, "axe", "whack", 0.2], [68, "flagpole", "whack", 0.2], [68, "bad", "wood_crack", 0.2, -14], [68, "morning", "crash", 0.18, 9]], (w, d) => { const f = w(68, "bad") - 14; return <Court w={w} d={d} pre={2} c={[w(68, "axe") + 2, w(68, "flagpole") + 2]} fall={f} keys={[C(0, 1.0)]} quill={[w(67), w(68) - 4]} />; }),
@@ -88,12 +88,12 @@ export const wwShots = [
 function Yr({ x, y, t, l, at = 0 }: { x: number; y: number; t: string; l: string; at?: number }) { const f = useCurrentFrame(); return f < at ? null : <g transform={`translate(${x} ${y})`} {...T8} fill="#f7ead3"><circle r={26} fill="#c1944c" stroke={INK} strokeWidth={9} /><text y={150} fontSize={118} stroke={INK} strokeWidth={14} paintOrder="stroke" strokeLinejoin="round">{t}</text><text y={222} fontSize={52} stroke={INK} strokeWidth={10} paintOrder="stroke" strokeLinejoin="round">{l}</text></g>; }
 /** the consulate yard: the man with the axe at the foot of the flagpole */
 function Court({ d, c, keys, walk = 0, pre = 0, fall = 1e9, quill }: { w: unknown; d: number; c: number[]; keys: ReturnType<typeof C>[]; walk?: number; pre?: number; fall?: number; quill?: [number, number] }) {
-  const k = 0.62, X = 968, v = marchV(WOR, k), hold = { f: <Axe hits={c} w={330} /> }, act = c.flatMap((h) => [[h - 14, "HU"], [h - 3, "HE"], [h + 9, "HE"]] as [number, string][]);
+  const k = 0.62, X = 882, v = marchV(WOR, k), hold = { f: <Axe hits={c} w={330} /> }, act = c.flatMap((h) => [[h - 14, "HU"], [h - 3, "HE"], [h + 9, "HE"]] as [number, string][]);
   return <Stage dur={d} keys={keys} drift={0.04} shake={[...c.map((h) => [h, 5, 6] as [number, number, number]), ...(fall < 1e9 ? [[fall + 30, 10, 13] as [number, number, number]] : [])]} bg={<BG n={COURT} />}>
     <Pole cuts={[...Array.from({ length: pre }, (_, i) => -90 - i), ...c]} fall={fall} /><Dust x={1700} y={900} at={fall + 30} s={0.75} n={5} />
     {walk > 0 && <On until={walk}><HC c={WOR} x={X - v * walk} y={G} k={k} walk={1} carry e="n" act="DE" hold={{ f: <Axe w={330} /> }} /></On>}
     <On at={walk}><P c={WOR} x={X} k={k} at={walk} e={[[walk, "n"], [c[0], "angry"], ...(fall < 1e9 ? [[fall + 12, "smug"] as [number, "smug"]] : [])]} act={[[walk, "HE"], ...act]} hold={hold} /></On>
-    {quill && <Qu x={400} h={540} pose="s" until={fall + 4} hop={false} />}{quill && <Qu x={400} h={540} pose="n" at={fall + 4} />}</Stage>;
+    {quill && <Qu x={350} h={540} pose="s" until={fall + 4} hop={false} />}{quill && <Qu x={350} h={540} pose="n" at={fall + 4} />}</Stage>;
 }
 
 export const Ww1: React.FC<{ noAudio?: boolean; soundOnly?: boolean }> = ({ noAudio, soundOnly }) => <div style={soundOnly ? { visibility: "hidden", width: 1920, height: 1080, contain: "strict" } : { width: 1920, height: 1080 }}><Episode data={D} shots={wwShots} noAudio={noAudio} /></div>;
