@@ -1,0 +1,8 @@
+// eyes.cjs : every WW head at 4 gazes + brow up/down, straight from the SVG layers
+const {chromium}=require('playwright'),fs=require('fs');const R='/home/user/my-video/public/hate/hc/',C=JSON.parse(fs.readFileSync('/home/user/my-video/src/HATE/chars.json'));
+const cells=[];for(const c of Object.keys(C).filter(k=>k.startsWith('WW_')))for(const [n,h] of Object.entries(C[c].heads)){const E=h.E||[],B=h.B||[];if(!E.some(Boolean)||!h.eyes?.length)continue;
+ const size=(E.find(Boolean)[2]||60)-10,xs=h.eyes.map(e=>e[0]),ys=h.eyes.map(e=>e[1]),x0=Math.min(...xs)-85,x1=Math.max(...xs)+85,y0=Math.min(...ys)-110,y1=Math.max(...ys)+90,z=170/(y1-y0);
+ const row=[[0,0,0],[-.8,.1,0],[.35,0,0],[.3,-.7,0],[0,0,-20],[0,0,8]].map(([gx,gy,d])=>{const im=(f,b,dx=0,dy=0)=>`<img src="file://${R}${c}/h/${f}.svg" style="position:absolute;left:${(b[0]+dx-x0)*z}px;top:${(b[1]+dy-y0)*z}px;width:${b[2]*z}px;height:${b[3]*z}px">`;
+  return `<div style="position:relative;overflow:hidden;display:inline-block;width:${Math.min(235,(x1-x0)*z)}px;height:170px;background:#5a8c5a;margin:1px">`+im(n,[0,0,h.W,h.H])+E.map((b,i)=>b?im(n+'e'+i,b,gx*size*.17,gy*size*.17):'').join('')+B.map((b,i)=>b?im(n+'b'+i,b,0,d):'').join('')+'</div>'}).join('');
+ cells.push(`<div style="font:14px sans-serif;height:192px">${c} ${n}<br>${row}</div>`)}
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1450,height:1540}});for(let s=0;s*8<cells.length;s++){const f=`${__dirname}/p${s}.html`;fs.writeFileSync(f,cells.slice(s*8,s*8+8).join(''));await p.goto('file://'+f);await p.waitForTimeout(400);await p.screenshot({path:`${__dirname}/e${s}.png`})}await b.close();console.log(cells.length)})();

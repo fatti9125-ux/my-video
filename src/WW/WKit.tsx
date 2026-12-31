@@ -30,8 +30,8 @@ export const Left: React.FC<{ x: number; y: number; w: number; keys: [number, nu
 };
 /** FACT / GUESS rubber stamp: slams in place, 5 frames */
 export const Stp: React.FC<{ x: number; y: number; t: "FACT" | "GUESS"; at: number; s?: number; rot?: number }> = ({ x, y, t, at, s = 0.62, rot = -7 }) => {
-  const f = useCurrentFrame(), q = f - at; if (q < 0) return null; const z = interpolate(q, [0, 5], [2.2, 1], { ...CL, easing: Easing.out(Easing.cubic) }) * (q === 6 ? 0.97 : 1);
-  return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s * z}) translate(-350 -130)`}><path d="M13 15L685 10L687 243L14 248Z" fill={t === "FACT" ? "#5d8058" : "#c1944c"} stroke="#191c1a" strokeWidth={14} strokeLinejoin="round" /><path d="M36 37L662 33L664 221L37 226Z" fill="none" stroke="#fffdf0" strokeWidth={6} /><text {...T8} x={350} y={180} fontSize={t === "FACT" ? 146 : 130} fill="#fffdf0">{t}</text></g>;
+  const f = useCurrentFrame(), q = f - at; if (q < 0) return null; const z = interpolate(q, [0, 5], [1.3, 1], { ...CL, easing: Easing.out(Easing.cubic) }) * (q === 6 ? 0.97 : 1), dy = interpolate(q, [0, 4], [-90, 0], CL);
+  return <g transform={`translate(${x} ${y + dy}) rotate(${rot}) scale(${s * z}) translate(-350 -130)`}><path d="M13 15L685 10L687 243L14 248Z" fill={t === "FACT" ? "#5d8058" : "#c1944c"} stroke="#191c1a" strokeWidth={14} strokeLinejoin="round" /><path d="M36 37L662 33L664 221L37 226Z" fill="none" stroke="#fffdf0" strokeWidth={6} /><text {...T8} x={350} y={180} fontSize={t === "FACT" ? 146 : 130} fill="#fffdf0">{t}</text></g>;
 };
 /** the name of the war, read aloud as a heading: card in the look of the meter, years pop on their word */
 export const WarTag: React.FC<{ x: number; y: number; t: string; d: string; at?: number; dAt: number; w?: number }> = ({ x, y, t, d, at = 0, dAt, w = 860 }) => {
