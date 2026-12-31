@@ -1167,3 +1167,14 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      piece count) does one CRF pass in 4 segments at preset fast, corrects the CRF after each, and joins them with the audio: 18:42 in 43 min,
      372 MB, High@5.1. Compare one 100 % face crop against a CRF 21 encode before the full run (CRF 31 looked the same, only the paper grain
      is a little softer).
+88. **"What If America Had Lost Every War It Won" (`src/WW/`, comp `Ww1`, first 3:16; kit `WKit.tsx`).** Checks that found faults, in this order:
+   - **SVG eyes:** `scripts/svg_eyes/eyes.cjs` (run from `<scratch>/eye`, needs `list.txt` for the fixers) shows every head at 4 gazes + brows up / down straight
+     from the SVG layers (the webp `eyechk.py` cannot read SVG packs). A pupil cut away from a nose or brow line comes out bitten: `round.py` replaces it by
+     a pen oval of the same size and tilt; `base.py` gives the nose / brow its ink back and wipes leftovers. Do it BEFORE staging.
+   - **Paper with a heading = `Page`** (the heading always fits inside the sheet). `Sheet` with a big `fs` pushes it over the top edge.
+   - **Pushes with Quill or standing people use `lo`** (keeps the picture's bottom edge), so feet are never cut. Two-shots push at most 1.15.
+   - **Stamps start at 1.3x and drop from above**, never 2x: a big slam covered two heads for 3 frames.
+   - **A counter must not show a wrong number while it waits:** hide the number (`num`) until the word, never "0" on a full map.
+   - **The same generic character twice in one shot reads as twins** (two sailors, two court redcoats). Only soldiers in a battle line may repeat;
+     elsewhere use another character of the pack, or Quill.
+   - Muzzle flashes sit on the painted cannon's muzzle, never on the deck. Dust in a yard shot: `s` <= .8.
