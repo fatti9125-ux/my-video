@@ -1178,3 +1178,9 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **The same generic character twice in one shot reads as twins** (two sailors, two court redcoats). Only soldiers in a battle line may repeat;
      elsewhere use another character of the pack, or Quill.
    - Muzzle flashes sit on the painted cannon's muzzle, never on the deck. Dust in a yard shot: `s` <= .8.
+   - **Quill alone on an empty wall stands in the middle** (`C(0, 1.16-1.18, 960, 610, 1)`), never beside the empty half.
+   - **Swap a paper in place** (plain group, no pop) when signatures or marks stay on screen, or they hang in the air for 5 frames.
+   - **A raised tool goes through the air, not the head:** look at every 2nd frame of the swing at 4K; the `HU` arm needs the tool tilted at most
+     -40, and the person far enough from the target that the BLADE hits it (not the handle, not beyond it).
+   - **Speech bubbles use `WKit.Say`** (box and tail are one outline). HKit `Bubble` draws a broken line when the mouth is level with the box.
+   - **Fixing after the 4K pass:** `again.sh` pattern: delete only the faulty pieces, re-render them, scan them, then encode.
