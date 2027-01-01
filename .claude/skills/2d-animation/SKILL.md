@@ -1206,3 +1206,6 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      render, time 24 frames at 4K with and without each overlay. Pieces: x264 `veryfast`, crf 15 (they are re-encoded).
    - Look at every head SVG on a flat colour (not only in scenes): tracing can leave a brown smudge beside a cheek line
      (Washington 4 and 6). Delete those small paths from the SVG. Then look at `WFaces` (every character x 12 expressions).
+91. **Close-ups and hiding behind things (Lost Every War, full-film check).**
+   - `cu(...)` with z >= 1.5 cuts a standing character at the belt: keep `cu`/`C` on a standing full figure at z <= 1.25 (or use `lo`). Scan every `cu(` and `C(` key with z > 1.25 before a 4K render and look at a still after the push lands.
+   - A character hiding behind a wall shows head, neck AND shoulders (a head alone with its chin cut at the wall reads as a detached head). Clip along the wall's own painted top edge (coping, pillar caps, slope), measured on a gridded crop, never with a flat line across the bricks (`BehindWall` in `src/WW/Kit2.tsx`).

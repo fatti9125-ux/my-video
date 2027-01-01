@@ -76,6 +76,8 @@ open(Go);
 export const goF = (c: string, k: number, dx: number) => Math.round(Math.abs(dx) / marchV(c, k));
 /** everything above a line only: somebody behind a wall or a desk */
 export const Above: React.FC<Kid & { y: number; id: string }> = ({ y, id, children }) => <><clipPath id={id}><rect x={-400} y={-800} width={2800} height={y + 800} /></clipPath><g clipPath={`url(#${id})`}>{children}</g></>;
+/** Behind the Panama nunciature wall: everything under the wall's own top edge (coping, pillar cap) is hidden. */
+export const BehindWall: React.FC<Kid & { id: string }> = ({ id, children }) => <><clipPath id={id}><path d="M1000 -800 H2400 V640 L1888 612 L1752 609 L1563 600 L1563 590 L1509 586 L1482 588 L1482 594 L1327 587 L1000 572 Z" /></clipPath><g clipPath={`url(#${id})`}>{children}</g></>;
 /** people as dark shapes in the night */
 export const Dark: React.FC<Kid & { c?: [number, number, number] }> = ({ c = [0.07, 0.09, 0.17], children }) => <><filter id="dk" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`0 0 0 0 ${c[0]} 0 0 0 0 ${c[1]} 0 0 0 0 ${c[2]} 0 0 0 1 0`} /></filter><g filter="url(#dk)">{children}</g></>;
 
