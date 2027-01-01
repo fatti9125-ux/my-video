@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { Episode, epDuration, Steps, type EpData } from "../Thanksgiving3/Episode";
-import DATA from "./ep/ww1.json";
+import { Steps, type EpData } from "../Thanksgiving3/Episode";
+import DATA from "./ep/wwf.json";
 import { C, G, ROOM, BIRDS, CROWD, WIND, NIGHT, T8, Stage, P, Qu, Hide, Ex, type Amb } from "../HATE/Set";
 import { HC } from "../HATE/HC";
 import { BG, Tint, On, Pop, Pr, Word, Bubble, Shadow, INK, Coins, Hand } from "../HATE/HKit";
@@ -11,7 +11,6 @@ import { mkw, open } from "./Blink";
 import { Say, ADA, ARN, Axe, Bales, Bill, COT, COURT, FLD, Flag, HALL, HARB, JEF, JEF1, KG, KID, Left, Page, MAN, MAP, Medal, NaMap, OFF, PAL, PARL, Pole, Poles, RED, SAI, SCH, SHIP, Sig, SOL, SQ, STAT, Statue, Stp, STR, STU, TPAL, UsMap, Vane, WarTag, WASH, WOM, WOR, YUS } from "./WKit";
 /** "What If America Had Lost Every War It Won", first 3:16 (cold open, the Revolution, the Barbary War) */
 const D = DATA as unknown as EpData;
-export const WW1_FRAMES = epDuration(D);
 const { sh } = mkw(D);
 const SEA: Amb = [["wind", 0.05]], STILL: Amb = [["wind", 0.035]];
 const Hb = <BG n={HALL} z={1.4} ox={1070} oy={700} />;   // nearer to the free floor between the tables
@@ -97,6 +96,5 @@ function Court({ d, c, keys, walk = 0, pre = 0, fall = 1e9, quill }: { w: unknow
     {quill && <Qu x={350} h={540} pose="s" until={fall + 4} hop={false} />}{quill && <Qu x={350} h={540} pose="n" at={fall + 4} />}</Stage>;
 }
 
-export const Ww1: React.FC<{ noAudio?: boolean; soundOnly?: boolean }> = ({ noAudio, soundOnly }) => <div style={soundOnly ? { visibility: "hidden", width: 1920, height: 1080, contain: "strict" } : { width: 1920, height: 1080 }}><Episode data={D} shots={wwShots} noAudio={noAudio} /></div>;
 function Grow({ d, at, f: n }: { d: string; at: number; f: number }) { const f = useCurrentFrame(); return f < at ? null : <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.min(1, (f - at) / n)} stroke="#f7ead3" strokeWidth={16} strokeLinecap="round" />; }
 (Court as unknown as { flat: boolean }).flat = true; void open;

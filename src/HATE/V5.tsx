@@ -17,6 +17,9 @@ type Box = [number, number, number, number];
 type H5 = { /** how the drawn head was turned onto the body (vecbuild.py) */ G?: number[]; W: number; H: number; chin: number; cx: number; open: number; eyes: Pt[]; E: (Box | null)[]; B: (Box | null)[]; M?: Box };
 export type C5 = { poses: Record<string, PMeta>; heads: Record<string, H5>; exp: Record<string, string>; v5: 1; /** parts are SVG */ svg?: 1 };
 export type Stance = "kneel" | "ride" | "sit";
+/** whole drawn bodies without loose limbs: they only sway about the ground */
+const SOLID = new Set(["WW_Kaiser", "WW_KaiserT", "WW_Wilson", "WW_WilsonL", "WW_Corporal", "WW_CorporalN", "WW_Japanese", "WW_Prisoner"]);
+const LENSED = new Set(["WW_TR", "WW_Wilson", "WW_WilsonL", "WW_Japanese", "WW_Prisoner"]);
 const INKC = "#0c0b0c", D2 = 180 / Math.PI;
 const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const io = Easing.inOut(Easing.cubic), clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -125,6 +128,7 @@ export const HC5: React.FC<HCProps & { M: C5 }> = ({ M, c, p = 0, x, y, k = 0.6,
   if (ride) { lb += 3 + Math.sin(ride[0] + 0.9) * 3 * ride[1]; hy += Math.abs(Math.sin(ride[0] * 0.5 + 0.2)) * -13 * ride[1]; }
   const kn = stance === "kneel" ? spring(f - (stanceAt ?? at - 99)) : 0, lp = clamp(limp ?? 0);
   if (kn) { hy = mix(hy, L * 0.5, kn); lb += 5 * kn; }
+  const solid = SOLID.has(c); if (solid) { hx = 0; hy = 0; lb *= 0.35; }
   // ---- feet
   const near2 = 1 - 0.62 * go, hip = (l: PMeta["limbs"][number]): Pt => { const a = (lb * 0.3 * m0) / D2, X = (l.pivot[0] - m.cx) * near2; return [m.cx + hx + X * Math.cos(a), hipY + hy + X * Math.sin(a)]; };
   const ANK = m.ground - (legs[0]?.sw ?? 20) * 0.5, planted = (l: PMeta["limbs"][number], back: boolean): Leg => { const w = back ? "b" : "f", i = nb(f), now = S[w], bt = i > 0 ? f - beats[i][0] : 99, was = i > 0 ? poseOf(beats[i - 1][1])[w] : now, to = poseOf(beats[i]?.[1] ?? "DD")[w], mv = Math.abs(to - was) > 9 ? bump(bt, back ? 3 : 1, back ? 10 : 8) * Math.min(26, 8 + Math.abs(to - was) * 0.4) : 0; return { foot: [l.pivot[0] + now, ANK - mv], toe: mv * 0.5, d: back && S.f < 30 ? -1 : 1 }; };
@@ -206,15 +210,15 @@ export const HC5: React.FC<HCProps & { M: C5 }> = ({ M, c, p = 0, x, y, k = 0.6,
       </g>); };
   const armsZ = (z: 0 | 1 | 2) => marks.map((mk, i) => (sg[i].over ? (z === 1 ? ArmG(mk, sg[i], "all") : null) : sg[i].z === z ? ArmG(mk, sg[i], z === 0 ? "all" : "fore") : z === 0 ? ArmG(mk, sg[i], "up") : null));
   const sq = pop > 1 ? 1 + (pop - 1) * 0.35 : 1 - (1 - pop) * 0.5, ts = (1 + br * 0.008 + S.s * 0.0022) * sq * (1 - clamp(bump(f - (beats[nb(f)]?.[0] ?? -99), 0, 6)) * 0.03 * (nb(f) > 0 ? 1 : 0));
-  const g = (
+  const PV = solid ? m.ground : m.hem, g = (
     <g transform={`translate(${x + dx} ${y}) rotate(${lean}) scale(${flip ? -k : k} ${k}) translate(${-m.cx} ${-m.ground - air})`}>
       {showLegs && <g fill="none" stroke={INKC} strokeLinecap="round" strokeLinejoin="round">{order.map(Leg1)}</g>}
-      <g transform={`translate(${hx} ${hy}) rotate(${lb} ${m.cx} ${m.hem}) translate(${m.cx} ${m.hem}) scale(${2 - ts} ${ts}) translate(${-m.cx} ${-m.hem})`}>
+      <g transform={`translate(${hx} ${hy}) rotate(${lb} ${m.cx} ${PV}) translate(${m.cx} ${PV}) scale(${2 - ts} ${ts}) translate(${-m.cx} ${-PV})`}>
         {armsZ(0)}
         {im(m.body.f, [m.body.x, m.body.y, m.body.w, m.body.h])}
         {armsZ(1)}
         <g transform={`translate(${cn[0]} ${cn[1] + Math.abs(lagTilt) * 0.5}) rotate(${lagTilt}) scale(${2 - pop} ${pop}) translate(${-cn[0]} ${-cn[1]}) translate(${q.x} ${q.y}) scale(${q.s})`}>
-          {im(`${base}.${X}`, [0, 0, H.W, H.H], "head")}{mouth}{H.B.map((b, i) => b && brow(b, i))}{WW ? <>{ells.length > 1 && <WLines a={ells[0]} b={ells[1]} exp={exp} />}{ells.map((e0, i) => c === "WW_TR" ? <WLens key={`wl${i}`} e={e0} i={i} exp={exp} blink={blinkS} /> : <WEye key={`we${i}`} e={e0} i={i} exp={exp} blink={blinkS} g={[gx, gy]} id={`we${uid}${i}`} pop={popE} />)}</> : H.E.map((b, i) => b && eye(b, i))}{SCAR[c]?.h[n0] && <g transform={H.G ? `matrix(${H.G.join(" ")})` : undefined}><Scar c={SCAR[c].c} a={SCAR[c].h[n0][0]} b={SCAR[c].h[n0][1]} /></g>}{hat}
+          {im(`${base}.${X}`, [0, 0, H.W, H.H], "head")}{mouth}{H.B.map((b, i) => b && brow(b, i))}{WW ? <>{ells.length > 1 && <WLines a={ells[0]} b={ells[1]} exp={exp} />}{ells.map((e0, i) => LENSED.has(c) ? <WLens key={`wl${i}`} e={e0} i={i} exp={exp} blink={blinkS} /> : <WEye key={`we${i}`} e={e0} i={i} exp={exp} blink={blinkS} g={[gx, gy]} id={`we${uid}${i}`} pop={popE} />)}</> : H.E.map((b, i) => b && eye(b, i))}{SCAR[c]?.h[n0] && <g transform={H.G ? `matrix(${H.G.join(" ")})` : undefined}><Scar c={SCAR[c].c} a={SCAR[c].h[n0][0]} b={SCAR[c].h[n0][1]} /></g>}{hat}
         </g>
         {armsZ(2)}
         {(fxs.includes("sweat") || fxs.includes("sweat1")) && [0, 1].map((i) => { const u = ((f + i * 17) % 34) / 34; return <path key={i} transform={`translate(${i ? ey2[0] + 105 : ey[0] - 95} ${ey[1] - 90 + u * 120}) scale(${1.5 - u * 0.3})`} opacity={u > 0.8 ? (1 - u) * 5 : 1} d="M 0 -22 C 12 -4 14 4 14 10 A 14 14 0 0 1 -14 10 C -14 4 -12 -4 0 -22 Z" fill="#8fd3f4" stroke={INKC} strokeWidth={5} />; })}
