@@ -1199,3 +1199,10 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
    - **Solid one-piece bodies (Kaiser, Wilson, Japanese officer)**: whole figure or cut at the waist / coat, never at the boots: push with z <= 1.3 and the
      bottom edge kept (`y = 1056 - 540 / z`).
    - **Serious lines stay serious** (slavery, Civil War, Red Cloud, Holocaust): dim plate, still camera, no pop, no SFX gag, Quill deadpan or absent.
+90. **Bake full-frame noise filters; clean every head at 100 % (Lost Every War).**
+   - A live full-frame `feTurbulence` (the `Finish` paper grain) cost ~0.6 s of every 4K frame: two thirds of the whole
+     render time. It is now one baked picture (`public/tg2/grain4k.webp`, same multiply blend and opacity; the mean
+     difference from the live filter is 0.4 of 255 levels). Never add a live turbulence / blur over the full frame. Before a long
+     render, time 24 frames at 4K with and without each overlay. Pieces: x264 `veryfast`, crf 15 (they are re-encoded).
+   - Look at every head SVG on a flat colour (not only in scenes): tracing can leave a brown smudge beside a cheek line
+     (Washington 4 and 6). Delete those small paths from the SVG. Then look at `WFaces` (every character x 12 expressions).

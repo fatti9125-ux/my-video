@@ -1,5 +1,6 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { staticFile, useCurrentFrame } from "remotion";
+import { SImg } from "../Thanksgiving3/Kit";
 
 /**
  * Painted backgrounds (house explainer style): softer and more detailed than the characters —
@@ -37,7 +38,8 @@ export const Defs: React.FC = () => (
 
 export const Finish: React.FC<{ tex?: number; vig?: boolean }> = ({ tex = 0.16, vig = true }) => (
   <g pointerEvents="none">
-    <rect width={1920} height={1080} filter="url(#tg-tex)" opacity={tex} style={{ mixBlendMode: "multiply" }} />
+    {/* the #tg-tex turbulence baked once at 4K (live it cost 0.6 s per 4K frame) */}
+    <SImg href={staticFile("tg2/grain4k.webp")} x={0} y={0} width={1920} height={1080} preserveAspectRatio="none" opacity={tex} style={{ mixBlendMode: "multiply" }} />
     {vig && <rect width={1920} height={1080} fill="url(#tg-vig)" />}
   </g>
 );
