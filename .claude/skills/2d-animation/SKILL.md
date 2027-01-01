@@ -1184,3 +1184,18 @@ Used for "Every President's Thanksgiving" (`src/Thanksgiving/`, composition `Tha
      -40, and the person far enough from the target that the BLADE hits it (not the handle, not beyond it).
    - **Speech bubbles use `WKit.Say`** (box and tail are one outline). HKit `Bubble` draws a broken line when the mouth is level with the box.
    - **Fixing after the 4K pass:** `again.sh` pattern: delete only the faulty pieces, re-render them, scan them, then encode.
+89. **"NO EYE BLINKS, NO EXPRESSIONS, KEEP THEM EXACTLY ACCORDING TO THE SCENES" (feedback on the first 3:16; full 15:59 = comp `WwFull`, `Ww1`..`Ww5`).**
+   - **A blink must be seen, not only exist:** 7 frames (half, 5 shut, half). Every shot of 1.5-2 s or more has one blink of its main character, in the calm
+     part of the line; longer shots one per person about every 5.5 s; never two people at once. `src/WW/Blink.tsx` `mkw(DATA)` plans them, Quill included.
+   - **A face starts IN the scene's mood.** `[0, "n"]` is what made the faces look empty: every `P` / `Go` / `Sol` starts with the emotion the line gives him
+     (threatened = worried, attacker = angry, winner = smug / happy, loser = sad, busy man = side), and changes on the motivating word only.
+     Before the render list every `e="n"` and `[0, "n"]` and replace each one; `"n"` stays only for a man who truly feels nothing.
+   - **Faces change hard enough to read at phone size:** brows, lids and mouth all move (`src/HATE/WFace.tsx`, `acting.ts`). Check on 340 px wide stills.
+   - **Whole-film preview = one still every 40 frames at .4** (`_rq.mjs`, N=4, ~12 min for 16 min) + `scripts/still_sheet.py <dir> <out> 7 340 70 from-to`.
+     Read its log for `ERR`: a wrong prop value (`fx` must be `[[frame, ["sweat"]], ...]`) throws only on ITS frames and would stop the 4K render hours later.
+   - `scripts/check_anchors.py Ww1 Ww2 ...` checks every `w(line, "word")`, sfx and prop name against the episode file: must print `bad 0`.
+   - **Agents with a badge, telegram, newspaper or any lettering stand on the side they face unflipped**; move the partner, not the lettering.
+   - **A man at a painted desk** = drawn before an `FG` polygon of that desk; the props on the desk (cash, phone) after it.
+   - **Solid one-piece bodies (Kaiser, Wilson, Japanese officer)**: whole figure or cut at the waist / coat, never at the boots: push with z <= 1.3 and the
+     bottom edge kept (`y = 1056 - 540 / z`).
+   - **Serious lines stay serious** (slavery, Civil War, Red Cloud, Holocaust): dim plate, still camera, no pop, no SFX gag, Quill deadpan or absent.
