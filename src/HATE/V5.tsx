@@ -2,7 +2,8 @@ import React from "react";
 import { Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { SImg, useShot } from "../Thanksgiving3/Kit";
 import { mouthAt } from "../Thanksgiving/LayerPuppet";
-import { closedAt, hash, whoIs } from "./acting";
+import { BlinkCtx, blinksFor, blinkState, closedAt, hash, whoIs } from "./acting";
+import { drawnTalk, HW, WEye, WLens, WLines, WMouth, type Ell } from "./WFace";
 import { type Beat, direct, type Hand, HANDS, G as GEST, type Mark, type Pt, solve } from "./Body";
 import type { Exp, HCProps, PMeta } from "./HC";
 
@@ -77,7 +78,7 @@ const SCAR: Record<string, { c: string; h: Record<string, [Pt, Pt]> }> = {
 const Scar: React.FC<{ c: string; a: Pt; b: Pt }> = ({ c, a, b }) => { const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n, at = (t: number, o: number) => `${a[0] + dx * t + nx * o} ${a[1] + dy * t + ny * o}`; return <g fill="none" stroke={c} strokeLinecap="round"><path d={`M ${at(0, 0)} Q ${at(0.5, 9)} ${at(1, 0)}`} strokeWidth={12} />{[0.3, 0.52, 0.74].map((t) => <path key={t} d={`M ${at(t, -13)} L ${at(t + 0.03, 21)}`} strokeWidth={7} />)}</g>; };
 
 export const HC5: React.FC<HCProps & { M: C5 }> = ({ M, c, p = 0, x, y, k = 0.6, flip, e = "n", talk, at = 0, until, walk = 0, walkUntil, enter, dist = 900, frames = 12, lean = 0, bounce = 0, shiver = 0, fx, blink = true, asleep, look, act, hold, hat, legs: showLegs = true, carry, ph = 0, jog, tread, stance, stanceAt, limp, ride, after, children }) => {
-  const f = useCurrentFrame(), { offset, env, stress: st } = useShot(), m = M.poses["0"]; void p;
+  const f = useCurrentFrame(), { offset, env, stress: st } = useShot(), m = M.poses["0"], uid = React.useId(), bc = React.useContext(BlinkCtx); void p;
   if (f < at || (until !== undefined && f >= until)) return null;
   const lf = f - at, seed = Math.abs(Math.round((ride?.[2] ?? x) * 7 + c.length * 31 + c.charCodeAt(3) * 13)) % 83, eAt = (n: number) => pick<Exp>(e as Exp | [number, Exp][], n), exp = eAt(f);
   // ---- voice
@@ -142,10 +143,10 @@ export const HC5: React.FC<HCProps & { M: C5 }> = ({ M, c, p = 0, x, y, k = 0.6,
     const bend = sm(0, 1, (0.93 - d / FULL) / 0.2), l1 = mix(d / 2 + 0.3, bone, bend); let kp = knee(h, F, l1, l1, go > 0.5 || q.d > 0 || i ? 1 : -1); if (q.knee && kn) kp = [mix(kp[0], q.knee[0], clamp(kn)), mix(kp[1], q.knee[1], clamp(kn))];
     return <g key={i}><path d={`M ${h[0] - (lb / D2) * 24} ${h[1] - 34} L ${limb(h, kp, F, 30).slice(2)}`} strokeWidth={lw + 1} /><path transform={`translate(${F[0]} ${F[1]}) scale(${q.d} 1) rotate(${q.toe})`} d={FOOT(lw + 1)} fill={INKC} strokeWidth={3} /></g>; };
   // ---- the head: a few frames behind the trunk, chin always deep in the collar
-  const n0 = HEAD[exp].map((h) => M.exp[h]).find(Boolean) ?? M.exp.n, H = M.heads[n0], q = m.fit[n0], base = `hate/hc/${c}/h/${n0}`, F0 = FACE[exp], cn: Pt = m.neck ?? [q.x + H.cx * q.s, m.chin], X = M.svg ? "svg" : "webp";
+  const WW = c.startsWith("WW_"), n0 = (WW ? HW : HEAD)[exp].map((h) => M.exp[h]).find(Boolean) ?? M.exp.n, H = M.heads[n0], q = m.fit[n0], base = `hate/hc/${c}/h/${n0}`, F0 = FACE[exp], cn: Pt = m.neck ?? [q.x + H.cx * q.s, m.chin], X = M.svg ? "svg" : "webp";
   const lagTilt = clamp((Sl.l - S.l) * 0.6 + S.h - lb * 0.45 + (moving ? -Math.cos(4 * Math.PI * u0 - 0.9) * (fast ? 1.4 : 0.7) : stop * 3), -5, 5) + (lp ? 8 * lp : 0);
   const ci = fi(f), ct = ci > 0 ? list[ci][0] : -99, ca = f - ct, pop = ca >= 0 && ca < 9 ? [0.965, 0.98, 1.02, 1.028, 1.016, 1.005, 0.996, 0.998, 1][Math.floor(ca)] : 1;
-  const blinkS = asleep ? 2 : blink && !(exp === "shock" && ca < 24) ? closedAt(f + Math.round(offset * 30), whoIs(c)) : 0;
+  const blinkS: 0 | 1 | 2 = asleep ? 2 : WW ? (blink ? blinkState(f, blinksFor(bc, { c, x, at, until, e: changes })) : 0) : blink && !(exp === "shock" && ca < 24) ? closedAt(f + Math.round(offset * 30), whoIs(c)) : 0;
   // gaze: small, held, now and then somewhere else; the partner is in front
   const GL = 58 + (seed % 17), gi = Math.floor((f + seed) / GL), gu = clamp(((f + seed) % GL) / 3), gz = (z: number): Pt => { const r = hash(z, seed); return exp === "side" ? [-1, 0] : exp === "sad" ? [0.2, 0.8] : exp === "angry" || exp === "shock" ? [0.4, 0] : r < 0.6 ? [0.35, 0] : r < 0.82 ? [-0.8, 0.1] : [0.3, -0.7]; }, g0 = gz(gi - 1), g1 = gz(gi); let gx = mix(g0[0], g1[0], gu), gy = mix(g0[1], g1[1], gu); if (look) for (const [t, w] of look) if (f >= t) [gx, gy] = w;
   const em0 = emph(f), size = (H.E.find((b) => b)?.[2] ?? 60) - 10, eye = (b: Box, i: number) => {
@@ -156,8 +157,17 @@ export const HC5: React.FC<HCProps & { M: C5 }> = ({ M, c, p = 0, x, y, k = 0.6,
     return <g key={`e${i}`} transform={`translate(${ex + gx * size * 0.17} ${ey + gy * size * 0.17}) scale(${sx} ${sy}) translate(${-ex} ${-ey})`}>{im(`${base}e${i}.${X}`, b)}</g>; };
   const bt = ca >= 0 && ca < 16 && ct > at ? Math.exp(-ca / 5) : 0, brow = (b: Box, i: number) => { const w = i ? F0.br : F0.bl, d = w * (1 + bt * 0.6) - em0 * (exp === "angry" ? -5 : 9) - (gy < -0.4 ? 7 : 0) + (blinkS ? 5 : 0); return <g key={`b${i}`} transform={`translate(0 ${d}) rotate(${(i ? -1 : 1) * F0.r} ${b[0] + b[2] / 2} ${b[1] + b[3] / 2})`}>{im(`${base}b${i}.${X}`, b)}</g>; };
   // mouth: the man's own drawn mouths; the open one is the reaction head's, sized by the voice
-  const src = Object.entries(M.heads).find(([, h]) => h.open && h.M), O = src?.[1], oq = src ? m.fit[src[0]] : null, own = H.M, wantOpen = talking ? open : 0, ownOpen = !!H.open;
-  const mouth = (() => {
+  const src = Object.entries(M.heads).filter(([, h]) => h.open && h.M).sort((a, b) => (WW ? b[1].M![3] - a[1].M![3] : 0))[0], O = src?.[1], oq = src ? m.fit[src[0]] : null, own = H.M, wantOpen = talking ? open : 0, ownOpen = !!H.open;
+  const ells: Ell[] = WW ? ((H as { el?: Ell[] }).el ?? H.E.map((b, i): Ell => [H.eyes[i][0], H.eyes[i][1], (b?.[2] ?? 60) / 2 - 7, (b?.[3] ?? 90) / 2 - 7])) : [], popE = exp === "shock" && ca >= 0 && ca < 7 && ct > at ? [0.7, 1.18, 1.12, 1.06, 1.03, 1.01, 1][Math.floor(ca)] : 1;
+  const wmouth = () => {
+    const cen = (b: Box): Pt => [b[0] + b[2] / 2, b[1] + b[3] / 2], R = own ? cen(own) : O?.M && oq ? ([((cen(O.M)[0] * oq.s + oq.x) - q.x) / q.s, ((cen(O.M)[1] * oq.s + oq.y) - q.y) / q.s] as Pt) : null; if (!R) return null;
+    const ref = Object.values(M.heads).find((h) => h.M && !h.open)?.M, w = clamp((ref ? ref[2] : (O?.M?.[2] ?? 120) * 0.85) * 0.5, 44, 78), id = `wm${uid}`;
+    if (wantOpen > 0 && !drawnTalk(exp) && O?.M && src && oq) { const s = (oq.s / q.s) * (0.82 + 0.1 * wantOpen), b = O.M, sy = s * (0.42 + 0.6 * wantOpen); return <g transform={`translate(${R[0]} ${R[1]}) scale(${s} ${sy}) translate(${-b[0] - b[2] / 2} ${-b[1] - b[3] / 2})`}>{im(`hate/hc/${c}/h/${src[0]}m.${X}`, b, "mo")}</g>; }
+    if (wantOpen > 0) return <WMouth at={R} w={w} exp={exp} open={wantOpen} id={id} />;
+    if (exp === "shock" && O?.M && src && oq) { const s = oq.s / q.s, b = O.M; return <g transform={`translate(${R[0]} ${R[1]}) scale(${s * 1.04} ${s * 1.1 * popE}) translate(${-b[0] - b[2] / 2} ${-b[1] - b[3] / 2})`}>{im(`hate/hc/${c}/h/${src[0]}m.${X}`, b, "mo")}</g>; }
+    if (exp === "n") { if (own && !ownOpen) return im(`${base}m.${X}`, own, "mm"); return ownOpen ? <path d={`M ${R[0] - w * 0.9} ${R[1] + 5} Q ${R[0]} ${R[1] - 9} ${R[0] + w * 0.9} ${R[1] - 4}`} fill="none" stroke={INKC} strokeWidth={17} strokeLinecap="round" /> : null; }
+    return <WMouth at={R} w={w} exp={exp} open={0} id={id} />; };
+  const mouth = WW ? wmouth() : (() => {
     const cen = (b: Box): Pt => [b[0] + b[2] / 2, b[1] + b[3] / 2], R = own ? cen(own) : O?.M && oq ? ([((cen(O.M)[0] * oq.s + oq.x) - q.x) / q.s, ((cen(O.M)[1] * oq.s + oq.y) - q.y) / q.s] as Pt) : null; if (!R) return null;
     if (wantOpen > 0 && O?.M && src && oq) { const s = (oq.s / q.s) * (0.82 + 0.1 * wantOpen), b = O.M, sy = s * (0.42 + 0.6 * wantOpen); return <g transform={`translate(${R[0]} ${R[1]}) scale(${s} ${sy}) translate(${-b[0] - b[2] / 2} ${-b[1] - b[3] / 2})`}>{im(`hate/hc/${c}/h/${src[0]}m.${X}`, b, "mo")}</g>; }
     const shut = talking || F0.m === "shut" || (F0.m === "beat" && ca > 26);
@@ -204,7 +214,7 @@ export const HC5: React.FC<HCProps & { M: C5 }> = ({ M, c, p = 0, x, y, k = 0.6,
         {im(m.body.f, [m.body.x, m.body.y, m.body.w, m.body.h])}
         {armsZ(1)}
         <g transform={`translate(${cn[0]} ${cn[1] + Math.abs(lagTilt) * 0.5}) rotate(${lagTilt}) scale(${2 - pop} ${pop}) translate(${-cn[0]} ${-cn[1]}) translate(${q.x} ${q.y}) scale(${q.s})`}>
-          {im(`${base}.${X}`, [0, 0, H.W, H.H], "head")}{mouth}{H.B.map((b, i) => b && brow(b, i))}{H.E.map((b, i) => b && eye(b, i))}{SCAR[c]?.h[n0] && <g transform={H.G ? `matrix(${H.G.join(" ")})` : undefined}><Scar c={SCAR[c].c} a={SCAR[c].h[n0][0]} b={SCAR[c].h[n0][1]} /></g>}{hat}
+          {im(`${base}.${X}`, [0, 0, H.W, H.H], "head")}{mouth}{H.B.map((b, i) => b && brow(b, i))}{WW ? <>{ells.length > 1 && <WLines a={ells[0]} b={ells[1]} exp={exp} />}{ells.map((e0, i) => c === "WW_TR" ? <WLens key={`wl${i}`} e={e0} i={i} exp={exp} blink={blinkS} /> : <WEye key={`we${i}`} e={e0} i={i} exp={exp} blink={blinkS} g={[gx, gy]} id={`we${uid}${i}`} pop={popE} />)}</> : H.E.map((b, i) => b && eye(b, i))}{SCAR[c]?.h[n0] && <g transform={H.G ? `matrix(${H.G.join(" ")})` : undefined}><Scar c={SCAR[c].c} a={SCAR[c].h[n0][0]} b={SCAR[c].h[n0][1]} /></g>}{hat}
         </g>
         {armsZ(2)}
         {(fxs.includes("sweat") || fxs.includes("sweat1")) && [0, 1].map((i) => { const u = ((f + i * 17) % 34) / 34; return <path key={i} transform={`translate(${i ? ey2[0] + 105 : ey[0] - 95} ${ey[1] - 90 + u * 120}) scale(${1.5 - u * 0.3})`} opacity={u > 0.8 ? (1 - u) * 5 : 1} d="M 0 -22 C 12 -4 14 4 14 10 A 14 14 0 0 1 -14 10 C -14 4 -12 -4 0 -22 Z" fill="#8fd3f4" stroke={INKC} strokeWidth={5} />; })}
